@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --prefix functions run build)",
+      "Bash(npm --prefix functions test)",
+      "Bash(npm --prefix functions run lint)",
+      "Bash(npm --prefix tools/sim-parity test)",
+      "Bash(firebase emulators:exec:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "ask": [
+      "Bash(firebase deploy:*)",
+      "Bash(git push:*)",
+      "Bash(git tag:*)",
+      "Bash(fastlane:*)"
+    ]
+  }
+}

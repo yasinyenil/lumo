@@ -1,0 +1,73 @@
+# CLAUDE.md · Lumo ve Sönen Fenerler
+
+Her yaştan oyuncu (6–99) için Android + iOS ışık yönlendirme bulmacası macerası. Unity 6 LTS (C#) + Firebase. Offline-first: hikayenin tamamı internetsiz oynanır, online sadece günlük bulmaca, leaderboard, düello ve bulut kayıt ekler.
+Tüm tasarım kararları `docs/` altında: **önce [docs/00-index.md](docs/00-index.md) okunur.**
+
+## Altın kurallar
+1. **`Lumo.Core` saf C#'tır.** `UnityEngine` referansı yok (`noEngineReferences: true`), `float` yok, seed'siz rastgelelik yok. Simülasyon deterministiktir.
+2. **Her oyun kuralı değişikliği EditMode testi ister.** Işın davranışı değişirse `functions/src/sim` TS portu da aynı PR'da güncellenir ve `tools/sim-parity` geçmelidir.
+3. **Offline önce.** Her servis için Offline implementasyon olmalı. Ağ yokken hiçbir ekran hata vermez ya da kilitlenmez; online işlemler `SyncQueue`'ya girer.
+4. **İstemci skoru asla doğrudan yazmaz.** Leaderboard, defter (kristal tozu) ve haklar sadece Cloud Functions tarafından yazılır. Firestore Rules bunu zorlar.
+5. **Çocuk güvenliği pazarlık konusu değil:** serbest metin girişi yok, sohbet yok, oyuncudan kişisel veri yok; 13 yaş altında Analytics kapalı; mağaza, hesap bağlama, düello ve dış bağlantılar ebeveyn kapısı arkasında. Yeni SDK eklemeden önce [docs/10](docs/10-cocuk-guvenligi-gizlilik.md) kontrol listesi.
+6. **Kodda sabit metin yok.** Kullanıcıya görünen her metin bir loc anahtarıdır, TR + EN birlikte eklenir.
+7. **Seviye JSON'u tek kaynaktır.** `par` elle yazılmaz, `LevelValidator` doldurur.
+8. **Doküman güncel kalır.** Tasarımı değiştiren PR ilgili `docs/` dosyasını ve gerekiyorsa `docs/00-index.md` karar günlüğünü de günceller.
+
+## Proje yapısı
+```
+unity/          Unity projesi (Assets/_Project/Scripts/{Core,Game,Services,UI}, Assets/Levels, Tests/)
+functions/      Cloud Functions (TypeScript): submitScore, generateDaily, duel, ...
+firebase/       firestore.rules, indexes, remoteconfig şablonu
+tools/          sim-parity, seviye kopyalama betikleri
+docs/           Tasarım dokümanları (00–14)
+.claude/skills/ Bu proje için Claude skill'leri
+```
+Ayrıntı: [docs/06-teknik-mimari.md](docs/06-teknik-mimari.md).
+
+## Kod kuralları
+- Namespace `Lumo.<Katman>` (ör. `Lumo.Core`, `Lumo.Services.Firebase`). C#: PascalCase tipler/metotlar, `_camelCase` private alanlar, `camelCase` yereller.
+- Bağımlılık yönü: UI → Game → Services → Core. Ters yön yasak.
+- MonoBehaviour'larda oyun mantığı yok; mantık Core'da, MonoBehaviour sadece sunum yapar.
+- Servislere `ServiceLocator` üzerinden erişilir; Firebase tipleri `Lumo.Services.Firebase` dışına sızmaz.
+- Async: `Task` + `async/await`; ana thread'e dönüş için `UnitySynchronizationContext`. Çözücü ana thread'de çalışmaz.
+- TypeScript (functions): strict mode, ESLint, her callable için giriş şeması doğrulaması (zod).
+- Loc anahtarları: `DLG_<ada>_<sahne>_<sıra>`, `TUT_<ada>_<sıra>`, `UI_<ekran>_<öğe>`, `LVL_<ada>_<seviye>_TITLE`, `FB_<tür>_<sıra>`.
+
+## Komutlar
+```bash
+# Unity EditMode testleri (UNITY yolu ortama göre)
+"$UNITY" -batchmode -nographics -projectPath unity -runTests -testPlatform EditMode -testResults artifacts/editmode.xml
+# Seviye doğrulama
+"$UNITY" -batchmode -nographics -projectPath unity -executeMethod Lumo.Editor.LevelValidator.ValidateAllCli -quit
+# Functions
+npm --prefix functions run build && npm --prefix functions test
+# Emulator (Rules + Functions testleri)
+firebase emulators:exec --project lumo-dev "npm --prefix functions test"
+# Simülasyon eşdeğerliği
+npm --prefix tools/sim-parity test
+```
+`firebase deploy` ve store yüklemeleri **asla kullanıcı onayı olmadan** çalıştırılmaz; prod deploy'ları CI'daki `production` ortamından yapılır.
+
+## Hangi iş, hangi skill
+| İş | Skill |
+|---|---|
+| Yeni seviye tasarlamak, seviye tablosunu doldurmak | `level-design` |
+| Diyalog, sahne, hikaye metni yazmak | `story-writing` |
+| Metin eklemek / çeviri / eksik anahtar kontrolü | `localization` |
+| Unity tarafında yeni özellik veya mekanik | `unity-feature` |
+| Function, Firestore Rules, Remote Config değişikliği | `firebase-backend` |
+| Test çalıştırma, playtest raporu, release öncesi kontrol | `qa-playtest` |
+| Android/iOS build, sürüm, store gönderimi | `release-build` |
+
+## "Bitti" tanımı
+- [ ] İlgili testler yazıldı ve yeşil (EditMode; backend ise emulator)
+- [ ] Uçak modunda denendi veya offline davranışı testle kapsandı
+- [ ] Yeni metinler TR + EN
+- [ ] Çocuk profili (under13) davranışı düşünüldü
+- [ ] İlgili `docs/` dosyası güncel
+- [ ] Mevcut faz görev listesinde ([docs/12](docs/12-yol-haritasi.md)) işaretlendi
+
+## Commit ve dal
+- Dal: `feat/<kısa-ad>`, `fix/<kısa-ad>`, `content/<ada>-<konu>`, `docs/<konu>`.
+- Commit mesajı: `<alan>: <ne yapıldı>` (ör. `core: prizma ışın bölme`, `levels: 02-01..02-05`, `functions: submitScore süre kontrolü`).
+- Commit ve push kullanıcı istemedikçe yapılmaz.

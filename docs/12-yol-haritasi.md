@@ -1,0 +1,116 @@
+# 12 · Yol Haritası ve Görev Listesi
+
+Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 geliştirici + 1 sanatçı + yarı zamanlı ses). Haftalar takvim değil, efor tahminidir.
+
+| Faz | Süre | Kilometre taşı |
+|---|---|---|
+| 0. Ön üretim | 2 hf | M0: Dokümanlar onaylı, kağıt prototip test edildi |
+| 1. Prototip | 3 hf | M1: Gri kutu 10 seviye, çözücü çalışıyor, playtest yapıldı |
+| 2. Dikey dilim | 4 hf | M2: Ada 1 "bitmiş kalitede" |
+| 3. Online temel | 4 hf | M3: Günlük bulmaca + leaderboard staging'de |
+| 4. İçerik üretimi | 8 hf | M4: 105 seviye, tüm hikaye, IAP |
+| 5. Sosyal + cila | 3 hf | M5: Özellik tamam (feature complete) |
+| 6. Soft launch | 3 hf | M6: KPI hedefleri tutuyor |
+| 7. Global yayın | 1 hf + canlı | M7: Store'larda yayında |
+
+---
+
+## Faz 0 — Ön üretim (2 hafta)
+- [ ] Bu doküman setini gözden geçir, `00-index.md` karar günlüğüne onayları yaz
+- [ ] Kağıt prototip: kareli kağıt + ayna kartları ile 10 seviye; 2 çocuk (6–9) + 2 yetişkin ile dene
+- [ ] Çalışma adının marka/alan adı kontrolü (App Store, Play, alan adı, marka tescili)
+- [ ] Stil rehberi taslağı (Lumo, Nine Tüla, Ada 1 arka planı)
+- [ ] Hesaplar: Apple Developer ($99/yıl), Google Play Console ($25), Unity, Firebase (3 proje), GitHub
+- [ ] GitHub repo + branch stratejisi (`main` korumalı, `feat/*`), issue şablonları
+**Kabul:** Kağıt prototipte çocuklar yardımsız 1-1..1-5'i çözebiliyor.
+
+## Faz 1 — Prototip (3 hafta)
+- [ ] Unity 6 LTS projesi `unity/` altında; URP 2D, Input System, asmdef yapısı (`06-teknik-mimari.md`)
+- [ ] `Lumo.Core`: `Board`, `Move`, ışın simülasyonu (kaynak, fener, duvar, ayna, sis)
+- [ ] `Lumo.Core`: `Solver` (BFS), `Scoring`
+- [ ] EditMode testleri: her parça tipi için ışın testleri, çözücü testleri (≥ %90 Core kapsamı)
+- [ ] `LevelImporter` + `LevelValidator` editör araçları
+- [ ] Gri kutu `Level` sahnesi: dokun-döndür, geri al, sıfırla, çözüldü ekranı
+- [ ] 10 seviye (01-01..01-10) JSON
+- [ ] GitHub Actions: EditMode testleri + Android geliştirme build'i
+- [ ] Playtest #1 (4 çocuk + 4 yetişkin), rapor `docs/playtest/` altına
+**Kabul:** 10 seviye cihazda oynanıyor, CI yeşil, playtest bulguları önceliklendirildi.
+
+## Faz 2 — Dikey dilim (4 hafta)
+- [ ] Ada 1 sanatı (arka plan sisli/renkli, parçalar, Lumo + Nine Tüla + Kıskaç + Bay Kabuk rig)
+- [ ] Ada 1 müzik teması (3 katman) + çekirdek SFX
+- [ ] Harita sahnesi (Ada 1 + kilitli Ada 2)
+- [ ] Diyalog sistemi (baloncuk + ikon, loc anahtarı) + Ada 1 sahneleri (`03-diyalog-senaryosu.md`)
+- [ ] CIN_00 ve CIN_01
+- [ ] Yerel kayıt (`OfflineSaveService`), profiller, yaş kapısı
+- [ ] Keşif / Usta modu, ipucu sistemi (3 kademe)
+- [ ] Localization: TR + EN tablolar
+- [ ] Erişilebilirlik temeli: renk sembolleri, metin boyutu, azaltılmış hareket
+- [ ] iOS build hattı (Xcode, TestFlight dahili test)
+- [ ] Playtest #2 (dikey dilim)
+**Kabul:** Ada 1 baştan sona offline oynanıyor, iki platformda 60 FPS, playtest'te "tekrar oynamak ister misin?" ≥ %70 evet.
+
+## Faz 3 — Online temel (4 hafta)
+- [ ] Firebase projeleri, SDK entegrasyonu, `Lumo.Services.Firebase` assembly
+- [ ] Anonymous Auth, Apple/Google bağlama, üretilmiş takma ad
+- [ ] Firestore modeli + Security Rules + Rules testleri (`07-online-backend.md`)
+- [ ] `functions/`: TS ışın simülasyonu portu + `tools/sim-parity` testi
+- [ ] `submitScore`, `getRank`, `generateDaily`, `rerollName`, `deleteAccount`
+- [ ] `SyncQueue` + `IConnectivity`, bulut kayıt birleştirme
+- [ ] Günlük Bulmaca ekranı + paylaşım metni, 60 günlük havuz
+- [ ] Leaderboard ekranı (dünya / ben ve çevrem)
+- [ ] Remote Config, Crashlytics, App Check, Analytics (yaş bandına göre)
+- [ ] CI: Functions testleri + emulator Rules testleri
+**Kabul:** Uçak modunda oynanan günlük bulmaca, bağlantı gelince doğru skorla leaderboard'a düşüyor; sahte skor (par altı) reddediliyor.
+
+## Faz 4 — İçerik üretimi (8 hafta)
+- [ ] Ada 2–7 mekanikleri `Lumo.Core`'a (döner ayna, prizma, renk camı + birleşim, buz, portal, zamanlı fener) + TS portları + parity
+- [ ] 90 yeni seviye (ada başına 15) + 35 Usta seviyesi, `level-design` skill'i ile
+- [ ] Ada 2–7 sanat, müzik, yan karakterler
+- [ ] Tüm diyaloglar (TR + EN), CIN_02..07, CIN_06B, CIN_FIN
+- [ ] Addressables ada paketleri, isteğe bağlı indirme ekranı
+- [ ] Unity IAP + `verifyPurchase` + mağaza ekranı + ebeveyn kapısı
+- [ ] Kostüm sistemi + 12 kostüm
+- [ ] Günlük bulmaca havuzu 365'e
+- [ ] Ara playtestler: her 2 adada bir
+**Kabul:** Oyun baştan sona bitirilebiliyor; tüm seviyeler CI'da çözücüden geçiyor.
+
+## Faz 5 — Sosyal + cila (3 hafta)
+- [ ] Haftalık Meydan Okuma + rozetler (`rollWeekly`)
+- [ ] Arkadaş Düellosu (kod + QR, hazır tepkiler)
+- [ ] Aile Modu
+- [ ] Başarımlar + Game Center / Play Games yansıtma
+- [ ] Ekran okuyucu desteği, renk körü filtreleri
+- [ ] Performans: düşük segment cihaz profili, bellek ve açılış süresi
+- [ ] Gizlilik politikası, kullanım şartları, destek sayfası
+**Kabul:** Özellik listesi tamam, kritik/major hata yok.
+
+## Faz 6 — Soft launch (3 hafta)
+- [ ] Hedef ülkeler: Türkiye + Kanada + Yeni Zelanda (TR + EN dil kapsamı)
+- [ ] TestFlight harici test + Play açık test
+- [ ] KPI paneli (Analytics + BigQuery dışa aktarma, sadece 13+ veri)
+- [ ] Denge ayarı: zorluk eğrisi, ada kapısı yıldızları, ipucu maliyeti (Remote Config)
+- [ ] Store sayfa A/B testi (ikon, ilk ekran görüntüsü)
+**Kabul:** `01-vizyon.md` başarı ölçütleri tutuyor veya bir sonraki iterasyonla tutturulabileceği netleşti.
+
+## Faz 7 — Global yayın
+- [ ] Store sayfaları tüm dillerde, tanıtım videosu
+- [ ] `14-yayin-store.md` kontrol listeleri
+- [ ] Basın kiti, ebeveyn blogları / eğitim toplulukları ile iletişim
+- [ ] Canlı operasyon takvimi: haftalık meydan okuma setleri 12 hafta önceden hazır
+
+## Yayın sonrası
+- Seviye editörü + moderasyonlu paylaşım (13+)
+- Gece Bulmacaları (Sisli'nin hikaye devamı)
+- Yeni diller: DE, ES, FR, AR (RTL desteği gerekiyor)
+- Tablet düzeni, Apple Arcade / Play Pass başvurusu değerlendirmesi
+
+## Riskler
+| Risk | Olasılık | Etki | Önlem |
+|---|---|---|---|
+| Seviye üretimi yavaş | Yüksek | Yüksek | Çözücü destekli editör, `level-design` skill'i, erken başla |
+| C#/TS simülasyon ayrışması | Orta | Yüksek | `sim-parity` CI'da zorunlu |
+| Mağaza çocuk politikası reddi | Orta | Yüksek | `10-cocuk-guvenligi-gizlilik.md` kontrol listesi, erken TestFlight incelemesi |
+| Çocuklar için fazla zor / yetişkinler için fazla kolay | Orta | Orta | İki mod + iki yaş grubuyla her fazda playtest |
+| Firebase maliyet artışı | Düşük | Orta | Top100 önbelleği, bütçe alarmı |
+| Sanat üretimi darboğazı | Orta | Yüksek | Parçalar ortak silüet + ada dokusu, stil rehberine sadakat |

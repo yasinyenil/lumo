@@ -1,0 +1,42 @@
+# Unity
+unity/[Ll]ibrary/
+unity/[Tt]emp/
+unity/[Oo]bj/
+unity/[Bb]uild/
+unity/[Bb]uilds/
+unity/[Ll]ogs/
+unity/[Uu]ser[Ss]ettings/
+unity/[Mm]emoryCaptures/
+unity/*.csproj
+unity/*.sln
+unity/*.user
+unity/*.pidb
+unity/*.apk
+unity/*.aab
+unity/*.unitypackage
+unity/Assets/StreamingAssets/aa/
+unity/ServerData/
+artifacts/
+
+# Firebase config ve gizli dosyalar (CI secret'ı)
+google-services.json
+GoogleService-Info.plist
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+.env*
+
+# Node / Functions
+node_modules/
+functions/lib/
+functions/levels/
+.firebase/
+firebase-debug*.log
+firestore-debug.log
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json

@@ -1,0 +1,61 @@
+# 09 · Sanat ve Ses
+
+## Görsel stil
+- **El boyaması hissi veren 2D**, yumuşak kenarlar, guaj/suluboya dokusu. Referans ruh hali: Ghibli arka planları + Alto's Odyssey sadeliği.
+- Sis içindeki dünya **desatüre gri-mavi**; fener yanınca ada kademeli olarak renklenir (shader ile saturasyon geçişi). Bu, oyunun en önemli ödül anıdır.
+- Işın: parlak çekirdek + yumuşak bloom, renk camından geçince rengi değişir. Işın oyunun en kontrastlı öğesidir; hiçbir arka plan öğesi onunla yarışmaz.
+- Karakterler: büyük göz, yuvarlak formlar, 3–4 renkli basit paletler. Lumo her ekranda en parlak nesnedir.
+
+## Ada paletleri
+| Ada | Ana renk | Destek | Atmosfer |
+|---|---|---|---|
+| 1 Kırmızı Mercan | #E8574B | kum #F2D6A2, deniz #3A8FB7 | Sabah, sıcak |
+| 2 Turuncu Hasat | #F28C38 | buğday #E9C46A, toprak #8C5A3C | Öğleden sonra |
+| 3 Sarı Kum | #F4C430 | gökyüzü #8ECAE6 | Parlak öğle |
+| 4 Yeşil Orman | #4CAF50 | yosun #2E5E3A | Gölgeli, ışık hüzmeleri |
+| 5 Mavi Buzul | #4FA3E0 | buz #DFF3FF | Soğuk, parlak |
+| 6 Lacivert Mağara | #283C8C | ateş böceği #FFE66D | Karanlık, sıcak noktalar |
+| 7 Mor Saat Kulesi | #8E5BD9 | pirinç #C9A227 | Alacakaranlık |
+
+## Asset listesi (üretim)
+| Kategori | Adet | Not |
+|---|---|---|
+| Karakter rig'leri | 4 ana + 7 yan | Spine benzeri 2D iskelet, her biri 6–12 animasyon |
+| Lumo kostümleri | 12 (lansman) | Şapka/aksesuar katmanı, rig değişmez |
+| Ada arka planları | 7 × (sisli + renkli) | 3 katman paralaks |
+| Izgara parçaları | ~14 tip × 7 ada teması | Ortak silüet, ada temalı doku |
+| Harita | 1 uzun dikey sahne | Addressables'ta ada bazlı bölünmüş |
+| UI | ikon seti ~80, buton, panel | Vektör tabanlı (SVG → sprite) |
+| VFX | ışın, bloom, fener yanma, sis dağılma, yıldız | Shader Graph |
+| Sinematik | 10 sahne | Oyun içi animasyon (timeline) |
+| Store görselleri | 8 ekran görüntüsü × 2 dil × 2 platform, 1 tanıtım videosu (30 sn) | |
+
+## Ses
+### Müzik
+- Her ada için bir **katmanlı tema** (3 katman): sisli hâlde yalnız tek enstrüman, fenerler yandıkça katman eklenir (dinamik müzik, Unity Audio Mixer snapshot).
+- Enstrümantasyon: kalimba, celesta, akustik gitar, yaylılar, hafif perküsyon. Ada 6'da hang drum, Ada 7'de saat tik-takları ritmin parçası.
+- Ana tema motifi (5 nota) tüm adalarda varyasyonla geçer; finalde tam orkestra.
+- Toplam: 7 ada teması + harita + menü + final = ~10 parça, her biri 2–3 dk loop.
+
+### SFX listesi (çekirdek)
+| Olay | Ses |
+|---|---|
+| Ayna döndürme | Cam "tınk" (ada başına perde değişir) |
+| Işın yeni hücreye ulaştı | Çok hafif yükselen ton (arpej gibi; uzun ışın = melodi) |
+| Fener yandı | Sıcak "vuuşş" + çan |
+| Tüm fenerler | Kısa fanfar (ada motifinde) |
+| Yıldız | Üç yükselen nota |
+| Geri al | Ters "tınk" |
+| Lumo duyguları | 6 cıvıltı çeşidi (mutlu, şaşkın, üzgün, kararlı, uykulu, dans) |
+| UI | Yumuşak "pop" seti |
+
+- Ses seviyesi kısıtları: SFX'ler ani yüksek ses içermez (çocuk kulakları), maksimum −6 dBFS.
+- Ayrı müzik / SFX / ses kaydırıcıları; cihaz sessizdeyken müzik çalmaz.
+
+## Seslendirme
+Lansmanda yok (lokalizasyon maliyeti, okuma bilmeyen çocuk için ikonlar yeterli). Karakterler "Simlish" tarzı anlamsız ama duygulu kısa seslerle konuşur; bu sesler dilden bağımsızdır.
+
+## Üretim yaklaşımı
+- Konsept + stil rehberi: 1 illüstratör (Faz 0–2).
+- Tekrarlayan parça varyasyonları: stil rehberine bağlı kalınarak üretim; tüm nihai sanat insan sanatçı onayından geçer.
+- Ses: 1 besteci/ses tasarımcısı, ada başına teslim.

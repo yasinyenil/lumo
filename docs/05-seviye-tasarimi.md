@@ -1,0 +1,117 @@
+# 05 · Seviye Tasarımı
+
+## Seviye veri şeması (JSON)
+Dosya yolu: `Assets/Levels/<ada>/<ada>-<seviye>.json` (ör. `Assets/Levels/01/01-03.json`). Editor importer bunları `LevelData` ScriptableObject'ine çevirir. Aynı JSON, Cloud Functions tarafında skor doğrulamada da kullanılır; bu yüzden **tek kaynak JSON'dur**.
+
+```json
+{
+  "id": "01-03",
+  "version": 1,
+  "island": 1,
+  "titleKey": "LVL_01_03_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 2,
+  "slack": 1,
+  "mechanics": ["mirror"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 3, "dir": "E", "fixed": true },
+    { "type": "mirror", "x": 2, "y": 3, "state": 1, "fixed": false },
+    { "type": "wall", "x": 2, "y": 0 },
+    { "type": "mirror", "x": 2, "y": 6, "state": 1, "fixed": false },
+    { "type": "lamp", "x": 4, "y": 6, "color": "white" }
+  ],
+  "hints": [
+    { "pieceIndex": 1, "targetState": 0 },
+    { "pieceIndex": 3, "targetState": 0 }
+  ],
+  "storyTrigger": "DLG_01_MIRROR"
+}
+```
+
+Örnekte iki ayna başta `\` durumunda: ışın aşağı sapar ve duvara çarpar. Oyuncu iki aynayı da `/` yapınca ışın yukarı çıkar, sağa döner ve fenere ulaşır (par = 2).
+
+### Alanlar
+| Alan | Tip | Açıklama |
+|---|---|---|
+| `id` | string | `AA-SS` biçiminde, benzersiz. Usta seviyeleri `AA-MS` (ör. `03-M2`) |
+| `version` | int | Seviye değiştikçe artar; eski skorlar sürüm bazlı ayrılır |
+| `size` | {w,h} | Izgara boyutu; koordinat (0,0) sol alttır |
+| `par` | int | Minimum hamle. **Elle yazılmaz**, çözücü doldurur ve CI doğrular |
+| `slack` | int | 2★ toleransı |
+| `pieces[].type` | enum | `source, lamp, wall, mirror, rotor, prism, glass, ice, portal, timedLamp, fog` |
+| `pieces[].dir` | enum | `N, E, S, W` |
+| `pieces[].state` | int | Ayna için 0=`/` 1=`\`; prizma için 0–3 yön |
+| `pieces[].color` | enum | `white, red, yellow, blue, orange, green, purple` |
+| `pieces[].fixed` | bool | Oyuncu oynatamaz |
+| `pieces[].pair` | string | Portal eşi kimliği |
+| `pieces[].window` | [int,int] | Zamanlı fener için tik aralığı |
+| `hints` | dizi | İsteğe bağlı; yoksa çözücü üretir |
+| `storyTrigger` | string? | Seviye öncesi oynatılacak sahne öneki |
+
+## Tasarım kuralları
+1. **Bir seviye = bir fikir.** Her seviyenin "aha!" anı tek cümleyle yazılabilmeli (seviye tablosunda `Fikir` sütunu).
+2. Yeni mekanik: ilk seviye **tek parça**, ikinci seviye **iki parça**, üçüncü seviye **önceki mekanikle birleşim**.
+3. İlk 5 seviyede başarısız olmak mümkün değildir (her hamle ya ilerletir ya geri alınır).
+4. Ekranda aynı anda en fazla **12 hareketli parça**.
+5. Kırmızı-yeşil ayrımı tek başına bilgi taşımaz: her rengin bir **sembolü** vardır (bkz. `08-ui-ux-erisilebilirlik.md`).
+6. Her adanın 15. seviyesi bir "fener gösterisi"dir: büyük, görsel olarak tatmin edici, ama zor değil.
+7. Usta seviyeleri `par ≥ 8` ve en az 3 mekanik birleşimi içerir.
+
+## Zorluk eğrisi
+Her ada içinde testere dişi eğrisi: zorluk yükselir, yeni mekanikte düşer, yine yükselir.
+
+```
+Zorluk
+  ▲            ╱╲          ╱╲
+  │      ╱╲  ╱    ╲  ╱╲  ╱    ╲_ (x-15 gösteri)
+  │ ╱╲ ╱    ╲╱      ╲╱  ╲╱
+  └──────────────────────────────▶ Seviye 1..15
+```
+
+Hedef par aralıkları:
+| Ada | Seviye 1–5 | 6–10 | 11–15 |
+|---|---|---|---|
+| 1 Kırmızı (ayna) | 1–2 | 2–4 | 3–5 |
+| 2 Turuncu (döner ayna) | 2–3 | 3–5 | 4–6 |
+| 3 Sarı (prizma) | 2–4 | 4–6 | 5–7 |
+| 4 Yeşil (renk camı) | 2–4 | 4–7 | 6–8 |
+| 5 Mavi (buz) | 3–5 | 5–7 | 6–9 |
+| 6 Lacivert (portal) | 3–5 | 5–8 | 7–10 |
+| 7 Mor (zamanlı) | 3–6 | 6–9 | 8–12 |
+
+## Seviye tablosu (Ada 1 tam, diğerleri iskelet)
+| ID | Fikir | Mekanik | Hedef par |
+|---|---|---|---|
+| 01-01 | Işık dümdüz gider | kaynak, fener | 0 (dokun-başlat) |
+| 01-02 | Kaynağı döndür | kaynak dönebilir | 1 |
+| 01-03 | İlk ayna | ayna | 1–2 |
+| 01-04 | İki ayna, köşeden dönüş | ayna | 2 |
+| 01-05 | Duvarın etrafından dolaş | ayna, duvar | 2 |
+| 01-06 | Sabit ayna + hareketli ayna | ayna (fixed) | 2 |
+| 01-07 | İki fener: tek ışın ikisinden de geçmeli | ayna | 3 |
+| 01-08 | Tuzak ayna: dokunmaman gereken ayna | ayna | 2 |
+| 01-09 | Zikzak koridor | ayna | 4 |
+| 01-10 | Sis tanıtımı: ışın kısa kalır | sis | 3 |
+| 01-11 | Sisi atlatan kısa yol | ayna, sis | 3 |
+| 01-12 | Spiral | ayna | 4 |
+| 01-13 | Simetri | ayna | 4 |
+| 01-14 | Çok seçenek, tek doğru | ayna, duvar, sis | 5 |
+| 01-15 | Fener gösterisi: ışın tüm adayı dolaşır | ayna | 4 |
+| 02-01..15 | `level-design` skill'i ile doldurulacak | döner ayna | — |
+| ... | | | |
+| 07-15 | Final: alacakaranlık döngüsü | hepsi | 10 |
+
+Ada 2–7 için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
+
+## Doğrulama hattı
+1. Tasarımcı JSON'u yazar (`par` alanını boş ya da tahmini bırakır).
+2. `LevelValidator` (Editor menüsü + batchmode) çözücüyü çalıştırır:
+   - Çözülebilir mi? Değilse hata.
+   - Minimum hamle → `par` yazılır.
+   - Alternatif çözüm sayısı raporlanır (çok fazla alternatif = seviye fazla kolay olabilir).
+3. CI'da `Lumo.Core.Tests.LevelCorpusTests` tüm seviyeleri tekrar çözer; `par` uyuşmazsa build kırılır.
+4. Functions tarafında aynı JSON `functions/levels/` altına kopyalanır (build adımı), `submitScore` buradan okur.
+
+## Günlük bulmaca üretimi
+- **Faz 3:** 365 adet elle tasarlanmış + doğrulanmış seviye havuzu, Firestore'a rastgele sırayla takvimlenir.
+- **Sonrası:** Prosedürel üretici (rastgele yerleşim → çözücü → par 4–9 aralığı ve "ilginçlik" skoru filtresi), insan onayından sonra havuza eklenir.

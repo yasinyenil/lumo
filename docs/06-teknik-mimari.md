@@ -1,0 +1,144 @@
+# 06 · Teknik Mimari
+
+## Teknoloji yığını
+| Alan | Seçim | Not |
+|---|---|---|
+| Motor | Unity 6 LTS (6000.x) | Android + iOS tek kod tabanı |
+| Render | URP 2D Renderer, 2D Lights | Işın parlaması için 2D ışıklar + bloom |
+| Dil | C# (.NET Standard 2.1) | |
+| Girdi | Input System | Dokunma, fare (editör), gamepad (ileride) |
+| UI | UI Toolkit | Menüler; oyun içi HUD da UI Toolkit |
+| Asset yönetimi | Addressables | Ada paketleri ayrı indirilebilir grup |
+| Lokalizasyon | Unity Localization | TR + EN başlangıç |
+| Animasyon | 2D Animation (iskelet) + DOTween | |
+| Backend | Firebase Unity SDK | Auth, Firestore, Functions, Remote Config, Analytics, Crashlytics, App Check |
+| Sunucu kodu | Cloud Functions for Firebase (Node 20, TypeScript) | |
+| IAP | Unity IAP | Google Play Billing + StoreKit 2 |
+| CI | GitHub Actions + GameCI | |
+| Min. cihaz | Android 8 (API 26), 3 GB RAM · iOS 15, iPhone 8 | 60 FPS hedef, 30 FPS taban |
+
+## Katmanlar ve assembly'ler
+```
+┌──────────────────────────────────────────┐
+│ Lumo.UI        (UI Toolkit ekranları)     │
+├──────────────────────────────────────────┤
+│ Lumo.Game      (MonoBehaviour, sahne,     │
+│                 sunum, ses, animasyon)    │
+├──────────────┬───────────────────────────┤
+│ Lumo.Services│ (arayüzler + Offline ve   │
+│              │  Firebase implementasyon) │
+├──────────────┴───────────────────────────┤
+│ Lumo.Core      (saf C#: ızgara, ışın,     │
+│                 hamle, çözücü, skor)      │
+└──────────────────────────────────────────┘
+```
+- Bağımlılık yönü **sadece aşağı doğru**. `Lumo.Core` hiçbir şeye (UnityEngine dahil) bağımlı değildir: `noEngineReferences: true`.
+- `Lumo.Services` arayüzleri `Lumo.Services.Abstractions` assembly'sindedir; Firebase implementasyonu `Lumo.Services.Firebase` ayrı assembly'dir. Böylece Firebase'siz (offline, test) build mümkündür.
+- Bağımlılık enjeksiyonu: basit bir `ServiceLocator` (bootstrap sahnesinde kurulur). Harici DI çerçevesi yok.
+
+## Klasör yapısı
+```
+Games/
+├── unity/                         # Unity projesi (Faz 1'de oluşturulur)
+│   ├── Assets/
+│   │   ├── _Project/
+│   │   │   ├── Scripts/
+│   │   │   │   ├── Core/          # Lumo.Core.asmdef
+│   │   │   │   ├── Game/          # Lumo.Game.asmdef
+│   │   │   │   ├── Services/
+│   │   │   │   │   ├── Abstractions/
+│   │   │   │   │   ├── Offline/
+│   │   │   │   │   └── Firebase/
+│   │   │   │   └── UI/
+│   │   │   ├── Scenes/            # Bootstrap, Map, Level, Cinematic
+│   │   │   ├── Prefabs/
+│   │   │   ├── Art/  Audio/  UI/
+│   │   │   └── Editor/            # LevelImporter, LevelValidator
+│   │   ├── Levels/                # JSON seviyeler (tek kaynak)
+│   │   └── Localization/
+│   └── Tests/
+│       ├── EditMode/              # Lumo.Core.Tests
+│       └── PlayMode/              # Lumo.Game.Tests
+├── functions/                     # Cloud Functions (TypeScript)
+│   ├── src/
+│   │   ├── sim/                   # Işın simülasyonunun TS portu
+│   │   ├── submitScore.ts
+│   │   ├── generateDaily.ts
+│   │   └── duel.ts
+│   ├── levels/                    # build sırasında Assets/Levels'tan kopyalanır
+│   └── test/
+├── firebase/
+│   ├── firestore.rules
+│   ├── firestore.indexes.json
+│   └── remoteconfig.template.json
+├── tools/                         # sim-parity testi, seviye kopyalama betikleri
+├── docs/
+└── .github/workflows/
+```
+
+## Lumo.Core ana tipleri
+```csharp
+namespace Lumo.Core
+{
+    public readonly struct Cell { public readonly int X, Y; }
+    public enum Dir { N, E, S, W }
+    public enum LightColor { None, White, Red, Yellow, Blue, Orange, Green, Purple }
+
+    public sealed class Board          // LevelData'dan kurulur, değiştirilebilir durum
+    {
+        public bool TryApply(Move move);    // hamle geçerli mi + uygula
+        public void Undo();
+        public BeamResult Simulate();       // deterministik ışın izleme
+        public bool IsSolved { get; }
+    }
+
+    public readonly struct Move { public readonly int PieceIndex; public readonly MoveKind Kind; public readonly int Arg; }
+    public sealed class BeamResult { public IReadOnlyList<BeamSegment> Segments; public IReadOnlyDictionary<int, LightColor> LampHits; }
+
+    public static class Solver        // BFS / A*; durum hash'i ile
+    {
+        public static SolveResult Solve(LevelData level, int maxStates = 200_000);
+        public static Move? NextHint(Board current);
+    }
+
+    public static class Scoring
+    {
+        public static int Stars(int moves, int par, int slack);
+        public static long LeaderboardScore(int moves, int timeMs);
+    }
+}
+```
+**Determinizm kuralları:** `float` yok (tamsayı ızgara), `Dictionary` iterasyon sırasına güvenilmez, rastgelelik sadece seed'li `System.Random` ile. Zamanlı fenerler "tik" sayacıyla çalışır, gerçek zamanla değil.
+
+## Servis arayüzleri
+```csharp
+public interface ISaveService      { SaveData Load(); void Save(SaveData d); event Action<SaveData> RemoteMerged; }
+public interface IAuthService      { string PlayerId { get; } bool IsLinked { get; } Task SignInAnonymously(); Task LinkApple(); Task LinkGoogle(); }
+public interface ILeaderboardService { Task<SubmitResult> Submit(ScoreSubmission s); Task<IReadOnlyList<LeaderboardEntry>> Top(string boardId, int n); Task<LeaderboardEntry?> Mine(string boardId); }
+public interface IDailyService     { Task<LevelData?> GetToday(); IReadOnlyList<LevelData> Cached { get; } }
+public interface IDuelService      { Task<string> Create(string levelId); Task<DuelInfo> Join(string code); }
+public interface IRemoteConfig     { T Get<T>(string key, T fallback); }
+public interface IAnalytics        { void Log(string evt, params (string, object)[] p); }  // 13 yaş altında NoOp
+public interface IConnectivity     { bool IsOnline { get; } event Action<bool> Changed; }
+```
+Her arayüzün bir **Offline** implementasyonu vardır (ör. `OfflineLeaderboardService` sadece yerel en iyi skoru tutar). Uygulama Firebase başlatılamazsa otomatik olarak offline implementasyonlarla çalışır.
+
+## Kayıt ve senkronizasyon
+- **Yerel kayıt:** `persistentDataPath/save_<profileId>.json`, `version` + SHA-256 checksum. Yazma atomik (geçici dosya → rename).
+- **SaveData:** profil (yaş grubu, mod, kostüm), seviye ilerlemesi (`levelId → {bestMoves, bestTimeMs, stars, version}`), kristal tozu, başarımlar, ayarlar, `SyncQueue`.
+- **SyncQueue:** Bekleyen skor gönderimleri ve kayıt yüklemeleri. `IConnectivity.Changed(true)` olunca sırayla, üstel geri çekilmeyle gönderilir.
+- **Bulut kayıt:** Firestore `players/{uid}/save/main` dokümanı. Birleştirme kuralı: her seviye için **en iyi** değer alınır, kristal tozu için sunucu tarafında tutulan defter (`ledger`) esastır (çift harcama önlenir).
+- **Cihaz değişimi:** Apple/Google hesabı bağlanmış oyuncu yeni cihazda giriş yapınca bulut kaydı çekilir ve yerelle birleştirilir.
+
+## Sahne akışı
+`Bootstrap` (servisleri kurar, yaş kapısı ilk açılışta) → `Map` (ada haritası, Bay Kabuk) → `Level` (additive yüklenen ızgara) ↔ `Cinematic` (additive).
+
+## Performans bütçesi
+- Açılış ≤ 4 sn (orta segment Android). İlk indirme ≤ 150 MB; Ada 3–7 Addressables ile isteğe bağlı indirilir (~40 MB/ada).
+- Simülasyon < 1 ms/hamle; çözücü ipucu < 50 ms (ana thread dışı, `Task.Run`).
+- Draw call < 80, bellek < 400 MB.
+
+## Sürümleme
+- Uygulama: `MAJOR.MINOR.PATCH` + platform build numarası (CI run numarası).
+- Seviye verisi: her seviyenin kendi `version` alanı; leaderboard ID'si `level:<id>:v<version>`.
+- Kayıt şeması: `SaveData.schemaVersion` + migration fonksiyonları (`SaveMigrations.cs`).
