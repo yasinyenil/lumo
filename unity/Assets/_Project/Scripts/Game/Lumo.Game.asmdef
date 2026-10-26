@@ -1,0 +1,17 @@
+{
+    "name": "Lumo.Game",
+    "rootNamespace": "Lumo.Game",
+    "references": [
+        "Lumo.Core",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

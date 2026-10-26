@@ -29,7 +29,7 @@
 | Anahtar | Tetik | Metin (TR) |
 |---|---|---|
 | TUT_01_01 | Seviye başı | Işığın dümdüz gider. Fenere bak! |
-| TUT_01_02 | 5 sn hareketsiz | Lumo'ya dokun, ışığını yolla! |
+| TUT_01_02 | 5 sn hareketsiz | Lumo'ya dokun, ışığını çevir! |
 | TUT_01_03 | Başarı | İşte böyle! Fener yandı! |
 
 ### Sahne MIRROR (seviye 1-3 öncesi)

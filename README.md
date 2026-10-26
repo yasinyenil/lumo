@@ -6,7 +6,7 @@ Küçük bir ışık ruhu olan Lumo'nun, ışığını aynalar ve prizmalarla y�
 - **Platform:** Android 8+, iOS 15+
 - **Yığın:** Unity 6 LTS (C#), Firebase (Auth, Firestore, Cloud Functions), GitHub Actions + GameCI
 - **Modlar:** Hikaye (105 seviye), Günlük Bulmaca, Haftalık Meydan Okuma, Arkadaş Düellosu, Aile Modu
-- **Durum:** Faz 0 · Ön üretim (dokümantasyon tamam, kod yok)
+- **Durum:** Faz 1 · Prototip (Core simülasyon + çözücü + 10 seviye hazır; Unity'de henüz açılmadı, bkz. [unity/README.md](unity/README.md))
 
 ## Dokümantasyon
 Başlangıç noktası: [docs/00-index.md](docs/00-index.md)
@@ -21,5 +21,11 @@ Başlangıç noktası: [docs/00-index.md](docs/00-index.md)
 ## Claude ile geliştirme
 Proje kuralları [CLAUDE.md](CLAUDE.md) içinde. Tekrarlayan işler için `.claude/skills/` altında yedi skill var: `level-design`, `story-writing`, `localization`, `unity-feature`, `firebase-backend`, `qa-playtest`, `release-build`.
 
+## Hızlı kontrol (Unity gerekmez)
+```bash
+dotnet test tools/core-tests
+dotnet run --project tools/level-validator
+```
+
 ## Sıradaki adım
-[Faz 1 — Prototip](docs/12-yol-haritasi.md#faz-1--prototip-3-hafta): Unity projesini `unity/` altında oluştur, `Lumo.Core` ışın simülasyonunu ve çözücüyü yaz, ilk 10 seviyeyi gri kutu olarak oynat.
+Unity 6 LTS'yi kur, `unity/` klasörünü aç ve gri kutu sahnesini oyna ([unity/README.md](unity/README.md)). Ardından Playtest #1 ([Faz 1](docs/12-yol-haritasi.md#faz-1--prototip-3-hafta)).

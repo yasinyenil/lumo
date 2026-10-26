@@ -1,7 +1,7 @@
 # 05 · Seviye Tasarımı
 
 ## Seviye veri şeması (JSON)
-Dosya yolu: `Assets/Levels/<ada>/<ada>-<seviye>.json` (ör. `Assets/Levels/01/01-03.json`). Editor importer bunları `LevelData` ScriptableObject'ine çevirir. Aynı JSON, Cloud Functions tarafında skor doğrulamada da kullanılır; bu yüzden **tek kaynak JSON'dur**.
+Dosya yolu: `Assets/Levels/<ada>/<ada>-<seviye>.json` (ör. `Assets/Levels/01/01-03.json`). Unity bunları `TextAsset` olarak içe aktarır, `LevelJson.Parse` (Lumo.Core) okur. Addressables'a geçişte (Faz 4) aynı JSON kullanılmaya devam eder. Aynı JSON, Cloud Functions tarafında skor doğrulamada da kullanılır; bu yüzden **tek kaynak JSON'dur**.
 
 ```json
 {
@@ -80,36 +80,37 @@ Hedef par aralıkları:
 | 7 Mor (zamanlı) | 3–6 | 6–9 | 8–12 |
 
 ## Seviye tablosu (Ada 1 tam, diğerleri iskelet)
-| ID | Fikir | Mekanik | Hedef par |
+| ID | Fikir | Mekanik | Par |
 |---|---|---|---|
-| 01-01 | Işık dümdüz gider | kaynak, fener | 0 (dokun-başlat) |
-| 01-02 | Kaynağı döndür | kaynak dönebilir | 1 |
-| 01-03 | İlk ayna | ayna | 1–2 |
+| 01-01 | Lumo'ya dokun, ışık döner ve fenere gider | kaynak dönebilir | 1 |
+| 01-02 | Işık fenerin içinden geçer: iki fener tek çizgide | kaynak dönebilir | 2 |
+| 01-03 | İlk ayna | ayna | 2 |
 | 01-04 | İki ayna, köşeden dönüş | ayna | 2 |
 | 01-05 | Duvarın etrafından dolaş | ayna, duvar | 2 |
 | 01-06 | Sabit ayna + hareketli ayna | ayna (fixed) | 2 |
 | 01-07 | İki fener: tek ışın ikisinden de geçmeli | ayna | 3 |
 | 01-08 | Tuzak ayna: dokunmaman gereken ayna | ayna | 2 |
 | 01-09 | Zikzak koridor | ayna | 4 |
-| 01-10 | Sis tanıtımı: ışın kısa kalır | sis | 3 |
-| 01-11 | Sisi atlatan kısa yol | ayna, sis | 3 |
-| 01-12 | Spiral | ayna | 4 |
-| 01-13 | Simetri | ayna | 4 |
-| 01-14 | Çok seçenek, tek doğru | ayna, duvar, sis | 5 |
-| 01-15 | Fener gösterisi: ışın tüm adayı dolaşır | ayna | 4 |
+| 01-10 | Sis tanıtımı: düz yol sisde söner, aşağıdan dolaş | kaynak, ayna, sis | 3 |
+| 01-11..15 | `level-design` skill'i ile doldurulacak (taslak fikirler: sisi atlatan kısa yol, spiral, simetri, çok seçenek, fener gösterisi) | ayna, duvar, sis | — |
 | 02-01..15 | `level-design` skill'i ile doldurulacak | döner ayna | — |
 | ... | | | |
 | 07-15 | Final: alacakaranlık döngüsü | hepsi | 10 |
 
-Ada 2–7 için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
+01-01..01-10 dosyaları `unity/Assets/Levels/01/` altında, par değerleri çözücüyle doğrulandı. Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
 
 ## Doğrulama hattı
 1. Tasarımcı JSON'u yazar (`par` alanını boş ya da tahmini bırakır).
-2. `LevelValidator` (Editor menüsü + batchmode) çözücüyü çalıştırır:
+2. Doğrulayıcı çözücüyü çalıştırır. Üç giriş noktası aynı Core kodunu kullanır:
+   - Unity'siz: `dotnet run --project tools/level-validator` (par yazmak için `-- --write`)
+   - Editör: **Lumo → Levels → Validate All (and Write Par)**
+   - Batchmode: `-executeMethod Lumo.Editor.LevelValidator.ValidateAllCli [-writePar]`
+
+   Kontroller:
    - Çözülebilir mi? Değilse hata.
    - Minimum hamle → `par` yazılır.
    - Alternatif çözüm sayısı raporlanır (çok fazla alternatif = seviye fazla kolay olabilir).
-3. CI'da `Lumo.Core.Tests.LevelCorpusTests` tüm seviyeleri tekrar çözer; `par` uyuşmazsa build kırılır.
+3. CI'da `Lumo.Core.Tests.LevelCorpusTests` (`dotnet test tools/core-tests`) tüm seviyeleri tekrar çözer; `par` eksik ya da uyuşmazsa, başlangıç durumu zaten çözülmüşse veya dosya adı id ile uyuşmazsa build kırılır.
 4. Functions tarafında aynı JSON `functions/levels/` altına kopyalanır (build adımı), `submitScore` buradan okur.
 
 ## Günlük bulmaca üretimi

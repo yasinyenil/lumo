@@ -1,0 +1,18 @@
+{
+  "id": "01-10",
+  "version": 1,
+  "island": 1,
+  "titleKey": "LVL_01_10_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 3,
+  "mechanics": ["source", "mirror", "fog"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 3, "dir": "E", "fixed": false },
+    { "type": "fog", "x": 2, "y": 3 },
+    { "type": "fog", "x": 3, "y": 3 },
+    { "type": "lamp", "x": 4, "y": 3, "color": "white" },
+    { "type": "mirror", "x": 0, "y": 1, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 4, "y": 1, "state": 1, "fixed": false }
+  ],
+  "storyTrigger": "DLG_01_FOG"
+}

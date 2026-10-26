@@ -1,0 +1,46 @@
+using System;
+using System.Collections.Generic;
+
+namespace Lumo.Core
+{
+    public readonly struct LevelHint
+    {
+        public readonly int PieceIndex;
+        public readonly int TargetState;
+
+        public LevelHint(int pieceIndex, int targetState)
+        {
+            PieceIndex = pieceIndex;
+            TargetState = targetState;
+        }
+    }
+
+    /// <summary>A level as authored in Assets/Levels/*.json. See docs/05-seviye-tasarimi.md.</summary>
+    public sealed class LevelData
+    {
+        public string Id { get; set; } = "";
+        public int Version { get; set; } = 1;
+        public int Island { get; set; }
+        public string TitleKey { get; set; }
+        public int Width { get; set; }
+        public int Height { get; set; }
+
+        /// <summary>Minimum move count written by the validator; -1 when not set yet.</summary>
+        public int Par { get; set; } = -1;
+
+        /// <summary>Two-star tolerance; -1 means use the default.</summary>
+        public int Slack { get; set; } = -1;
+
+        public List<string> Mechanics { get; set; } = new List<string>();
+        public List<PieceData> Pieces { get; set; } = new List<PieceData>();
+        public List<LevelHint> Hints { get; set; } = new List<LevelHint>();
+        public string StoryTrigger { get; set; }
+
+        public int EffectiveSlack(int par) => Slack >= 0 ? Slack : Math.Max(1, (par + 1) / 2);
+    }
+
+    public sealed class LevelFormatException : Exception
+    {
+        public LevelFormatException(string message) : base(message) { }
+    }
+}

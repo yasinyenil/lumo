@@ -21,10 +21,10 @@ description: Lumo Unity projesinde yeni bir özellik, ekran, mekanik (parça tip
 
 ## 2. Yeni mekanik (parça tipi) eklemek
 1. `docs/04` tablosuna davranışı yaz (yoksa önce kullanıcıyla netleştir).
-2. `Lumo.Core`: parça tipini enum'a ve `Board.Simulate` ışın izlemeye ekle; hamle türü gerekiyorsa `MoveKind`'a ekle.
+2. `Lumo.Core`: parça tipini `PieceType`'a, `LevelJson.ParsePiece`'e ve `BeamTracer.TraceOne`'a ekle; hamle türü gerekiyorsa `MoveKind`'a ekle.
 3. Çözücü durum hash'ine yeni durumu dahil et.
 4. **Önce test yaz** (`Tests/EditMode/Core/<Parça>Tests.cs`): her giriş yönü × her durum için beklenen çıkış.
-5. Seviye şemasına (`docs/05`) ve `LevelImporter`'a alanı ekle.
+5. Seviye şemasına (`docs/05`) alanı ekle.
 6. **TS portu:** `functions/src/sim/` aynı davranış + `tools/sim-parity` testine örnek ekle.
 7. `Lumo.Game`'de sunum (prefab, animasyon, ses).
 8. 3 öğretici seviye için `level-design` skill'i.
@@ -42,8 +42,11 @@ description: Lumo Unity projesinde yeni bir özellik, ekran, mekanik (parça tip
 
 ## 5. Bitirme
 ```bash
+dotnet test tools/core-tests                      # Core değişikliği her zaman
+dotnet run --project tools/level-validator        # seviyeleri etkileyen değişiklik
 "$UNITY" -batchmode -nographics -projectPath unity -runTests -testPlatform EditMode -testResults artifacts/editmode.xml
 ```
+- Core testleri `unity/Assets/_Project/Tests/EditMode/Core/` altında; dotnet projesi bu klasörü olduğu gibi derler, ayrıca kayıt gerekmez. Testler sadece NUnit ve `Lumo.Core` kullanmalı (UnityEngine yok).
 - Core değiştiyse: `npm --prefix tools/sim-parity test`
 - Seviye etkilendiyse: `LevelValidator.ValidateAllCli`
 - `CLAUDE.md` "Bitti" tanımını uygula; ilgili faz görevini `docs/12`'de işaretle.

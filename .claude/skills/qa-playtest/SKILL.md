@@ -10,6 +10,8 @@ description: Lumo için testleri çalıştırırken, test planı hazırlarken, r
 
 ## Otomatik testlerin tamamı
 ```bash
+dotnet test tools/core-tests
+dotnet run --project tools/level-validator
 "$UNITY" -batchmode -nographics -projectPath unity -runTests -testPlatform EditMode -testResults artifacts/editmode.xml
 "$UNITY" -batchmode -nographics -projectPath unity -executeMethod Lumo.Editor.LevelValidator.ValidateAllCli -quit
 "$UNITY" -batchmode -nographics -projectPath unity -runTests -testPlatform PlayMode -testResults artifacts/playmode.xml

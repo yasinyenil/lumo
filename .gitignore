@@ -40,3 +40,7 @@ firestore-debug.log
 .idea/
 .vscode/
 .claude/settings.local.json
+
+# dotnet tools
+tools/**/bin/
+tools/**/obj/

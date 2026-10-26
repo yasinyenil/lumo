@@ -1,0 +1,19 @@
+{
+  "id": "01-09",
+  "version": 1,
+  "island": 1,
+  "titleKey": "LVL_01_09_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 4,
+  "mechanics": ["mirror"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 0, "dir": "E", "fixed": true },
+    { "type": "mirror", "x": 4, "y": 0, "state": 0, "fixed": true },
+    { "type": "mirror", "x": 4, "y": 2, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 2, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 4, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 4, "y": 4, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 4, "y": 6, "state": 1, "fixed": true },
+    { "type": "lamp", "x": 0, "y": 6, "color": "white" }
+  ]
+}

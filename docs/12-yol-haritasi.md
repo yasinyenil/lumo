@@ -25,14 +25,19 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 **Kabul:** Kağıt prototipte çocuklar yardımsız 1-1..1-5'i çözebiliyor.
 
 ## Faz 1 — Prototip (3 hafta)
-- [ ] Unity 6 LTS projesi `unity/` altında; URP 2D, Input System, asmdef yapısı (`06-teknik-mimari.md`)
-- [ ] `Lumo.Core`: `Board`, `Move`, ışın simülasyonu (kaynak, fener, duvar, ayna, sis)
-- [ ] `Lumo.Core`: `Solver` (BFS), `Scoring`
-- [ ] EditMode testleri: her parça tipi için ışın testleri, çözücü testleri (≥ %90 Core kapsamı)
-- [ ] `LevelImporter` + `LevelValidator` editör araçları
-- [ ] Gri kutu `Level` sahnesi: dokun-döndür, geri al, sıfırla, çözüldü ekranı
-- [ ] 10 seviye (01-01..01-10) JSON
-- [ ] GitHub Actions: EditMode testleri + Android geliştirme build'i
+- [ ] Unity 6 LTS projesi `unity/` altında açıldı; URP 2D, Input System kurulu (bkz. `unity/README.md`)
+- [x] asmdef yapısı: `Lumo.Core` (motor bağımsız), `Lumo.Game`, `Lumo.Editor`, `Lumo.Core.Tests`
+- [x] `Lumo.Core`: `Board`, `Move`, ışın simülasyonu (kaynak, fener, duvar, ayna, sis), `LevelJson`
+- [x] `Lumo.Core`: `Solver` (BFS), `Scoring`, `LevelValidation`
+- [x] EditMode testleri: her parça tipi için ışın testleri, çözücü, skor, JSON, seviye korpusu (82 test, `dotnet test` ile geçiyor; Unity Test Runner'da henüz çalıştırılmadı)
+- [ ] Core kapsam ölçümü (hedef ≥ %90)
+- [x] `LevelValidator` (editör menüsü + batchmode) ve `tools/level-validator` (Unity'siz)
+- [ ] Unity editöründe derlenip denendi
+- [x] Gri kutu oynatıcı kodu (`Scripts/Game/Dev/LevelView.cs`) ve sahne üretici menüsü: dokun-döndür, geri al, sıfırla, ipucu, çözüldü ekranı
+- [ ] Gri kutu sahnesi Unity'de oynandı
+- [x] 10 seviye (01-01..01-10) JSON, par'lar çözücüyle yazıldı
+- [x] GitHub Actions: `test.yml` (dotnet Core testleri + seviye doğrulama)
+- [ ] GitHub Actions: GameCI ile Unity EditMode testleri + Android geliştirme build'i (Unity lisans secret'ı gerekiyor)
 - [ ] Playtest #1 (4 çocuk + 4 yetişkin), rapor `docs/playtest/` altına
 **Kabul:** 10 seviye cihazda oynanıyor, CI yeşil, playtest bulguları önceliklendirildi.
 

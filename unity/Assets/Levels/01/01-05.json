@@ -1,0 +1,17 @@
+{
+  "id": "01-05",
+  "version": 1,
+  "island": 1,
+  "titleKey": "LVL_01_05_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 2,
+  "mechanics": ["mirror", "wall"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 3, "dir": "E", "fixed": true },
+    { "type": "mirror", "x": 1, "y": 3, "state": 1, "fixed": false },
+    { "type": "wall", "x": 2, "y": 3 },
+    { "type": "mirror", "x": 1, "y": 5, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 4, "y": 5, "state": 1, "fixed": true },
+    { "type": "lamp", "x": 4, "y": 3, "color": "white" }
+  ]
+}
