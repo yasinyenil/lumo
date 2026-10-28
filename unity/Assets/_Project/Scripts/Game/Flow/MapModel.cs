@@ -56,7 +56,8 @@ namespace Lumo.Game.Flow
     public static class MapModel
     {
         /// <param name="exists">Whether a level file ships with this build (Master levels may not, yet).</param>
-        public static List<IslandInfo> Build(ProfileData profile, bool allIslands, Func<string, bool> exists)
+        /// <param name="openAll">Developer switch: every island and level open (never in a release build).</param>
+        public static List<IslandInfo> Build(ProfileData profile, bool allIslands, Func<string, bool> exists, bool openAll = false)
         {
             var islands = new List<IslandInfo>();
             for (int island = 1; island <= Progression.IslandCount; island++)
@@ -64,7 +65,7 @@ namespace Lumo.Game.Flow
                 var info = new IslandInfo
                 {
                     Island = island,
-                    Lock = LockOf(profile, allIslands, island),
+                    Lock = openAll ? IslandLock.None : LockOf(profile, allIslands, island),
                     StarsNeeded = Progression.GateStars(island),
                     Stars = Progression.IslandStars(profile, island),
                 };
@@ -72,14 +73,14 @@ namespace Lumo.Game.Flow
                 for (int n = 1; n <= Progression.LevelsPerIsland; n++)
                 {
                     var id = Progression.LevelId(island, n);
-                    if (exists(id)) info.Levels.Add(Node(profile, allIslands, id, n));
+                    if (exists(id)) info.Levels.Add(Node(profile, allIslands, id, n, openAll));
                 }
                 info.Finished = profile.Levels.TryGetValue(Progression.LevelId(island, Progression.LevelsPerIsland), out var last) && last.Solved;
 
                 for (int n = 1; n <= Progression.MasterLevelsPerIsland; n++)
                 {
                     var id = Progression.MasterLevelId(island, n);
-                    if (exists(id)) info.Master.Add(Node(profile, allIslands, id, n));
+                    if (exists(id)) info.Master.Add(Node(profile, allIslands, id, n, openAll));
                 }
 
                 islands.Add(info);
@@ -87,13 +88,13 @@ namespace Lumo.Game.Flow
             return islands;
         }
 
-        static LevelNode Node(ProfileData profile, bool allIslands, string id, int number)
+        static LevelNode Node(ProfileData profile, bool allIslands, string id, int number, bool openAll)
         {
             profile.Levels.TryGetValue(id, out var r);
             NodeState state;
             if (r != null && r.Solved) state = NodeState.Solved;
             else if (r != null && r.Skipped) state = NodeState.Skipped;
-            else if (Progression.IsLevelOpen(profile, allIslands, id)) state = NodeState.Open;
+            else if (openAll || Progression.IsLevelOpen(profile, allIslands, id)) state = NodeState.Open;
             else state = NodeState.Locked;
             return new LevelNode(id, number, state, r?.Stars ?? 0);
         }

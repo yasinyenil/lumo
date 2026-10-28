@@ -31,9 +31,11 @@ namespace Lumo.Editor
             var app = go.AddComponent<GameApp>();
 
             var so = new SerializedObject(app);
-            Assign(so.FindProperty("levels"), "t:TextAsset", "Assets/Levels", ".json");
-            Assign(so.FindProperty("tables"), "t:TextAsset", "Assets/Localization/Tables", ".txt");
+            int levelCount = Assign(so.FindProperty("levels"), "t:TextAsset", "Assets/Levels", ".json");
+            int tableCount = Assign(so.FindProperty("tables"), "t:TextAsset", "Assets/Localization/Tables", ".txt");
             so.ApplyModifiedPropertiesWithoutUndo();
+            if (levelCount == 0 || tableCount == 0)
+                Debug.LogError($"[Lumo] Found {levelCount} levels and {tableCount} string tables; expected both. Check Assets/Levels and Assets/Localization/Tables.");
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -43,10 +45,11 @@ namespace Lumo.Editor
             scenes.Insert(0, new EditorBuildSettingsScene(ScenePath, true));
             EditorBuildSettings.scenes = scenes.ToArray();
 
-            Debug.Log($"[Lumo] {ScenePath} created. Press Play.");
+            Debug.Log($"[Lumo] {ScenePath} created with {levelCount} levels, {tableCount} string tables, theme " +
+                      $"{(panel.themeStyleSheet != null ? AssetDatabase.GetAssetPath(panel.themeStyleSheet) : "MISSING")}. Press Play.");
         }
 
-        static void Assign(SerializedProperty prop, string filter, string folder, string extension)
+        static int Assign(SerializedProperty prop, string filter, string folder, string extension)
         {
             var assets = AssetDatabase.FindAssets(filter, new[] { folder })
                 .Select(AssetDatabase.GUIDToAssetPath)
@@ -56,18 +59,27 @@ namespace Lumo.Editor
                 .ToArray();
             prop.arraySize = assets.Length;
             for (int i = 0; i < assets.Length; i++) prop.GetArrayElementAtIndex(i).objectReferenceValue = assets[i];
+            return assets.Length;
         }
 
         /// <summary>Panel settings for a portrait phone (1080×1920 reference, scaled by height) with Unity's runtime theme.</summary>
         static PanelSettings PanelSettingsAsset()
         {
             Directory.CreateDirectory(UiFolder);
-            if (!File.Exists(ThemePath))
+
+            // Prefer a runtime theme Unity itself created in this project (Create > UI Toolkit > Panel Settings),
+            // otherwise write the same one-line default theme.
+            var existing = AssetDatabase.FindAssets("t:ThemeStyleSheet")
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .FirstOrDefault(p => p.EndsWith("UnityDefaultRuntimeTheme.tss"));
+            string themePath = existing ?? ThemePath;
+            if (existing == null && !File.Exists(ThemePath))
             {
                 File.WriteAllText(ThemePath, "@import url(\"unity-theme://default\");\n");
-                AssetDatabase.ImportAsset(ThemePath);
+                AssetDatabase.ImportAsset(ThemePath, ImportAssetOptions.ForceSynchronousImport);
             }
-            var theme = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(ThemePath);
+            var theme = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(themePath);
+            if (theme == null) Debug.LogWarning($"[Lumo] Could not load the UI theme at {themePath}; text still shows with the built-in font.");
 
             var panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelPath);
             if (panel == null)
@@ -80,6 +92,7 @@ namespace Lumo.Editor
             panel.referenceResolution = new Vector2Int(1080, 1920);
             panel.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
             panel.match = 1f;
+            panel.clearColor = false;
             EditorUtility.SetDirty(panel);
             AssetDatabase.SaveAssets();
             return panel;

@@ -24,6 +24,17 @@ Bu klasörde şimdilik yalnızca kaynak kodu ve seviyeler var. Unity, projeyi il
 - Ekranlar: yaş kapısı → oyuncular → harita (adalar, seviyeler, yıldızlar, kilit nedenleri) → hikaye sahnesi → seviye (geri al, ipucu, sıfırla, bekle, atla) → sonuç → ayarlar (dil TR/EN, Keşif/Usta, metin boyutu, azaltılmış hareket; yaş bandı ebeveyn kapısı arkasında).
 - Görseller hâlâ yer tutucu şekillerdir; sanat Faz 2'nin ayrı işidir.
 
+### Geliştirici anahtarları (sadece Editor ve development build)
+Hierarchy'de **Lumo** nesnesini seç, Inspector'da **Game App** bileşeninde:
+- **Dev All Islands**: "Tüm Adalar" satın alınmış gibi davranır (Ada 3–7 açılır; ilerleme kuralları yine geçerli).
+- **Dev Open All Levels**: bütün adalar ve seviyeler ilerlemeden bağımsız açık.
+- Bileşene sağ tıkla → **Reset Save (developer)**: kaydı siler, sonraki Play ilk açılış gibi başlar.
+Bu anahtarlar release build'de hiçbir şeyi açmaz (`Application.isEditor || Debug.isDebugBuild`).
+
+### Play'de siyah ekran kalırsa
+- Console'da `[Lumo]` ile başlayan satırlara bak. Açılışta bir hata olursa aynı mesaj ekranın sol üstünde de kırmızı yazılır.
+- `[Lumo] ... created with N levels, M string tables, theme ...` satırında seviye/tablo sayısı 0 ya da tema `MISSING` ise **Lumo → Game → Create Game Scene**'i tekrar çalıştır.
+
 ## Gri kutu prototipi
 - Bir parçaya tıkla ya da dokun: ayna döner, dönebilen kaynak (ortasında halka olan) saat yönünde döner.
 - Alt bar: Prev, Undo, Reset, Hint, Next. Klavye: `Z` geri al, `R` sıfırla, `H` ipucu, `N` / `P` sonraki / önceki seviye.

@@ -247,6 +247,17 @@ namespace Lumo.Game.Flow.Tests
         }
 
         [Test]
+        public void DeveloperSwitchOpensEverything()
+        {
+            var p = Progression.NewProfile("p", "n", AgeBand.Under13);
+            var map = MapModel.Build(p, false, All, openAll: true);
+
+            Assert.IsTrue(map.TrueForAll(i => i.Open));
+            Assert.IsTrue(map.TrueForAll(i => i.Levels.TrueForAll(n => n.State == NodeState.Open)));
+            Assert.AreEqual(NodeState.Open, map[6].Master[4].State);
+        }
+
+        [Test]
         public void MissingFilesAreLeftOut()
         {
             var p = Progression.NewProfile("p", "n", AgeBand.Under13);

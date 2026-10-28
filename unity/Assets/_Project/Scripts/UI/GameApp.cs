@@ -24,6 +24,12 @@ namespace Lumo.UI
         [SerializeField] TextAsset[] levels = new TextAsset[0];
         [SerializeField] TextAsset[] tables = new TextAsset[0];
 
+        [Header("Developer (Editor and development builds only)")]
+        [Tooltip("Acts as if the \"Tüm Adalar\" purchase were made, so islands 3-7 open.")]
+        [SerializeField] bool devAllIslands;
+        [Tooltip("Opens every level and island regardless of progress, stars or purchase.")]
+        [SerializeField] bool devOpenAllLevels;
+
         // Panel units at the 1080×1920 reference that the HUD keeps free above and below the board.
         const float TopBand = 210f;
         const float BottomBand = 330f;
@@ -66,7 +72,27 @@ namespace Lumo.UI
 
         ProfileData Profile => _save.ActiveProfile;
 
+        // Developer switches never apply to a release build.
+        static bool DevAllowed => Application.isEditor || Debug.isDebugBuild;
+        bool AllIslands => _save.AllIslands || (DevAllowed && (devAllIslands || devOpenAllLevels));
+        bool OpenAll => DevAllowed && devOpenAllLevels;
+
+        Exception _startupError;
+
         void Awake()
+        {
+            try
+            {
+                Init();
+            }
+            catch (Exception e)
+            {
+                _startupError = e;
+                Debug.LogException(e);
+            }
+        }
+
+        void Init()
         {
             _doc = GetComponent<UIDocument>();
 
@@ -97,9 +123,44 @@ namespace Lumo.UI
             _board = new BoardView(Camera.main);
         }
 
-        void OnEnable()
+        // The UI is built in Start, after every component (UIDocument included) is enabled.
+        void Start()
         {
-            _root = _doc.rootVisualElement;
+            if (_startupError != null) return;
+            try
+            {
+                BuildRoot();
+                Debug.Log($"[Lumo] Started: {_levels.Count} levels, {_save.Profiles.Count} players, language {_loc.Language}.");
+            }
+            catch (Exception e)
+            {
+                _startupError = e;
+                Debug.LogException(e);
+            }
+        }
+
+        // Shows a startup failure on screen as well as in the Console, so a broken scene is never just black.
+        void OnGUI()
+        {
+            if (_startupError == null) return;
+            var style = new GUIStyle(GUI.skin.label) { fontSize = 22, wordWrap = true };
+            style.normal.textColor = new Color(1f, 0.6f, 0.6f);
+            GUI.Label(new Rect(20, 20, Screen.width - 40, Screen.height - 40), "[Lumo] " + _startupError, style);
+        }
+
+        void BuildRoot()
+        {
+            if (_doc.panelSettings == null)
+                throw new InvalidOperationException("UIDocument has no Panel Settings. Run Lumo > Game > Create Game Scene again.");
+            if (_doc.panelSettings.themeStyleSheet == null)
+                Debug.LogWarning("[Lumo] Panel Settings has no theme; text uses the built-in font only.");
+
+            _root = _doc.rootVisualElement ?? throw new InvalidOperationException("UIDocument has no root element.");
+            // Text gets Unity's built-in font directly, so it shows even if the theme cannot be resolved.
+            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (font != null) _root.style.unityFontDefinition = FontDefinition.FromFont(font);
+            _root.style.position = Position.Absolute;
+            _root.style.left = _root.style.right = _root.style.top = _root.style.bottom = 0f;
             _root.pickingMode = PickingMode.Ignore;
             _root.style.flexGrow = 1f;
             ApplySettings();
@@ -122,6 +183,18 @@ namespace Lumo.UI
 
             if (_save.Profiles.Count == 0) ShowAgeGate(band => StartNewProfile(band));
             else ShowMap();
+        }
+
+        /// <summary>Developer helper: right-click the component → Reset Save, then press Play for a first launch.</summary>
+        [ContextMenu("Reset Save (developer)")]
+        void ResetSave()
+        {
+            foreach (var name in new[] { FileSaveService.FileName, FileSaveService.BackupName })
+            {
+                var path = System.IO.Path.Combine(Application.persistentDataPath, name);
+                if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+            }
+            Debug.Log("[Lumo] Save deleted: " + Application.persistentDataPath);
         }
 
         // ------------------------------------------------------------------------------------------------------
@@ -264,7 +337,7 @@ namespace Lumo.UI
         {
             Clear();
             _view = View.Map;
-            var islands = MapModel.Build(Profile, _save.AllIslands, id => _levels.ContainsKey(id));
+            var islands = MapModel.Build(Profile, AllIslands, id => _levels.ContainsKey(id), OpenAll);
             var list = ScrollPage("UI_MAP_TITLE", null);
 
             var top = Ui.Card(FlexDirection.Row);
@@ -543,7 +616,7 @@ namespace Lumo.UI
 
             // Skips are for stuck players: offered after two hints or three minutes (docs/04 "İlerleme ve kilitler").
             bool stuck = _session.HintsUsed >= 2 || _session.ElapsedMs >= 180_000;
-            bool canSkip = stuck && !_session.Solved && Progression.CanSkip(Profile, _save.AllIslands, _session.Level.Id);
+            bool canSkip = stuck && !_session.Solved && Progression.CanSkip(Profile, AllIslands, _session.Level.Id);
             _skipButton.style.display = canSkip ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
@@ -587,7 +660,7 @@ namespace Lumo.UI
             row.Add(Ui.Button(T("UI_LEVEL_SKIP"), () =>
             {
                 var id = _session.Level.Id;
-                if (Progression.Skip(Profile, _save.AllIslands, id)) Persist();
+                if (Progression.Skip(Profile, AllIslands, id)) Persist();
                 CloseOverlay();
                 GoNext(id);
             }, primary: true));
@@ -687,7 +760,7 @@ namespace Lumo.UI
                 next = Progression.MasterLevelId(island, number + 1);
             }
 
-            if (next != null && _levels.ContainsKey(next) && Progression.IsLevelOpen(Profile, _save.AllIslands, next)) OpenLevel(next);
+            if (next != null && _levels.ContainsKey(next) && (OpenAll || Progression.IsLevelOpen(Profile, AllIslands, next))) OpenLevel(next);
             else ShowMap();
         }
 
