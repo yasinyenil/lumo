@@ -63,7 +63,7 @@ namespace Lumo.Core.Tests
         [TestCase(@"[]", "root must be an object")]
         [TestCase(@"{""id"":""01-01"",""pieces"":[]}", "missing 'size'")]
         [TestCase(@"{""id"":""01-01"",""size"":{""w"":5,""h"":7},""pieces"":[{""type"":""laser"",""x"":0,""y"":0}]}", "unknown piece type")]
-        [TestCase(@"{""id"":""01-01"",""size"":{""w"":5,""h"":7},""pieces"":[{""type"":""prism"",""x"":0,""y"":0}]}", "not implemented yet")]
+        [TestCase(@"{""id"":""01-01"",""size"":{""w"":5,""h"":7},""pieces"":[{""type"":""portal"",""x"":0,""y"":0}]}", "not implemented yet")]
         [TestCase(@"{""id"":""01-01"",""size"":{""w"":5,""h"":7},""pieces"":[{""type"":""source"",""x"":0,""y"":0,""dir"":""up""}]}", "bad dir")]
         [TestCase(@"{""id"":""01-01"",""size"":{""w"":5,""h"":7},""pieces"":[{""type"":""mirror"",""x"":0,""y"":0,""state"":2}]}", "state must be 0 or 1")]
         [TestCase(@"{""id"":""01-01"",""size"":{""w"":5.5,""h"":7},""pieces"":[]}", "must be an integer")]

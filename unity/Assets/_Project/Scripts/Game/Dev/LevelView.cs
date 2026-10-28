@@ -10,6 +10,7 @@ namespace Lumo.Game.Dev
     /// Dev-only, so its HUD labels are not localized. Real presentation replaces this in Faz 2.
     /// Keys: Z undo, R reset, H hint, N next, P previous.
     /// Rotors are orange bars (bright while running, dark when stopped); every move turns the running ones.
+    /// Prisms are pale yellow T shapes; light coming up the stem splits to both ends of the bar.
     /// </summary>
     public sealed class LevelView : MonoBehaviour
     {
@@ -27,6 +28,7 @@ namespace Lumo.Game.Dev
         static readonly Color MirrorFixed = new Color(0.42f, 0.47f, 0.52f);
         static readonly Color RotorRunning = new Color(1f, 0.62f, 0.25f);
         static readonly Color RotorStopped = new Color(0.62f, 0.42f, 0.25f);
+        static readonly Color PrismColor = new Color(0.95f, 0.9f, 0.45f);
         static readonly Color SourceColor = new Color(1f, 0.85f, 0.25f);
         static readonly Color HintColor = new Color(1f, 0.45f, 0.9f);
 
@@ -160,6 +162,11 @@ namespace Lumo.Game.Dev
                     case PieceType.Mirror:
                         body = MakeQuad(pieceRoot, "Body", p.Fixed ? MirrorFixed : MirrorMovable, Vector3.zero, new Vector2(1.2f, 0.12f), 4);
                         break;
+                    case PieceType.Prism:
+                        // A T: the bar across the cell and the stem pointing to the state's direction (drawn for S).
+                        body = MakeQuad(pieceRoot, "Body", p.Fixed ? MirrorFixed : PrismColor, new Vector3(0f, 0.08f, 0f), new Vector2(0.9f, 0.18f), 4);
+                        MakeQuad(pieceRoot, "Stem", p.Fixed ? MirrorFixed : PrismColor, new Vector3(0f, -0.2f, 0f), new Vector2(0.18f, 0.42f), 4);
+                        break;
                     case PieceType.Rotor:
                         // Hub marks a rotor; a fixed rotor cannot be stopped, so its hub is gray.
                         MakeQuad(pieceRoot, "Hub", p.Fixed ? MirrorFixed : MirrorMovable, Vector3.zero, Vector2.one * 0.26f, 5);
@@ -213,6 +220,10 @@ namespace Lumo.Game.Dev
                         _pieceBodies[i].color = i == _hintPiece ? Color.Lerp(baseColor, HintColor, pulse) : baseColor;
                         break;
                     }
+                    case PieceType.Prism:
+                        _pieceRoots[i].localRotation = Quaternion.Euler(0f, 0f, -90f * (_board.GetState(i) - (int)Dir.S));
+                        _pieceBodies[i].color = i == _hintPiece ? Color.Lerp(PrismColor, HintColor, pulse) : p.Fixed ? MirrorFixed : PrismColor;
+                        break;
                     case PieceType.Source:
                         _pieceRoots[i].localRotation = Quaternion.Euler(0f, 0f, -90f * _board.GetState(i));
                         _pieceBodies[i].color = i == _hintPiece ? Color.Lerp(SourceColor, HintColor, pulse) : SourceColor;

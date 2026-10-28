@@ -14,6 +14,8 @@ namespace Lumo.Core
         Faded,
         /// <summary>Re-entered a cell in a direction it already travelled.</summary>
         Looped,
+        /// <summary>Split by a prism; two new segments start at the prism cell, turned left and right.</summary>
+        Split,
     }
 
     public readonly struct BeamSegment
@@ -84,6 +86,15 @@ namespace Lumo.Core
         }
     }
 
+    /// <summary>
+    /// A prism is a T: its state is the direction its stem points to. Light coming up the stem
+    /// (travelling opposite to the stem) splits to both sides of the bar; light from any other side is blocked.
+    /// </summary>
+    public static class Prism
+    {
+        public static bool Accepts(Dir stem, Dir travel) => travel == stem.RotateCw().RotateCw();
+    }
+
     /// <summary>Deterministic beam simulation over a level and a vector of piece states.</summary>
     public static class BeamTracer
     {
@@ -118,12 +129,39 @@ namespace Lumo.Core
         public static int MirrorOrientation(PieceData piece, int state) =>
             piece.Type == PieceType.Rotor ? RotorState.Orientation(state) : state;
 
+        readonly struct Ray
+        {
+            public readonly int X, Y, Fog;
+            public readonly Dir Dir;
+            public readonly LightColor Color;
+
+            public Ray(int x, int y, Dir dir, LightColor color, int fog)
+            {
+                X = x;
+                Y = y;
+                Dir = dir;
+                Color = color;
+                Fog = fog;
+            }
+        }
+
         static void TraceOne(LevelData level, int[] cellToPiece, int[] states, int x, int y, Dir dir,
             LightColor color, List<BeamSegment> segments, Dictionary<int, LightColor> hits, HashSet<int> visited)
         {
+            // A prism splits a ray in two, so rays wait on a stack. Each one starts at the cell it leaves from.
+            var pending = new Stack<Ray>();
+            pending.Push(new Ray(x, y, dir, color, 0));
+            while (pending.Count > 0) TraceRay(level, cellToPiece, states, pending.Pop(), pending, segments, hits, visited);
+        }
+
+        static void TraceRay(LevelData level, int[] cellToPiece, int[] states, Ray ray, Stack<Ray> pending,
+            List<BeamSegment> segments, Dictionary<int, LightColor> hits, HashSet<int> visited)
+        {
             int w = level.Width, h = level.Height;
+            int x = ray.X, y = ray.Y, fog = ray.Fog;
             int startX = x, startY = y;
-            int fog = 0;
+            var dir = ray.Dir;
+            var color = ray.Color;
 
             while (true)
             {
@@ -134,7 +172,8 @@ namespace Lumo.Core
                     return;
                 }
 
-                int key = ((ny * w) + nx) * 4 + (int)dir;
+                // The fog count is part of the key: the same cell and direction with less fog behind it goes further.
+                int key = (((ny * w) + nx) * 4 + (int)dir) * Rules.FogLimit + fog;
                 if (!visited.Add(key))
                 {
                     segments.Add(new BeamSegment(startX, startY, nx, ny, dir, color, BeamEnd.Looped));
@@ -173,6 +212,17 @@ namespace Lumo.Core
                         startX = x;
                         startY = y;
                         break;
+
+                    case PieceType.Prism:
+                        if (!Prism.Accepts((Dir)states[pi], dir))
+                        {
+                            segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Blocked));
+                            return;
+                        }
+                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Split));
+                        pending.Push(new Ray(x, y, dir.RotateCw().RotateCw().RotateCw(), color, fog));
+                        pending.Push(new Ray(x, y, dir.RotateCw(), color, fog));
+                        return;
                 }
             }
         }

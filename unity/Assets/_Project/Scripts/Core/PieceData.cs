@@ -8,6 +8,7 @@ namespace Lumo.Core
         Mirror,
         Fog,
         Rotor,
+        Prism,
     }
 
     /// <summary>Immutable description of one piece as authored in the level file.</summary>
@@ -17,7 +18,7 @@ namespace Lumo.Core
         public int X { get; }
         public int Y { get; }
 
-        /// <summary>Initial facing of a source.</summary>
+        /// <summary>Initial facing of a source, or the direction a prism's stem points to.</summary>
         public Dir Dir { get; }
 
         /// <summary>Initial mirror or rotor orientation: 0 = "/", 1 = "\".</summary>
@@ -45,7 +46,7 @@ namespace Lumo.Core
         }
 
         /// <summary>The player can tap this piece.</summary>
-        public bool CanTouch => !Fixed && (Type == PieceType.Mirror || Type == PieceType.Source || Type == PieceType.Rotor);
+        public bool CanTouch => !Fixed && (Type == PieceType.Mirror || Type == PieceType.Source || Type == PieceType.Rotor || Type == PieceType.Prism);
 
         /// <summary>How many values this piece's state can take. 1 means it never changes.</summary>
         public int StateCount
@@ -57,7 +58,8 @@ namespace Lumo.Core
                 switch (Type)
                 {
                     case PieceType.Mirror: return 2;
-                    case PieceType.Source: return 4;
+                    case PieceType.Source:
+                    case PieceType.Prism: return 4;
                     default: return 1;
                 }
             }
@@ -69,7 +71,8 @@ namespace Lumo.Core
             {
                 switch (Type)
                 {
-                    case PieceType.Source: return (int)Dir;
+                    case PieceType.Source:
+                    case PieceType.Prism: return (int)Dir;
                     case PieceType.Mirror: return State;
                     case PieceType.Rotor: return RotorState.Encode(State, Running);
                     default: return 0;
@@ -89,6 +92,9 @@ namespace Lumo.Core
 
         public static PieceData Mirror(int x, int y, int state, bool isFixed = false) =>
             new PieceData(PieceType.Mirror, x, y, state: state, isFixed: isFixed);
+
+        public static PieceData Prism(int x, int y, Dir stem, bool isFixed = false) =>
+            new PieceData(PieceType.Prism, x, y, dir: stem, isFixed: isFixed);
 
         public static PieceData Rotor(int x, int y, int state, bool running = true, bool isFixed = false) =>
             new PieceData(PieceType.Rotor, x, y, state: state, isFixed: isFixed, running: running);

@@ -21,7 +21,7 @@ Meta döngü: Ada bitir → kristal parçası → yeni ada + yeni mekanik → ko
 | Duvar / kaya | 1 | Işını durdurur | — |
 | Ayna `/` `\` | 1 | Işını 90° yansıtır | Dokun → 90° döner (iki durum) |
 | Döner ayna | 2 | Çalışırken oyuncunun **her hamlesinde** kendiliğinden 90° döner (`/` ↔ `\`). Sabit (`fixed`) döner ayna hiç durmaz | Dokun → durdur/başlat (çalıştırınca hemen bir kez döner) |
-| Prizma (bölücü) | 3 | Gelen ışını iki yana böler (T şeklinde) | Dokun → 90° döner (4 durum) |
+| Prizma (bölücü) | 3 | T biçimli: sapın ucundan giren ışın çubuğun iki ucundan çıkar (iki yana böler). Diğer yönlerden gelen ışık engellenir. Her kol kendi sis sayacını taşır | Dokun → saat yönünde 90° döner (4 durum) |
 | Renk camı | 4 | Geçen ışını boyar (K, S, M temel) | Sürükle-bırak ile taşınır |
 | Renk birleşimi | 4 | Aynı hücrede iki ışın birleşir: K+S=Turuncu, S+M=Yeşil, K+M=Mor, hepsi=Beyaz | — |
 | Buz bloğu | 5 | Kaydırılır, engele kadar gider | Kaydır |

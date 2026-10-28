@@ -100,6 +100,11 @@ namespace Lumo.Core
                     return PieceData.Rotor(x, y, state, OptionalBool(p, "running", ctx, true), OptionalBool(p, "fixed", ctx, false));
                 }
                 case "prism":
+                {
+                    var dirName = OptionalString(p, "dir", ctx) ?? "S";
+                    if (!DirExtensions.TryParse(dirName, out var stem)) throw new LevelFormatException($"{ctx}: bad dir '{dirName}'");
+                    return PieceData.Prism(x, y, stem, OptionalBool(p, "fixed", ctx, false));
+                }
                 case "glass":
                 case "ice":
                 case "portal":
