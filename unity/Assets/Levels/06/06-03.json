@@ -1,0 +1,20 @@
+{
+  "id": "06-03",
+  "version": 1,
+  "island": 6,
+  "titleKey": "LVL_06_03_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 3,
+  "mechanics": ["portal", "mirror", "slot"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 2, "dir": "N", "fixed": true },
+    { "type": "mirror", "x": 0, "y": 6, "state": 1, "fixed": false },
+    { "type": "portal", "x": 4, "y": 6, "pair": "A", "fixed": true },
+    { "type": "portal", "x": 3, "y": 4, "pair": "A", "fixed": false },
+    { "type": "mirror", "x": 4, "y": 0, "state": 1, "fixed": false },
+    { "type": "lamp", "x": 4, "y": 5, "color": "white" },
+    { "type": "slot", "x": 2, "y": 0 },
+    { "type": "slot", "x": 3, "y": 4 },
+    { "type": "slot", "x": 4, "y": 4 }
+  ]
+}

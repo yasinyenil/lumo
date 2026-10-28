@@ -1,0 +1,19 @@
+{
+  "id": "06-01",
+  "version": 1,
+  "island": 6,
+  "titleKey": "LVL_06_01_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 3,
+  "mechanics": ["portal", "mirror"],
+  "pieces": [
+    { "type": "source", "x": 4, "y": 0, "dir": "W", "fixed": true },
+    { "type": "mirror", "x": 0, "y": 0, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 2, "state": 1, "fixed": false },
+    { "type": "portal", "x": 4, "y": 2, "pair": "A", "fixed": true },
+    { "type": "portal", "x": 0, "y": 5, "pair": "A", "fixed": true },
+    { "type": "mirror", "x": 4, "y": 5, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 4, "y": 3, "color": "white" }
+  ],
+  "storyTrigger": "DLG_06_PORTAL"
+}

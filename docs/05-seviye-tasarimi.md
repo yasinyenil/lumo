@@ -83,7 +83,7 @@ Hedef par aralıkları:
 | 6 Lacivert (portal) | 3–5 | 5–8 | 7–10 |
 | 7 Mor (zamanlı) | 3–6 | 6–9 | 8–12 |
 
-## Seviye tablosu (Ada 1–5 dolu, diğerleri iskelet)
+## Seviye tablosu (Ada 1–6 dolu, Ada 7 iskelet)
 | ID | Fikir | Mekanik | Par |
 |---|---|---|---|
 | 01-01 | Lumo'ya dokun, ışık döner ve fenere gider | kaynak dönebilir | 1 |
@@ -161,10 +161,25 @@ Hedef par aralıkları:
 | 05-13 | L itişi, prizma ve mavi cam: iki mavi fener | buz ×2, prizma, cam, kaide, ayna, duvar | 9 |
 | 05-14 | Duvarlar arasında iki L itişi ve prizma | buz ×2, prizma, ayna, duvar | 9 |
 | 05-15 | Fener gösterisi: tek ışın beş fenerden geçer, buzlar son kapıyı açar | buz ×2, prizma, ayna | 8 |
+| 06-01 | İlk portal: ışın girdiği halkanın eşinden aynı yönde çıkar | portal, ayna | 3 |
+| 06-02 | İki portal çifti: ışın iki kez ışınlanır | portal ×2 çift, ayna | 3 |
+| 06-03 | Taşınabilir portal: eşini ışığın yoluna, kaideye koy | taşınabilir portal, kaide, ayna | 3 |
+| 06-04 | Portal ve L itişli buz | portal, buz, ayna | 4 |
+| 06-05 | Prizmanın bir kolu portaldan geçip uzak fenere gider | portal, prizma, ayna | 4 |
+| 06-06 | Taşınabilir portal, prizma ve kırmızı cam | taşınabilir portal, kaide, prizma, cam, ayna | 6 |
+| 06-07 | İki buz ve portal: uzak köşeye kestirme | portal, buz ×2, ayna, duvar | 6 |
+| 06-08 | Taşınabilir portal prizmanın kolunu kırmızı fenere taşır | taşınabilir portal, kaide, prizma, cam, ayna | 7 |
+| 06-09 | İki portal çifti, prizma ve L itişli buz | portal ×2 çift, prizma, buz, ayna | 7 |
+| 06-10 | Taşınabilir portal ikinci çiftin kapısı: üç fener | portal ×2 çift (biri taşınabilir), kaide, prizma, ayna | 7 |
+| 06-11 | Prizma, buz ve iki portal çifti: üç fener | portal ×2 çift, prizma, buz, ayna | 8 |
+| 06-12 | İki portal çifti arasında L itişli buz ve prizma | portal ×2 çift, prizma, buz, ayna | 8 |
+| 06-13 | Portal, buz ve iki cam: kırmızı ve sarı fenerler | portal, buz, prizma, cam ×2, kaide, ayna | 8 |
+| 06-14 | İki çift portal (biri taşınabilir), prizma, buz ve duvar | portal ×2 çift, kaide, prizma, buz, ayna, duvar | 8 |
+| 06-15 | Fener gösterisi: iki portal çifti ve iki prizma beş feneri yakar | portal ×2 çift, prizma ×2, ayna | 7 |
 | ... | | | |
 | 07-15 | Final: alacakaranlık döngüsü | hepsi | 10 |
 
-01-01..05-15 dosyaları `unity/Assets/Levels/01/`..`05/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Cam seviyelerinde aynı işi gören birden çok kaide/hücre olabilir (04-01: 3, 04-04: 6); bunlar giriş seviyeleri olduğu için bilerek affedici bırakıldı. Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
+01-01..06-15 dosyaları `unity/Assets/Levels/01/`..`06/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Cam seviyelerinde aynı işi gören birden çok kaide/hücre olabilir (04-01: 3, 04-04: 6); bunlar giriş seviyeleri olduğu için bilerek affedici bırakıldı. Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
 
 ## Doğrulama hattı
 1. Tasarımcı JSON'u yazar (`par` alanını boş ya da tahmini bırakır).

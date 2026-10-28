@@ -1,0 +1,25 @@
+{
+  "id": "06-08",
+  "version": 1,
+  "island": 6,
+  "titleKey": "LVL_06_08_TITLE",
+  "size": { "w": 6, "h": 9 },
+  "par": 7,
+  "mechanics": ["portal", "mirror", "prism", "glass", "slot"],
+  "pieces": [
+    { "type": "source", "x": 5, "y": 3, "dir": "S", "fixed": true },
+    { "type": "mirror", "x": 5, "y": 0, "state": 1, "fixed": false },
+    { "type": "portal", "x": 0, "y": 0, "pair": "A", "fixed": true },
+    { "type": "portal", "x": 5, "y": 5, "pair": "A", "fixed": false },
+    { "type": "prism", "x": 0, "y": 6, "dir": "S", "fixed": false },
+    { "type": "mirror", "x": 0, "y": 8, "state": 1, "fixed": false },
+    { "type": "lamp", "x": 4, "y": 8, "color": "red" },
+    { "type": "glass", "x": 1, "y": 3, "color": "red", "fixed": false },
+    { "type": "lamp", "x": 0, "y": 3, "color": "red" },
+    { "type": "slot", "x": 2, "y": 0 },
+    { "type": "slot", "x": 1, "y": 3 },
+    { "type": "slot", "x": 2, "y": 6 },
+    { "type": "slot", "x": 5, "y": 5 },
+    { "type": "slot", "x": 1, "y": 8 }
+  ]
+}

@@ -71,7 +71,7 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 
 ## Faz 4 — İçerik üretimi (8 hafta)
 - [ ] Ada 2–7 mekanikleri `Lumo.Core`'a (~~döner ayna~~ ✓, ~~prizma~~ ✓, ~~renk camı + birleşim~~ ✓, ~~buz~~ ✓, ~~portal~~ ✓, ~~zamanlı fener~~ ✓) + TS portları + parity (TS portu Faz 3'te `functions/` kurulunca döner aynayı da kapsamalı)
-- [ ] 90 yeni seviye (ada başına 15) + 35 Usta seviyesi, `level-design` skill'i ile (Ada 2–5 ✓)
+- [ ] 90 yeni seviye (ada başına 15) + 35 Usta seviyesi, `level-design` skill'i ile (Ada 2–6 ✓)
 - [ ] Ada 2–7 sanat, müzik, yan karakterler
 - [ ] Tüm diyaloglar (TR + EN), CIN_02..07, CIN_06B, CIN_FIN
 - [ ] Addressables ada paketleri, isteğe bağlı indirme ekranı
