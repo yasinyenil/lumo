@@ -22,12 +22,27 @@ namespace Lumo.Editor
         [MenuItem("Lumo/Game/Create Game Scene")]
         public static void Create()
         {
-            var panel = PanelSettingsAsset();
-
+            // The new scene first: opening it in Single mode unloads unused assets, so a PanelSettings loaded
+            // before it would be a destroyed object and get saved as a null reference.
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+            PanelSettingsAsset();
+            var panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelPath);
+            if (panel == null)
+            {
+                Debug.LogError($"[Lumo] Could not load {PanelPath}; the game scene was not created.");
+                return;
+            }
+
             var go = new GameObject("Lumo");
             var doc = go.AddComponent<UIDocument>();
-            doc.panelSettings = panel;
+            var docSo = new SerializedObject(doc);
+            docSo.FindProperty("m_PanelSettings").objectReferenceValue = panel;
+            docSo.ApplyModifiedPropertiesWithoutUndo();
+            if (doc.panelSettings == null)
+            {
+                Debug.LogError("[Lumo] Panel Settings could not be assigned to the UIDocument; the game scene was not saved.");
+                return;
+            }
             var app = go.AddComponent<GameApp>();
 
             var so = new SerializedObject(app);
