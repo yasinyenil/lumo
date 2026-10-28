@@ -122,6 +122,7 @@ namespace Lumo.Core
                     return PieceData.Ice(x, y, state, OptionalBool(p, "fixed", ctx, false));
                 }
                 case "portal":
+                    return PieceData.Portal(x, y, RequireString(p, "pair", ctx), OptionalBool(p, "fixed", ctx, true));
                 case "timedLamp":
                     throw new LevelFormatException($"{ctx}: piece type '{typeName}' is not implemented yet");
                 default:

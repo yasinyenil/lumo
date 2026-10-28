@@ -13,6 +13,7 @@ namespace Lumo.Game.Dev
     /// Prisms are pale yellow T shapes; light coming up the stem splits to both ends of the bar.
     /// Color glass: tap to pick it up (it pulses), tap an empty cell to put it down (only a pedestal, if the level has any).
     /// Ice: tap to select, then tap a cell in the direction to push it; it slides until something stops it.
+    /// Portals are violet; partners share the core tint. A white rim means it can be carried like glass.
     /// </summary>
     public sealed class LevelView : MonoBehaviour
     {
@@ -30,6 +31,7 @@ namespace Lumo.Game.Dev
         static readonly Color MirrorFixed = new Color(0.42f, 0.47f, 0.52f);
         static readonly Color RotorRunning = new Color(1f, 0.62f, 0.25f);
         static readonly Color RotorStopped = new Color(0.62f, 0.42f, 0.25f);
+        static readonly Color PortalColor = new Color(0.45f, 0.3f, 0.75f);
         static readonly Color IceColor = new Color(0.72f, 0.88f, 0.98f, 0.8f);
         static readonly Color SlotColor = new Color(0.45f, 0.42f, 0.38f);
         static readonly Color PrismColor = new Color(0.95f, 0.9f, 0.45f);
@@ -168,6 +170,12 @@ namespace Lumo.Game.Dev
                     case PieceType.Mirror:
                         body = MakeQuad(pieceRoot, "Body", p.Fixed ? MirrorFixed : MirrorMovable, Vector3.zero, new Vector2(1.2f, 0.12f), 4);
                         break;
+                    case PieceType.Portal:
+                        // Violet ring; a movable portal has a white rim. Partners share the inner tint.
+                        MakeQuad(pieceRoot, "Rim", p.Fixed ? MirrorFixed : Color.white, Vector3.zero, Vector2.one * 0.8f, 4);
+                        body = MakeQuad(pieceRoot, "Body", PortalColor, Vector3.zero, Vector2.one * 0.66f, 5);
+                        MakeQuad(pieceRoot, "Core", PairTint(p.Pair), Vector3.zero, Vector2.one * 0.3f, 6);
+                        break;
                     case PieceType.Ice:
                         // Pale blue block; a frozen mirror shows as a bar inside it.
                         body = MakeQuad(pieceRoot, "Body", p.Fixed ? MirrorFixed : IceColor, Vector3.zero, Vector2.one * 0.86f, 4);
@@ -205,6 +213,13 @@ namespace Lumo.Game.Dev
                 }
                 _pieceBodies.Add(body);
             }
+        }
+
+        static Color PairTint(string pair)
+        {
+            int h = 0;
+            foreach (char ch in pair ?? "") h = h * 31 + ch;
+            return Color.HSVToRGB(Mathf.Abs(h % 360) / 360f, 0.5f, 1f);
         }
 
         static Color GlassTint(LightColor c)
@@ -250,6 +265,14 @@ namespace Lumo.Game.Dev
                         _pieceRoots[i].localRotation = Quaternion.Euler(0f, 0f, RotorState.Orientation(st) == 0 ? 45f : -45f);
                         var baseColor = RotorState.IsRunning(st) ? RotorRunning : RotorStopped;
                         _pieceBodies[i].color = i == _hintPiece ? Color.Lerp(baseColor, HintColor, pulse) : baseColor;
+                        break;
+                    }
+                    case PieceType.Portal:
+                    {
+                        var (px, py) = _board.PositionOf(i);
+                        _pieceRoots[i].localPosition = CellToWorld(px, py);
+                        _pieceBodies[i].color = i == _carried ? Color.Lerp(PortalColor, Color.white, pulse)
+                            : i == _hintPiece ? Color.Lerp(PortalColor, HintColor, pulse) : PortalColor;
                         break;
                     }
                     case PieceType.Ice:

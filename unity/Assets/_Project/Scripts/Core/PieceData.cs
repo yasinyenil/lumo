@@ -14,6 +14,8 @@ namespace Lumo.Core
         Slot,
         /// <summary>A sliding ice block; frozen mirror orientation in State (0 "/", 1 "\\") or 2 for solid ice.</summary>
         Ice,
+        /// <summary>Light entering a portal leaves its partner (same Pair) in the same direction.</summary>
+        Portal,
     }
 
     /// <summary>Immutable description of one piece as authored in the level file.</summary>
@@ -37,8 +39,11 @@ namespace Lumo.Core
 
         public bool Fixed { get; }
 
+        /// <summary>Portal pair label; exactly two portals share one.</summary>
+        public string Pair { get; }
+
         public PieceData(PieceType type, int x, int y, Dir dir = Dir.N, int state = 0,
-            LightColor color = LightColor.White, bool isFixed = true, bool running = false)
+            LightColor color = LightColor.White, bool isFixed = true, bool running = false, string pair = null)
         {
             Type = type;
             X = x;
@@ -48,19 +53,20 @@ namespace Lumo.Core
             Color = color;
             Fixed = isFixed;
             Running = running;
+            Pair = pair;
         }
 
         /// <summary>The player can tap this piece.</summary>
         public bool CanTouch => !Fixed && (Type == PieceType.Mirror || Type == PieceType.Source || Type == PieceType.Rotor || Type == PieceType.Prism);
 
-        /// <summary>The player can carry this piece to another cell (a color glass).</summary>
-        public bool CanCarry => !Fixed && Type == PieceType.Glass;
+        /// <summary>The player can carry this piece to another cell (a color glass or a movable portal).</summary>
+        public bool CanCarry => !Fixed && (Type == PieceType.Glass || Type == PieceType.Portal);
 
         /// <summary>The player can slide this piece (an ice block).</summary>
         public bool CanSlide => !Fixed && Type == PieceType.Ice;
 
         /// <summary>The piece changes cell during play, so its state is its cell (y * width + x).</summary>
-        public bool IsMobile => Type == PieceType.Glass || Type == PieceType.Ice;
+        public bool IsMobile => Type == PieceType.Glass || Type == PieceType.Ice || Type == PieceType.Portal;
 
         /// <summary>
         /// How many values this piece's state can take. 1 means it never changes.
@@ -116,6 +122,9 @@ namespace Lumo.Core
         /// <summary>Ice block; state 0 "/" or 1 "\" holds a frozen mirror, 2 is solid ice that stops light.</summary>
         public static PieceData Ice(int x, int y, int state, bool isFixed = false) =>
             new PieceData(PieceType.Ice, x, y, state: state, isFixed: isFixed);
+
+        public static PieceData Portal(int x, int y, string pair, bool isFixed = true) =>
+            new PieceData(PieceType.Portal, x, y, isFixed: isFixed, pair: pair);
 
         public static PieceData Slot(int x, int y) => new PieceData(PieceType.Slot, x, y);
 

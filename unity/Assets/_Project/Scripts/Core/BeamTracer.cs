@@ -16,6 +16,8 @@ namespace Lumo.Core
         Looped,
         /// <summary>Passed a color glass and took its color; the next segment starts at the glass cell.</summary>
         Recolored,
+        /// <summary>Entered a portal; the next segment starts at its partner.</summary>
+        Teleported,
         /// <summary>Split by a prism; two new segments start at the prism cell, turned left and right.</summary>
         Split,
     }
@@ -128,7 +130,7 @@ namespace Lumo.Core
             return new BeamResult(segments, hits, lamps, satisfied);
         }
 
-        /// <summary>The static cell index plus every glass and ice block on the cell its state says it is on.</summary>
+        /// <summary>The static cell index plus every glass, ice block and portal on the cell its state says it is on.</summary>
         static int[] WithGlass(LevelData level, int[] cellToPiece, int[] states)
         {
             int[] cells = null;
@@ -139,6 +141,14 @@ namespace Lumo.Core
                 cells[states[i]] = i;
             }
             return cells ?? cellToPiece;
+        }
+
+        static int Partner(LevelData level, int portal)
+        {
+            var pair = level.Pieces[portal].Pair;
+            for (int i = 0; i < level.Pieces.Count; i++)
+                if (i != portal && level.Pieces[i].Type == PieceType.Portal && level.Pieces[i].Pair == pair) return i;
+            return portal;
         }
 
         /// <summary>0 = "/", 1 = "\" for a mirror or rotor in the given state.</summary>
@@ -230,6 +240,17 @@ namespace Lumo.Core
                         startX = x;
                         startY = y;
                         break;
+
+                    case PieceType.Portal:
+                    {
+                        int partner = Partner(level, pi);
+                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Teleported));
+                        x = states[partner] % w;
+                        y = states[partner] / w;
+                        startX = x;
+                        startY = y;
+                        break;
+                    }
 
                     case PieceType.Glass:
                     {

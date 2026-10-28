@@ -103,7 +103,7 @@ namespace Lumo.Core
 
     public static class Rules         // tek hamle kuralı: dokunulan parça değişir, sonra saat bir tik ilerler
     {
-        public static bool Apply(LevelData level, int[] cells, int[] states, Move move);   // cam ve buz durumu = bulunduğu hücre
+        public static bool Apply(LevelData level, int[] cells, int[] states, Move move);   // cam, buz ve portal durumu = bulunduğu hücre
     }
 
     public static class Solver        // BFS / A*; durum hash'i ile

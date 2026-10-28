@@ -104,16 +104,29 @@ namespace Lumo.Core
                 cells[c] = i;
             }
 
-            // Glass and ice move, so their cells are part of the state rather than of this index.
-            // A glass may start on a slot, the one place two pieces share a cell.
+            // Glass, ice and portals move, so their cells are part of the state rather than of this index.
+            // A glass or portal may start on a slot, the one place two pieces share a cell.
             for (int i = 0; i < level.Pieces.Count; i++)
             {
                 var p = level.Pieces[i];
                 if (!p.IsMobile) continue;
                 for (int j = 0; j < level.Pieces.Count; j++)
                     if (j != i && level.Pieces[j].X == p.X && level.Pieces[j].Y == p.Y &&
-                        !(p.Type == PieceType.Glass && level.Pieces[j].Type == PieceType.Slot))
+                        !(p.Type != PieceType.Ice && level.Pieces[j].Type == PieceType.Slot))
                         throw new LevelFormatException($"Level {level.Id}: pieces {Math.Min(i, j)} and {Math.Max(i, j)} share cell ({p.X},{p.Y})");
+            }
+
+            for (int i = 0; i < level.Pieces.Count; i++)
+            {
+                var p = level.Pieces[i];
+                if (p.Type != PieceType.Portal) continue;
+                if (string.IsNullOrEmpty(p.Pair))
+                    throw new LevelFormatException($"Level {level.Id}: portal {i} has no pair");
+                int same = 0;
+                foreach (var q in level.Pieces)
+                    if (q.Type == PieceType.Portal && q.Pair == p.Pair) same++;
+                if (same != 2)
+                    throw new LevelFormatException($"Level {level.Id}: portal pair '{p.Pair}' has {same} portals, needs 2");
             }
 
             return cells;
