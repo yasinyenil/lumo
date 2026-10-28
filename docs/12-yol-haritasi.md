@@ -36,7 +36,7 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 - [ ] Unity editöründe derlenip denendi
 - [x] Gri kutu oynatıcı kodu (`Scripts/Game/Dev/LevelView.cs`) ve sahne üretici menüsü: dokun-döndür, geri al, sıfırla, ipucu, çözüldü ekranı
 - [ ] Gri kutu sahnesi Unity'de oynandı
-- [x] 10 seviye (01-01..01-10) JSON, par'lar çözücüyle yazıldı
+- [x] Ada 1'in 15 seviyesi (01-01..01-15) JSON, par'lar çözücüyle yazıldı
 - [x] GitHub Actions: `test.yml` (dotnet Core testleri + seviye doğrulama)
 - [ ] GitHub Actions: GameCI ile Unity EditMode testleri + Android geliştirme build'i (Unity lisans secret'ı gerekiyor)
 - [ ] Playtest #1 (4 çocuk + 4 yetişkin), rapor `docs/playtest/` altına

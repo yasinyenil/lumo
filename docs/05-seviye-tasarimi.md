@@ -93,7 +93,11 @@ Hedef par aralıkları:
 | 01-08 | Tuzak ayna: dokunmaman gereken ayna | ayna | 2 |
 | 01-09 | Zikzak koridor | ayna | 4 |
 | 01-10 | Sis tanıtımı: düz yol sisde söner, aşağıdan dolaş | kaynak, ayna, sis | 3 |
-| 01-11..15 | `level-design` skill'i ile doldurulacak (taslak fikirler: sisi atlatan kısa yol, spiral, simetri, çok seçenek, fener gösterisi) | ayna, duvar, sis | — |
+| 01-11 | Kısa yollar iki sisten geçip söner: Lumo'yu çevir, tek sisli yoldan dolaş | kaynak, ayna, sis | 3 |
+| 01-12 | Spiral: ışın ızgaranın içine doğru kıvrılır | ayna (fixed dahil) | 4 |
+| 01-13 | Simetri: iki yol aynı görünür, iki fenere de uğrayanı kısa olan | ayna | 3 |
+| 01-14 | Dokuz ayna, ama sadece beşi önemli: duvarın ardındaki yolu bul | ayna, duvar | 5 |
+| 01-15 | Fener gösterisi: zikzak ışın beş fenerden geçer | ayna | 4 |
 | 02-01 | Döner aynayı doğru anda durdur, sonra Lumo'yu çevir | kaynak dönebilir, döner ayna | 2 |
 | 02-02 | Biri dönüyor biri duruyor: döneni doğru yerdeyken durdur, duranı çalıştır | döner ayna ×2 | 2 |
 | 02-03 | Aynaya dokunmak da döner aynayı döndürür: onu bekleme aracı yap | döner ayna, ayna | 3 |
@@ -112,7 +116,7 @@ Hedef par aralıkları:
 | ... | | | |
 | 07-15 | Final: alacakaranlık döngüsü | hepsi | 10 |
 
-01-01..01-10 ve 02-01..02-15 dosyaları `unity/Assets/Levels/01/` ve `02/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
+01-01..01-15 ve 02-01..02-15 dosyaları `unity/Assets/Levels/01/` ve `02/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
 
 ## Doğrulama hattı
 1. Tasarımcı JSON'u yazar (`par` alanını boş ya da tahmini bırakır).
