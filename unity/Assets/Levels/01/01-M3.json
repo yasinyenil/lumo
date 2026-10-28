@@ -1,0 +1,29 @@
+{
+  "id": "01-M3",
+  "version": 1,
+  "island": 1,
+  "titleKey": "LVL_01_M3_TITLE",
+  "size": { "w": 8, "h": 11 },
+  "par": 8,
+  "mechanics": ["mirror", "wall", "fog"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 0, "dir": "E", "fixed": true },
+    { "type": "mirror", "x": 7, "y": 0, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 7, "y": 10, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 10, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 2, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 5, "y": 2, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 5, "y": 8, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 2, "y": 8, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 2, "y": 4, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 3, "y": 4, "color": "white" },
+    { "type": "lamp", "x": 4, "y": 0, "color": "white" },
+    { "type": "lamp", "x": 7, "y": 5, "color": "white" },
+    { "type": "lamp", "x": 4, "y": 10, "color": "white" },
+    { "type": "lamp", "x": 0, "y": 6, "color": "white" },
+    { "type": "lamp", "x": 5, "y": 5, "color": "white" },
+    { "type": "lamp", "x": 2, "y": 6, "color": "white" },
+    { "type": "wall", "x": 1, "y": 4 },
+    { "type": "fog", "x": 3, "y": 8 }
+  ]
+}

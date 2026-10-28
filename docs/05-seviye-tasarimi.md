@@ -83,7 +83,7 @@ Hedef par aralıkları:
 | 6 Lacivert (portal) | 3–5 | 5–8 | 7–10 |
 | 7 Mor (zamanlı) | 3–6 | 6–9 | 8–12 |
 
-## Seviye tablosu (105 hikaye seviyesi dolu; Usta seviyeleri sonra)
+## Seviye tablosu (105 hikaye seviyesi + 35 Usta seviyesi dolu)
 | ID | Fikir | Mekanik | Par |
 |---|---|---|---|
 | 01-01 | Lumo'ya dokun, ışık döner ve fenere gider | kaynak dönebilir | 1 |
@@ -193,6 +193,49 @@ Hedef par aralıkları:
 | 07-15 | Final: alacakaranlık döngüsü. Portal, iki prizma, döner ayna ve mavi cam; iki zamanlı fener aynı tikte | zamanlı fener ×2, portal, prizma ×2, döner ayna, cam, kaide, ayna | 10 |
 
 01-01..07-15 (105 seviye) dosyaları `unity/Assets/Levels/01/`..`07/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Cam seviyelerinde aynı işi gören birden çok kaide/hücre olabilir (04-01: 3, 04-04: 6); bunlar giriş seviyeleri olduğu için bilerek affedici bırakıldı. Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
+
+### Usta seviyeleri
+Final sonrası, sadece Usta modunda ve her adada sırayla açılır (`Progression.IsLevelOpen`). Kural 7: `par ≥ 8`, en az 3 mekanik. Ada 1–2 seviyeleri yol noktalarından elle kuruldu (yılan, sütun, spiral: ışın her satırdan geçmek zorunda, kestirme yok); Ada 3–7 yerleşimleri aramayla bulundu ve çözücüyle doğrulandı.
+
+| ID | Mekanikler | Par |
+|---|---|---|
+| 01-M1 | ayna, sis, duvar | 8 |
+| 01-M2 | ayna, sis, duvar | 8 |
+| 01-M3 | ayna, duvar, sis | 8 |
+| 01-M4 | kaynak, ayna, sis, duvar | 10 |
+| 01-M5 | ayna, duvar, sis | 9 |
+| 02-M1 | ayna, döner ayna, sis | 8 |
+| 02-M2 | ayna, döner ayna, duvar | 8 |
+| 02-M3 | ayna, döner ayna, sis | 8 |
+| 02-M4 | kaynak, ayna, döner ayna, sis, duvar | 8 |
+| 02-M5 | döner ayna, ayna, duvar | 8 |
+| 03-M1 | prizma, ayna, döner ayna, sis | 8 |
+| 03-M2 | ayna, prizma, döner ayna, sis | 8 |
+| 03-M3 | döner ayna, prizma, ayna, duvar | 9 |
+| 03-M4 | ayna, döner ayna, prizma, duvar | 9 |
+| 03-M5 | ayna, döner ayna, prizma, duvar | 10 |
+| 04-M1 | ayna, döner ayna, prizma, cam | 10 |
+| 04-M2 | prizma, ayna, döner ayna, cam | 10 |
+| 04-M3 | prizma, döner ayna, ayna, cam | 10 |
+| 04-M4 | prizma, ayna, cam, duvar | 10 |
+| 04-M5 | ayna, prizma, cam, duvar | 11 |
+| 05-M1 | buz, ayna, prizma, cam, duvar | 9 |
+| 05-M2 | ayna, buz, prizma, cam | 9 |
+| 05-M3 | ayna, buz, prizma, cam | 10 |
+| 05-M4 | buz, ayna, prizma, döner ayna | 10 |
+| 05-M5 | buz, ayna, prizma, döner ayna, duvar | 10 |
+| 06-M1 | ayna, prizma, portal | 8 |
+| 06-M2 | portal, ayna, prizma | 8 |
+| 06-M3 | ayna, portal, buz, prizma | 9 |
+| 06-M4 | ayna, portal, prizma, buz | 9 |
+| 06-M5 | buz, ayna, portal, prizma, duvar | 9 |
+| 07-M1 | ayna, döner ayna, prizma, buz, portal, zamanlı fener, duvar | 9 |
+| 07-M2 | buz, ayna, portal, döner ayna, prizma, zamanlı fener, duvar | 9 |
+| 07-M3 | ayna, buz, döner ayna, portal, prizma, zamanlı fener, duvar | 9 |
+| 07-M4 | döner ayna, ayna, buz, portal, prizma, zamanlı fener, duvar | 9 |
+| 07-M5 | ayna, prizma, buz, portal, döner ayna, zamanlı fener, cam | 10 |
+
+07-M5 çözücüde ~130 bin durum tarıyor (sınır 200 bin); cihazdaki canlı ipucu bu seviyede yavaş olabilir, Faz 2'de ölçülmeli.
 
 ## Doğrulama hattı
 1. Tasarımcı JSON'u yazar (`par` alanını boş ya da tahmini bırakır).

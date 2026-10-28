@@ -1,0 +1,27 @@
+{
+  "id": "06-M2",
+  "version": 1,
+  "island": 6,
+  "titleKey": "LVL_06_M2_TITLE",
+  "size": { "w": 8, "h": 10 },
+  "par": 8,
+  "mechanics": ["portal", "mirror", "prism", "slot"],
+  "pieces": [
+    { "type": "source", "x": 5, "y": 6, "dir": "N", "fixed": true },
+    { "type": "portal", "x": 5, "y": 9, "pair": "A", "fixed": true },
+    { "type": "portal", "x": 7, "y": 7, "pair": "A", "fixed": true },
+    { "type": "portal", "x": 7, "y": 9, "pair": "B", "fixed": true },
+    { "type": "portal", "x": 3, "y": 3, "pair": "B", "fixed": false },
+    { "type": "mirror", "x": 0, "y": 8, "state": 1, "fixed": false },
+    { "type": "prism", "x": 2, "y": 8, "dir": "N", "fixed": false },
+    { "type": "mirror", "x": 2, "y": 0, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 7, "y": 0, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 7, "y": 2, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 4, "y": 2, "color": "white" },
+    { "type": "lamp", "x": 3, "y": 2, "color": "white" },
+    { "type": "lamp", "x": 3, "y": 7, "color": "white" },
+    { "type": "slot", "x": 0, "y": 2 },
+    { "type": "slot", "x": 3, "y": 3 },
+    { "type": "slot", "x": 7, "y": 8 }
+  ]
+}

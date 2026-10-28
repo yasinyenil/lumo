@@ -1,0 +1,30 @@
+{
+  "id": "07-M5",
+  "version": 1,
+  "island": 7,
+  "titleKey": "LVL_07_M5_TITLE",
+  "size": { "w": 8, "h": 11 },
+  "par": 10,
+  "mechanics": ["timedLamp", "mirror", "prism", "ice", "portal", "rotor", "glass", "slot"],
+  "pieces": [
+    { "type": "source", "x": 3, "y": 4, "dir": "S", "fixed": true },
+    { "type": "mirror", "x": 3, "y": 2, "state": 0, "fixed": false },
+    { "type": "prism", "x": 6, "y": 2, "dir": "N", "fixed": false },
+    { "type": "ice", "x": 6, "y": 1, "mirror": "/", "fixed": false },
+    { "type": "mirror", "x": 1, "y": 0, "state": 0, "fixed": false },
+    { "type": "portal", "x": 1, "y": 6, "pair": "A", "fixed": true },
+    { "type": "portal", "x": 3, "y": 7, "pair": "A", "fixed": true },
+    { "type": "mirror", "x": 3, "y": 9, "state": 0, "fixed": false },
+    { "type": "rotor", "x": 1, "y": 9, "state": 0, "running": true, "fixed": false },
+    { "type": "portal", "x": 1, "y": 7, "pair": "B", "fixed": true },
+    { "type": "portal", "x": 4, "y": 3, "pair": "B", "fixed": false },
+    { "type": "timedLamp", "x": 5, "y": 3, "color": "blue", "period": 3, "window": [0, 1], "phase": 2 },
+    { "type": "glass", "x": 2, "y": 6, "color": "blue", "fixed": false },
+    { "type": "timedLamp", "x": 6, "y": 6, "color": "white", "period": 2, "window": [0, 0], "phase": 0 },
+    { "type": "slot", "x": 5, "y": 5 },
+    { "type": "slot", "x": 2, "y": 6 },
+    { "type": "slot", "x": 5, "y": 9 },
+    { "type": "slot", "x": 4, "y": 3 },
+    { "type": "slot", "x": 6, "y": 4 }
+  ]
+}

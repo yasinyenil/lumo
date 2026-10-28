@@ -1,0 +1,21 @@
+{
+  "id": "03-M2",
+  "version": 1,
+  "island": 3,
+  "titleKey": "LVL_03_M2_TITLE",
+  "size": { "w": 7, "h": 9 },
+  "par": 8,
+  "mechanics": ["prism", "mirror", "rotor", "fog"],
+  "pieces": [
+    { "type": "source", "x": 6, "y": 1, "dir": "W", "fixed": true },
+    { "type": "mirror", "x": 4, "y": 1, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 4, "y": 6, "state": 1, "fixed": false },
+    { "type": "prism", "x": 6, "y": 6, "dir": "N", "fixed": false },
+    { "type": "rotor", "x": 6, "y": 8, "state": 1, "running": true, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 8, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 1, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 3, "y": 1, "color": "white" },
+    { "type": "fog", "x": 0, "y": 6 },
+    { "type": "lamp", "x": 6, "y": 3, "color": "white" }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "04-M5",
+  "version": 1,
+  "island": 4,
+  "titleKey": "LVL_04_M5_TITLE",
+  "size": { "w": 7, "h": 10 },
+  "par": 11,
+  "mechanics": ["glass", "mirror", "prism", "wall", "slot"],
+  "pieces": [
+    { "type": "source", "x": 1, "y": 2, "dir": "S", "fixed": true },
+    { "type": "mirror", "x": 1, "y": 0, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 3, "y": 0, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 3, "y": 6, "state": 0, "fixed": false },
+    { "type": "prism", "x": 1, "y": 6, "dir": "W", "fixed": false },
+    { "type": "mirror", "x": 1, "y": 9, "state": 1, "fixed": false },
+    { "type": "prism", "x": 3, "y": 9, "dir": "N", "fixed": false },
+    { "type": "lamp", "x": 3, "y": 7, "color": "red" },
+    { "type": "glass", "x": 5, "y": 9, "color": "red", "fixed": false },
+    { "type": "glass", "x": 4, "y": 0, "color": "yellow", "fixed": false },
+    { "type": "wall", "x": 6, "y": 6 },
+    { "type": "lamp", "x": 1, "y": 5, "color": "yellow" },
+    { "type": "lamp", "x": 1, "y": 3, "color": "yellow" },
+    { "type": "slot", "x": 1, "y": 8 },
+    { "type": "slot", "x": 5, "y": 9 },
+    { "type": "slot", "x": 3, "y": 2 },
+    { "type": "slot", "x": 4, "y": 0 },
+    { "type": "slot", "x": 5, "y": 6 }
+  ]
+}

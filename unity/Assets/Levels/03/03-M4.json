@@ -1,0 +1,23 @@
+{
+  "id": "03-M4",
+  "version": 1,
+  "island": 3,
+  "titleKey": "LVL_03_M4_TITLE",
+  "size": { "w": 7, "h": 10 },
+  "par": 9,
+  "mechanics": ["prism", "mirror", "rotor", "wall"],
+  "pieces": [
+    { "type": "source", "x": 6, "y": 7, "dir": "N", "fixed": true },
+    { "type": "mirror", "x": 6, "y": 9, "state": 0, "fixed": false },
+    { "type": "rotor", "x": 2, "y": 9, "state": 0, "running": false, "fixed": false },
+    { "type": "prism", "x": 2, "y": 4, "dir": "E", "fixed": false },
+    { "type": "prism", "x": 6, "y": 4, "dir": "E", "fixed": false },
+    { "type": "mirror", "x": 6, "y": 0, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 0, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 6, "state": 1, "fixed": false },
+    { "type": "lamp", "x": 2, "y": 6, "color": "white" },
+    { "type": "wall", "x": 6, "y": 6 },
+    { "type": "lamp", "x": 4, "y": 6, "color": "white" },
+    { "type": "lamp", "x": 1, "y": 4, "color": "white" }
+  ]
+}
