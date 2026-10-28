@@ -48,7 +48,7 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 - [ ] Harita sahnesi (Ada 1 + kilitli Ada 2)
 - [ ] Diyalog sistemi (baloncuk + ikon, loc anahtarı) + Ada 1 sahneleri (`03-diyalog-senaryosu.md`)
 - [ ] CIN_00 ve CIN_01
-- [ ] Yerel kayıt (`OfflineSaveService`), profiller, yaş kapısı
+- [ ] Yerel kayıt, profiller, yaş kapısı (kurallar ve servisler hazır ve testli: `Core/Progress`, `FileSaveService`, `SyncQueue`, `GatedAnalytics`; ekranları eksik)
 - [ ] Keşif / Usta modu, ipucu sistemi (3 kademe)
 - [ ] Localization: TR + EN tablolar
 - [ ] Erişilebilirlik temeli: renk sembolleri, metin boyutu, azaltılmış hareket

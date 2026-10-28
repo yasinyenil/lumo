@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Runs the Unity EditMode tests for Lumo.Core with plain `dotnet test`,
+    Runs the Unity EditMode tests for Lumo.Core and the engine-free services with plain `dotnet test`,
     so CI and machines without Unity can check Core and the level corpus.
   -->
   <PropertyGroup>
@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <Compile Include="../../unity/Assets/_Project/Tests/EditMode/Core/**/*.cs" />
+    <Compile Include="../../unity/Assets/_Project/Tests/EditMode/Services/**/*.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -24,6 +25,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../core/Lumo.Core.csproj" />
+    <ProjectReference Include="../services/Lumo.Services.csproj" />
   </ItemGroup>
 
 </Project>

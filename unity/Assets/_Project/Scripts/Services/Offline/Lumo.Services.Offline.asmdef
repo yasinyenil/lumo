@@ -1,0 +1,17 @@
+{
+    "name": "Lumo.Services.Offline",
+    "rootNamespace": "Lumo.Services.Offline",
+    "references": [
+        "Lumo.Core",
+        "Lumo.Services.Abstractions"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

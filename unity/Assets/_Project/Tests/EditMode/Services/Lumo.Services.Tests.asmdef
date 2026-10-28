@@ -1,0 +1,26 @@
+{
+    "name": "Lumo.Services.Tests",
+    "rootNamespace": "Lumo.Services.Tests",
+    "references": [
+        "Lumo.Core",
+        "Lumo.Services.Abstractions",
+        "Lumo.Services.Offline",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

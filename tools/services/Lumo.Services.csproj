@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Builds the Unity service layers that have no engine references (Abstractions + Offline) outside Unity,
+    with the same API surface as Unity (.NET Standard 2.1, C# 9), so they are tested by `dotnet test tools/core-tests`.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>Lumo.Services</AssemblyName>
+    <RootNamespace>Lumo.Services</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../unity/Assets/_Project/Scripts/Services/Abstractions/**/*.cs" />
+    <Compile Include="../../unity/Assets/_Project/Scripts/Services/Offline/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../core/Lumo.Core.csproj" />
+  </ItemGroup>
+
+</Project>

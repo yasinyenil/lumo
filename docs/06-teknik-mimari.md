@@ -136,12 +136,17 @@ public interface IRemoteConfig     { T Get<T>(string key, T fallback); }
 public interface IAnalytics        { void Log(string evt, params (string, object)[] p); }  // 13 yaş altında NoOp
 public interface IConnectivity     { bool IsOnline { get; } event Action<bool> Changed; }
 ```
-Her arayüzün bir **Offline** implementasyonu vardır (ör. `OfflineLeaderboardService` sadece yerel en iyi skoru tutar). Uygulama Firebase başlatılamazsa otomatik olarak offline implementasyonlarla çalışır.
+Her arayüzün bir **Offline** implementasyonu vardır (ör. `OfflineLeaderboardService` her gönderimi `RetryLater` ile SyncQueue'da bekletir). Uygulama Firebase başlatılamazsa otomatik olarak offline implementasyonlarla çalışır.
+
+Mevcut kod (`Scripts/Services/`, ikisi de `noEngineReferences: true`, `tools/services` ile Unity'siz derlenir ve `tools/core-tests` ile test edilir):
+- `Lumo.Services.Abstractions`: arayüzler, `ServiceLocator`, `ConfigKeys` (Remote Config anahtarları + varsayılanlar), `SyncQueue`, `GatedAnalytics` (13 yaş altında ve onaysız hiçbir olay göndermez).
+- `Lumo.Services.Offline`: `FileSaveService` (geçici dosya → yer değiştirme, son sağlam kayıt `save.bak`; bozuk kayıtta yedeğe, o da bozuksa boş kayda döner, asla hata fırlatmaz), `MemorySaveService`, `OfflineConnectivity`, `NoOpAnalytics`, `DefaultRemoteConfig`, `OfflineLeaderboardService`, `OfflineAuthService`.
+- Oyun kuralı olan kısımlar Core'dadır (`Scripts/Core/Progress/`): `SaveData`, `Progression` (yıldız, toz, kapılar, atlama, başarımlar), `AgeGate`, `SaveJson` (checksum + şema göçü).
 
 ## Kayıt ve senkronizasyon
-- **Yerel kayıt:** `persistentDataPath/save_<profileId>.json`, `version` + SHA-256 checksum. Yazma atomik (geçici dosya → rename).
+- **Yerel kayıt:** `persistentDataPath/save.json` (bütün profiller tek dosyada), `schemaVersion` + SHA-256 checksum. Yazma atomik (geçici dosya → yer değiştirme), önceki sağlam kayıt `save.bak`.
 - **SaveData:** profil (yaş grubu, mod, kostüm), seviye ilerlemesi (`levelId → {bestMoves, bestTimeMs, stars, version}`), kristal tozu, başarımlar, ayarlar, `SyncQueue`.
-- **SyncQueue:** Bekleyen skor gönderimleri ve kayıt yüklemeleri. `IConnectivity.Changed(true)` olunca sırayla, üstel geri çekilmeyle gönderilir.
+- **SyncQueue:** Bekleyen skor gönderimleri (hamle listesiyle, sunucu yeniden oynatır). `IConnectivity.Changed(true)` olunca sırayla gönderilir; kabul ya da kalıcı ret kuyruktan çıkarır, ağ hatası denemeyi durdurur (geri çekilme 2, 4, 8 … 300 sn).
 - **Bulut kayıt:** Firestore `players/{uid}/save/main` dokümanı. Birleştirme kuralı: her seviye için **en iyi** değer alınır, kristal tozu için sunucu tarafında tutulan defter (`ledger`) esastır (çift harcama önlenir).
 - **Cihaz değişimi:** Apple/Google hesabı bağlanmış oyuncu yeni cihazda giriş yapınca bulut kaydı çekilir ve yerelle birleştirilir.
 
