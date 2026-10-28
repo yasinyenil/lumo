@@ -1,0 +1,88 @@
+using System.IO;
+using System.Linq;
+using Lumo.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Lumo.Editor
+{
+    /// <summary>
+    /// Builds the Faz 2 game scene: a camera, the UI Toolkit panel (with the default runtime theme) and GameApp
+    /// with every level and string table assigned. Run it again after adding levels or tables.
+    /// </summary>
+    public static class GameSceneBuilder
+    {
+        const string ScenePath = "Assets/_Project/Scenes/Game.unity";
+        const string UiFolder = "Assets/_Project/UI";
+        const string ThemePath = UiFolder + "/LumoTheme.tss";
+        const string PanelPath = UiFolder + "/LumoPanel.asset";
+
+        [MenuItem("Lumo/Game/Create Game Scene")]
+        public static void Create()
+        {
+            var panel = PanelSettingsAsset();
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+            var go = new GameObject("Lumo");
+            var doc = go.AddComponent<UIDocument>();
+            doc.panelSettings = panel;
+            var app = go.AddComponent<GameApp>();
+
+            var so = new SerializedObject(app);
+            Assign(so.FindProperty("levels"), "t:TextAsset", "Assets/Levels", ".json");
+            Assign(so.FindProperty("tables"), "t:TextAsset", "Assets/Localization/Tables", ".txt");
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
+            EditorSceneManager.SaveScene(scene, ScenePath);
+
+            // The game scene first, so a build starts the game; the gray-box scene stays available for level tests.
+            var scenes = EditorBuildSettings.scenes.Where(s => s.path != ScenePath).ToList();
+            scenes.Insert(0, new EditorBuildSettingsScene(ScenePath, true));
+            EditorBuildSettings.scenes = scenes.ToArray();
+
+            Debug.Log($"[Lumo] {ScenePath} created. Press Play.");
+        }
+
+        static void Assign(SerializedProperty prop, string filter, string folder, string extension)
+        {
+            var assets = AssetDatabase.FindAssets(filter, new[] { folder })
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Where(p => p.EndsWith(extension))
+                .OrderBy(p => p, System.StringComparer.Ordinal)
+                .Select(AssetDatabase.LoadAssetAtPath<TextAsset>)
+                .ToArray();
+            prop.arraySize = assets.Length;
+            for (int i = 0; i < assets.Length; i++) prop.GetArrayElementAtIndex(i).objectReferenceValue = assets[i];
+        }
+
+        /// <summary>Panel settings for a portrait phone (1080×1920 reference, scaled by height) with Unity's runtime theme.</summary>
+        static PanelSettings PanelSettingsAsset()
+        {
+            Directory.CreateDirectory(UiFolder);
+            if (!File.Exists(ThemePath))
+            {
+                File.WriteAllText(ThemePath, "@import url(\"unity-theme://default\");\n");
+                AssetDatabase.ImportAsset(ThemePath);
+            }
+            var theme = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(ThemePath);
+
+            var panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelPath);
+            if (panel == null)
+            {
+                panel = ScriptableObject.CreateInstance<PanelSettings>();
+                AssetDatabase.CreateAsset(panel, PanelPath);
+            }
+            panel.themeStyleSheet = theme;
+            panel.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+            panel.referenceResolution = new Vector2Int(1080, 1920);
+            panel.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
+            panel.match = 1f;
+            EditorUtility.SetDirty(panel);
+            AssetDatabase.SaveAssets();
+            return panel;
+        }
+    }
+}

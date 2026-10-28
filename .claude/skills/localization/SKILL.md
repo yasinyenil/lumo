@@ -6,8 +6,10 @@ description: Lumo'da kullanıcıya görünen bir metin eklerken, değiştirirken
 # Lokalizasyon
 
 ## Yapı
-- Unity Localization paketi, string tabloları: `unity/Assets/Localization/Tables/`
-  - `UI` (menüler, butonlar), `Dialogue` (DLG_*, TUT_*), `Levels` (LVL_*), `Feedback` (FB_*), `Store` (mağaza, store sayfası)
+- Tablolar düz metin: `unity/Assets/Localization/Tables/<Tablo>.txt`, satır başına bir anahtar, sekmeyle ayrılmış `anahtar, tr, en` (Dialogue'da `anahtar, konuşan anahtarı, tr, en`). Unity Localization paketi kullanılmıyor (karar günlüğü, 2026-10-28).
+  - `UI` (menüler, butonlar, konuşan adları, takma ad kelimeleri), `Dialogue` (DLG_*, TUT_*), sonra `Levels` (LVL_*), `Feedback` (FB_*), `Store`
+- C#'ta `LocTable.Get("UI_...")` ya da `Get(key, ("moves", n))`. Tablo eklenince `Lumo → Game → Create Game Scene` yeniden çalıştırılır.
+- `docs/03` diyalog tabloları ile `Dialogue.txt` aynı kalmalı; `LocTableTests.DocsAndDialogueTableAgree` denetler.
 - Diller: `tr` (kaynak), `en`. Yeni dil eklemek kullanıcı kararıdır.
 
 ## Anahtar formatı
@@ -25,13 +27,12 @@ Anahtarlar BÜYÜK_HARF, ASCII, Türkçe karakter içermez.
 ## Prosedür
 1. Kodda sabit metin bulursan anahtara çevir; C#'ta `LocalizedString` veya `LocalizationSettings.StringDatabase` üzerinden eriş.
 2. Her yeni anahtar için **TR ve EN birlikte** gir. Çeviri birebir değil, aynı tonda ve aynı uzunluk sınırında olmalı.
-3. Yer tutucular: `{0}` yerine adlandırılmış Smart String (`{moves}`, `{rank}`).
-4. Çoğullar: Smart String plural formatı (`{moves:plural:1 hamle|{} hamle}`; EN: `move|moves`).
+3. Yer tutucular: adlandırılmış (`{moves}`, `{rank}`), iki dilde aynı küme (test denetler).
+4. Çoğullar: şimdilik çoğul gerektirmeyen kalıp kullan ("{moves} hamle" / "Moves {moves}").
 5. Takma ad kelime listesine eklenen her kelime, diğer listedeki tüm kelimelerle birleşince istenmeyen bir anlam oluşturmamalı. Bunu kontrol et ve not düş (`docs/10`).
 
 ## Eksik anahtar kontrolü
-- Editor menüsü `Lumo/Localization/Report Missing` (Faz 2'de yazılacak araç): kodda kullanılan ama tabloda olmayan, ya da bir dilde boş kalan anahtarları listeler.
-- Araç yoksa: `grep -rhoE '"(UI|DLG|TUT|LVL|FB)_[A-Z0-9_]+"' unity/Assets/_Project` ile kullanılan anahtarları çıkar, tablolarla karşılaştır.
+- `dotnet test tools/core-tests` (`LocTableTests`): her anahtarda TR + EN dolu, yer tutucular eşit, koddaki her `"UI_..."`/`"NAME_..."` tabloda var, her hikaye tetikleyicisinin sahnesi var.
 
 ## Kontrol listesi
 - [ ] TR + EN dolu

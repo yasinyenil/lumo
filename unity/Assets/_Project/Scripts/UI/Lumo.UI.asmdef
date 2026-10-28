@@ -1,0 +1,21 @@
+{
+    "name": "Lumo.UI",
+    "rootNamespace": "Lumo.UI",
+    "references": [
+        "Lumo.Core",
+        "Lumo.Game",
+        "Lumo.Game.Flow",
+        "Lumo.Services.Abstractions",
+        "Lumo.Services.Offline",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

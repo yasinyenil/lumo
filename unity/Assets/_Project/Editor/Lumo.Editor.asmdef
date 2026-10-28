@@ -3,7 +3,8 @@
     "rootNamespace": "Lumo.Editor",
     "references": [
         "Lumo.Core",
-        "Lumo.Game"
+        "Lumo.Game",
+        "Lumo.UI"
     ],
     "includePlatforms": [
         "Editor"

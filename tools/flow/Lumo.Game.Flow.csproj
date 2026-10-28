@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Builds Lumo.Game.Flow (screen logic with no engine references: string tables, story, map, level session)
+    outside Unity with Unity's API surface (.NET Standard 2.1, C# 9). Tested by `dotnet test tools/core-tests`.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>Lumo.Game.Flow</AssemblyName>
+    <RootNamespace>Lumo.Game.Flow</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../unity/Assets/_Project/Scripts/Game/Flow/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../core/Lumo.Core.csproj" />
+    <ProjectReference Include="../services/Lumo.Services.csproj" />
+  </ItemGroup>
+
+</Project>

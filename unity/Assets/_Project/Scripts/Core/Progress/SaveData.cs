@@ -68,6 +68,9 @@ namespace Lumo.Core
 
         public Dictionary<string, LevelRecord> Levels { get; } = new Dictionary<string, LevelRecord>();
         public HashSet<string> Achievements { get; } = new HashSet<string>();
+
+        /// <summary>Story scenes already shown (by line prefix, e.g. "DLG_02_ROTOR"); each plays once per profile.</summary>
+        public HashSet<string> SeenScenes { get; } = new HashSet<string>();
         public List<PendingScore> PendingScores { get; } = new List<PendingScore>();
 
         public LevelRecord Record(string levelId)

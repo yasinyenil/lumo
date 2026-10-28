@@ -1,0 +1,119 @@
+# UI table: key<TAB>tr<TAB>en. Placeholders are named, e.g. {moves}; both languages use the same ones.
+UI_COMMON_BACK	Geri	Back
+UI_COMMON_CLOSE	Kapat	Close
+UI_COMMON_OK	Tamam	OK
+UI_COMMON_CANCEL	Vazgeç	Cancel
+UI_COMMON_TAP	Devam etmek için dokun	Tap to continue
+UI_COMMON_SKIP	Geç	Skip
+UI_AGE_TITLE	Doğum yılını seç	Choose your birth year
+UI_AGE_CONTINUE	Devam	Continue
+UI_PROFILE_TITLE	Oyuncular	Players
+UI_PROFILE_ADD	Yeni oyuncu	New player
+UI_PROFILE_PLAY	Oyna	Play
+UI_PROFILE_REROLL	Başka bir ad	Another name
+UI_MAP_TITLE	Işıkadalar	Light Islands
+UI_MAP_PLAY	Oyna	Play
+UI_MAP_STARS	{stars} yıldız	{stars} stars
+UI_MAP_DUST	{dust} kristal tozu	{dust} crystal dust
+UI_MAP_SETTINGS	Ayarlar	Settings
+UI_MAP_PLAYERS	Oyuncular	Players
+UI_MAP_LOCK_PREVIOUS	Önceki adayı bitir	Finish the previous island
+UI_MAP_LOCK_PURCHASE	Tüm Adalar ile açılır	Opens with All Islands
+UI_MAP_LOCK_STARS	{stars} yıldız gerekli	Needs {stars} stars
+UI_MAP_MASTER	Usta seviyeleri	Master levels
+UI_ISLAND_1	Kırmızı Mercan	Red Coral
+UI_ISLAND_2	Turuncu Hasat	Orange Harvest
+UI_ISLAND_3	Sarı Kum	Yellow Sands
+UI_ISLAND_4	Yeşil Orman	Green Forest
+UI_ISLAND_5	Mavi Buzul	Blue Glacier
+UI_ISLAND_6	Lacivert Mağara	Indigo Cave
+UI_ISLAND_7	Mor Saat Kulesi	Purple Clock Tower
+UI_LEVEL_UNDO	Geri al	Undo
+UI_LEVEL_RESET	Sıfırla	Reset
+UI_LEVEL_HINT	İpucu	Hint
+UI_LEVEL_HINT_COST	İpucu ({cost} toz)	Hint ({cost} dust)
+UI_LEVEL_WAIT	Bekle	Wait
+UI_LEVEL_SKIP	Atla	Skip
+UI_LEVEL_SKIP_CONFIRM	Bu seviyeyi atla? {left} hakkın kalacak.	Skip this level? You will have {left} left.
+UI_LEVEL_MOVES	Hamle {moves} · Par {par}	Moves {moves} · Par {par}
+UI_LEVEL_TIME	{time} sn	{time} s
+UI_LEVEL_NO_DUST	Yeterli kristal tozu yok.	Not enough crystal dust.
+UI_LEVEL_NUMBER	{island}-{number}	{island}-{number}
+UI_LEVEL_MASTER_NUMBER	{island}-U{number}	{island}-M{number}
+UI_LEVEL_CARRY	Cam seçildi: boş bir hücreye dokun	Glass picked up: tap an empty cell
+UI_LEVEL_PUSH	Buz seçildi: itmek istediğin yöne dokun	Ice picked: tap the way to push it
+UI_RESULT_TITLE	Fener yandı!	The lamp is lit!
+UI_RESULT_NEXT	Sonraki	Next
+UI_RESULT_RETRY	Tekrar	Again
+UI_RESULT_MAP	Harita	Map
+UI_RESULT_BEST	Yeni rekor!	New best!
+UI_RESULT_DUST	+{dust} kristal tozu	+{dust} crystal dust
+UI_RESULT_SYNC	Bağlanınca gönderilecek	Will be sent when online
+UI_RESULT_MOVES	{moves} hamle · {time} sn	{moves} moves · {time} s
+UI_RESULT_ACHIEVEMENT	Başarım: {name}	Achievement: {name}
+UI_ACH_FIRST_LIGHT	İlk Işık	First Light
+UI_ACH_MIRROR_MASTER	Ayna Ustası	Mirror Master
+UI_ACH_FINALE	Alacakaranlık	Twilight
+UI_SETTINGS_TITLE	Ayarlar	Settings
+UI_SETTINGS_LANGUAGE	Dil	Language
+UI_SETTINGS_LANG_TR	Türkçe	Türkçe
+UI_SETTINGS_LANG_EN	English	English
+UI_SETTINGS_MODE	Oyun modu	Game mode
+UI_MODE_EXPLORE	Keşif	Explore
+UI_MODE_MASTER	Usta	Master
+UI_SETTINGS_TEXT	Metin boyutu	Text size
+UI_TEXT_NORMAL	Normal	Normal
+UI_TEXT_LARGE	Büyük	Large
+UI_TEXT_XLARGE	Çok büyük	Extra large
+UI_SETTINGS_MOTION	Azaltılmış hareket	Reduced motion
+UI_SETTINGS_ON	Açık	On
+UI_SETTINGS_OFF	Kapalı	Off
+UI_SETTINGS_AGE	Yaş bandını değiştir	Change age band
+UI_GATE_TITLE	Büyükler için	For grown-ups
+UI_GATE_QUESTION	{a} kere {b} kaç eder?	What is {a} times {b}?
+UI_GATE_CLEAR	Sil	Clear
+UI_NUM_3	üç	three
+UI_NUM_4	dört	four
+UI_NUM_5	beş	five
+UI_NUM_6	altı	six
+UI_NUM_7	yedi	seven
+UI_NUM_8	sekiz	eight
+UI_NUM_9	dokuz	nine
+UI_SPEAKER_TULA	Nine Tüla	Granny Tüla
+UI_SPEAKER_TULA_FAR	Nine Tüla (uzaktan)	Granny Tüla (from afar)
+UI_SPEAKER_LUMO	Lumo	Lumo
+UI_SPEAKER_KISKAC	Kıskaç	Pinch
+UI_SPEAKER_KABUK	Bay Kabuk	Captain Shell
+UI_SPEAKER_PUMPKIN	Anne Balkabağı	Mother Pumpkin
+UI_SPEAKER_CEKIRDEK	Çekirdek	Seedling
+UI_SPEAKER_HIZLI	Hızlı	Speedy
+UI_SPEAKER_GECEGOZU	Gece Gözü	Night Eye
+UI_SPEAKER_SISLI	Sisli	Misty
+UI_SPEAKER_KAR	Kar	Snow
+UI_SPEAKER_TANE	Tane	Flake
+UI_SPEAKER_FIREFLIES	Ateş böcekleri	Fireflies
+UI_SPEAKER_TIK	Tik	Tick
+NAME_ADJ_01	Cesur	Brave
+NAME_ADJ_02	Neşeli	Cheerful
+NAME_ADJ_03	Meraklı	Curious
+NAME_ADJ_04	Sakin	Calm
+NAME_ADJ_05	Parlak	Bright
+NAME_ADJ_06	Hızlı	Swift
+NAME_ADJ_07	Nazik	Kind
+NAME_ADJ_08	Bilge	Wise
+NAME_ADJ_09	Minik	Tiny
+NAME_ADJ_10	Becerikli	Clever
+NAME_ADJ_11	Şirin	Sweet
+NAME_ADJ_12	Yıldızlı	Starry
+NAME_ANIMAL_01	Martı	Gull
+NAME_ANIMAL_02	Yunus	Dolphin
+NAME_ANIMAL_03	Kaplumbağa	Turtle
+NAME_ANIMAL_04	Penguen	Penguin
+NAME_ANIMAL_05	Baykuş	Owl
+NAME_ANIMAL_06	Tilki	Fox
+NAME_ANIMAL_07	Sincap	Squirrel
+NAME_ANIMAL_08	Ahtapot	Octopus
+NAME_ANIMAL_09	Kirpi	Hedgehog
+NAME_ANIMAL_10	Yengeç	Crab
+NAME_ANIMAL_11	Ateşböceği	Firefly
+NAME_ANIMAL_12	Denizatı	Seahorse

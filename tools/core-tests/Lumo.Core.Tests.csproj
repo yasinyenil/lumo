@@ -15,6 +15,7 @@
   <ItemGroup>
     <Compile Include="../../unity/Assets/_Project/Tests/EditMode/Core/**/*.cs" />
     <Compile Include="../../unity/Assets/_Project/Tests/EditMode/Services/**/*.cs" />
+    <Compile Include="../../unity/Assets/_Project/Tests/EditMode/Flow/**/*.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -26,6 +27,7 @@
   <ItemGroup>
     <ProjectReference Include="../core/Lumo.Core.csproj" />
     <ProjectReference Include="../services/Lumo.Services.csproj" />
+    <ProjectReference Include="../flow/Lumo.Game.Flow.csproj" />
   </ItemGroup>
 
 </Project>

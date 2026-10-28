@@ -16,6 +16,14 @@ Bu klasörde şimdilik yalnızca kaynak kodu ve seviyeler var. Unity, projeyi il
 5. **Window → General → Test Runner → EditMode → Run All**: `tools/core-tests` ile aynı testler çalışır.
 6. **Lumo → Graybox → Create Level Scene**, ardından **Play**.
 
+## Oyunu çalıştırma (Faz 2)
+1. **Lumo → Game → Create Game Scene**. `Assets/_Project/Scenes/Game.unity` oluşur, bütün seviyeler ve metin tabloları atanır, sahne Build Settings'te ilk sıraya girer. Seviye ya da metin ekleyince menüyü tekrar çalıştır.
+2. Game penceresinde dikey bir çözünürlük seç (ör. **1080x1920** ya da bir telefon önayarı). Arayüz 1080×1920'ye göre ölçeklenir.
+3. **Play**. İlk açılışta yaş kapısı (doğum yılı) gelir, sonra harita. 1-1'e girince Nine Tüla'nın giriş sahnesi oynar.
+- Kayıt dosyası `Application.persistentDataPath/save.json`. Baştan başlamak için bu dosyayı sil (Windows: `%USERPROFILE%\AppData\LocalLow\<şirket>\<ürün>\`).
+- Ekranlar: yaş kapısı → oyuncular → harita (adalar, seviyeler, yıldızlar, kilit nedenleri) → hikaye sahnesi → seviye (geri al, ipucu, sıfırla, bekle, atla) → sonuç → ayarlar (dil TR/EN, Keşif/Usta, metin boyutu, azaltılmış hareket; yaş bandı ebeveyn kapısı arkasında).
+- Görseller hâlâ yer tutucu şekillerdir; sanat Faz 2'nin ayrı işidir.
+
 ## Gri kutu prototipi
 - Bir parçaya tıkla ya da dokun: ayna döner, dönebilen kaynak (ortasında halka olan) saat yönünde döner.
 - Alt bar: Prev, Undo, Reset, Hint, Next. Klavye: `Z` geri al, `R` sıfırla, `H` ipucu, `N` / `P` sonraki / önceki seviye.

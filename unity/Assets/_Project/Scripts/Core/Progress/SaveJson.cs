@@ -90,6 +90,8 @@ namespace Lumo.Core
 
                 var achievements = new List<string>(p.Achievements);
                 achievements.Sort(string.CompareOrdinal);
+                var seen = new List<string>(p.SeenScenes);
+                seen.Sort(string.CompareOrdinal);
 
                 var pending = new List<object>();
                 foreach (var s in p.PendingScores)
@@ -117,6 +119,7 @@ namespace Lumo.Core
                     ["dust"] = (long)p.Dust,
                     ["levels"] = levels,
                     ["achievements"] = achievements,
+                    ["seenScenes"] = seen,
                     ["pendingScores"] = pending,
                 });
             }
@@ -191,6 +194,8 @@ namespace Lumo.Core
 
                 foreach (var a in List(p, "achievements"))
                     if (a is string id) profile.Achievements.Add(id);
+                foreach (var sc in List(p, "seenScenes"))
+                    if (sc is string scene) profile.SeenScenes.Add(scene);
 
                 foreach (var so2 in List(p, "pendingScores"))
                 {

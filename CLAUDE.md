@@ -41,6 +41,7 @@ dotnet run --project tools/level-validator            # seviye doğrulama
 dotnet run --project tools/level-validator -- --write # çözücünün par'ını dosyalara yaz
 dotnet build tools/core                               # Core, Unity'nin API'siyle (netstandard2.1, C# 9) derleniyor mu
 dotnet build tools/services                           # Services.Abstractions + Offline, aynı kısıtlarla
+dotnet build tools/flow                               # Lumo.Game.Flow (ekran mantığı), aynı kısıtlarla
 # Unity EditMode testleri (UNITY yolu ortama göre)
 "$UNITY" -batchmode -nographics -projectPath unity -runTests -testPlatform EditMode -testResults artifacts/editmode.xml
 # Seviye doğrulama

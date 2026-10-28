@@ -21,31 +21,39 @@
 | Anahtar | Konuşan | Metin (TR) | Metin (EN) |
 |---|---|---|---|
 | DLG_01_INTRO_01 | Nine Tüla | Aaa! Bir kıvılcım! Hem de gözleri var! | Oh! A spark! And it has eyes! |
-| DLG_01_INTRO_02 | Lumo | [SES: şaşkın cıvıltı] [ANİM: zıplar] | [SFX: surprised chirp] |
+| DLG_01_INTRO_02 | Lumo | [SES: şaşkın cıvıltı] [ANİM: zıplar] | [SFX: surprised chirp] [ANIM: hops] |
 | DLG_01_INTRO_03 | Nine Tüla | Sana Lumo diyeceğim. Fenerimiz söndü, yavrum. | I'll call you Lumo. Our lighthouse went dark, dear. |
 | DLG_01_INTRO_04 | Nine Tüla | Işığını fenere ulaştırabilir misin? | Can you send your light to the lamp? |
 
 ### Seviye 1-1 öğretici (ipucu baloncukları)
-| Anahtar | Tetik | Metin (TR) |
-|---|---|---|
-| TUT_01_01 | Seviye başı | Işığın dümdüz gider. Fenere bak! |
-| TUT_01_02 | 5 sn hareketsiz | Lumo'ya dokun, ışığını çevir! |
-| TUT_01_03 | Başarı | İşte böyle! Fener yandı! |
+| Anahtar | Tetik | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| TUT_01_01 | Seviye başı | Işığın dümdüz gider. Fenere bak! | Your light goes straight. Look at the lamp! |
+| TUT_01_02 | 5 sn hareketsiz | Lumo'ya dokun, ışığını çevir! | Tap Lumo to turn your light! |
+| TUT_01_03 | Başarı | İşte böyle! Fener yandı! | That's it! The lamp is lit! |
 
-### Sahne MIRROR (seviye 1-3 öncesi)
-| Anahtar | Konuşan | Metin (TR) |
-|---|---|---|
-| DLG_01_MIRROR_01 | Kıskaç | Kıs kıs! Kumda parlak bir şey buldum! |
-| DLG_01_MIRROR_02 | Nine Tüla | Ayna! Işık doğru gider, yavrum; onu döndüren aynadır. |
-| DLG_01_MIRROR_03 | Nine Tüla | Aynaya dokun, çevir. Bakalım ışık nereye kaçacak. |
+### Sahne MIRROR (seviye 1-3 öncesi; `01-03` `storyTrigger`)
+| Anahtar | Konuşan | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| DLG_01_MIRROR_01 | Kıskaç | Kıs kıs! Kumda parlak bir şey buldum! | Snip snip! I found something shiny in the sand! |
+| DLG_01_MIRROR_02 | Nine Tüla | Ayna! Işık doğru gider, yavrum; onu döndüren aynadır. | A mirror! Light goes straight, dear; a mirror turns it. |
+| DLG_01_MIRROR_03 | Nine Tüla | Aynaya dokun, çevir. Bakalım ışık nereye kaçacak. | Tap the mirror to turn it. Let's see where the light goes. |
+
+### Sahne FOG (seviye 1-10 öncesi; `01-10` `storyTrigger`)
+| Anahtar | Konuşan | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| DLG_01_FOG_01 | Kıskaç | Kıs kıs! Burası çok gri. Göremiyorum! | Snip snip! It's so gray here. I can't see! |
+| DLG_01_FOG_02 | Nine Tüla | Sis ışığı yorar, yavrum. Bir sisten geçer... | Fog makes light tired, dear. It can cross one patch... |
+| DLG_01_FOG_03 | Nine Tüla | ...ama ikincisinde söner. Etrafından dolaş. | ...but it fades in the second. Go around it. |
+| DLG_01_FOG_04 | Lumo | [ANİM: sise bakar, ışığını toplar] [SES: kararlı cıvıltı] | [ANIM: looks at the fog, gathers its light] [SFX: determined chirp] |
 
 ### Sahne OUTRO (seviye 1-15 sonrası, CIN_01)
-| Anahtar | Konuşan | Metin (TR) |
-|---|---|---|
-| DLG_01_OUTRO_01 | Nine Tüla | Bak! Kırmızı bir kristal parçası! |
-| DLG_01_OUTRO_02 | Nine Tüla | Diğer adalarda da parçalar olmalı... |
-| DLG_01_OUTRO_03 | Bay Kabuk | Hı-hımm... Biri ada mı dedi? Ben götürürüm! |
-| DLG_01_OUTRO_04 | Bay Kabuk | Yalnız biraz yavaşım. Sadece yüz yirmi yaşındayım! |
+| Anahtar | Konuşan | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| DLG_01_OUTRO_01 | Nine Tüla | Bak! Kırmızı bir kristal parçası! | Look! A red crystal piece! |
+| DLG_01_OUTRO_02 | Nine Tüla | Diğer adalarda da parçalar olmalı... | There must be pieces on the other islands too... |
+| DLG_01_OUTRO_03 | Bay Kabuk | Hı-hımm... Biri ada mı dedi? Ben götürürüm! | Hmm-hmm... Did someone say island? I'll take you! |
+| DLG_01_OUTRO_04 | Bay Kabuk | Yalnız biraz yavaşım. Sadece yüz yirmi yaşındayım! | I'm a bit slow, though. I'm only a hundred and twenty! |
 
 ## Ada 2 — Turuncu Hasat (tam senaryo)
 Yan karakterler: **Anne Balkabağı** (çiftçi, sıcak ama telaşlı) ve en küçükleri **Çekirdek** (her şeye "Vıjjj!" der). Nine Tüla bu adada yoktur; ipuçlarını "uzaktan" seslenir.
@@ -337,16 +345,16 @@ Her ada şu sahne kalıbını izler; tam metinler `story-writing` skill'i ile bu
 | 7 Mor | Tik: "Işık da zaman gibi ayarlanır" | CIN_FIN |
 
 ### CIN_06B yüzleşme (kilit sahne, tam metin)
-| Anahtar | Konuşan | Metin (TR) |
-|---|---|---|
-| DLG_06_FACE_01 | Sisli | Gitme... yani... git. Işığın gözümü acıtıyor. |
-| DLG_06_FACE_02 | Lumo | [ANİM: ışığını kısar, soluk mavi olur] [SES: yumuşak cıvıltı] |
-| DLG_06_FACE_03 | Sisli | Ben kırmak istemedim. Sadece biraz karanlık istedim. |
-| DLG_06_FACE_04 | Sisli | Hep saklandım. Hep tek başıma. |
-| DLG_06_FACE_05 | Lumo | [ANİM: Sisli'nin yanına oturur] |
-| DLG_06_FACE_06 | Nine Tüla (uzaktan) | Bazen en güçlü ışık, en kısık olanıdır. |
-| DLG_06_FACE_07 | Sisli | Bana... kızmıyor musun? |
-| DLG_06_FACE_08 | Lumo | [ANİM: başını sallar, hafif sarı parlar] |
+| Anahtar | Konuşan | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| DLG_06_FACE_01 | Sisli | Gitme... yani... git. Işığın gözümü acıtıyor. | Don't go... I mean... go. Your light hurts my eyes. |
+| DLG_06_FACE_02 | Lumo | [ANİM: ışığını kısar, soluk mavi olur] [SES: yumuşak cıvıltı] | [ANIM: dims its light, turns pale blue] [SFX: soft chirp] |
+| DLG_06_FACE_03 | Sisli | Ben kırmak istemedim. Sadece biraz karanlık istedim. | I didn't mean to break it. I only wanted a little darkness. |
+| DLG_06_FACE_04 | Sisli | Hep saklandım. Hep tek başıma. | I always hid. Always on my own. |
+| DLG_06_FACE_05 | Lumo | [ANİM: Sisli'nin yanına oturur] | [ANIM: sits down next to Sisli] |
+| DLG_06_FACE_06 | Nine Tüla (uzaktan) | Bazen en güçlü ışık, en kısık olanıdır. | Sometimes the strongest light is the softest one. |
+| DLG_06_FACE_07 | Sisli | Bana... kızmıyor musun? | You're... not angry with me? |
+| DLG_06_FACE_08 | Lumo | [ANİM: başını sallar, hafif sarı parlar] | [ANIM: shakes its head, glows soft yellow] |
 
 ## Seviye içi geri bildirim cümleleri (rastgele havuz)
 - Başarı: `FB_WIN_01..10` ("Harika!", "Işık ustası!", "Nine Tüla gurur duyuyor!")

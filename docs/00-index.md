@@ -45,5 +45,7 @@ Her yaştan oyuncu için, Android + iOS, offline-first, online leaderboard'lu ı
 | 2026-10-28 | Buz bloğu donmuş ayna taşıyabilir ya da düz (ışığı durduran) olabilir; her parçaya ve kenara çarpıp durur | Kaydırma tek başına ışını etkilemez; donmuş ayna konumu bulmacanın kendisi yapar, düz buz durdurucu ve engel olur (`04`, `05`) |
 | 2026-10-28 | Zamanlı fener ve "bekle" düğmesi döner aynayla aynı hamle-tiki kullanır; bekle sadece zamanlı fenerli seviyelerde | Tek saat modeli: deterministik, çözücüye uygun; önceki adaların par'ları değişmez (`04`, `05`) |
 | 2026-10-28 | Portal varsayılan sabit; `fixed: false` olan cam gibi taşınır | GDD'deki "bazı portallar taşınabilir" kuralı, cam/kaide altyapısını yeniden kullanır (`04`) |
+| 2026-10-28 | Metinler Unity Localization paketi yerine `Assets/Localization/Tables/*.txt` (sekmeyle ayrılmış, TR + EN) tablolarında; anahtarlar aynı | Paket tabloları editörde üretilen GUID'li asset'ler, Unity'siz üretilip test edilemez; düz tablo `dotnet test` ile kural 6'yı (eksik çeviri, koddaki anahtarlar) denetler. Pakete geçiş mekanik bir dönüşüm (`06`) |
+| 2026-10-28 | Faz 2 ekranları UI Toolkit öğeleriyle C#'ta kuruluyor (UXML/USS yerine kod içi stil); ekran mantığı motor bağımsız `Lumo.Game.Flow`'da | Unity'siz derlenip test edilebilir; tema ve panel ayarlarını editör menüsü üretir. Görsel tasarım netleşince UXML/USS'e taşınabilir (`06`, `08`) |
 
 Yeni kararlar bu tabloya eklenir; bir dokümanla çelişen karar alınırsa doküman da aynı PR'da güncellenir.

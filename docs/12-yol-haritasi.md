@@ -45,13 +45,14 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 ## Faz 2 — Dikey dilim (4 hafta)
 - [ ] Ada 1 sanatı (arka plan sisli/renkli, parçalar, Lumo + Nine Tüla + Kıskaç + Bay Kabuk rig)
 - [ ] Ada 1 müzik teması (3 katman) + çekirdek SFX
-- [ ] Harita sahnesi (Ada 1 + kilitli Ada 2)
-- [ ] Diyalog sistemi (baloncuk + ikon, loc anahtarı) + Ada 1 sahneleri (`03-diyalog-senaryosu.md`)
+- [x] Harita ekranı (7 ada, seviye düğmeleri, yıldız, kilit nedeni, Usta seviyeleri) — sanatı eksik
+- [x] Diyalog sistemi (konuşan + metin, dokun-geç, bir kez oynar) + bütün adaların sahneleri ve öğretici baloncukları (duygu ikonları sanatla gelecek)
 - [ ] CIN_00 ve CIN_01
-- [ ] Yerel kayıt, profiller, yaş kapısı (kurallar ve servisler hazır ve testli: `Core/Progress`, `FileSaveService`, `SyncQueue`, `GatedAnalytics`; ekranları eksik)
-- [ ] Keşif / Usta modu, ipucu sistemi (3 kademe)
-- [ ] Localization: TR + EN tablolar
-- [ ] Erişilebilirlik temeli: renk sembolleri, metin boyutu, azaltılmış hareket
+- [x] Yerel kayıt, profiller (Aile Modu: çoklu oyuncu, üretilmiş takma ad), yaş kapısı
+- [x] Keşif / Usta modu, ipucu (sonraki parçayı parlatır; Keşif'te 20 sn sonra kendiliğinden, Usta'da 1 ücretsiz sonra 15 toz), atlama hakkı
+- [ ] İpucunun 2. ve 3. kademesi (hayalet yön, adım adım oynatma)
+- [x] Localization: TR + EN tablolar (UI 118, Dialogue 154 anahtar; eksik çeviri ve koddaki anahtarlar testle denetlenir) — seviye başlıkları (`LVL_*`) eksik
+- [x] Erişilebilirlik temeli: renk sembolleri (ızgarada), metin boyutu (3 kademe), azaltılmış hareket, "seç + hedef hücreye dokun"
 - [ ] iOS build hattı (Xcode, TestFlight dahili test)
 - [ ] Playtest #2 (dikey dilim)
 **Kabul:** Ada 1 baştan sona offline oynanıyor, iki platformda 60 FPS, playtest'te "tekrar oynamak ister misin?" ≥ %70 evet.

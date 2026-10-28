@@ -9,7 +9,7 @@
 | Girdi | Input System | Dokunma, fare (editör), gamepad (ileride) |
 | UI | UI Toolkit | Menüler; oyun içi HUD da UI Toolkit |
 | Asset yönetimi | Addressables | Ada paketleri ayrı indirilebilir grup |
-| Lokalizasyon | Unity Localization | TR + EN başlangıç |
+| Lokalizasyon | Kendi tablo okuyucusu (`LocTable`), `Assets/Localization/Tables/*.txt` | TR + EN; Unity Localization'a geçiş açık (karar günlüğü) |
 | Animasyon | 2D Animation (iskelet) + DOTween | |
 | Backend | Firebase Unity SDK | Auth, Firestore, Functions, Remote Config, Analytics, Crashlytics, App Check |
 | Sunucu kodu | Cloud Functions for Firebase (Node 20, TypeScript) | |
@@ -142,6 +142,11 @@ Mevcut kod (`Scripts/Services/`, ikisi de `noEngineReferences: true`, `tools/ser
 - `Lumo.Services.Abstractions`: arayüzler, `ServiceLocator`, `ConfigKeys` (Remote Config anahtarları + varsayılanlar), `SyncQueue`, `GatedAnalytics` (13 yaş altında ve onaysız hiçbir olay göndermez).
 - `Lumo.Services.Offline`: `FileSaveService` (geçici dosya → yer değiştirme, son sağlam kayıt `save.bak`; bozuk kayıtta yedeğe, o da bozuksa boş kayda döner, asla hata fırlatmaz), `MemorySaveService`, `OfflineConnectivity`, `NoOpAnalytics`, `DefaultRemoteConfig`, `OfflineLeaderboardService`, `OfflineAuthService`.
 - Oyun kuralı olan kısımlar Core'dadır (`Scripts/Core/Progress/`): `SaveData`, `Progression` (yıldız, toz, kapılar, atlama, başarımlar), `AgeGate`, `SaveJson` (checksum + şema göçü).
+
+## Sunum katmanları (Faz 2)
+- `Lumo.Game.Flow` (`Scripts/Game/Flow/`, `noEngineReferences: true`, `tools/flow` ile Unity'siz derlenir): `LocTable`, `StoryCatalog` + `DialogueQueue` (hangi sahne ne zaman, bir kez), `MapModel` (ada/seviye durumu ve kilit nedeni), `LevelSession` (süre, ipucu politikası, sonuç kaydı; çözücü `Task.Run` ile ana thread dışında), `Nicknames`, `ParentalGate`, `Profiles`.
+- `Lumo.Game`: `BoardView` ızgarayı yer tutucu şekillerle çizer, renkleri sembolle de gösterir; `Dev/LevelView` gri kutu aracıdır.
+- `Lumo.UI`: `GameApp` (tek MonoBehaviour, UI Toolkit ekranlarını kodla kurar, servisleri Offline implementasyonlarla bağlar). Sahneyi `Lumo → Game → Create Game Scene` üretir.
 
 ## Kayıt ve senkronizasyon
 - **Yerel kayıt:** `persistentDataPath/save.json` (bütün profiller tek dosyada), `schemaVersion` + SHA-256 checksum. Yazma atomik (geçici dosya → yer değiştirme), önceki sağlam kayıt `save.bak`.
