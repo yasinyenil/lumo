@@ -6,17 +6,21 @@ DLG_01_INTRO_04	UI_SPEAKER_TULA	Işığını fenere ulaştırabilir misin?	Can y
 TUT_01_01	UI_SPEAKER_TULA	Işığın dümdüz gider. Fenere bak!	Your light goes straight. Look at the lamp!
 TUT_01_02	UI_SPEAKER_TULA	Lumo'ya dokun, ışığını çevir!	Tap Lumo to turn your light!
 TUT_01_03	UI_SPEAKER_TULA	İşte böyle! Fener yandı!	That's it! The lamp is lit!
-DLG_01_MIRROR_01	UI_SPEAKER_KISKAC	Kıs kıs! Kumda parlak bir şey buldum!	Snip snip! I found something shiny in the sand!
-DLG_01_MIRROR_02	UI_SPEAKER_TULA	Ayna! Işık doğru gider, yavrum; onu döndüren aynadır.	A mirror! Light goes straight, dear; a mirror turns it.
-DLG_01_MIRROR_03	UI_SPEAKER_TULA	Aynaya dokun, çevir. Bakalım ışık nereye kaçacak.	Tap the mirror to turn it. Let's see where the light goes.
+DLG_01_MIRROR_01	UI_SPEAKER_KISKAC	Kıs kıs! Kayaların arasına sıkıştım!	Snip snip! I'm stuck between the rocks!
+DLG_01_MIRROR_02	UI_SPEAKER_KISKAC	Ama kumda parlak bir şey buldum!	But I found something shiny in the sand!
+DLG_01_MIRROR_03	UI_SPEAKER_TULA	Ayna! Işık doğru gider, yavrum; onu döndüren aynadır.	A mirror! Light goes straight, dear; a mirror turns it.
+DLG_01_MIRROR_04	UI_SPEAKER_TULA	Aynaya dokun, çevir. Bakalım ışık nereye kaçacak.	Tap the mirror to turn it. Let's see where the light goes.
 DLG_01_FOG_01	UI_SPEAKER_KISKAC	Kıs kıs! Burası çok gri. Göremiyorum!	Snip snip! It's so gray here. I can't see!
 DLG_01_FOG_02	UI_SPEAKER_TULA	Sis ışığı yorar, yavrum. Bir sisten geçer...	Fog makes light tired, dear. It can cross one patch...
 DLG_01_FOG_03	UI_SPEAKER_TULA	...ama ikincisinde söner. Etrafından dolaş.	...but it fades in the second. Go around it.
 DLG_01_FOG_04	UI_SPEAKER_LUMO	[ANİM: sise bakar, ışığını toplar] [SES: kararlı cıvıltı]	[ANIM: looks at the fog, gathers its light] [SFX: determined chirp]
-DLG_01_OUTRO_01	UI_SPEAKER_TULA	Bak! Kırmızı bir kristal parçası!	Look! A red crystal piece!
-DLG_01_OUTRO_02	UI_SPEAKER_TULA	Diğer adalarda da parçalar olmalı...	There must be pieces on the other islands too...
-DLG_01_OUTRO_03	UI_SPEAKER_KABUK	Hı-hımm... Biri ada mı dedi? Ben götürürüm!	Hmm-hmm... Did someone say island? I'll take you!
-DLG_01_OUTRO_04	UI_SPEAKER_KABUK	Yalnız biraz yavaşım. Sadece yüz yirmi yaşındayım!	I'm a bit slow, though. I'm only a hundred and twenty!
+DLG_01_OUTRO_01	UI_SPEAKER_TULA	Bak yavrum, küçücük bir kıvılcım bile koca bir kıyıyı uyandırabilir.	Look, dear: even a tiny spark can wake a whole shore.
+DLG_01_OUTRO_02	UI_SPEAKER_TULA	Bir de kırmızı bir kristal parçası!	And a red crystal piece!
+DLG_01_OUTRO_03	UI_SPEAKER_TULA	Gökkuşağı Kristali yedi adanın ışığını dengede tutardı. Öbür parçalar da bir yerlerde olmalı.	The Rainbow Crystal kept the light of all seven islands in balance. The other pieces must be out there.
+DLG_01_OUTRO_04	UI_SPEAKER_KABUK	Hı-hımm... Biri ada mı dedi? Ben götürürüm!	Hmm-hmm... Did someone say islands? I'll take you!
+DLG_01_OUTRO_05	UI_SPEAKER_KABUK	[ANİM: sırtındaki kulübenin kapısı açılır, içinden haritalar dökülür]	[ANIM: the door of the hut on his back swings open and maps tumble out]
+DLG_01_OUTRO_06	UI_SPEAKER_KABUK	Benim gemicilik kuralım basit: Harita tersse kaplumbağa da ters yüzmez!	My sailing rule is simple: if the map is upside down, the turtle still swims the right way up!
+DLG_01_OUTRO_07	UI_SPEAKER_KABUK	Yalnız biraz yavaşım. Sadece yüz yirmi yaşındayım!	I'm a little slow, though. I'm only a hundred and twenty!
 DLG_02_ARRIVE_01	UI_SPEAKER_KABUK	Kara göründü! Turuncu Hasat Adası!	Land ho! Orange Harvest Island!
 DLG_02_ARRIVE_02	UI_SPEAKER_KABUK	Sadece üç günde geldik. Rekor!	Only three days. A new record!
 DLG_02_ARRIVE_03	UI_SPEAKER_LUMO	[SES: sevinçli cıvıltı] [ANİM: kabuktan atlar]	[SFX: happy chirp] [ANIM: hops off the shell]
@@ -29,15 +33,16 @@ DLG_02_ROTOR_04	UI_SPEAKER_CEKIRDEK	Bir daha dokun, yine döner! Vıjjj!	Tap aga
 TUT_02_01	UI_SPEAKER_TULA	Turuncu ayna her hamlende döner.	The orange mirror turns on every move.
 TUT_02_02	UI_SPEAKER_TULA	Doğru yöne bakınca dokun, durdur!	Tap it when it faces the right way!
 TUT_02_03	UI_SPEAKER_TULA	Rüzgar gibi! Fener yandı!	Like the wind! The lamp is lit!
-DLG_02_MID_01	UI_SPEAKER_CEKIRDEK	Şşş! Tarlanın ucunda bir şey kıpırdadı!	Shh! Something moved at the field's edge!
+DLG_02_MID_01	UI_SPEAKER_CEKIRDEK	Şşş! Tarlanın ucunda bir şey kıpırdadı!	Shh! Something moved at the end of the field!
 DLG_02_MID_02	UI_SPEAKER_LUMO	[ANİM: gözlerini kısıp sise bakar] [SES: meraklı cıvıltı]	[ANIM: squints into the fog] [SFX: curious chirp]
-DLG_02_MID_03	UI_SPEAKER_KABUK	Koca bir gölge... Bulut mu bu?	A big shadow... Is that a cloud?
-DLG_02_MID_04	UI_SPEAKER_KABUK	Bulutlar bu kadar utangaç olmaz ki.	Clouds aren't usually this shy.
-DLG_02_MID_05	UI_SPEAKER_LUMO	[ANİM: gölge sise karışır, Lumo başını yana eğer]	[ANIM: the shadow fades into the fog, Lumo tilts its head]
-DLG_02_OUTRO_01	UI_SPEAKER_PUMPKIN	Güneş gibi! Kabaklar yine turuncu!	Like the sun! My pumpkins are orange again!
+DLG_02_MID_03	UI_SPEAKER_KABUK	Koca bir gölge... Bulut mu bu?	A huge shadow... Is that a cloud?
+DLG_02_MID_04	UI_SPEAKER_KABUK	Ben denizde çok gölge gördüm. Ama bu, gölgeden çok birinin saklanmaya çalışmasına benziyor.	I've seen plenty of shadows at sea. But this looks less like a shadow and more like someone trying to hide.
+DLG_02_MID_05	UI_SPEAKER_LUMO	[ANİM: gölge sise karışır, Lumo'nun ışığı bir an soluk maviye döner]	[ANIM: the shadow melts into the fog; for a moment Lumo's light turns pale blue]
+DLG_02_OUTRO_01	UI_SPEAKER_PUMPKIN	Güneş gibi! Kabaklar yine turuncu!	Like the sun! The pumpkins are orange again!
 DLG_02_OUTRO_02	UI_SPEAKER_CEKIRDEK	Bakın! Turuncu bir kristal parçası!	Look! An orange crystal piece!
-DLG_02_OUTRO_03	UI_SPEAKER_PUMPKIN	Sarı adadan mektup gelmiyor... Merak ettim.	No letters from the Yellow island... I wonder why.
-DLG_02_OUTRO_04	UI_SPEAKER_KABUK	Sarı Kum mu? Hemen gideriz! Bir haftada!	Yellow Sands? Off we go! In just a week!
+DLG_02_OUTRO_03	UI_SPEAKER_CEKIRDEK	[ANİM: Lumo'ya minik bir tohum uzatır] Bu tohum gizli yolları sever!	[ANIM: holds out a tiny seed to Lumo] This seed loves secret paths!
+DLG_02_OUTRO_04	UI_SPEAKER_PUMPKIN	Sarı adadan mektup gelmiyor... Merak ettim.	No letters from the yellow island... I'm worried.
+DLG_02_OUTRO_05	UI_SPEAKER_KABUK	Sarı Kum mu? Hemen gideriz! Bir haftada!	Yellow Sands? We'll go right away! In a week!
 DLG_03_ARRIVE_01	UI_SPEAKER_KABUK	Sarı Kum Adası! Tam bir haftada geldik.	Yellow Sands Island! Just one week, as I said.
 DLG_03_ARRIVE_02	UI_SPEAKER_KABUK	Yoksa iki hafta mıydı? Neyse!	Or was it two weeks? Never mind!
 DLG_03_ARRIVE_03	UI_SPEAKER_HIZLI	Sonunda biri geldi! Mektuplar yığıldı! Tık tık!	Finally, someone's here! Letters piled up! Tick tick!
@@ -50,16 +55,16 @@ DLG_03_PRISM_04	UI_SPEAKER_HIZLI	İki fener birden! Benim gibi hızlı!	Two lamp
 TUT_03_01	UI_SPEAKER_TULA	Prizma ışığı ikiye böler.	The prism splits light in two.
 TUT_03_02	UI_SPEAKER_TULA	Prizmaya dokun, sapı Lumo'ya baksın!	Tap the prism so its stem faces Lumo!
 TUT_03_03	UI_SPEAKER_TULA	İki fener birden yandı!	Two lamps lit at once!
-DLG_03_MID_01	UI_SPEAKER_HIZLI	Bu mektubun adresi yok. İmzası da yok.	This letter has no address. No name, either.
-DLG_03_MID_02	UI_SPEAKER_HIZLI	Sadece tek satır: "Lütfen biraz karanlık..."	Just one line: "Please, a little darkness..."
-DLG_03_MID_03	UI_SPEAKER_LUMO	[ANİM: mektuba eğilir, ışığı titrer] [SES: şaşkın cıvıltı]	[ANIM: leans over the letter, its glow flickers] [SFX: puzzled chirp]
+DLG_03_MID_01	UI_SPEAKER_HIZLI	Bu mektubun adresi yok. İmzası da yok.	This letter has no address. No signature either.
+DLG_03_MID_02	UI_SPEAKER_HIZLI	"Geceleri de bir ışık var. Gözlerimi kapatsam bile içim aydınlık kalıyor. Biraz karanlık istiyorum."	"There is a light even at night. Even with my eyes shut, it stays bright inside. I want a little darkness."
+DLG_03_MID_03	UI_SPEAKER_LUMO	[ANİM: mektuba eğilir, ışığı titrer] [SES: şaşkın cıvıltı]	[ANIM: leans over the letter, its light flickers] [SFX: puzzled chirp]
 DLG_03_MID_04	UI_SPEAKER_KABUK	Karanlık isteyen biri mi? Ne tuhaf.	Someone who wants darkness? How odd.
-DLG_03_MID_05	UI_SPEAKER_KABUK	Ben de öğle uykusunda gölge severim ama!	Then again, I like shade for my nap too!
+DLG_03_MID_05	UI_SPEAKER_KABUK	Ben de öğle uykusunda gölge severim ama!	Mind you, I like a bit of shade for my afternoon nap!
 DLG_03_OUTRO_01	UI_SPEAKER_HIZLI	Yollar parlıyor! Hepsini bugün dağıtırım!	The roads are shining! I'll deliver them all today!
-DLG_03_OUTRO_02	UI_SPEAKER_HIZLI	Ve bakın: sarı bir kristal parçası! Tık tık!	And look: a yellow crystal piece! Tick tick!
-DLG_03_OUTRO_03	UI_SPEAKER_HIZLI	Yeşil Orman'a mektup yollayamıyorum ama.	But I can't send letters to Green Forest.
-DLG_03_OUTRO_04	UI_SPEAKER_HIZLI	Orman sisle dolmuş, diyorlar.	They say the forest is full of fog.
-DLG_03_OUTRO_05	UI_SPEAKER_KABUK	Ormana mı? Yüklen, Lumo! Ağır ağır gideriz.	To the forest? Hop on, Lumo! Slow and steady.
+DLG_03_OUTRO_02	UI_SPEAKER_HIZLI	Ve bakın: sarı bir kristal parçası! Tık tık!	And look: a yellow crystal piece! Tap tap!
+DLG_03_OUTRO_03	UI_SPEAKER_HIZLI	Şu en eski mektup diyor ki Büyük Fener eskiden gece yarısı biraz yumuşarmış.	This oldest letter says the Great Lighthouse used to soften a little at midnight.
+DLG_03_OUTRO_04	UI_SPEAKER_HIZLI	Yeşil Orman'a mektup yollayamıyorum ama. Orman sisle dolmuş, diyorlar.	I can't send letters to the Green Forest, though. They say it's full of fog.
+DLG_03_OUTRO_05	UI_SPEAKER_KABUK	Ormana mı? Yüklen, Lumo! Ağır ağır gideriz.	To the forest? Hop on, Lumo! We'll go nice and slow.
 DLG_04_ARRIVE_01	UI_SPEAKER_KABUK	Ormanın kıyısındayız! Ağaçlar ne kadar uzun!	We've reached the forest! Such tall trees!
 DLG_04_ARRIVE_02	UI_SPEAKER_KABUK	Benim kadar yaşlı olanlar da var bence.	Some may be as old as me, I bet.
 DLG_04_ARRIVE_03	UI_SPEAKER_GECEGOZU	Hu-huu. Hoş geldin, küçük ışık.	Hoo-hoo. Welcome, little light.
@@ -75,12 +80,12 @@ TUT_04_03	UI_SPEAKER_TULA	Renk tuttu! Fener yandı!	The color matched! The lamp 
 DLG_04_MIX_01	UI_SPEAKER_GECEGOZU	Hu-huu. Bu fener turuncu istiyor.	Hoo-hoo. This lamp wants orange.
 DLG_04_MIX_02	UI_SPEAKER_TULA_FAR	Kırmızıyla sarı bir fenerde buluşursa...	If red and yellow meet at one lamp...
 DLG_04_MIX_03	UI_SPEAKER_TULA_FAR	...turuncu olur! Renkler birlikte güzel.	...they make orange! Colors are lovely together.
-DLG_04_MID_01	UI_SPEAKER_GECEGOZU	Hu-huu. Sis her yerde aynı değil, fark ettin mi?	Hoo-hoo. The fog isn't the same everywhere. Did you notice?
-DLG_04_MID_02	UI_SPEAKER_GECEGOZU	Birinin ağladığı yerde sis koyulaşır.	Where someone cries, the fog grows thick.
-DLG_04_MID_03	UI_SPEAKER_LUMO	[ANİM: ağaçların arasında iri, gri, yumuşak bir şekil görür] [SES: şaşkın cıvıltı]	[ANIM: sees a big, gray, soft shape between the trees] [SFX: surprised chirp]
-DLG_04_MID_04	UI_SPEAKER_SISLI	Işık... çok parlak.	The light... too bright.
-DLG_04_MID_05	UI_SPEAKER_LUMO	[ANİM: şekil ağaçların arasına kaçar, Lumo'nun ışığı titrer]	[ANIM: the shape slips away into the trees, Lumo's glow flickers]
-DLG_04_MID_06	UI_SPEAKER_GECEGOZU	Korkma. Bence o da senden korktu.	Don't be scared. I think it was scared of you, too.
+DLG_04_MID_01	UI_SPEAKER_GECEGOZU	Hu-huu. Sis her yerde aynı değil, fark ettin mi?	Hoo-hoo. The fog isn't the same everywhere, have you noticed?
+DLG_04_MID_02	UI_SPEAKER_GECEGOZU	Her sis aynı rüzgârdan doğmaz, Lumo. Bazıları gökyüzünden değil, birinin içinden yükselir.	Not every fog is born of the same wind, Lumo. Some rise not from the sky, but from inside someone.
+DLG_04_MID_03	UI_SPEAKER_LUMO	[ANİM: ağaçların arasında iri, gri bir şekil minik bir tavşana yol gösteriyor]	[ANIM: between the trees, a big grey shape is showing a tiny rabbit the way]
+DLG_04_MID_04	UI_SPEAKER_SISLI	Işık... çok parlak.	The light... it's too bright.
+DLG_04_MID_05	UI_SPEAKER_LUMO	[ANİM: şekil kaçar; ardında parlak ışığın hiç değmediği bir çiçek kalır]	[ANIM: the shape runs off, leaving behind a flower that bright light has never touched]
+DLG_04_MID_06	UI_SPEAKER_GECEGOZU	Korkma. Bence o da senden korktu.	Don't be afraid. I think it was afraid of you too.
 DLG_04_OUTRO_01	UI_SPEAKER_GECEGOZU	Hu-huu! Yapraklar yine yemyeşil!	Hoo-hoo! The leaves are green again!
 DLG_04_OUTRO_02	UI_SPEAKER_GECEGOZU	Yeşil kristal parçası da burada.	And here is the green crystal piece.
 DLG_04_OUTRO_03	UI_SPEAKER_GECEGOZU	O gri şey kuzeye, buzlara doğru gitti.	That gray one went north, toward the ice.
@@ -99,57 +104,96 @@ TUT_05_01	UI_SPEAKER_TULA	Buzun içindeki aynayı gördün mü?	Do you see the m
 TUT_05_02	UI_SPEAKER_TULA	Buzu kaydır, ışığın yoluna gelsin!	Slide the ice into the light!
 TUT_05_03	UI_SPEAKER_TULA	Vıııız! Tam yerine kaydı!	Whoosh! Right into place!
 DLG_05_MID_01	UI_SPEAKER_TANE	Buraya bakın. Kocaman izler!	Look here. Huge footprints!
-DLG_05_MID_02	UI_SPEAKER_KAR	Ama yan yana, sık sık. Hiç koşmamış.	But close together. It never ran.
-DLG_05_MID_03	UI_SPEAKER_TANE	Kaçan biri değil bu... saklanan biri.	It wasn't running away... it was hiding.
-DLG_05_MID_04	UI_SPEAKER_LUMO	[ANİM: izlere bakar, ışığı ilk kez soluk maviye döner] [SES: hüzünlü cıvıltı]	[ANIM: looks at the tracks, its glow turns pale blue for the first time] [SFX: sad chirp]
-DLG_05_MID_05	UI_SPEAKER_KABUK	Üzülme, minik. Birini bulmak için yola çıktık.	Don't be sad, little one. We set out to find someone.
+DLG_05_MID_02	UI_SPEAKER_KAR	Ama yan yana, sık sık. Hiç koşmamış.	But close together, small steps. It never ran.
+DLG_05_MID_03	UI_SPEAKER_TANE	Kaçan biri değil bu... saklanan biri.	That's not someone running away... it's someone hiding.
+DLG_05_MID_04	UI_SPEAKER_LUMO	[ANİM: izleri izler; sonunda duvarlarına işaretler kazınmış küçük bir buz mağarası bulur]	[ANIM: follows the tracks to a little ice cave with marks scratched into its walls]
+DLG_05_MID_05	UI_SPEAKER_LUMO	[ANİM: geceleri sığınak arayan birinin işaretlerine bakar, ışığı soluk maviye döner] [SES: hüzünlü cıvıltı]	[ANIM: looks at the marks of someone searching for shelter at night; its light turns pale blue] [SFX: sad chirp]
+DLG_05_MID_06	UI_SPEAKER_KABUK	Üzülme, minik. Birini bulmak için yola çıktık.	Don't be sad, little one. We set out to find someone.
 DLG_05_OUTRO_01	UI_SPEAKER_KAR	Buzlar yine masmavi!	The ice is bright blue again!
 DLG_05_OUTRO_02	UI_SPEAKER_TANE	Mavi kristal parçası da burada!	And here's the blue crystal piece!
-DLG_05_OUTRO_03	UI_SPEAKER_KAR	Gece gökyüzünde minik ışıklar vardı...	Last night there were tiny lights in the sky...
-DLG_05_OUTRO_04	UI_SPEAKER_TANE	...hepsi mağaraya doğru uçtu!	...they all flew toward the cave!
-DLG_05_OUTRO_05	UI_SPEAKER_LUMO	[ANİM: ışıkları görür, rengi yavaşça sarıya döner] [SES: meraklı cıvıltı]	[ANIM: sees the lights, slowly turns yellow again] [SFX: curious chirp]
+DLG_05_OUTRO_03	UI_SPEAKER_TULA_FAR	Gördün mü yavrum? Fazla parlak ışık buzu çatlatır. Doğru açı, doğru ölçü.	See, dear? Too bright a light cracks the ice. The right angle, the right amount.
+DLG_05_OUTRO_04	UI_SPEAKER_KAR	Gece gökyüzünde minik ışıklar vardı...	There were tiny lights in the night sky...
+DLG_05_OUTRO_05	UI_SPEAKER_TANE	...hepsi mağaraya doğru uçtu!	...they all flew toward the cave!
+DLG_05_OUTRO_06	UI_SPEAKER_LUMO	[ANİM: ışıkları görür, rengi yavaşça sarıya döner] [SES: meraklı cıvıltı]	[ANIM: sees the lights, slowly turns yellow again] [SFX: curious chirp]
 DLG_06_ARRIVE_01	UI_SPEAKER_KABUK	Mağara mı? Ben dışarıda beklerim.	A cave? I'll wait outside.
 DLG_06_ARRIVE_02	UI_SPEAKER_KABUK	Kabuğum tavana takılır, bilirsin.	My shell gets stuck on ceilings, you know.
 DLG_06_ARRIVE_03	UI_SPEAKER_FIREFLIES	Vızzz! Kuzen geldi! Işıklı kuzen!	Bzzz! Cousin's here! Glowing cousin!
-DLG_06_ARRIVE_04	UI_SPEAKER_LUMO	[ANİM: ateş böcekleriyle aynı ritimde parlar] [SES: neşeli cıvıltı]	[ANIM: blinks in rhythm with the fireflies] [SFX: cheerful chirp]
+DLG_06_ARRIVE_04	UI_SPEAKER_LUMO	[ANİM: ateş böcekleriyle aynı ritimde parlar] [SES: neşeli cıvıltı]	[ANIM: blinks in rhythm with the fireflies] [SFX: happy chirp]
 DLG_06_ARRIVE_05	UI_SPEAKER_FIREFLIES	Derinde biri ağlıyor. Hep ağlıyor.	Someone deep inside is crying. Always crying.
+DLG_06_ARRIVE_06	UI_SPEAKER_FIREFLIES	Ama dikkat! Burada fazla parlamak yolları kapatır.	But careful! In here, shining too much closes the paths.
+DLG_06_DIM_01	UI_SPEAKER_FIREFLIES	Şşş! Biz parlamayız, ışıldarız.	Shh! We don't blaze, we glimmer.
+DLG_06_DIM_02	UI_SPEAKER_TULA_FAR	Işığını kısabilirsin, yavrum: parlak, yumuşak, kısık.	You can dim your light, dear: bright, soft, dim.
+DLG_06_DIM_03	UI_SPEAKER_TULA_FAR	Işık düğmesine bas ya da Lumo'ya dokun.	Press the light button, or tap Lumo.
+DLG_06_DIM_04	UI_SPEAKER_LUMO	[ANİM: ışığını yavaşça kısar, gözleri yumuşar] [SES: fısıltı gibi cıvıltı]	[ANIM: slowly dims its light, its eyes soften] [SFX: whisper of a chirp]
+DLG_06_DIM_05	UI_SPEAKER_TULA_FAR	Bir feneri yakmayı bilmek başka, ne zaman kısacağını bilmek başka.	Knowing how to light a lamp is one thing; knowing when to dim it is another.
+TUT_06_01	UI_SPEAKER_TULA	Gri gölge parlak ışıktan çekiniyor.	The grey shadow shies away from bright light.
+TUT_06_02	UI_SPEAKER_TULA	Işık düğmesine bas, ışığını yumuşat!	Press the light button and soften your light!
+TUT_06_03	UI_SPEAKER_TULA	Bak, sana yaklaştı!	Look, it came closer!
+DLG_06_SHADE_01	UI_SPEAKER_FIREFLIES	Vızzz! Şurada kardeşlerimiz uyuyor.	Bzzz! Our little ones are sleeping over there.
+DLG_06_SHADE_02	UI_SPEAKER_TULA_FAR	Ay işaretli köşeler karanlık kalmalı, yavrum.	The corners with a moon must stay dark, dear.
+DLG_06_SHADE_03	UI_SPEAKER_TULA_FAR	Işığı etraflarından dolaştır ya da iyice kıs.	Lead your light around them, or dim it right down.
+DLG_06_SHADE_04	UI_SPEAKER_LUMO	[ANİM: parmak uçlarında yürür gibi yavaşlar] [SES: sessiz cıvıltı]	[ANIM: slows down as if tiptoeing] [SFX: quiet chirp]
+DLG_06_MID_01	UI_SPEAKER_FIREFLIES	Duvarlarda işaretler var. Biri geceleri sığınacak yer aramış.	There are marks on the walls. Someone searched for shelter at night.
+DLG_06_MID_02	UI_SPEAKER_LUMO	[ANİM: işaretlere dokunur, ışığı soluk maviye döner] [SES: hüzünlü cıvıltı]	[ANIM: touches the marks; its light turns pale blue] [SFX: sad chirp]
+DLG_06_MID_03	UI_SPEAKER_TULA_FAR	Ben fenerlerin hep yanması gerektiğini sanırdım, yavrum.	I always thought lamps should burn all the time, dear.
+DLG_06_MID_04	UI_SPEAKER_TULA_FAR	Demek ki ben de her şeyi bilmiyormuşum.	So it turns out I don't know everything either.
+DLG_06_FACE_01	UI_SPEAKER_SISLI	Gitme... yani... git. Işığın gözümü acıtıyor.	Don't go... I mean... go. Your light hurts my eyes.
+DLG_06_FACE_02	UI_SPEAKER_LUMO	[ANİM: ışığını kısar ve yere oturur] [SES: yumuşak cıvıltı]	[ANIM: dims its light and sits down] [SFX: soft chirp]
+DLG_06_FACE_03	UI_SPEAKER_SISLI	Beni aradıklarında ışığı daha da artırdılar.	When they searched for me, they turned the light up even more.
+DLG_06_FACE_04	UI_SPEAKER_SISLI	Saklandığım yerler bile gündüz gibi oldu.	Even my hiding places became as bright as day.
+DLG_06_FACE_05	UI_SPEAKER_SISLI	Ben sadece bir gece... gözlerimi acıtmayan bir gece istedim.	I only wanted one night... a night that didn't hurt my eyes.
+DLG_06_FACE_06	UI_SPEAKER_LUMO	[ANİM: önce kendi ışığına, sonra Sisli'nin gözlerine bakar; yalnızca kendi ışığını yumuşatır]	[ANIM: looks at its own light, then into Misty's eyes, and softens only its own glow]
+DLG_06_FACE_07	UI_SPEAKER_SISLI	Kristali kırdım. Herkesin yolunu kaybetmesine ben sebep oldum.	I broke the crystal. It's my fault everyone lost their way.
+DLG_06_FACE_08	UI_SPEAKER_SISLI	Bunu düzeltebilir miyiz?	Can we put it right?
+DLG_06_FACE_09	UI_SPEAKER_LUMO	[ANİM: elini uzatır ve bekler] [SES: umutlu cıvıltı]	[ANIM: holds out a hand and waits] [SFX: hopeful chirp]
+DLG_06_OUTRO_01	UI_SPEAKER_SISLI	[ANİM: Lumo'nun eline dokunur; mağaradaki sis ilk kez incelir]	[ANIM: touches Lumo's hand; the fog in the cave thins for the first time]
+DLG_06_OUTRO_02	UI_SPEAKER_FIREFLIES	Mağara parlıyor! Lacivert parça burada!	The cave is glowing! Here's the dark blue piece!
+DLG_06_OUTRO_03	UI_SPEAKER_SISLI	Hatamı düzeltmek istiyorum. Son parçanın yerini biliyorum.	I want to make up for my mistake. I know where the last piece is.
+DLG_06_OUTRO_04	UI_SPEAKER_SISLI	Kulede. Benimle... gelir misin?	In the tower. Will you... come with me?
+DLG_06_OUTRO_05	UI_SPEAKER_LUMO	[ANİM: Sisli'nin yanına süzülür, hafif sarı parlar]	[ANIM: floats to Misty's side, glowing soft yellow]
+DLG_06_OUTRO_06	UI_SPEAKER_KABUK	İkinizi birden mi taşıyacağım? Peki! Ağır ağır.	I'm carrying both of you? Fine! Slow and steady.
 DLG_06_PORTAL_01	UI_SPEAKER_FIREFLIES	Bu taş halkalardan geçen, öbüründen çıkar!	Go into one stone ring, come out of the other!
 DLG_06_PORTAL_02	UI_SPEAKER_TULA_FAR	Işık bir kapıdan girer, eşinden çıkar.	Light enters one door and leaves its twin.
 DLG_06_PORTAL_03	UI_SPEAKER_TULA_FAR	Aynı yöne gider, yavrum. Hiç dönmez.	It keeps going the same way, dear.
 DLG_06_PORTAL_04	UI_SPEAKER_FIREFLIES	Beyaz kenarlı halkayı taşıyabilirsin! Vızzz!	You can carry the white-rimmed ring! Bzzz!
-TUT_06_01	UI_SPEAKER_TULA	Aynı renk göbekli halkalar eştir.	Rings with the same center are twins.
-TUT_06_02	UI_SPEAKER_TULA	Işığı halkaya gönder!	Send the light into a ring!
-TUT_06_03	UI_SPEAKER_TULA	Bir yerden girdi, öbür yerden çıktı!	In one side, out the other!
-DLG_06_OUTRO_01	UI_SPEAKER_FIREFLIES	Mağara parlıyor! Lacivert parça burada!	The cave is glowing! Here's the dark blue piece!
-DLG_06_OUTRO_02	UI_SPEAKER_SISLI	Kulede son parça var.	The last piece is in the tower.
-DLG_06_OUTRO_03	UI_SPEAKER_SISLI	Benimle... gelir misin?	Will you... come with me?
-DLG_06_OUTRO_04	UI_SPEAKER_LUMO	[ANİM: Sisli'nin elini tutar gibi yanına süzülür, hafif sarı parlar]	[ANIM: floats to Sisli's side as if holding its hand, glows soft yellow]
-DLG_06_OUTRO_05	UI_SPEAKER_KABUK	İkisini birden mi taşıyacağım? Peki! Ağır ağır.	I'm carrying both of you? Fine! Slow and steady.
 DLG_07_ARRIVE_01	UI_SPEAKER_KABUK	Son ada! Tam zamanında geldik.	The last island! Right on time.
 DLG_07_ARRIVE_02	UI_SPEAKER_TIK	Tam zamanında mı? Üç gün geciktiniz. Tik-tak.	On time? You're three days late. Tick-tock.
-DLG_07_ARRIVE_03	UI_SPEAKER_SISLI	Kule çok parlak olacak... değil mi?	The tower will be so bright... won't it?
-DLG_07_ARRIVE_04	UI_SPEAKER_TIK	Belki de olmaz. Işığın da bir saati var.	Maybe not. Light has a clock too.
+DLG_07_ARRIVE_03	UI_SPEAKER_KABUK	Bu kuleyi hatırlıyorum! Eskiden buranın fenerleri gece yarısı dinlenirdi.	I remember this tower! Long ago its lamps rested at midnight.
+DLG_07_ARRIVE_04	UI_SPEAKER_SISLI	Kule çok parlak olacak... değil mi?	The tower will be so bright... won't it?
+DLG_07_ARRIVE_05	UI_SPEAKER_TIK	Belki de olmaz. Işığın da bir saati var.	Maybe not. Light has a clock too.
+DLG_07_GATE_01	UI_SPEAKER_TIK	Bu kapılar sırayla açılır. Önce bir, sonra iki. Tik-tak.	These gates open in order. First one, then two. Tick-tock.
+DLG_07_GATE_02	UI_SPEAKER_TULA_FAR	Noktaları say, yavrum: kaç nokta varsa sırası odur.	Count the dots, dear: that's the gate's turn.
+DLG_07_GATE_03	UI_SPEAKER_TULA_FAR	Açılan kapı açık kalır. Sonra ışığını başka yere götür.	An open gate stays open. Then take your light somewhere else.
+DLG_07_GATE_04	UI_SPEAKER_TIK	Sırayı şaşırırsan bir şey olmaz. Saat seni bekler.	If you mix up the order, nothing breaks. The clock will wait.
+TUT_07_01	UI_SPEAKER_TULA	Önce tek noktalı kapıya ışık gönder!	First send light to the gate with one dot!
+TUT_07_02	UI_SPEAKER_TULA	Lumo'yu çevir, sıradaki kapıyı bul!	Turn Lumo and find the next gate!
+TUT_07_03	UI_SPEAKER_TULA	Hepsi sırayla açıldı!	They opened one after another!
+DLG_07_DAYNIGHT_01	UI_SPEAKER_TIK	Sarı ışık gündüz kapısını açar.	Yellow light opens the day gate.
+DLG_07_DAYNIGHT_02	UI_SPEAKER_TIK	Mavi ışık da gece kapısını. Tik-tak.	And blue light opens the night gate. Tick-tock.
+DLG_07_DAYNIGHT_03	UI_SPEAKER_SISLI	Gecenin de mi kapısı var? Benim için de mi?	The night has a gate too? For me as well?
+DLG_07_MID_01	UI_SPEAKER_TIK	Güneş hep parlamaz. Gece de gelir. Tik-tak.	The sun doesn't always shine. Night comes too. Tick-tock.
+DLG_07_MID_02	UI_SPEAKER_TIK	Işık da zaman gibi ayarlanır.	Light can be set, just like time.
+DLG_07_MID_03	UI_SPEAKER_SISLI	Yani gece... yumuşak bir ışık olabilir mi?	So at night... could there be a softer light?
+DLG_07_MID_04	UI_SPEAKER_LUMO	[ANİM: ışığını yavaşça kısıp açar, nefes alır gibi] [SES: umutlu cıvıltı]	[ANIM: slowly dims and brightens, as if breathing] [SFX: hopeful chirp]
+DLG_07_MID_05	UI_SPEAKER_TULA_FAR	Eski düzen her adaya aynı ışığı veriyordu. Belki de hata oradaydı.	The old system gave every island the same light. Maybe that was the mistake.
+DLG_07_FINAL1_01	UI_SPEAKER_TULA	Büyük Fener'in kalbindeyiz, yavrum. Yedi kanal, yedi ada.	We're in the heart of the Great Lighthouse, dear. Seven channels, seven islands.
+DLG_07_FINAL1_02	UI_SPEAKER_TIK	Önce yolları birleştir. Işık her yere ulaşmalı.	First, join the paths. The light must reach everywhere.
+DLG_07_FINAL2_01	UI_SPEAKER_TIK	Şimdi renkleri dağıt. Hiçbir ada ötekinin ışığını almasın.	Now share out the colors. No island should take another's light.
+DLG_07_FINAL3_01	UI_SPEAKER_TIK	Zamanı ayarla. Fenerler sırayla yansın, sırayla dinlensin. Tik-tak.	Set the time. Let the lamps light in turn, and rest in turn. Tick-tock.
+DLG_07_FINAL3_02	UI_SPEAKER_KABUK	Hepsi aynı anda en parlak olmak zorunda değil ki!	They don't all have to be at their brightest at once!
+DLG_07_FINAL4_01	UI_SPEAKER_SISLI	Son kanalın yanında boş bir yer var.	There's an empty space beside the last channel.
+DLG_07_FINAL4_02	UI_SPEAKER_TULA	Orayı aydınlatma, yavrum. Yumuşak bir alacakaranlık bırak.	Don't light it up, dear. Leave a soft twilight there.
+DLG_07_FINAL4_03	UI_SPEAKER_SISLI	Benim için... bir yer mi?	A place... for me?
+DLG_07_FINAL4_04	UI_SPEAKER_LUMO	[ANİM: başını sallar, ışığını yumuşatır] [SES: sıcak cıvıltı]	[ANIM: nods and softens its light] [SFX: warm chirp]
+DLG_07_OUTRO_01	UI_SPEAKER_TIK	Son parça! Mor ve parlak. Tik-tak.	The last piece! Purple and bright. Tick-tock.
+DLG_07_OUTRO_02	UI_SPEAKER_TULA	Yedi renk bir araya geldi, yavrum.	The seven colors are together again, dear.
+DLG_07_OUTRO_03	UI_SPEAKER_LUMO	[ANİM: Büyük Fener yeniden yanar; yedi renk sırayla parlar, sonra yumuşar ve geceye döner]	[ANIM: the Great Lighthouse lights again; seven colors glow in turn, then soften into the night]
+DLG_07_OUTRO_04	UI_SPEAKER_TULA	[ANİM: Sisli'ye küçük bir fener uzatır] Bu senin. Gözlerini acıtmaz.	[ANIM: hands Misty a little lantern] This is yours. It won't hurt your eyes.
+DLG_07_OUTRO_05	UI_SPEAKER_SISLI	Bu ışığa ben de bakabilirim.	I can look at this light too.
+DLG_07_OUTRO_06	UI_SPEAKER_KABUK	Demek sonunda doğru rotayı bulduk. Biraz ışık, biraz karanlık... ve hiç acele etmemek!	So we found the right course at last. A little light, a little dark... and never any hurry!
+DLG_07_OUTRO_07	UI_SPEAKER_LUMO	[ANİM: Sisli'nin omzuna konar, yedi renkte parlar] [SES: mutlu cıvıltı]	[ANIM: lands on Misty's shoulder, glowing in seven colors] [SFX: happy chirp]
+DLG_07_OUTRO_08	UI_SPEAKER_TULA	Birlikte yaşamak herkesin aynı olması değil; herkesin kendine yer bulabilmesidir.	Living together isn't everyone being the same; it's everyone finding a place of their own.
 DLG_07_CLOCK_01	UI_SPEAKER_TIK	Bu fenerler sadece kendi saatinde yanar. Tik-tak.	These lamps only light at their own time. Tick-tock.
 DLG_07_CLOCK_02	UI_SPEAKER_TULA_FAR	Her hamlen saati bir tik ilerletir, yavrum.	Every move you make ticks the clock once, dear.
 DLG_07_CLOCK_03	UI_SPEAKER_TULA_FAR	Beklemen gerekirse saat düğmesine bas.	If you need to wait, press the clock button.
 DLG_07_CLOCK_04	UI_SPEAKER_TIK	Ama bekleme de hamledir. Tik-tak.	But waiting is a move too. Tick-tock.
-TUT_07_01	UI_SPEAKER_TULA	Fenerin çerçevesi parlıyor mu?	Is the lamp's frame glowing?
-TUT_07_02	UI_SPEAKER_TULA	Saat düğmesine bas, zamanı bekle!	Press the clock button and wait!
-TUT_07_03	UI_SPEAKER_TULA	Tam saatinde!	Right on time!
-DLG_07_MID_01	UI_SPEAKER_TIK	Güneş hep parlamaz. Gece de gelir. Tik-tak.	The sun doesn't always shine. Night comes too.
-DLG_07_MID_02	UI_SPEAKER_TIK	Işık da zaman gibi ayarlanır.	Light can be set, just like time.
-DLG_07_MID_03	UI_SPEAKER_SISLI	Yani gece... yumuşak bir ışık olabilir mi?	So at night... could there be a softer light?
-DLG_07_MID_04	UI_SPEAKER_LUMO	[ANİM: ışığını yavaşça kısıp açar, nefes alır gibi] [SES: umutlu cıvıltı]	[ANIM: slowly dims and brightens, like breathing] [SFX: hopeful chirp]
-DLG_07_OUTRO_01	UI_SPEAKER_TIK	Son parça! Mor ve parlak. Tik-tak.	The last piece! Purple and bright. Tick-tock.
-DLG_07_OUTRO_02	UI_SPEAKER_TULA	Yedi renk bir araya geldi, yavrum.	The seven colors are together again, dear.
-DLG_07_OUTRO_03	UI_SPEAKER_SISLI	Gündüz parlak, gece yumuşak...	Bright by day, soft by night...
-DLG_07_OUTRO_04	UI_SPEAKER_SISLI	Bu ışığa ben de bakabilirim.	I can look at this light too.
-DLG_07_OUTRO_05	UI_SPEAKER_LUMO	[ANİM: Sisli'nin omzuna konar, yedi renkte parlar] [SES: mutlu cıvıltı]	[ANIM: lands on Sisli's shoulder, glows in seven colors] [SFX: happy chirp]
-DLG_06_FACE_01	UI_SPEAKER_SISLI	Gitme... yani... git. Işığın gözümü acıtıyor.	Don't go... I mean... go. Your light hurts my eyes.
-DLG_06_FACE_02	UI_SPEAKER_LUMO	[ANİM: ışığını kısar, soluk mavi olur] [SES: yumuşak cıvıltı]	[ANIM: dims its light, turns pale blue] [SFX: soft chirp]
-DLG_06_FACE_03	UI_SPEAKER_SISLI	Ben kırmak istemedim. Sadece biraz karanlık istedim.	I didn't mean to break it. I only wanted a little darkness.
-DLG_06_FACE_04	UI_SPEAKER_SISLI	Hep saklandım. Hep tek başıma.	I always hid. Always on my own.
-DLG_06_FACE_05	UI_SPEAKER_LUMO	[ANİM: Sisli'nin yanına oturur]	[ANIM: sits down next to Sisli]
-DLG_06_FACE_06	UI_SPEAKER_TULA_FAR	Bazen en güçlü ışık, en kısık olanıdır.	Sometimes the strongest light is the softest one.
-DLG_06_FACE_07	UI_SPEAKER_SISLI	Bana... kızmıyor musun?	You're... not angry with me?
-DLG_06_FACE_08	UI_SPEAKER_LUMO	[ANİM: başını sallar, hafif sarı parlar]	[ANIM: shakes its head, glows soft yellow]
