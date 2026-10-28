@@ -1,0 +1,12 @@
+{
+  "parameters": {
+    "daily_enabled": { "defaultValue": { "value": "true" }, "valueType": "BOOLEAN" },
+    "duel_enabled": { "defaultValue": { "value": "true" }, "valueType": "BOOLEAN" },
+    "hint_dust_cost": { "defaultValue": { "value": "15" }, "valueType": "NUMBER" },
+    "min_supported_build": { "defaultValue": { "value": "1" }, "valueType": "NUMBER" },
+    "weekly_set_override": { "defaultValue": { "value": "" }, "valueType": "STRING" },
+    "store_sale_active": { "defaultValue": { "value": "false" }, "valueType": "BOOLEAN" },
+    "consent_age": { "defaultValue": { "value": "13" }, "valueType": "NUMBER" },
+    "auto_hint_seconds": { "defaultValue": { "value": "20" }, "valueType": "NUMBER" }
+  }
+}

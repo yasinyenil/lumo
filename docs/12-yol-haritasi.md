@@ -59,9 +59,10 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 ## Faz 3 — Online temel (4 hafta)
 - [ ] Firebase projeleri, SDK entegrasyonu, `Lumo.Services.Firebase` assembly
 - [ ] Anonymous Auth, Apple/Google bağlama, üretilmiş takma ad
-- [ ] Firestore modeli + Security Rules + Rules testleri (`07-online-backend.md`)
-- [ ] `functions/`: TS ışın simülasyonu portu + `tools/sim-parity` testi
-- [ ] `submitScore`, `getRank`, `generateDaily`, `rerollName`, `deleteAccount`
+- [x] Firestore Security Rules + Rules testleri (`firebase/firestore.rules`, emulator'de 8 test, izin + ret)
+- [x] `functions/`: TS ışın simülasyonu portu + `tools/sim-parity` testi (bütün korpus, seviye başına 6 rastgele yürüyüş; CI'da zorunlu)
+- [ ] `submitScore` (✓ yazıldı: tekrar oynatma, par/süre/sürüm kontrolü, hız sınırı; emulator'de uçtan uca testi eksik), `getRank`, `generateDaily`, `rerollName`, `deleteAccount`
+- [ ] Firebase projeleri (lumo-dev/staging/prod) açılınca ilk deploy (kullanıcı onayıyla)
 - [ ] `SyncQueue` + `IConnectivity`, bulut kayıt birleştirme
 - [ ] Günlük Bulmaca ekranı + paylaşım metni, 60 günlük havuz
 - [ ] Leaderboard ekranı (dünya / ben ve çevrem)

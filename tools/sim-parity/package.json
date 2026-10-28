@@ -1,0 +1,9 @@
+{
+  "name": "lumo-sim-parity",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fixtures": "dotnet run --project dump -c Release -- fixtures.json",
+    "test": "npm --prefix ../../functions run build && npm run fixtures && node --test \"test/*.test.mjs\""
+  }
+}

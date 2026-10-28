@@ -1,0 +1,82 @@
+rules_version = '2';
+
+// Lumo Firestore rules (docs/07). Leaderboards, the dust ledger, entitlements, daily puzzles and duels are written
+// only by Cloud Functions (Admin SDK bypasses these rules), so every client write there is refused.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Cloud save: only the owner, only known top-level keys, bounded size. No personal data fields exist.
+    function validSave(d) {
+      return d.keys().hasOnly(['schemaVersion', 'progress', 'settings', 'updatedAt'])
+        && d.schemaVersion is int && d.schemaVersion >= 1
+        && d.progress is map && d.settings is map
+        && d.updatedAt == request.time;
+    }
+
+    match /players/{uid} {
+      allow read: if isOwner(uid);
+      // displayName, ageBand and flags are set by Functions; the client may only change its costume and lastSeenAt.
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['costume', 'lastSeenAt']);
+      allow create, delete: if false;
+
+      match /save/main {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validSave(request.resource.data);
+        allow delete: if false;
+      }
+
+      match /ledger/{entry} {
+        allow read: if isOwner(uid);
+        allow write: if false;
+      }
+
+      match /entitlements/{item} {
+        allow read: if isOwner(uid);
+        allow write: if false;
+      }
+
+      match /meta/{doc} {
+        allow read, write: if false;
+      }
+    }
+
+    match /leaderboards/{board} {
+      allow read: if signedIn();
+      allow write: if false;
+
+      match /entries/{uid} {
+        allow read: if signedIn();
+        allow write: if false;
+      }
+
+      match /cache/{doc} {
+        allow read: if signedIn();
+        allow write: if false;
+      }
+    }
+
+    match /daily/{day} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /duels/{code} {
+      allow read: if signedIn();
+      allow write: if false;
+
+      match /results/{uid} {
+        allow read: if signedIn();
+        allow write: if false;
+      }
+    }
+
+    // Anything not listed above is closed.
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

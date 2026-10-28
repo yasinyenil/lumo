@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "lumo-dev",
+    "dev": "lumo-dev",
+    "staging": "lumo-staging",
+    "prod": "lumo-prod"
+  }
+}

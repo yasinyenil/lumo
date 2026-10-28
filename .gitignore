@@ -44,3 +44,4 @@ firestore-debug.log
 # dotnet tools
 tools/**/bin/
 tools/**/obj/
+tools/sim-parity/fixtures.json

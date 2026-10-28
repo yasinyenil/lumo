@@ -69,6 +69,8 @@ duels/{code}
 
 **C# ↔ TS eşdeğerliği:** `tools/sim-parity` tüm seviye korpusunu ve rastgele hamle dizilerini her iki simülasyonda çalıştırıp sonuçları karşılaştırır; CI'da zorunludur.
 
+**Kod:** Doğrulama adımları 3–6 saf fonksiyondur: `functions/src/replay.ts` (`validateReplay`), Firestore'suz test edilir. Hamle biçimi `{ piece, kind, arg }`; `kind`: 0 dokun, 1 taşı (`arg` = hücre), 2 kaydır (`arg` = yön), 3 bekle (`piece` = -1). İstemci aynı listeyi `PendingScore.Solution` olarak SyncQueue'da tutar. Hız sınırı sayacı `players/{uid}/meta/rate` dokümanındadır (istemciye kapalı); `deleteAccount` bunu da silmelidir.
+
 ## Güvenlik kuralları (özet)
 ```
 match /players/{uid} {
@@ -84,7 +86,7 @@ match /leaderboards/{b}/entries/{u}   { allow read: if request.auth != null; all
 match /daily/{d}                      { allow read: if request.auth != null; allow write: if false; }
 match /duels/{c}                      { allow read: if request.auth != null; allow write: if false; }
 ```
-Kurallar `firebase/firestore.rules` içinde tutulur ve `@firebase/rules-unit-testing` ile emulator'de test edilir.
+Kurallar `firebase/firestore.rules` içinde tutulur ve `@firebase/rules-unit-testing` ile emulator'de test edilir (`functions/test/rules/`). Listelenmeyen her yol kapalıdır; `entitlements` ve `meta` alt koleksiyonları da istemciye kapalıdır.
 
 ## Remote Config anahtarları
 | Anahtar | Varsayılan | Amaç |
