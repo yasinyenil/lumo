@@ -3,20 +3,20 @@
   "version": 1,
   "island": 4,
   "titleKey": "LVL_04_07_TITLE",
-  "size": { "w": 6, "h": 8 },
+  "size": { "w": 8, "h": 6 },
   "par": 5,
   "mechanics": ["glass", "slot", "prism", "mirror", "fog"],
   "pieces": [
-    { "type": "source", "x": 4, "y": 3, "dir": "W", "fixed": true },
-    { "type": "prism", "x": 1, "y": 3, "dir": "W", "fixed": false },
-    { "type": "mirror", "x": 1, "y": 0, "state": 0, "fixed": false },
-    { "type": "mirror", "x": 5, "y": 0, "state": 1, "fixed": false },
-    { "type": "lamp", "x": 5, "y": 4, "color": "red" },
-    { "type": "glass", "x": 0, "y": 4, "color": "red", "fixed": false },
-    { "type": "fog", "x": 1, "y": 7 },
-    { "type": "lamp", "x": 1, "y": 5, "color": "white" },
-    { "type": "slot", "x": 5, "y": 2 },
-    { "type": "slot", "x": 0, "y": 4 },
-    { "type": "slot", "x": 5, "y": 7 }
+    { "type": "source", "x": 3, "y": 1, "dir": "N", "fixed": true },
+    { "type": "prism", "x": 3, "y": 4, "dir": "N", "fixed": false },
+    { "type": "mirror", "x": 0, "y": 4, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 0, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 4, "y": 0, "color": "red" },
+    { "type": "glass", "x": 4, "y": 5, "color": "red", "fixed": false },
+    { "type": "fog", "x": 7, "y": 4 },
+    { "type": "lamp", "x": 5, "y": 4, "color": "white" },
+    { "type": "slot", "x": 2, "y": 0 },
+    { "type": "slot", "x": 4, "y": 5 },
+    { "type": "slot", "x": 7, "y": 0 }
   ]
 }

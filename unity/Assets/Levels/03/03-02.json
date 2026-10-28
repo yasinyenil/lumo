@@ -3,15 +3,15 @@
   "version": 1,
   "island": 3,
   "titleKey": "LVL_03_02_TITLE",
-  "size": { "w": 5, "h": 7 },
+  "size": { "w": 7, "h": 5 },
   "par": 3,
   "mechanics": ["prism"],
   "pieces": [
-    { "type": "source", "x": 2, "y": 0, "dir": "N", "fixed": true },
-    { "type": "prism", "x": 2, "y": 2, "dir": "N", "fixed": false },
-    { "type": "lamp", "x": 0, "y": 2, "color": "white" },
-    { "type": "prism", "x": 4, "y": 2, "dir": "S", "fixed": false },
-    { "type": "lamp", "x": 4, "y": 6, "color": "white" },
-    { "type": "lamp", "x": 4, "y": 0, "color": "white" }
+    { "type": "source", "x": 0, "y": 2, "dir": "E", "fixed": true },
+    { "type": "prism", "x": 2, "y": 2, "dir": "E", "fixed": false },
+    { "type": "lamp", "x": 2, "y": 4, "color": "white" },
+    { "type": "prism", "x": 2, "y": 0, "dir": "W", "fixed": false },
+    { "type": "lamp", "x": 6, "y": 0, "color": "white" },
+    { "type": "lamp", "x": 0, "y": 0, "color": "white" }
   ]
 }

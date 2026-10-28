@@ -3,16 +3,17 @@
   "version": 1,
   "island": 7,
   "titleKey": "LVL_07_08_TITLE",
-  "size": { "w": 6, "h": 9 },
-  "par": 8,
-  "mechanics": ["timedLamp", "mirror", "prism", "rotor"],
+  "size": { "w": 9, "h": 6 },
+  "par": 6,
+  "mechanics": ["gate", "intensity", "sisli", "mirror"],
   "pieces": [
-    { "type": "source", "x": 5, "y": 8, "dir": "S", "fixed": true },
-    { "type": "mirror", "x": 5, "y": 0, "state": 1, "fixed": false },
-    { "type": "mirror", "x": 3, "y": 0, "state": 0, "fixed": false },
-    { "type": "prism", "x": 3, "y": 8, "dir": "E", "fixed": false },
-    { "type": "rotor", "x": 0, "y": 8, "state": 0, "running": true, "fixed": false },
-    { "type": "timedLamp", "x": 0, "y": 2, "color": "white", "period": 4, "window": [0, 1], "phase": 1 },
-    { "type": "timedLamp", "x": 0, "y": 0, "color": "white", "period": 3, "window": [0, 1], "phase": 1 }
+    { "type": "source", "x": 8, "y": 4, "dir": "W", "fixed": true, "dimmable": true },
+    { "type": "gate", "x": 1, "y": 2, "order": 1, "color": "white" },
+    { "type": "sisli", "x": 7, "y": 2 },
+    { "type": "source", "x": 8, "y": 1, "dir": "W", "fixed": true },
+    { "type": "gate", "x": 2, "y": 5, "order": 2, "color": "white" },
+    { "type": "mirror", "x": 2, "y": 4, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 2, "y": 2, "state": 1, "fixed": false },
+    { "type": "wall", "x": 0, "y": 0 }
   ]
 }

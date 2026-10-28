@@ -3,11 +3,11 @@
   "version": 1,
   "island": 1,
   "titleKey": "LVL_01_01_TITLE",
-  "size": { "w": 5, "h": 7 },
+  "size": { "w": 7, "h": 5 },
   "par": 1,
   "mechanics": ["source"],
   "pieces": [
-    { "type": "source", "x": 1, "y": 3, "dir": "N", "fixed": false },
-    { "type": "lamp", "x": 3, "y": 3, "color": "white" }
+    { "type": "source", "x": 3, "y": 3, "dir": "E", "fixed": false },
+    { "type": "lamp", "x": 3, "y": 1, "color": "white" }
   ]
 }

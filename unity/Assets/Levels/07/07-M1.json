@@ -3,21 +3,22 @@
   "version": 1,
   "island": 7,
   "titleKey": "LVL_07_M1_TITLE",
-  "size": { "w": 8, "h": 11 },
+  "size": { "w": 11, "h": 8 },
   "par": 9,
   "mechanics": ["timedLamp", "mirror", "rotor", "prism", "ice", "portal", "wall"],
   "pieces": [
-    { "type": "source", "x": 0, "y": 3, "dir": "N", "fixed": true },
-    { "type": "mirror", "x": 0, "y": 6, "state": 1, "fixed": false },
-    { "type": "rotor", "x": 6, "y": 6, "state": 1, "running": true, "fixed": false },
-    { "type": "mirror", "x": 6, "y": 3, "state": 1, "fixed": false },
-    { "type": "prism", "x": 2, "y": 3, "dir": "S", "fixed": false },
-    { "type": "ice", "x": 5, "y": 6, "mirror": "\\", "fixed": false },
-    { "type": "portal", "x": 7, "y": 0, "pair": "A", "fixed": true },
-    { "type": "portal", "x": 1, "y": 9, "pair": "A", "fixed": true },
-    { "type": "mirror", "x": 7, "y": 9, "state": 0, "fixed": false },
-    { "type": "lamp", "x": 7, "y": 3, "color": "white" },
-    { "type": "timedLamp", "x": 1, "y": 8, "color": "white", "period": 4, "window": [0, 0], "phase": 3 },
-    { "type": "wall", "x": 1, "y": 0 }
-  ]
+    { "type": "source", "x": 3, "y": 7, "dir": "E", "fixed": true },
+    { "type": "mirror", "x": 6, "y": 7, "state": 0, "fixed": false },
+    { "type": "rotor", "x": 6, "y": 1, "state": 0, "running": true, "fixed": false },
+    { "type": "mirror", "x": 3, "y": 1, "state": 0, "fixed": false },
+    { "type": "prism", "x": 3, "y": 5, "dir": "W", "fixed": false },
+    { "type": "ice", "x": 6, "y": 2, "mirror": "/", "fixed": false },
+    { "type": "portal", "x": 0, "y": 0, "pair": "A", "fixed": true },
+    { "type": "portal", "x": 9, "y": 6, "pair": "A", "fixed": true },
+    { "type": "mirror", "x": 9, "y": 0, "state": 1, "fixed": false },
+    { "type": "lamp", "x": 3, "y": 0, "color": "white" },
+    { "type": "timedLamp", "x": 8, "y": 6, "color": "white", "period": 4, "window": [0, 0], "phase": 3 },
+    { "type": "wall", "x": 0, "y": 6 }
+  ],
+  "storyTrigger": "DLG_07_CLOCK"
 }

@@ -3,13 +3,13 @@
   "version": 1,
   "island": 2,
   "titleKey": "LVL_02_02_TITLE",
-  "size": { "w": 5, "h": 7 },
+  "size": { "w": 7, "h": 5 },
   "par": 2,
   "mechanics": ["rotor"],
   "pieces": [
-    { "type": "source", "x": 0, "y": 1, "dir": "E", "fixed": true },
-    { "type": "rotor", "x": 3, "y": 1, "state": 0, "running": true, "fixed": false },
-    { "type": "rotor", "x": 3, "y": 5, "state": 0, "running": false, "fixed": false },
-    { "type": "lamp", "x": 0, "y": 5, "color": "white" }
+    { "type": "source", "x": 1, "y": 4, "dir": "S", "fixed": true },
+    { "type": "rotor", "x": 1, "y": 1, "state": 1, "running": true, "fixed": false },
+    { "type": "rotor", "x": 5, "y": 1, "state": 1, "running": false, "fixed": false },
+    { "type": "lamp", "x": 5, "y": 4, "color": "white" }
   ]
 }

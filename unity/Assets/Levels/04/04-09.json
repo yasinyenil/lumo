@@ -3,21 +3,21 @@
   "version": 1,
   "island": 4,
   "titleKey": "LVL_04_09_TITLE",
-  "size": { "w": 6, "h": 9 },
+  "size": { "w": 9, "h": 6 },
   "par": 6,
   "mechanics": ["glass", "slot", "prism", "rotor", "mirror"],
   "pieces": [
-    { "type": "source", "x": 0, "y": 3, "dir": "N", "fixed": true },
-    { "type": "rotor", "x": 0, "y": 5, "state": 0, "running": true, "fixed": false },
-    { "type": "prism", "x": 5, "y": 5, "dir": "N", "fixed": false },
-    { "type": "mirror", "x": 5, "y": 8, "state": 0, "fixed": false },
-    { "type": "mirror", "x": 0, "y": 8, "state": 1, "fixed": false },
-    { "type": "lamp", "x": 0, "y": 6, "color": "blue" },
-    { "type": "glass", "x": 3, "y": 1, "color": "blue", "fixed": false },
-    { "type": "lamp", "x": 5, "y": 3, "color": "white" },
-    { "type": "slot", "x": 2, "y": 8 },
-    { "type": "slot", "x": 3, "y": 1 },
-    { "type": "slot", "x": 5, "y": 2 }
+    { "type": "source", "x": 3, "y": 5, "dir": "E", "fixed": true },
+    { "type": "rotor", "x": 5, "y": 5, "state": 1, "running": true, "fixed": false },
+    { "type": "prism", "x": 5, "y": 0, "dir": "E", "fixed": false },
+    { "type": "mirror", "x": 8, "y": 0, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 8, "y": 5, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 6, "y": 5, "color": "blue" },
+    { "type": "glass", "x": 1, "y": 2, "color": "blue", "fixed": false },
+    { "type": "lamp", "x": 3, "y": 0, "color": "white" },
+    { "type": "slot", "x": 8, "y": 3 },
+    { "type": "slot", "x": 1, "y": 2 },
+    { "type": "slot", "x": 2, "y": 0 }
   ],
   "storyTrigger": "DLG_04_MID"
 }

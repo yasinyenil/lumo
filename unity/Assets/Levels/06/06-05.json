@@ -3,16 +3,16 @@
   "version": 1,
   "island": 6,
   "titleKey": "LVL_06_05_TITLE",
-  "size": { "w": 6, "h": 8 },
+  "size": { "w": 8, "h": 5 },
   "par": 4,
-  "mechanics": ["portal", "prism", "mirror"],
+  "mechanics": ["shade", "intensity", "mirror"],
   "pieces": [
-    { "type": "source", "x": 1, "y": 0, "dir": "N", "fixed": true },
-    { "type": "prism", "x": 1, "y": 7, "dir": "W", "fixed": false },
-    { "type": "portal", "x": 5, "y": 7, "pair": "A", "fixed": true },
-    { "type": "portal", "x": 3, "y": 0, "pair": "A", "fixed": true },
-    { "type": "mirror", "x": 5, "y": 0, "state": 1, "fixed": false },
-    { "type": "lamp", "x": 5, "y": 3, "color": "white" },
-    { "type": "lamp", "x": 3, "y": 6, "color": "white" }
+    { "type": "source", "x": 7, "y": 1, "dir": "W", "fixed": true, "dimmable": true },
+    { "type": "shade", "x": 7, "y": 3 },
+    { "type": "shade", "x": 1, "y": 1 },
+    { "type": "lamp", "x": 7, "y": 0, "color": "white" },
+    { "type": "mirror", "x": 0, "y": 0, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 1, "state": 1, "fixed": false },
+    { "type": "wall", "x": 0, "y": 4 }
   ]
 }

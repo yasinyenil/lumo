@@ -3,19 +3,19 @@
   "version": 1,
   "island": 4,
   "titleKey": "LVL_04_04_TITLE",
-  "size": { "w": 5, "h": 7 },
+  "size": { "w": 7, "h": 5 },
   "par": 2,
   "mechanics": ["glass", "prism", "mix"],
   "pieces": [
-    { "type": "source", "x": 2, "y": 0, "dir": "N", "fixed": true },
-    { "type": "prism", "x": 2, "y": 3, "dir": "E", "fixed": false },
-    { "type": "mirror", "x": 0, "y": 3, "state": 1, "fixed": true },
-    { "type": "mirror", "x": 0, "y": 6, "state": 0, "fixed": true },
-    { "type": "mirror", "x": 4, "y": 3, "state": 0, "fixed": true },
-    { "type": "mirror", "x": 4, "y": 6, "state": 1, "fixed": true },
-    { "type": "lamp", "x": 2, "y": 6, "color": "orange" },
-    { "type": "glass", "x": 1, "y": 3, "color": "red", "fixed": true },
-    { "type": "glass", "x": 4, "y": 0, "color": "yellow", "fixed": false }
+    { "type": "source", "x": 0, "y": 2, "dir": "E", "fixed": true },
+    { "type": "prism", "x": 3, "y": 2, "dir": "S", "fixed": false },
+    { "type": "mirror", "x": 3, "y": 4, "state": 0, "fixed": true },
+    { "type": "mirror", "x": 6, "y": 4, "state": 1, "fixed": true },
+    { "type": "mirror", "x": 3, "y": 0, "state": 1, "fixed": true },
+    { "type": "mirror", "x": 6, "y": 0, "state": 0, "fixed": true },
+    { "type": "lamp", "x": 6, "y": 2, "color": "orange" },
+    { "type": "glass", "x": 3, "y": 3, "color": "red", "fixed": true },
+    { "type": "glass", "x": 0, "y": 0, "color": "yellow", "fixed": false }
   ],
   "storyTrigger": "DLG_04_MIX"
 }

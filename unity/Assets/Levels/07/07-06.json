@@ -3,16 +3,17 @@
   "version": 1,
   "island": 7,
   "titleKey": "LVL_07_06_TITLE",
-  "size": { "w": 6, "h": 9 },
-  "par": 6,
-  "mechanics": ["timedLamp", "ice", "mirror"],
+  "size": { "w": 9, "h": 6 },
+  "par": 7,
+  "mechanics": ["gate", "rotor", "mirror"],
   "pieces": [
-    { "type": "source", "x": 2, "y": 8, "dir": "S", "fixed": true },
-    { "type": "ice", "x": 2, "y": 4, "mirror": "/", "fixed": false },
-    { "type": "mirror", "x": 0, "y": 0, "state": 0, "fixed": false },
-    { "type": "mirror", "x": 0, "y": 7, "state": 1, "fixed": false },
-    { "type": "mirror", "x": 5, "y": 7, "state": 0, "fixed": false },
-    { "type": "timedLamp", "x": 5, "y": 3, "color": "white", "period": 4, "window": [0, 1], "phase": 2 },
-    { "type": "lamp", "x": 5, "y": 2, "color": "white" }
+    { "type": "source", "x": 2, "y": 5, "dir": "S", "fixed": true },
+    { "type": "gate", "x": 0, "y": 2, "order": 1, "color": "white" },
+    { "type": "gate", "x": 7, "y": 2, "order": 2, "color": "white" },
+    { "type": "lamp", "x": 1, "y": 2, "color": "white" },
+    { "type": "rotor", "x": 3, "y": 2, "state": 1, "running": false, "fixed": false },
+    { "type": "mirror", "x": 3, "y": 4, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 2, "y": 4, "state": 0, "fixed": false },
+    { "type": "wall", "x": 1, "y": 3 }
   ]
 }

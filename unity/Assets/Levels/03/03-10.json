@@ -3,17 +3,17 @@
   "version": 1,
   "island": 3,
   "titleKey": "LVL_03_10_TITLE",
-  "size": { "w": 6, "h": 8 },
+  "size": { "w": 8, "h": 6 },
   "par": 5,
   "mechanics": ["prism", "mirror"],
   "pieces": [
-    { "type": "source", "x": 3, "y": 6, "dir": "S", "fixed": true },
-    { "type": "prism", "x": 3, "y": 1, "dir": "W", "fixed": false },
-    { "type": "prism", "x": 0, "y": 1, "dir": "W", "fixed": false },
-    { "type": "mirror", "x": 0, "y": 7, "state": 1, "fixed": false },
-    { "type": "mirror", "x": 5, "y": 7, "state": 0, "fixed": false },
-    { "type": "lamp", "x": 5, "y": 1, "color": "white" },
-    { "type": "lamp", "x": 0, "y": 0, "color": "white" },
-    { "type": "lamp", "x": 5, "y": 0, "color": "white" }
+    { "type": "source", "x": 6, "y": 2, "dir": "W", "fixed": true },
+    { "type": "prism", "x": 1, "y": 2, "dir": "N", "fixed": false },
+    { "type": "prism", "x": 1, "y": 5, "dir": "N", "fixed": false },
+    { "type": "mirror", "x": 7, "y": 5, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 7, "y": 0, "state": 1, "fixed": false },
+    { "type": "lamp", "x": 1, "y": 0, "color": "white" },
+    { "type": "lamp", "x": 0, "y": 5, "color": "white" },
+    { "type": "lamp", "x": 0, "y": 0, "color": "white" }
   ]
 }
