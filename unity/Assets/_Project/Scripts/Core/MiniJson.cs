@@ -6,8 +6,8 @@ using System.Text;
 namespace Lumo.Core
 {
     /// <summary>
-    /// Small dependency-free JSON reader, so Core parses levels the same way in Unity, in the
-    /// dotnet tools and in tests. Objects become Dictionary&lt;string, object&gt;, arrays List&lt;object&gt;,
+    /// Small dependency-free JSON reader and writer, so Core parses levels and saves the same way in Unity,
+    /// in the dotnet tools and in tests. Objects become Dictionary&lt;string, object&gt;, arrays List&lt;object&gt;,
     /// integers long, other numbers double.
     /// </summary>
     internal static class MiniJson
@@ -20,6 +20,79 @@ namespace Lumo.Core
             p.SkipWhitespace();
             if (!p.AtEnd) throw p.Error("unexpected trailing characters");
             return value;
+        }
+
+        /// <summary>
+        /// Writes dictionaries (keys sorted, so the same data always gives the same text), lists, strings,
+        /// bools, null and integers. Floating point is not written: Core has none.
+        /// </summary>
+        public static string Write(object value)
+        {
+            var sb = new StringBuilder();
+            WriteValue(sb, value);
+            return sb.ToString();
+        }
+
+        static void WriteValue(StringBuilder sb, object value)
+        {
+            switch (value)
+            {
+                case null: sb.Append("null"); break;
+                case bool b: sb.Append(b ? "true" : "false"); break;
+                case string str: WriteString(sb, str); break;
+                case int i: sb.Append(i.ToString(CultureInfo.InvariantCulture)); break;
+                case long l: sb.Append(l.ToString(CultureInfo.InvariantCulture)); break;
+                case IDictionary<string, object> d:
+                {
+                    var keys = new List<string>(d.Keys);
+                    keys.Sort(string.CompareOrdinal);
+                    sb.Append('{');
+                    for (int k = 0; k < keys.Count; k++)
+                    {
+                        if (k > 0) sb.Append(',');
+                        WriteString(sb, keys[k]);
+                        sb.Append(':');
+                        WriteValue(sb, d[keys[k]]);
+                    }
+                    sb.Append('}');
+                    break;
+                }
+                case System.Collections.IEnumerable list:
+                {
+                    sb.Append('[');
+                    bool first = true;
+                    foreach (var item in list)
+                    {
+                        if (!first) sb.Append(',');
+                        first = false;
+                        WriteValue(sb, item);
+                    }
+                    sb.Append(']');
+                    break;
+                }
+                default: throw new ArgumentException($"cannot write {value.GetType().Name} as JSON");
+            }
+        }
+
+        static void WriteString(StringBuilder sb, string s)
+        {
+            sb.Append('"');
+            foreach (char c in s)
+            {
+                switch (c)
+                {
+                    case '"': sb.Append("\\\""); break;
+                    case '\\': sb.Append("\\\\"); break;
+                    case '\n': sb.Append("\\n"); break;
+                    case '\r': sb.Append("\\r"); break;
+                    case '\t': sb.Append("\\t"); break;
+                    default:
+                        if (c < ' ') sb.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
+                        else sb.Append(c);
+                        break;
+                }
+            }
+            sb.Append('"');
         }
 
         sealed class Parser

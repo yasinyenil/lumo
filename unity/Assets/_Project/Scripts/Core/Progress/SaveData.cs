@@ -1,0 +1,115 @@
+using System.Collections.Generic;
+
+namespace Lumo.Core
+{
+    /// <summary>Age band from the first-launch age gate. The birth year itself is never stored (docs/10).</summary>
+    public enum AgeBand
+    {
+        Unknown,
+        Under13,
+        ThirteenPlus,
+    }
+
+    /// <summary>Exploration (child default: hidden counter, unlimited hints) or Master (stars, leaderboard).</summary>
+    public enum PlayMode
+    {
+        Explore,
+        Master,
+    }
+
+    /// <summary>One profile's best result on one level.</summary>
+    public sealed class LevelRecord
+    {
+        public bool Solved { get; set; }
+
+        /// <summary>Master-mode stars, 0 when only solved in Explore mode.</summary>
+        public int Stars { get; set; }
+
+        /// <summary>Best Master-mode result; -1 when there is none.</summary>
+        public int BestMoves { get; set; } = -1;
+        public int BestTimeMs { get; set; } = -1;
+
+        /// <summary>Level version the best result belongs to; a new version resets the best (docs/06).</summary>
+        public int Version { get; set; }
+
+        /// <summary>Skipped with one of the island's skip rights; opens the next level without solving.</summary>
+        public bool Skipped { get; set; }
+
+        public bool ThreeStarRewarded { get; set; }
+    }
+
+    /// <summary>A score waiting for the network, sent by the SyncQueue in order.</summary>
+    public sealed class PendingScore
+    {
+        public string LevelId { get; set; } = "";
+        public int Version { get; set; }
+        public int Moves { get; set; }
+        public int TimeMs { get; set; }
+
+        /// <summary>The moves themselves, so the server can replay them (docs/07 anti-cheat).</summary>
+        public List<Move> Solution { get; set; } = new List<Move>();
+
+        public int Attempts { get; set; }
+    }
+
+    public sealed class ProfileData
+    {
+        public string Id { get; set; } = "";
+
+        /// <summary>Generated nickname key; players never type a name (docs/10).</summary>
+        public string Nickname { get; set; } = "";
+
+        public AgeBand AgeBand { get; set; }
+        public PlayMode Mode { get; set; }
+        public string Costume { get; set; } = "default";
+
+        /// <summary>Crystal dust as last known locally. The server ledger is authoritative once online (docs/06).</summary>
+        public int Dust { get; set; }
+
+        public Dictionary<string, LevelRecord> Levels { get; } = new Dictionary<string, LevelRecord>();
+        public HashSet<string> Achievements { get; } = new HashSet<string>();
+        public List<PendingScore> PendingScores { get; } = new List<PendingScore>();
+
+        public LevelRecord Record(string levelId)
+        {
+            if (!Levels.TryGetValue(levelId, out var r)) Levels[levelId] = r = new LevelRecord();
+            return r;
+        }
+    }
+
+    public sealed class Settings
+    {
+        public bool Sound { get; set; } = true;
+        public bool Music { get; set; } = true;
+        public bool ReducedMotion { get; set; }
+
+        /// <summary>Text size step: 0 normal, 1 large, 2 extra large (docs/08).</summary>
+        public int TextScale { get; set; }
+
+        public string Language { get; set; } = "tr";
+    }
+
+    /// <summary>Everything one device keeps between launches. See docs/06 "Kayıt ve senkronizasyon".</summary>
+    public sealed class SaveData
+    {
+        public const int CurrentSchemaVersion = 1;
+
+        public int SchemaVersion { get; set; } = CurrentSchemaVersion;
+        public List<ProfileData> Profiles { get; } = new List<ProfileData>();
+        public string ActiveProfileId { get; set; } = "";
+        public Settings Settings { get; set; } = new Settings();
+
+        /// <summary>The "Tüm Adalar" purchase, as last confirmed by the store (docs/11).</summary>
+        public bool AllIslands { get; set; }
+
+        public ProfileData ActiveProfile
+        {
+            get
+            {
+                foreach (var p in Profiles)
+                    if (p.Id == ActiveProfileId) return p;
+                return Profiles.Count > 0 ? Profiles[0] : null;
+            }
+        }
+    }
+}
