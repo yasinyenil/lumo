@@ -8,7 +8,9 @@ Harita → Seviye seç → Bulmacayı çöz → Yıldız + kristal tozu kazan �
 Meta döngü: Ada bitir → kristal parçası → yeni ada + yeni mekanik → kostüm / rozet.
 
 ## Oyun alanı
-- **Izgara:** Seviyeye göre 5×7 ile 8×11 hücre arası (dikey telefon ekranı). Hücre en az 56 dp (çocuk parmakları için).
+- **Ekran yatay (landscape).** Işınlar, aynalar ve hedefler aynı anda görünür (karar günlüğü 2026-10-28).
+- **Izgara:** Seviyeye göre 7×5 ile 11×8 hücre arası (genişlik × yükseklik). Hücre en az 56 dp (çocuk parmakları için).
+  Portre dönemindeki seviyeler çeyrek tur döndürülerek yataya alındı (`tools/landscape/rotate.py`); par'lar aynı kaldı.
 - **Işın:** Kaynaktan dört ana yönde (↑→↓←) hücre hücre ilerler. Çapraz yön yok, bu sayede okunabilirlik korunur.
 - **Çözüm koşulu:** Tüm hedef fenerler **aynı anda** doğru renkte ışık alıyorsa seviye biter.
 - Simülasyon her hamleden sonra anında yeniden hesaplanır; ışın canlı görünür (deneme-yanılma teşvik edilir).
@@ -16,7 +18,7 @@ Meta döngü: Ada bitir → kristal parçası → yeni ada + yeni mekanik → ko
 ## Parçalar ve mekanikler
 | Parça | Ada | Davranış | Oyuncu etkileşimi |
 |---|---|---|---|
-| Kaynak (Lumo) | 1 | Beyaz ışın yayar, yönü sabit veya dönebilir. Gelen ışını durdurur | Dönebilen kaynak: dokun → saat yönünde 90° |
+| Kaynak (Lumo) | 1 | Beyaz ışın yayar, yönü sabit veya dönebilir. Gelen ışını durdurur. Bir **yoğunluğu** vardır: parlak (varsayılan), yumuşak, kısık; kaynağın bütün ışınları bu yoğunluktadır | Dönebilen kaynak: dokun → saat yönünde 90°. Kısılabilen kaynak (`dimmable`, Ada 6): **Işık** düğmesi ya da (dönmeyen kaynakta) kaynağa dokunmak → parlak → yumuşak → kısık → parlak, 1 hamle |
 | Fener (hedef) | 1 | Belirtilen rengi bekler (beyaz = herhangi). Işın fenerin içinden geçip devam eder | — |
 | Duvar / kaya | 1 | Işını durdurur | — |
 | Ayna `/` `\` | 1 | Işını 90° yansıtır | Dokun → 90° döner (iki durum) |
@@ -26,32 +28,54 @@ Meta döngü: Ada bitir → kristal parçası → yeni ada + yeni mekanik → ko
 | Renk birleşimi | 4 | Bir fenere ulaşan ışınların renkleri birleşir: K+S=Turuncu, S+M=Yeşil, K+M=Mor, hepsi=Beyaz. Renkli fener tam kendi rengini ister (beyaz ışık kırmızı feneri yakmaz); beyaz fener her ışıkla yanar | — |
 | Kaide | 4 | Işın üzerinden geçer; camın bırakılabileceği yer. Büyük seviyelerde bırakma hedeflerini gösterir | — |
 | Buz bloğu | 5 | Kaydırılınca kenara ya da başka bir parçaya çarpana kadar gider. İçinde donmuş bir ayna (`/` ya da `\`) varsa ışını yansıtır; düz buz ışığı durdurur | Kaydır (4 yön, 1 hamle). Gri kutuda: buza dokun → seç, gitmesini istediğin yöndeki bir hücreye dokun |
-| Portal çifti | 6 | Işın bir portala girip eşinden aynı yönde çıkar (iki yönde de çalışır). Varsayılan sabittir | Taşınabilir portal (beyaz çerçeveli) cam gibi sürükle-bırak ile taşınır; seviyede kaide varsa sadece kaidelere |
-| Zamanlı fener | 7 | Saat her hamlede bir tik ilerler; zamanlı fener `period` tiklik döngüsünün yalnızca `window` aralığındaki tiklerinde yanmış sayılır. Seviye, bütün fenerler aynı anda yanık sayıldığında biter | Zamanlayıcı düğmesi (**bekle**): hiçbir parçayı değiştirmeden saati bir tik ilerletir, 1 hamle. Sadece zamanlı feneri olan seviyelerde vardır |
+| Portal çifti | Usta | Işın bir portala girip eşinden aynı yönde çıkar (iki yönde de çalışır). Varsayılan sabittir. v2'de yalnızca Usta Adaları'nda (`06-M*`, `07-M*`) | Taşınabilir portal (beyaz çerçeveli) cam gibi sürükle-bırak ile taşınır; seviyede kaide varsa sadece kaidelere |
+| Zamanlı fener | Usta | Saat her hamlede bir tik ilerler; zamanlı fener `period` tiklik döngüsünün yalnızca `window` aralığındaki tiklerinde yanmış sayılır. Seviye, bütün fenerler aynı anda yanık sayıldığında biter | Zamanlayıcı düğmesi (**bekle**): hiçbir parçayı değiştirmeden saati bir tik ilerletir, 1 hamle. Sadece zamanlı feneri olan seviyelerde vardır |
 | Sis hücresi | 1 | Işın tek sis hücresinden geçebilir, girdiği 2. sis hücresinde söner (sayaç aynalardan sonra da sürer) | — |
+| Uyuyan bitki (fener, `needs: bright`) | 6 | Fener gibidir ama yalnızca **parlak** ışıkla yanar (etrafında ışın halkası) | — |
+| Sisli | 6 | Hedef: ışık almalı ama en fazla **yumuşak**. Parlak ışıkta geri çekilir (çözülmüş sayılmaz, ceza yok); karanlıkta da yalnızdır. Işık Sisli'de durur | — |
+| Karanlık köşe (gölge) | 6 | Hedef: **hiç ışık almamalı ya da en fazla kısık**. Ay işaretli koyu hücre; ışık üzerinden geçer, uyuyanı uyandırırsa ay turuncuya döner | — |
+| Sıralı kapı | 7 | 1, 2, 3 diye numaralı (nokta sayısı). Işık alınca **açılır ve açık kalır**, ama yalnızca daha küçük numaralı kapıların hepsi açıksa. Birlikte ışık alan 1 ve 2 birlikte açılır; tek başına 2 hiçbir şey yapmaz. Renkli kapı kendi rengini, `needs: bright` kapı parlak ışığı ister | — |
 
 Her ada **bir yeni mekanik** tanıtır ve önceki mekaniklerle birleştirir. İlk 3 seviye yeni mekaniği tek başına öğretir.
+Seviye, bütün **hedefler** (fenerler, kapılar, Sisli, karanlık köşeler) aynı anda memnun olduğunda biter; en az bir
+ışık isteyen hedef olmalıdır (yalnız karanlık köşeli seviye olmaz).
+
+### Işık yoğunluğu (Ada 6)
+"Işığın her zaman daha parlak olması gerekmez" fikri oynanışın kendisidir. Üç kademe: **parlak** bitkileri uyandırır,
+**yumuşak** Sisli'ye uygundur, **kısık** karanlık köşeleri rahatsız etmez. Işın kalınlığı ve parlaklığı kademeyle
+azalır; kaynağın üzerindeki üç nokta kademeyi gösterir. Yoğunluk kaynağın durumunun parçasıdır, çözücü ve par ona göre
+hesaplanır; bölünme ve yansıma yoğunluğu değiştirmez (kural sade kalsın diye).
+
+### Sıralı kapılar (Ada 7)
+"Önce gündüz, sonra gece, sonra alacakaranlık": oyuncu ışınların hangi sırayla ulaşacağını kurar. Hızlı olmak değil,
+doğru sırayı kurmak istenir. Açılan kapı açık kalır, geri al (undo) kapıyı yeniden kapatır. Başlangıçta zaten ışık alan
+kapılar seviye açılırken açılır (üretici bunu engeller).
 
 ### Hamle tanımı
-- Bir parçayı döndürmek, taşımak veya kaydırmak = **1 hamle**.
+- Bir parçayı döndürmek, taşımak, kaydırmak veya bir kaynağı kısmak = **1 hamle**.
 - Her hamle bir **tik**tir: önce dokunulan parça değişir, sonra çalışan bütün döner aynalar bir kez döner. Durdurulan döner ayna o tikte dönmez; yeniden çalıştırılan döner ayna aynı tikte döner. Seviye, hamle sonunda bütün fenerler yanıyorsa biter; döner aynanın o anda çalışıyor olması fark etmez.
 - Zamanlı fenerler de aynı tikle ilerler; "bekle" düğmesi saati boşuna ilerletmenin tek yoludur ve o da 1 hamledir.
+- Hamlenin sonunda, ışık alan ve sırası gelmiş kapılar açılır (önce 1, sonra 2...).
 - Döner ayna gerçek zamanlı dönmez: zamanlama refleks değil, hamle sırası bulmacasıdır. Bu sayede par, yıldız ve leaderboard deterministik kalır. Sunumda dönüş, hamleden hemen sonra kısa bir animasyonla gösterilir.
 - Geri al (undo) hamle sayısını düşürür; sınırsızdır.
 - "Sıfırla" seviyeyi baştan başlatır, süre devam eder.
 
 ## Zorluk katmanları
-| | Keşif modu | Usta modu |
-|---|---|---|
-| Varsayılan | 12 yaş altı profil | 13+ profil (değiştirilebilir) |
-| Hamle sayacı | Gizli | Görünür |
-| Süre | Yok | Görünür, leaderboard'a gider |
-| İpucu | Sınırsız, 20 sn takılınca otomatik öneri | Seviye başı 1 ücretsiz, sonrası kristal tozu |
-| Yıldız | Çözünce otomatik 3★ görünümü (ama ayrı kaydedilir) | Gerçek yıldız hesabı |
-| Leaderboard | Katılmaz | Katılır |
-| Usta Adaları | Kapalı | Final sonrası açık |
+Üç mod; hepsi aynı hikayeyi ve aynı 105 seviyeyi oynar. Ana hikayeyi bitirmek için Usta zorunlu değildir.
 
-Mod, profil ayarlarından her zaman değiştirilebilir. Aynı cihazda birden fazla profil olabilir (Aile Modu).
+| | Hikâye | Macera | Usta |
+|---|---|---|---|
+| Kimin için | Küçük çocuklar, ailece oynayanlar | Önerilen standart deneyim | Bulmaca meraklıları |
+| Varsayılan | 13 yaş altı profil | 13+ profil | Seçilir |
+| Hamle sayacı | Gizli | Görünür | Görünür |
+| Süre | Yok | Yok | Görünür |
+| İpucu | Sınırsız, 20 sn takılınca kendiliğinden | Sınırsız, istenince | Seviye başı 1 ücretsiz, sonrası kristal tozu |
+| Yıldız | Çözünce 3★ görünümü (kaydedilmez) | Gerçek yıldız | Gerçek yıldız |
+| Ada yıldız kapısı | Yok | Yok | Var |
+| Leaderboard | — | — | Katılır (v2'de online kapalı, sonuç kuyrukta bekler) |
+| Usta Adaları | Kapalı | Kapalı | Final sonrası açık |
+
+Mod, ayarlardan her zaman değiştirilebilir. Aynı cihazda birden fazla profil olabilir (Aile Modu).
 
 ## Yıldız ve puanlama (Usta modu)
 - **1★** çözüldü · **2★** hamle ≤ `par + slack` · **3★** hamle ≤ `par`
@@ -75,6 +99,9 @@ Mod, profil ayarlarından her zaman değiştirilebilir. Aynı cihazda birden faz
 - Ada kapısı yıldız eşikleri cömerttir: ortalama 2★ ile hepsi açılır. Keşif modunda kapı yoktur.
 
 ## Modlar (ayrıntı)
+> v2'de **online modlar kapalı** (Günlük, Haftalık, Düello): kod ve Functions duruyor, Remote Config varsayılanıyla
+> arayüzde görünmüyor (karar günlüğü 2026-10-28, [07](07-online-backend.md)). İlk sürüm tamamen offline oynanır.
+
 ### Hikaye
 7 ada × 15 seviye = **105 seviye** + final sonrası 7 × 5 = 35 Usta seviyesi. Tamamen offline.
 

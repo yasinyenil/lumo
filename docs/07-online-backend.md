@@ -1,5 +1,10 @@
 # 07 · Online Altyapı (Firebase)
 
+> **v2 durumu (2026-10-28):** İlk sürüm tamamen offline; hesap, leaderboard, düello, günlük bulmaca ve bulut kayıt
+> **kapalı**. Bu dokümandaki altyapı silinmedi: Functions, Rules ve `functions/src/sim` (yeni ışık yoğunluğu ve sıralı
+> kapı kurallarıyla birlikte) güncel tutulur, sim-parity yeşil kalır. Oyun `online_enabled` Remote Config anahtarı
+> açılana kadar (varsayılan `false`) yalnızca Offline servisleri kullanır. Gerçek oyuncu talebi oluşursa açılır.
+
 ## Ortamlar
 | Proje | Amaç |
 |---|---|
@@ -91,8 +96,9 @@ Kurallar `firebase/firestore.rules` içinde tutulur ve `@firebase/rules-unit-tes
 ## Remote Config anahtarları
 | Anahtar | Varsayılan | Amaç |
 |---|---|---|
-| `daily_enabled` | true | Günlük bulmacayı kapatma anahtarı |
-| `duel_enabled` | true | |
+| `online_enabled` | false | v2 ana anahtarı: kapalıyken oyun hiçbir online özelliği göstermez ve ağa çıkmaz |
+| `daily_enabled` | false | Günlük bulmacayı kapatma anahtarı (`online_enabled` açıkken anlamlı) |
+| `duel_enabled` | false | |
 | `hint_dust_cost` | 15 | Ekonomi ayarı |
 | `min_supported_build` | 1 | Zorunlu güncelleme |
 | `weekly_set_override` | "" | Elle haftalık set seçimi |

@@ -1,6 +1,7 @@
-# Lumo ve Sönen Fenerler · Doküman Dizini
+# Lumo ve Kayıp Alacakaranlık · Doküman Dizini
 
-Her yaştan oyuncu için, Android + iOS, offline-first, online leaderboard'lu ışık bulmacası macerası.
+Her yaştan oyuncu için, Android + iOS, yatay ekran, offline-first, hikaye odaklı ışık bulmacası macerası.
+Önceki çalışma adı: *Lumo ve Sönen Fenerler* (v1).
 **Yığın:** Unity 6 LTS (C#) · Firebase · GitHub Actions + GameCI
 
 ## Dokümanlar
@@ -23,7 +24,7 @@ Her yaştan oyuncu için, Android + iOS, offline-first, online leaderboard'lu ı
 
 ## Sayılarla oyun
 - 7 ada × 15 seviye = **105 hikaye seviyesi** + 35 Usta seviyesi
-- 2 zorluk modu (Keşif / Usta), 6 oyun modu (Hikaye, Günlük, Haftalık, Düello, Aile, Editör*)
+- 3 zorluk modu (Hikâye / Macera / Usta); oyun modları Hikaye ve Aile (Günlük, Haftalık, Düello online açılınca; Editör*)
 - 4 ana karakter: Lumo, Nine Tüla, Bay Kabuk, Sisli
 - Diller: TR + EN (lansman)
 
@@ -47,5 +48,15 @@ Her yaştan oyuncu için, Android + iOS, offline-first, online leaderboard'lu ı
 | 2026-10-28 | Portal varsayılan sabit; `fixed: false` olan cam gibi taşınır | GDD'deki "bazı portallar taşınabilir" kuralı, cam/kaide altyapısını yeniden kullanır (`04`) |
 | 2026-10-28 | Metinler Unity Localization paketi yerine `Assets/Localization/Tables/*.txt` (sekmeyle ayrılmış, TR + EN) tablolarında; anahtarlar aynı | Paket tabloları editörde üretilen GUID'li asset'ler, Unity'siz üretilip test edilemez; düz tablo `dotnet test` ile kural 6'yı (eksik çeviri, koddaki anahtarlar) denetler. Pakete geçiş mekanik bir dönüşüm (`06`) |
 | 2026-10-28 | Faz 2 ekranları UI Toolkit öğeleriyle C#'ta kuruluyor (UXML/USS yerine kod içi stil); ekran mantığı motor bağımsız `Lumo.Game.Flow`'da | Unity'siz derlenip test edilebilir; tema ve panel ayarlarını editör menüsü üretir. Görsel tasarım netleşince UXML/USS'e taşınabilir (`06`, `08`) |
+| 2026-10-28 | v2: oyunun adı "Lumo ve Kayıp Alacakaranlık"; hikaye kristali bir denge sistemi olarak yeniden kurar, final sistemi yeniden tasarlamaktır | Mesaj (herkese yer açmak) oyuncunun hamlesiyle yaşanır; Sisli sorumluluk alır, eski düzen de kusursuz değildir (`01`, `02`, `03`) |
+| 2026-10-28 | Ekran yatay (landscape); 140 seviye çeyrek tur saat yönünde döndürüldü | Işın, ayna ve hedefler aynı anda görünür. Döndürme el yönünü korur, par'lar değişmez; transpoze kullanılmaz çünkü saat yönündeki dokunuşları ters çevirir (`04`, `05`) |
+| 2026-10-28 | Işık yoğunluğu: kaynağın durumu yön + kısma adımı; `Dim` hamlesi parlak → yumuşak → kısık → parlak; bölünme ve yansıma yoğunluğu değiştirmez | Ada 6'nın teması "ışığı gerektiğinde kullanmamak" oynanışın kendisi olur; parlak kaynağın durumu eskisiyle aynı kaldığı için eski seviyeler, hint'ler ve skorlar etkilenmez (`04`, `05`) |
+| 2026-10-28 | Yeni hedefler: uyuyan bitki (`needs: bright`), Sisli (ışık ister ama en fazla yumuşak, ışığı durdurur), karanlık köşe (en fazla kısık); yalnız karanlık köşeli seviye geçersiz | Sisli'ye yaklaşmanın yolu ışığı yumuşatmaktır; yanlış deneme ceza değil, sadece çözülmemiş durumdur (`02`, `04`) |
+| 2026-10-28 | Sıralı kapı: hamle sonunda, ışık alan ve küçük numaralıların hepsi açık olan kapı açılır ve açık kalır; aynı anda ışık alanlar birlikte açılır | Ada 7'nin "doğru sırayı kur" fikri deterministik ve çözücüye uygun; sıranın yanlışı hiçbir şeyi bozmaz (`04`) |
+| 2026-10-28 | Portal ve zamanlı fener hikayeden Usta Adaları'na taşındı; Ada 6–7 hikaye seviyeleri `tools/level-gen` ile çözücü süzgecinden üretildi | Tasarımın ada-mekanik tablosuna tam uyum; üretici her seviyede par'ı, tek çözümlülüğü ve yeni mekaniğin gerçekten gerektiğini denetler (`05`) |
+| 2026-10-28 | Üç mod: Hikâye (eski Keşif) / Macera (yeni, 13+ varsayılanı) / Usta; leaderboard'a yalnız Usta, yıldız kapısı yalnız Usta | Küçük çocuk hikayeyi yaşar, deneyimli oyuncu zorluk seçer, ikisi de aynı hikayeye erişir (`04`) |
+| 2026-10-28 | v2'de online özellikler kapalı (`online_enabled = false`); Functions, Rules ve TS simülasyonu güncel tutulur | İlk sürümde hesap, canlı servis ve bulut ekonomisi gereksiz karmaşıklık; talep olursa açılır (`07`) |
+| 2026-10-28 | Açık dünya yürüyüşü yok: harita + hikaye sahneleri + ızgara bulmacalar korunur | Mobilde kontrol kolay, hikaye sıkı, mevcut 140 seviye korunur (`02`) |
+| 2026-10-28 | UI baştan, profesyonel görünüm: USS stil sayfası (belirteçler, geçişler), Inter (OFL), Painter2D ile çizilen ikon ve sahneler, tema `Button`'ı yerine `Tap`; yatay harita + ada paneli, araç çubuklu HUD | Önceki satır içi stilli arayüz yetersizdi; görüntü dosyası olmadan keskin ve tutarlı bir görünüm, sanat gelince sadece çizimler değişir (`06`, `08`) |
 
 Yeni kararlar bu tabloya eklenir; bir dokümanla çelişen karar alınırsa doküman da aynı PR'da güncellenir.

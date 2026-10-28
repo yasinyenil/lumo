@@ -1,35 +1,56 @@
 # 08 · UI/UX ve Erişilebilirlik
 
-## Ekran akışı
+## Ekran akışı (v2, yatay)
 ```
-[Açılış/Logo] → (ilk kez) [Yaş kapısı] → [CIN_00] → [Harita]
-[Harita] ─┬─ Ada → [Seviye listesi] → [Seviye] → [Sonuç] → (sonraki | harita | leaderboard)
-          ├─ [Günlük Bulmaca] → [Seviye] → [Sonuç + Paylaş]
-          ├─ [Haftalık] (online)
-          ├─ [Düello] → Oluştur / Kod gir
-          ├─ [Aile Modu] → profil seç → sıra ekranı
-          ├─ [Profil] → kostüm, rozetler, mod (Keşif/Usta), görünen ad
-          ├─ [Mağaza] (ebeveyn kapısı, 13 yaş altı)
-          └─ [Ayarlar] → ses, dil, erişilebilirlik, hesap bağlama, gizlilik, veri silme
+[Başlık: Lumo ve Kayıp Alacakaranlık · Oyna] → (ilk kez) [Yaş kapısı] → [Harita]
+[Harita] ─┬─ Ada → [Ada paneli: bölümler + Usta] → (sahne) → [Seviye] → [Sonuç] → (sonraki | tekrar | harita)
+          ├─ [Oyuncular] → profil seç / yeni oyuncu / başka ad
+          └─ [Ayarlar] → dil, mod (Hikâye/Macera/Usta), metin boyutu, efektleri azalt, yaş grubu (ebeveyn kapısı)
 ```
+Günlük Bulmaca, Haftalık, Düello ve Mağaza v2'de görünmez (online kapalı, docs/07). Mağaza ve ödeme alanı oyun
+ekranından ayrı tutulur ve ebeveyn kapısının arkasındadır.
 
-## Ekran tarifleri (wireframe yerine)
+## Görsel dil
+- **Sıcak masalsı gece:** lacivert gökyüzü degradesi, ufukta (seçili adanın renginde) sıcak parıltı, yıldızlar,
+  yumuşak dalga çizgileri. Yarı saydam "cam" kartlar, ince açık kenar, 36 birim köşe yarıçapı.
+- **Renk belirteçleri** (`Lumo.uss`): gece `#141B3D`, mürekkep `#0B1026`, metin krem `#FFF6E5`, ikincil `#A9B3D1`,
+  vurgu altın `#FFC857`, mercan `#FF7A59`, başarı turkuaz `#4FD1A5`. Her adanın bir rengi var (haritada ve seviyede).
+- **Yazı:** Inter; başlıklar SemiBold. Gövde 30, başlık 44, büyük başlık 96 birim (1080 yükseklikte).
+- **Düğmeler:** hap biçimi; birincil altın zemin, koyu metin, alt kenar gölgesi; ikincil yarı saydam. Basınca %95
+  küçülür. Araç düğmeleri ikon + kısa etiket; ikon tek başına bilgi taşımaz.
+
+## Ekran tarifleri
+### Başlık
+Ortada parıldayan Lumo, "Lumo" ve "ve Kayıp Alacakaranlık", büyük **Oyna** düğmesi. Sağ altta oyuncular ve ayarlar.
+
+### Yaş kapısı
+Önce on yıllık aralıklar (2020 – 2026, 2010 – 2019, ...), sonra o aralığın yılları. Hiçbir yıl önceden seçili değil,
+ipucu yok; yalnızca yaş grubu saklanır (docs/10).
+
 ### Harita
-- Dikey kaydırılan deniz; adalar sırayla aşağıdan yukarı. Bay Kabuk mevcut adanın yanında yüzer.
-- Üst bar: yıldız sayısı, kristal tozu, profil avatarı. Sağ altta: Günlük Bulmaca rozeti (yeni ise parlar).
-- Kilitli ada: sis içinde, üzerinde gereken yıldız sayısı ya da kilit (satın alma) ikonu.
+- Yatay deniz; yedi ada soldan sağa, basamak taşı gibi inip çıkarak dizilir, noktalı bir rota onları bağlar.
+- Her ada kendi renginde bir tepe ve feneriyle çizilir; bitmiş adanın feneri yanar, kilitli ada soluk ve kilitlidir.
+  Altında adı ve "8 / 15" ilerlemesi.
+- Üst bar: oyuncu (dokununca Oyuncular), yıldız, kristal tozu, ayarlar. Sağ altta **Devam et** (sıradaki seviye).
+- Açık adaya dokununca sağdan **ada paneli** kayar: 15 bölüm yuvarlak düğmelerle (açık altın, çözülmüş turkuaz +
+  yıldızlar, atlanmış mercan kenar, kilitli kilit ikonu), Usta açıksa altında Usta bölümleri. Denize dokunmak paneli
+  kapatır. Kilitli adaya dokununca nedenini söyleyen kısa bir bildirim çıkar.
 
 ### Seviye
-- Üst: geri, seviye adı, (Usta) hamle / par ve süre.
-- Orta: ızgara, ekranın %70'i.
-- Alt bar (başparmak bölgesi): **Geri Al**, **İpucu**, **Sıfırla**. Butonlar en az 64 dp.
-- Hamle yapılınca ışın 0.15 sn'lik "akış" animasyonuyla yeniden çizilir.
-- Çözülünce: fener yanar, ekran sarı-beyaz parlar, Lumo dans eder, 1.2 sn sonra Sonuç paneli gelir.
+- Üst bar: ev düğmesi, ada adı (adanın renginde) ve seviye adı; Macera ve Usta'da hamle / par, Usta'da süre.
+- Sol: Lumo (ışık kısılınca rengi soluklaşır) ve öğretici konuşma balonu. Orta: ızgara, HUD'un bıraktığı alanın tamamı.
+- Alt ortada araç çubuğu: **Geri al**, **Sıfırla**, (zamanlı fenerde) **Bekle**, (kısılabilir kaynakta) **Işık:
+  Parlak / Yumuşak / Kısık**, **İpucu**, takılınca **Atla**. Araç düğmeleri ≥ 132 birim yüksek.
+- Işınlar: parlak çekirdek ve renkli yumuşak hale; yoğunluk düştükçe ince ve soluk. Yanan fenerin halesi açılır.
+- Çözülünce 1.1 sn sonra Sonuç paneli gelir.
+
+### Sahne (diyalog)
+Alt kısımda cam kart: konuşanın portresi (Lumo çizilir, diğerleri renkli disk ve baş harf), adı, metin, devam oku.
+Sağ üstte **Geç**. Her dokunuş bir satır.
 
 ### Sonuç
-- Yıldızlar tek tek düşer (ses ile). Usta modunda: hamle, par, süre, kişisel rekor.
-- Online ise "Dünya sıralaması: #1.204 · Arkadaşlar: #2". Offline ise "Bağlanınca gönderilecek ☁️".
-- Butonlar: Sonraki (birincil), Tekrar, Harita.
+- Lumo, "Fener yandı!", büyük yıldızlar, hamle / süre, kristal tozu, başarım çipleri.
+- Düğmeler: Harita, Tekrar, **Sonraki** (birincil, büyük).
 
 ## Etkileşim kuralları
 - Tek dokunuş = döndür. Basılı tut + sürükle = taşı (taşınabilir parçalarda). Kaydır = buz bloğu.
@@ -43,7 +64,8 @@
 | Renk körlüğü | Her ışık rengi + sembol: Kırmızı ●, Sarı ▲, Mavi ■, Turuncu ◆, Yeşil ✚, Mor ★. Renk camları ve fenerler sembolü taşır. Ayrıca 3 filtre modu (protan/deutan/tritan) |
 | Okuma | Tüm öğretici adımları animasyonlu el ikonu ile; metin isteğe bağlı |
 | Metin boyutu | 3 kademe (Normal / Büyük / Çok büyük), Dynamic Type ve Android font ölçeğine saygı |
-| Hareket | "Azaltılmış hareket": ekran sarsıntısı ve parlama kapanır |
+| Hareket ve parlama | "Efektleri azalt": UI geçişleri, nabız animasyonları, ekran sarsıntısı, parlak flaşlar ve titreşim kapanır |
+| Renk dışı ipuçları | Kapılar sırasını nokta sayısıyla, uyuyan bitkiler ışın halkasıyla, karanlık köşeler ay işaretiyle gösterir; Sisli parlak ışıkta küçülür |
 | İşitme | Ses gerektiren ipucu yok; tüm ses olaylarının görsel karşılığı var |
 | Motor | Dokunma hedefi ≥ 56 dp, sürükleme yerine "seç + hedef hücreye dokun" alternatifi |
 | Zaman baskısı | Usta modunda süre görünür ama hiçbir seviye süre dolunca bitmez |

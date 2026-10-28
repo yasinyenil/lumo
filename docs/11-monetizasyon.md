@@ -1,7 +1,7 @@
 # 11 · Monetizasyon
 
 ## Model: "Dene, beğen, bir kez öde"
-Oyun ücretsiz indirilir. İlk 2 ada (30 seviye), günlük bulmaca, düello ve aile modu herkese açıktır. Kalan içerik **tek seferlik** satın alma ile açılır. Abonelik, enerji, can, reklam yok.
+Oyun ücretsiz indirilir. İlk 2 ada (30 seviye) ve aile modu herkese açıktır. v2 tasarımı "ilk ada ve ikinci adanın bir kısmı" önerir; kapsam pazar araştırmasıyla netleşene kadar 2 ada korunur. Günlük bulmaca ve düello online açıldığında herkese ücretsizdir. Kalan içerik **tek seferlik** satın alma ile açılır. Abonelik, enerji, can, reklam yok.
 
 ## Ürünler
 | Ürün ID | Tip | Fiyat (öneri) | İçerik |

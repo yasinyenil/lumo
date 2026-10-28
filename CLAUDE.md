@@ -1,6 +1,6 @@
-# CLAUDE.md · Lumo ve Sönen Fenerler
+# CLAUDE.md · Lumo ve Kayıp Alacakaranlık
 
-Her yaştan oyuncu (6–99) için Android + iOS ışık yönlendirme bulmacası macerası. Unity 6 LTS (C#) + Firebase. Offline-first: hikayenin tamamı internetsiz oynanır, online sadece günlük bulmaca, leaderboard, düello ve bulut kayıt ekler.
+Her yaştan oyuncu (6–99) için Android + iOS, yatay ekran ışık yönlendirme bulmacası macerası. Unity 6 LTS (C#) + Firebase. Offline-first: hikayenin tamamı internetsiz oynanır. Online özellikler (günlük bulmaca, leaderboard, düello, bulut kayıt) kodda durur ama v2'de `online_enabled` Remote Config anahtarıyla kapalıdır.
 Tüm tasarım kararları `docs/` altında: **önce [docs/00-index.md](docs/00-index.md) okunur.**
 
 ## Altın kurallar
@@ -42,6 +42,7 @@ dotnet run --project tools/level-validator -- --write # çözücünün par'ını
 dotnet build tools/core                               # Core, Unity'nin API'siyle (netstandard2.1, C# 9) derleniyor mu
 dotnet build tools/services                           # Services.Abstractions + Offline, aynı kısıtlarla
 dotnet build tools/flow                               # Lumo.Game.Flow (ekran mantığı), aynı kısıtlarla
+dotnet run --project tools/level-gen -- 06-04          # Ada 6–7 seviyelerini spesifikasyondan üret (çözücüyle süzülür)
 # Unity EditMode testleri (UNITY yolu ortama göre)
 "$UNITY" -batchmode -nographics -projectPath unity -runTests -testPlatform EditMode -testResults artifacts/editmode.xml
 # Seviye doğrulama
