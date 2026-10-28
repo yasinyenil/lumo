@@ -9,7 +9,7 @@ Tüm tasarım kararları `docs/` altında: **önce [docs/00-index.md](docs/00-in
 3. **Offline önce.** Her servis için Offline implementasyon olmalı. Ağ yokken hiçbir ekran hata vermez ya da kilitlenmez; online işlemler `SyncQueue`'ya girer.
 4. **İstemci skoru asla doğrudan yazmaz.** Leaderboard, defter (kristal tozu) ve haklar sadece Cloud Functions tarafından yazılır. Firestore Rules bunu zorlar.
 5. **Çocuk güvenliği pazarlık konusu değil:** serbest metin girişi yok, sohbet yok, oyuncudan kişisel veri yok; 13 yaş altında Analytics kapalı; mağaza, hesap bağlama, düello ve dış bağlantılar ebeveyn kapısı arkasında. Yeni SDK eklemeden önce [docs/10](docs/10-cocuk-guvenligi-gizlilik.md) kontrol listesi.
-6. **Kodda sabit metin yok.** Kullanıcıya görünen her metin bir loc anahtarıdır, TR + EN birlikte eklenir.
+6. **Kodda sabit metin yok.** Kullanıcıya görünen her metin bir loc anahtarıdır, TR + EN birlikte eklenir. Tek istisna `Scripts/Game/Dev/` altındaki geliştirici araçları (gri kutu oynatıcı); bunlar oyuncuya gitmez.
 7. **Seviye JSON'u tek kaynaktır.** `par` elle yazılmaz, `LevelValidator` doldurur.
 8. **Doküman güncel kalır.** Tasarımı değiştiren PR ilgili `docs/` dosyasını ve gerekiyorsa `docs/00-index.md` karar günlüğünü de günceller.
 
@@ -18,7 +18,7 @@ Tüm tasarım kararları `docs/` altında: **önce [docs/00-index.md](docs/00-in
 unity/          Unity projesi (Assets/_Project/Scripts/{Core,Game,Services,UI}, Assets/Levels, Tests/)
 functions/      Cloud Functions (TypeScript): submitScore, generateDaily, duel, ...
 firebase/       firestore.rules, indexes, remoteconfig şablonu
-tools/          sim-parity, seviye kopyalama betikleri
+tools/          core (Lumo.Core'u Unity'siz derler), core-tests, level-validator, sim-parity
 docs/           Tasarım dokümanları (00–14)
 .claude/skills/ Bu proje için Claude skill'leri
 ```
@@ -35,6 +35,11 @@ Ayrıntı: [docs/06-teknik-mimari.md](docs/06-teknik-mimari.md).
 
 ## Komutlar
 ```bash
+# Unity olmadan (her değişiklikten sonra; CI da bunları çalıştırır)
+dotnet test tools/core-tests                          # Core + seviye korpusu testleri
+dotnet run --project tools/level-validator            # seviye doğrulama
+dotnet run --project tools/level-validator -- --write # çözücünün par'ını dosyalara yaz
+dotnet build tools/core                               # Core, Unity'nin API'siyle (netstandard2.1, C# 9) derleniyor mu
 # Unity EditMode testleri (UNITY yolu ortama göre)
 "$UNITY" -batchmode -nographics -projectPath unity -runTests -testPlatform EditMode -testResults artifacts/editmode.xml
 # Seviye doğrulama
@@ -60,7 +65,7 @@ npm --prefix tools/sim-parity test
 | Android/iOS build, sürüm, store gönderimi | `release-build` |
 
 ## "Bitti" tanımı
-- [ ] İlgili testler yazıldı ve yeşil (EditMode; backend ise emulator)
+- [ ] İlgili testler yazıldı ve yeşil (`dotnet test tools/core-tests`; Unity'ye özel kodda Unity Test Runner; backend ise emulator)
 - [ ] Uçak modunda denendi veya offline davranışı testle kapsandı
 - [ ] Yeni metinler TR + EN
 - [ ] Çocuk profili (under13) davranışı düşünüldü

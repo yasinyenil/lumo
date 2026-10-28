@@ -1,0 +1,19 @@
+{
+    "name": "Lumo.Editor",
+    "rootNamespace": "Lumo.Editor",
+    "references": [
+        "Lumo.Core",
+        "Lumo.Game"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

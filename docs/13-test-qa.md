@@ -3,7 +3,7 @@
 ## Test piramidi
 | Katman | Araç | Kapsam | Ne zaman |
 |---|---|---|---|
-| Birim (Core) | Unity Test Framework, EditMode (NUnit) | Işın, hamle, çözücü, skor, kayıt birleştirme. Hedef ≥ %90 | Her PR |
+| Birim (Core) | Unity Test Framework, EditMode (NUnit); aynı dosyalar `dotnet test tools/core-tests` ile Unity'siz de çalışır | Işın, hamle, çözücü, skor, kayıt birleştirme. Hedef ≥ %90 | Her PR |
 | Seviye korpusu | `LevelCorpusTests` | Tüm seviyeler çözülebilir, `par` doğru, şema geçerli | Her PR |
 | Simülasyon eşdeğerliği | `tools/sim-parity` | C# ve TS aynı sonucu veriyor (korpus + 10k rastgele dizi) | Her PR (Core veya functions değişince) |
 | Functions | Jest + Firebase emulator | `submitScore` red/kabul senaryoları, düello, defter | Her PR |

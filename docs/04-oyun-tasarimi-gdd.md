@@ -16,8 +16,8 @@ Meta döngü: Ada bitir → kristal parçası → yeni ada + yeni mekanik → ko
 ## Parçalar ve mekanikler
 | Parça | Ada | Davranış | Oyuncu etkileşimi |
 |---|---|---|---|
-| Kaynak (Lumo) | 1 | Beyaz ışın yayar, yönü sabit veya dönebilir | Bazı seviyelerde döndürülür |
-| Fener (hedef) | 1 | Belirtilen rengi bekler (beyaz = herhangi) | — |
+| Kaynak (Lumo) | 1 | Beyaz ışın yayar, yönü sabit veya dönebilir. Gelen ışını durdurur | Dönebilen kaynak: dokun → saat yönünde 90° |
+| Fener (hedef) | 1 | Belirtilen rengi bekler (beyaz = herhangi). Işın fenerin içinden geçip devam eder | — |
 | Duvar / kaya | 1 | Işını durdurur | — |
 | Ayna `/` `\` | 1 | Işını 90° yansıtır | Dokun → 90° döner (iki durum) |
 | Döner ayna | 2 | Belirli aralıklarla kendiliğinden döner | Dokun → durdur/başlat |
@@ -27,7 +27,7 @@ Meta döngü: Ada bitir → kristal parçası → yeni ada + yeni mekanik → ko
 | Buz bloğu | 5 | Kaydırılır, engele kadar gider | Kaydır |
 | Portal çifti | 6 | Işın bir portala girip eşinden aynı yönde çıkar | Bazı portallar taşınabilir |
 | Zamanlı fener | 7 | Belirli tikler arasında yanık kalmalı; ışın "tik" bazlı ilerler | Zamanlayıcı düğmesi |
-| Sis hücresi | 2+ | Işını zayıflatır; 2 sis hücresinden sonra ışın söner | — |
+| Sis hücresi | 1 | Işın tek sis hücresinden geçebilir, girdiği 2. sis hücresinde söner (sayaç aynalardan sonra da sürer) | — |
 
 Her ada **bir yeni mekanik** tanıtır ve önceki mekaniklerle birleştirir. İlk 3 seviye yeni mekaniği tek başına öğretir.
 

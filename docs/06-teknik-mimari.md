@@ -53,12 +53,12 @@ Games/
 │   │   │   ├── Scenes/            # Bootstrap, Map, Level, Cinematic
 │   │   │   ├── Prefabs/
 │   │   │   ├── Art/  Audio/  UI/
-│   │   │   └── Editor/            # LevelImporter, LevelValidator
+│   │   │   ├── Editor/            # LevelValidator, GrayboxSceneBuilder
+│   │   │   └── Tests/
+│   │   │       ├── EditMode/      # Lumo.Core.Tests (dotnet ile de çalışır)
+│   │   │       └── PlayMode/      # Lumo.Game.Tests
 │   │   ├── Levels/                # JSON seviyeler (tek kaynak)
 │   │   └── Localization/
-│   └── Tests/
-│       ├── EditMode/              # Lumo.Core.Tests
-│       └── PlayMode/              # Lumo.Game.Tests
 ├── functions/                     # Cloud Functions (TypeScript)
 │   ├── src/
 │   │   ├── sim/                   # Işın simülasyonunun TS portu
@@ -71,7 +71,11 @@ Games/
 │   ├── firestore.rules
 │   ├── firestore.indexes.json
 │   └── remoteconfig.template.json
-├── tools/                         # sim-parity testi, seviye kopyalama betikleri
+├── tools/
+│   ├── core/                      # Lumo.Core'u Unity'siz derleyen csproj (netstandard2.1, C# 9)
+│   ├── core-tests/                # EditMode testlerini `dotnet test` ile çalıştırır
+│   ├── level-validator/           # Seviye doğrulama + par yazma aracı
+│   └── sim-parity/                # C# ↔ TS simülasyon eşdeğerliği (Faz 3)
 ├── docs/
 └── .github/workflows/
 ```
@@ -82,7 +86,8 @@ namespace Lumo.Core
 {
     public readonly struct Cell { public readonly int X, Y; }
     public enum Dir { N, E, S, W }
-    public enum LightColor { None, White, Red, Yellow, Blue, Orange, Green, Purple }
+    // Üç ana rengin bit maskesi: karıştırmak = OR. Red=1, Yellow=2, Blue=4, Orange=3, Purple=5, Green=6, White=7
+    public enum LightColor : byte { None, Red, Yellow, Orange, Blue, Purple, Green, White }
 
     public sealed class Board          // LevelData'dan kurulur, değiştirilebilir durum
     {
@@ -97,7 +102,7 @@ namespace Lumo.Core
 
     public static class Solver        // BFS / A*; durum hash'i ile
     {
-        public static SolveResult Solve(LevelData level, int maxStates = 200_000);
+        public static SolveResult Solve(LevelData level, int[] startStates = null, int maxStates = 200_000);
         public static Move? NextHint(Board current);
     }
 
@@ -108,6 +113,10 @@ namespace Lumo.Core
     }
 }
 ```
+**Seviye okuma:** `LevelJson.Parse` (Core içindeki bağımlılıksız `MiniJson` ile), kuralları `LevelValidation.Validate`, dosya işlemleri `LevelCorpus` yapar. Unity editörü, dotnet aracı ve testler aynı kodu kullanır.
+
+**Unity'siz derleme:** `tools/core` aynı kaynak dosyaları .NET Standard 2.1 + C# 9 ile derler; Unity'nin desteklemediği bir API veya dil özelliği kullanılırsa derleme kırılır.
+
 **Determinizm kuralları:** `float` yok (tamsayı ızgara), `Dictionary` iterasyon sırasına güvenilmez, rastgelelik sadece seed'li `System.Random` ile. Zamanlı fenerler "tik" sayacıyla çalışır, gerçek zamanla değil.
 
 ## Servis arayüzleri

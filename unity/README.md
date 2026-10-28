@@ -1,0 +1,30 @@
+# Unity projesi
+
+Bu klasörde şimdilik yalnızca kaynak kodu ve seviyeler var. Unity, projeyi ilk açışta `ProjectSettings/`, `Packages/` ve `.meta` dosyalarını kendisi üretir; bu dosyalar oluşunca commit edilmelidir (`Library/` hariç, `.gitignore` onu dışarıda tutar).
+
+## İlk kurulum
+1. **Unity Hub** kur, ardından **Unity 6 LTS** (6000.0.x) editörünü **Android Build Support** ve **iOS Build Support** modülleriyle ekle.
+2. Hub → **Add → Add project from disk** → bu `unity/` klasörünü seç, editör sürümü olarak Unity 6 LTS'yi seç.
+   Hub klasörü kabul etmezse aynı işi komut satırıyla yap (yolu kendi kurulumuna göre değiştir):
+   ```bash
+   "/Applications/Unity/Hub/Editor/<sürüm>/Unity.app/Contents/MacOS/Unity" -projectPath unity
+   ```
+3. **Window → Package Manager → Unity Registry** üzerinden kur:
+   - **Input System** (`Lumo.Game` buna bağlı). Unity yeniden başlatmak isterse **Yes** de.
+   - **Test Framework** (genelde zaten kuruludur).
+4. Menüden **Lumo → Levels → Validate All**: Console'da `0 errors` görmelisin.
+5. **Window → General → Test Runner → EditMode → Run All**: `tools/core-tests` ile aynı testler çalışır.
+6. **Lumo → Graybox → Create Level Scene**, ardından **Play**.
+
+## Gri kutu prototipi
+- Bir parçaya tıkla ya da dokun: ayna döner, dönebilen kaynak (ortasında halka olan) saat yönünde döner.
+- Alt bar: Prev, Undo, Reset, Hint, Next. Klavye: `Z` geri al, `R` sıfırla, `H` ipucu, `N` / `P` sonraki / önceki seviye.
+- Renkler: sarı = Lumo (kaynak), açık mavi = hareketli ayna, gri = sabit ayna, kahverengi = duvar, yarı saydam gri = sis, karanlık / parlak kare = sönük / yanan fener.
+- Bu sahne sadece Faz 1 playtest'i içindir (`Scripts/Game/Dev/`). Gerçek sunum Faz 2'de yazılır.
+
+## Unity olmadan
+Core ve seviyeler Unity'siz de test edilir:
+```bash
+dotnet test tools/core-tests
+dotnet run --project tools/level-validator
+```
