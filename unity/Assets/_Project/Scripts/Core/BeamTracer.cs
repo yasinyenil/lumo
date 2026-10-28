@@ -14,6 +14,8 @@ namespace Lumo.Core
         Faded,
         /// <summary>Re-entered a cell in a direction it already travelled.</summary>
         Looped,
+        /// <summary>Passed a color glass and took its color; the next segment starts at the glass cell.</summary>
+        Recolored,
         /// <summary>Split by a prism; two new segments start at the prism cell, turned left and right.</summary>
         Split,
     }
@@ -101,6 +103,7 @@ namespace Lumo.Core
         public static BeamResult Trace(LevelData level, int[] cellToPiece, int[] states)
         {
             var pieces = level.Pieces;
+            cellToPiece = WithGlass(level, cellToPiece, states);
             var segments = new List<BeamSegment>();
             var hits = new Dictionary<int, LightColor>();
             var visited = new HashSet<int>();
@@ -123,6 +126,19 @@ namespace Lumo.Core
             }
 
             return new BeamResult(segments, hits, lamps, satisfied);
+        }
+
+        /// <summary>The static cell index plus every glass on the cell its state says it is on.</summary>
+        static int[] WithGlass(LevelData level, int[] cellToPiece, int[] states)
+        {
+            int[] cells = null;
+            for (int i = 0; i < level.Pieces.Count; i++)
+            {
+                if (level.Pieces[i].Type != PieceType.Glass) continue;
+                cells ??= (int[])cellToPiece.Clone();
+                cells[states[i]] = i;
+            }
+            return cells ?? cellToPiece;
         }
 
         /// <summary>0 = "/", 1 = "\" for a mirror or rotor in the given state.</summary>
@@ -172,8 +188,8 @@ namespace Lumo.Core
                     return;
                 }
 
-                // The fog count is part of the key: the same cell and direction with less fog behind it goes further.
-                int key = (((ny * w) + nx) * 4 + (int)dir) * Rules.FogLimit + fog;
+                // Fog count and color are part of the key: the same cell and direction can lead elsewhere with either changed.
+                int key = ((((ny * w) + nx) * 4 + (int)dir) * Rules.FogLimit + fog) * 8 + (int)color;
                 if (!visited.Add(key))
                 {
                     segments.Add(new BeamSegment(startX, startY, nx, ny, dir, color, BeamEnd.Looped));
@@ -212,6 +228,17 @@ namespace Lumo.Core
                         startX = x;
                         startY = y;
                         break;
+
+                    case PieceType.Glass:
+                    {
+                        var painted = level.Pieces[pi].Color;
+                        if (painted == color) break;
+                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Recolored));
+                        color = painted;
+                        startX = x;
+                        startY = y;
+                        break;
+                    }
 
                     case PieceType.Prism:
                         if (!Prism.Accepts((Dir)states[pi], dir))

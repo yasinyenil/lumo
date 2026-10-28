@@ -42,11 +42,11 @@ Dosya yolu: `Assets/Levels/<ada>/<ada>-<seviye>.json` (ör. `Assets/Levels/01/01
 | `pieces[].dir` | enum | `N, E, S, W`. Kaynakta ışının yönü; prizmada sapın baktığı yön (varsayılan `S`: aşağıdan gelen ışığı böler) |
 | `pieces[].state` | int | Ayna ve döner ayna için 0=`/` 1=`\`; prizma için 0–3 yön |
 | `pieces[].running` | bool | Sadece döner ayna: başta çalışıyor mu (varsayılan `true`) |
-| `pieces[].color` | enum | `white, red, yellow, blue, orange, green, purple` |
+| `pieces[].color` | enum | `white, red, yellow, blue, orange, green, purple`. Fenerde istenen renk; camda (zorunlu, beyaz olamaz) boyadığı renk |
 | `pieces[].fixed` | bool | Oyuncu oynatamaz |
 | `pieces[].pair` | string | Portal eşi kimliği |
 | `pieces[].window` | [int,int] | Zamanlı fener için tik aralığı |
-| `hints` | dizi | İsteğe bağlı; yoksa çözücü üretir. Döner ayna için `targetState` = yön + 2 × çalışıyor (0–3) |
+| `hints` | dizi | İsteğe bağlı; yoksa çözücü üretir. Döner ayna için `targetState` = yön + 2 × çalışıyor (0–3); cam için hedef hücre (y × w + x) |
 | `storyTrigger` | string? | Seviye öncesi oynatılacak sahne öneki |
 
 ## Tasarım kuralları

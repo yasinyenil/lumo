@@ -106,6 +106,12 @@ namespace Lumo.Core
                     return PieceData.Prism(x, y, stem, OptionalBool(p, "fixed", ctx, false));
                 }
                 case "glass":
+                {
+                    var colorName = RequireString(p, "color", ctx);
+                    if (!LightColors.TryParse(colorName, out var color) || color == LightColor.White)
+                        throw new LevelFormatException($"{ctx}: glass color must be red, yellow, blue, orange, green or purple");
+                    return PieceData.Glass(x, y, color, OptionalBool(p, "fixed", ctx, false));
+                }
                 case "ice":
                 case "portal":
                 case "timedLamp":

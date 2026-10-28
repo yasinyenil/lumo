@@ -55,7 +55,7 @@ namespace Lumo.Core
                 var p = level.Pieces[i];
                 if (p.Type == PieceType.Source) sources++;
                 if (p.Type == PieceType.Lamp) lamps++;
-                if (p.CanTouch) movable++;
+                if (p.CanTouch || p.CanCarry) movable++;
             }
 
             if (sources == 0) report.Errors.Add("no source");
@@ -67,7 +67,7 @@ namespace Lumo.Core
             {
                 if (h.PieceIndex < 0 || h.PieceIndex >= level.Pieces.Count || !board.IsMovable(h.PieceIndex))
                     report.Errors.Add($"hint points at piece {h.PieceIndex}, which is not movable");
-                else if (h.TargetState < 0 || h.TargetState >= level.Pieces[h.PieceIndex].StateCount)
+                else if (h.TargetState < 0 || h.TargetState >= level.StateCountOf(h.PieceIndex))
                     report.Errors.Add($"hint target state {h.TargetState} is out of range for piece {h.PieceIndex}");
             }
 

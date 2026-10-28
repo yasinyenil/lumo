@@ -36,6 +36,13 @@ namespace Lumo.Core
         public List<LevelHint> Hints { get; set; } = new List<LevelHint>();
         public string StoryTrigger { get; set; }
 
+        /// <summary>How many values piece <paramref name="i"/>'s state can take; a movable glass can be on any cell.</summary>
+        public int StateCountOf(int i) => Pieces[i].CanCarry ? Width * Height : Pieces[i].StateCount;
+
+        /// <summary>A glass starts on its own cell (y * width + x); other pieces as PieceData.InitialState.</summary>
+        public int InitialStateOf(int i) =>
+            Pieces[i].Type == PieceType.Glass ? Pieces[i].Y * Width + Pieces[i].X : Pieces[i].InitialState;
+
         public int EffectiveSlack(int par) => Slack >= 0 ? Slack : Math.Max(1, (par + 1) / 2);
     }
 

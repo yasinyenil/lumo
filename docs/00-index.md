@@ -40,5 +40,6 @@ Her yaştan oyuncu için, Android + iOS, offline-first, online leaderboard'lu ı
 | 2026-10-26 | App Store Kids kategorisine girilmez | Analitik ve dış bağlantı kısıtları; 4+ genel kategori |
 | 2026-10-28 | Döner ayna gerçek zamanlı değil, oyuncunun her hamlesinde bir kez döner (tik); dokunmak durdurur/başlatır | Simülasyon deterministik kalır, par/leaderboard adil olur, çocuktan refleks beklenmez (`04`, `05`) |
 | 2026-10-28 | Prizma yalnızca sapından gelen ışığı böler, diğer yönler engellenir | Yön okunur kalır (T şekli), 4 durum anlamlı olur, çözücü sonsuz döngüye girmez (`04`) |
+| 2026-10-28 | Renk camı ışını camın rengine boyar; renkler fenerde birleşir, renkli fener tam rengini ister | Filtre fiziği yerine "boya" çocuk için okunur; birleşimi tek noktada tutmak simülasyonu basit tutar (`04`) |
 
 Yeni kararlar bu tabloya eklenir; bir dokümanla çelişen karar alınırsa doküman da aynı PR'da güncellenir.

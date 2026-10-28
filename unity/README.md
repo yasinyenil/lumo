@@ -22,6 +22,7 @@ Bu klasörde şimdilik yalnızca kaynak kodu ve seviyeler var. Unity, projeyi il
 - Renkler: sarı = Lumo (kaynak), açık mavi = hareketli ayna, gri = sabit ayna, kahverengi = duvar, yarı saydam gri = sis, karanlık / parlak kare = sönük / yanan fener.
 - Turuncu çubuk = döner ayna (Ada 2): parlakken çalışıyor ve her hamlende bir kez döner, koyuyken durmuş. Dokununca durur ya da yeniden çalışır. Göbeği gri olan döner ayna durdurulamaz.
 - Soluk sarı T = prizma (Ada 3): sapın ucundan giren ışık çubuğun iki ucundan çıkar; dokununca saat yönünde döner.
+- Yarı saydam renkli kare = renk camı (Ada 4): dokun, seçilen cam yanıp söner; boş bir hücreye dokun, cam oraya taşınır. Renkli fener sadece kendi rengindeki ışıkla yanar.
 - Yeni seviyeler eklendiyse **Lumo → Graybox → Create Level Scene** ile sahneyi yeniden üret.
 - Bu sahne sadece Faz 1 playtest'i içindir (`Scripts/Game/Dev/`). Gerçek sunum Faz 2'de yazılır.
 

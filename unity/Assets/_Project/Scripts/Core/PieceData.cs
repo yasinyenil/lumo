@@ -9,6 +9,7 @@ namespace Lumo.Core
         Fog,
         Rotor,
         Prism,
+        Glass,
     }
 
     /// <summary>Immutable description of one piece as authored in the level file.</summary>
@@ -27,7 +28,7 @@ namespace Lumo.Core
         /// <summary>Whether a rotor starts turning. Only used by rotors.</summary>
         public bool Running { get; }
 
-        /// <summary>Color a lamp needs.</summary>
+        /// <summary>Color a lamp needs, or the color a glass paints light.</summary>
         public LightColor Color { get; }
 
         public bool Fixed { get; }
@@ -48,7 +49,13 @@ namespace Lumo.Core
         /// <summary>The player can tap this piece.</summary>
         public bool CanTouch => !Fixed && (Type == PieceType.Mirror || Type == PieceType.Source || Type == PieceType.Rotor || Type == PieceType.Prism);
 
-        /// <summary>How many values this piece's state can take. 1 means it never changes.</summary>
+        /// <summary>The player can carry this piece to another cell (a color glass).</summary>
+        public bool CanCarry => !Fixed && Type == PieceType.Glass;
+
+        /// <summary>
+        /// How many values this piece's state can take. 1 means it never changes.
+        /// A glass's state is its cell, so it depends on the grid; use LevelData.StateCountOf.
+        /// </summary>
         public int StateCount
         {
             get
@@ -92,6 +99,9 @@ namespace Lumo.Core
 
         public static PieceData Mirror(int x, int y, int state, bool isFixed = false) =>
             new PieceData(PieceType.Mirror, x, y, state: state, isFixed: isFixed);
+
+        public static PieceData Glass(int x, int y, LightColor color, bool isFixed = false) =>
+            new PieceData(PieceType.Glass, x, y, color: color, isFixed: isFixed);
 
         public static PieceData Prism(int x, int y, Dir stem, bool isFixed = false) =>
             new PieceData(PieceType.Prism, x, y, dir: stem, isFixed: isFixed);

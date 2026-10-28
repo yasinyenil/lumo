@@ -25,22 +25,39 @@ namespace Lumo.Core
             _states = (int[])_initial.Clone();
         }
 
-        public int PieceAt(int x, int y) =>
-            x < 0 || y < 0 || x >= Width || y >= Height ? -1 : _cellToPiece[y * Width + x];
+        /// <summary>The piece on a cell, including a glass carried there; -1 when empty or outside.</summary>
+        public int PieceAt(int x, int y)
+        {
+            if (x < 0 || y < 0 || x >= Width || y >= Height) return -1;
+            int c = y * Width + x;
+            if (_cellToPiece[c] >= 0) return _cellToPiece[c];
+            for (int i = 0; i < _states.Length; i++)
+                if (Level.Pieces[i].Type == PieceType.Glass && _states[i] == c) return i;
+            return -1;
+        }
+
+        /// <summary>Where a piece is now: a glass may have been carried away from its authored cell.</summary>
+        public (int x, int y) PositionOf(int pieceIndex)
+        {
+            var p = Level.Pieces[pieceIndex];
+            if (p.Type != PieceType.Glass) return (p.X, p.Y);
+            return (_states[pieceIndex] % Width, _states[pieceIndex] / Width);
+        }
 
         public int GetState(int pieceIndex) => _states[pieceIndex];
 
         public bool IsMovable(int pieceIndex) =>
-            pieceIndex >= 0 && pieceIndex < Level.Pieces.Count && Level.Pieces[pieceIndex].CanTouch;
+            pieceIndex >= 0 && pieceIndex < Level.Pieces.Count &&
+            (Level.Pieces[pieceIndex].CanTouch || Level.Pieces[pieceIndex].CanCarry);
+
+        public bool IsLegal(Move move) => Rules.IsLegal(Level, _cellToPiece, _states, move);
 
         public int[] CopyStates() => (int[])_states.Clone();
 
         public bool TryApply(Move move)
         {
-            if (!IsMovable(move.PieceIndex)) return false;
-
             var before = (int[])_states.Clone();
-            Rules.ApplyTap(Level, _states, move.PieceIndex);
+            if (!Rules.Apply(Level, _cellToPiece, _states, move)) return false;
             _history.Push(before);
             _beam = null;
             return true;
@@ -86,13 +103,17 @@ namespace Lumo.Core
                 cells[c] = i;
             }
 
+            // A glass moves, so its cell is part of the state rather than of this static index.
+            for (int c = 0; c < cells.Length; c++)
+                if (cells[c] >= 0 && level.Pieces[cells[c]].Type == PieceType.Glass) cells[c] = -1;
+
             return cells;
         }
 
         internal static int[] InitialStates(LevelData level)
         {
             var states = new int[level.Pieces.Count];
-            for (int i = 0; i < states.Length; i++) states[i] = level.Pieces[i].InitialState;
+            for (int i = 0; i < states.Length; i++) states[i] = level.InitialStateOf(i);
             return states;
         }
     }

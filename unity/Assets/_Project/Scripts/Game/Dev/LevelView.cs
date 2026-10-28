@@ -11,6 +11,7 @@ namespace Lumo.Game.Dev
     /// Keys: Z undo, R reset, H hint, N next, P previous.
     /// Rotors are orange bars (bright while running, dark when stopped); every move turns the running ones.
     /// Prisms are pale yellow T shapes; light coming up the stem splits to both ends of the bar.
+    /// Color glass: tap to pick it up (it pulses), tap an empty cell to put it down.
     /// </summary>
     public sealed class LevelView : MonoBehaviour
     {
@@ -40,6 +41,7 @@ namespace Lumo.Game.Dev
         int _index;
         int _par;
         int _hintPiece = -1;
+        int _carried = -1;
         float _startTime;
         float _solvedTime = -1f;
         string _error;
@@ -76,6 +78,7 @@ namespace Lumo.Game.Dev
             _board = null;
             _error = null;
             _hintPiece = -1;
+            _carried = -1;
             _solvedTime = -1f;
             _startTime = Time.time;
 
@@ -162,6 +165,11 @@ namespace Lumo.Game.Dev
                     case PieceType.Mirror:
                         body = MakeQuad(pieceRoot, "Body", p.Fixed ? MirrorFixed : MirrorMovable, Vector3.zero, new Vector2(1.2f, 0.12f), 4);
                         break;
+                    case PieceType.Glass:
+                        // Translucent tinted pane; fixed glass gets a gray frame.
+                        MakeQuad(pieceRoot, "Frame", p.Fixed ? MirrorFixed : Color.white, Vector3.zero, Vector2.one * 0.84f, 4);
+                        body = MakeQuad(pieceRoot, "Body", GlassTint(p.Color), Vector3.zero, Vector2.one * 0.72f, 5);
+                        break;
                     case PieceType.Prism:
                         // A T: the bar across the cell and the stem pointing to the state's direction (drawn for S).
                         body = MakeQuad(pieceRoot, "Body", p.Fixed ? MirrorFixed : PrismColor, new Vector3(0f, 0.08f, 0f), new Vector2(0.9f, 0.18f), 4);
@@ -180,6 +188,13 @@ namespace Lumo.Game.Dev
                 }
                 _pieceBodies.Add(body);
             }
+        }
+
+        static Color GlassTint(LightColor c)
+        {
+            var t = ToColor(c);
+            t.a = 0.65f;
+            return t;
         }
 
         static Color ToColor(LightColor c)
@@ -218,6 +233,15 @@ namespace Lumo.Game.Dev
                         _pieceRoots[i].localRotation = Quaternion.Euler(0f, 0f, RotorState.Orientation(st) == 0 ? 45f : -45f);
                         var baseColor = RotorState.IsRunning(st) ? RotorRunning : RotorStopped;
                         _pieceBodies[i].color = i == _hintPiece ? Color.Lerp(baseColor, HintColor, pulse) : baseColor;
+                        break;
+                    }
+                    case PieceType.Glass:
+                    {
+                        var (gx, gy) = _board.PositionOf(i);
+                        _pieceRoots[i].localPosition = CellToWorld(gx, gy);
+                        var tint = GlassTint(p.Color);
+                        _pieceBodies[i].color = i == _carried ? Color.Lerp(tint, Color.white, pulse)
+                            : i == _hintPiece ? Color.Lerp(tint, HintColor, pulse) : tint;
                         break;
                     }
                     case PieceType.Prism:
@@ -293,7 +317,7 @@ namespace Lumo.Game.Dev
                 if (screen.y > hud && screen.y < Screen.height - hud) Tap(screen);
             }
 
-            if (_hintPiece >= 0) Refresh();
+            if (_hintPiece >= 0 || _carried >= 0) Refresh();
         }
 
         void Tap(Vector2 screen)
@@ -304,7 +328,21 @@ namespace Lumo.Game.Dev
             int x = Mathf.RoundToInt(world.x + (_board.Width - 1) * 0.5f);
             int y = Mathf.RoundToInt(world.y + (_board.Height - 1) * 0.5f);
             int piece = _board.PieceAt(x, y);
-            if (piece < 0 || !_board.TryApply(Move.Rotate(piece))) return;
+
+            // Glass: tap it to pick it up, then tap an empty cell to put it down.
+            if (piece >= 0 && _board.Level.Pieces[piece].CanCarry)
+            {
+                _carried = _carried == piece ? -1 : piece;
+                Refresh();
+                return;
+            }
+            if (_carried >= 0)
+            {
+                bool inside = x >= 0 && y >= 0 && x < _board.Width && y < _board.Height;
+                if (piece >= 0 || !inside || !_board.TryApply(Move.Place(_carried, y * _board.Width + x))) return;
+                _carried = -1;
+            }
+            else if (piece < 0 || !_board.TryApply(Move.Rotate(piece))) return;
 
             _hintPiece = -1;
             if (_board.IsSolved) _solvedTime = Time.time;
@@ -315,6 +353,7 @@ namespace Lumo.Game.Dev
         {
             if (!_board.Undo()) return;
             _hintPiece = -1;
+            _carried = -1;
             if (!_board.IsSolved) _solvedTime = -1f;
             Refresh();
         }
@@ -323,6 +362,7 @@ namespace Lumo.Game.Dev
         {
             _board.Reset();
             _hintPiece = -1;
+            _carried = -1;
             _solvedTime = -1f;
             Refresh();
         }

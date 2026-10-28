@@ -41,13 +41,13 @@ namespace Lumo.Core
         readonly struct Node
         {
             public readonly long Parent;
-            public readonly int Piece;
+            public readonly Move Move;
             public readonly int Depth;
 
-            public Node(long parent, int piece, int depth)
+            public Node(long parent, Move move, int depth)
             {
                 Parent = parent;
-                Piece = piece;
+                Move = move;
                 Depth = depth;
             }
         }
@@ -58,13 +58,16 @@ namespace Lumo.Core
             var work = startStates != null ? (int[])startStates.Clone() : Board.InitialStates(level);
 
             // Pieces whose state is part of the search key (rotors turn even when the player cannot tap them),
-            // and pieces the player can tap.
+            // and every move the player could make: taps, and carrying each glass to each cell.
             var stateful = new List<int>();
-            var touchable = new List<int>();
+            var moves = new List<Move>();
             for (int i = 0; i < level.Pieces.Count; i++)
             {
-                if (level.Pieces[i].StateCount > 1) stateful.Add(i);
-                if (level.Pieces[i].CanTouch) touchable.Add(i);
+                if (level.StateCountOf(i) > 1) stateful.Add(i);
+                if (level.Pieces[i].CanTouch) moves.Add(Move.Rotate(i));
+                if (level.Pieces[i].CanCarry)
+                    for (int c = 0; c < cells.Length; c++)
+                        if (cells[c] < 0) moves.Add(Move.Place(i, c));
             }
 
             var radix = new long[stateful.Count];
@@ -72,7 +75,7 @@ namespace Lumo.Core
             long w = 1;
             for (int j = 0; j < stateful.Count; j++)
             {
-                radix[j] = level.Pieces[stateful[j]].StateCount;
+                radix[j] = level.StateCountOf(stateful[j]);
                 weight[j] = w;
                 if (w > long.MaxValue / radix[j])
                     throw new NotSupportedException($"Level {level.Id}: too many movable pieces for the solver");
@@ -92,7 +95,7 @@ namespace Lumo.Core
             }
 
             long start = Encode();
-            var nodes = new Dictionary<long, Node> { [start] = new Node(-1, -1, 0) };
+            var nodes = new Dictionary<long, Node> { [start] = new Node(-1, default, 0) };
             var queue = new Queue<long>();
             queue.Enqueue(start);
 
@@ -120,10 +123,10 @@ namespace Lumo.Core
 
                 if (found >= 0) continue;
 
-                foreach (int piece in touchable)
+                foreach (var move in moves)
                 {
                     Decode(key);
-                    Rules.ApplyTap(level, work, piece);
+                    if (!Rules.Apply(level, cells, work, move)) continue;
                     long next = Encode();
                     if (nodes.ContainsKey(next)) continue;
                     if (nodes.Count >= maxStates)
@@ -131,7 +134,7 @@ namespace Lumo.Core
                         hitLimit = true;
                         continue;
                     }
-                    nodes[next] = new Node(key, piece, node.Depth + 1);
+                    nodes[next] = new Node(key, move, node.Depth + 1);
                     queue.Enqueue(next);
                 }
             }
@@ -141,7 +144,7 @@ namespace Lumo.Core
 
             var path = new List<Move>(foundDepth);
             for (long k = found; nodes[k].Parent >= 0; k = nodes[k].Parent)
-                path.Add(Move.Rotate(nodes[k].Piece));
+                path.Add(nodes[k].Move);
             path.Reverse();
 
             return new SolveResult(true, foundDepth, path, optimal, nodes.Count, hitLimit);

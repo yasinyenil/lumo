@@ -6,23 +6,42 @@ namespace Lumo.Core
         public const int FogLimit = 2;
 
         /// <summary>
-        /// Applies one player tap to a state vector: the tapped piece changes, then the clock ticks once
-        /// and every running rotor turns. Returns false and leaves the states alone if the piece cannot be tapped.
+        /// Applies one player move to a state vector: the piece changes (a tap turns it, a place carries a glass),
+        /// then the clock ticks once and every running rotor turns. Returns false and leaves the states alone
+        /// if the move is not allowed. <paramref name="cells"/> is the static cell index from Board (glass excluded).
         /// </summary>
-        public static bool ApplyTap(LevelData level, int[] states, int pieceIndex)
+        public static bool Apply(LevelData level, int[] cells, int[] states, Move move)
+        {
+            if (!IsLegal(level, cells, states, move)) return false;
+
+            var pieces = level.Pieces;
+            int i = move.PieceIndex;
+            if (move.Kind == MoveKind.Place)
+                states[i] = move.Arg;
+            else if (pieces[i].Type == PieceType.Rotor)
+                states[i] = RotorState.ToggleRunning(states[i]);
+            else
+                states[i] = (states[i] + 1) % pieces[i].StateCount;
+
+            for (int r = 0; r < pieces.Count; r++)
+                if (pieces[r].Type == PieceType.Rotor && RotorState.IsRunning(states[r]))
+                    states[r] = RotorState.Turn(states[r]);
+
+            return true;
+        }
+
+        public static bool IsLegal(LevelData level, int[] cells, int[] states, Move move)
         {
             var pieces = level.Pieces;
-            if (pieceIndex < 0 || pieceIndex >= pieces.Count || !pieces[pieceIndex].CanTouch) return false;
+            int i = move.PieceIndex;
+            if (i < 0 || i >= pieces.Count) return false;
 
-            var piece = pieces[pieceIndex];
-            states[pieceIndex] = piece.Type == PieceType.Rotor
-                ? RotorState.ToggleRunning(states[pieceIndex])
-                : (states[pieceIndex] + 1) % piece.StateCount;
+            if (move.Kind == MoveKind.Rotate) return pieces[i].CanTouch;
 
-            for (int i = 0; i < pieces.Count; i++)
-                if (pieces[i].Type == PieceType.Rotor && RotorState.IsRunning(states[i]))
-                    states[i] = RotorState.Turn(states[i]);
-
+            if (!pieces[i].CanCarry || move.Arg < 0 || move.Arg >= cells.Length || move.Arg == states[i]) return false;
+            if (cells[move.Arg] >= 0) return false;
+            for (int g = 0; g < pieces.Count; g++)
+                if (g != i && pieces[g].Type == PieceType.Glass && states[g] == move.Arg) return false;
             return true;
         }
     }

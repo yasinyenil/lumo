@@ -91,18 +91,19 @@ namespace Lumo.Core
 
     public sealed class Board          // LevelData'dan kurulur, değiştirilebilir durum
     {
-        public bool TryApply(Move move);    // hamle geçerli mi + uygula (Rules.ApplyTap)
+        public bool TryApply(Move move);    // hamle geçerli mi + uygula (Rules.Apply)
         public bool Undo();                 // hamle öncesi durum anlık görüntüsüne döner
         public BeamResult Simulate();       // deterministik ışın izleme
         public bool IsSolved { get; }
     }
 
+    public enum MoveKind { Rotate, Place }   // dokun / camı taşı (Arg = hedef hücre, y * w + x)
     public readonly struct Move { public readonly int PieceIndex; public readonly MoveKind Kind; public readonly int Arg; }
     public sealed class BeamResult { public IReadOnlyList<BeamSegment> Segments; public IReadOnlyDictionary<int, LightColor> LampHits; }
 
     public static class Rules         // tek hamle kuralı: dokunulan parça değişir, sonra saat bir tik ilerler
     {
-        public static bool ApplyTap(LevelData level, int[] states, int pieceIndex);
+        public static bool Apply(LevelData level, int[] cells, int[] states, Move move);   // cam durumu = bulunduğu hücre
     }
 
     public static class Solver        // BFS / A*; durum hash'i ile
