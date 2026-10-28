@@ -7,6 +7,7 @@ namespace Lumo.Core
         Wall,
         Mirror,
         Fog,
+        Rotor,
     }
 
     /// <summary>Immutable description of one piece as authored in the level file.</summary>
@@ -19,8 +20,11 @@ namespace Lumo.Core
         /// <summary>Initial facing of a source.</summary>
         public Dir Dir { get; }
 
-        /// <summary>Initial mirror state: 0 = "/", 1 = "\".</summary>
+        /// <summary>Initial mirror or rotor orientation: 0 = "/", 1 = "\".</summary>
         public int State { get; }
+
+        /// <summary>Whether a rotor starts turning. Only used by rotors.</summary>
+        public bool Running { get; }
 
         /// <summary>Color a lamp needs.</summary>
         public LightColor Color { get; }
@@ -28,7 +32,7 @@ namespace Lumo.Core
         public bool Fixed { get; }
 
         public PieceData(PieceType type, int x, int y, Dir dir = Dir.N, int state = 0,
-            LightColor color = LightColor.White, bool isFixed = true)
+            LightColor color = LightColor.White, bool isFixed = true, bool running = false)
         {
             Type = type;
             X = x;
@@ -37,13 +41,18 @@ namespace Lumo.Core
             State = state;
             Color = color;
             Fixed = isFixed;
+            Running = running;
         }
 
-        /// <summary>How many states the player can cycle through. 1 means the piece cannot be touched.</summary>
+        /// <summary>The player can tap this piece.</summary>
+        public bool CanTouch => !Fixed && (Type == PieceType.Mirror || Type == PieceType.Source || Type == PieceType.Rotor);
+
+        /// <summary>How many values this piece's state can take. 1 means it never changes.</summary>
         public int StateCount
         {
             get
             {
+                if (Type == PieceType.Rotor) return Running || !Fixed ? RotorState.Count : 1;
                 if (Fixed) return 1;
                 switch (Type)
                 {
@@ -54,7 +63,19 @@ namespace Lumo.Core
             }
         }
 
-        public int InitialState => Type == PieceType.Source ? (int)Dir : Type == PieceType.Mirror ? State : 0;
+        public int InitialState
+        {
+            get
+            {
+                switch (Type)
+                {
+                    case PieceType.Source: return (int)Dir;
+                    case PieceType.Mirror: return State;
+                    case PieceType.Rotor: return RotorState.Encode(State, Running);
+                    default: return 0;
+                }
+            }
+        }
 
         public static PieceData Source(int x, int y, Dir dir, bool isFixed = true) =>
             new PieceData(PieceType.Source, x, y, dir: dir, isFixed: isFixed);
@@ -68,5 +89,8 @@ namespace Lumo.Core
 
         public static PieceData Mirror(int x, int y, int state, bool isFixed = false) =>
             new PieceData(PieceType.Mirror, x, y, state: state, isFixed: isFixed);
+
+        public static PieceData Rotor(int x, int y, int state, bool running = true, bool isFixed = false) =>
+            new PieceData(PieceType.Rotor, x, y, state: state, isFixed: isFixed, running: running);
     }
 }

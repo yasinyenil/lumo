@@ -4,7 +4,7 @@ namespace Lumo.Core
 {
     public enum BeamEnd
     {
-        /// <summary>Turned by a mirror; the next segment starts at the mirror cell.</summary>
+        /// <summary>Turned by a mirror or rotor; the next segment starts at the mirror cell.</summary>
         Reflected,
         /// <summary>Stopped by a wall or a source; End is the blocking cell.</summary>
         Blocked,
@@ -56,12 +56,6 @@ namespace Lumo.Core
 
         public LightColor ReceivedAt(int lampIndex) =>
             LampHits.TryGetValue(lampIndex, out var c) ? c : LightColor.None;
-    }
-
-    public static class Rules
-    {
-        /// <summary>A beam fades in the Nth fog cell it enters.</summary>
-        public const int FogLimit = 2;
     }
 
     public static class Mirror
@@ -120,6 +114,10 @@ namespace Lumo.Core
             return new BeamResult(segments, hits, lamps, satisfied);
         }
 
+        /// <summary>0 = "/", 1 = "\" for a mirror or rotor in the given state.</summary>
+        public static int MirrorOrientation(PieceData piece, int state) =>
+            piece.Type == PieceType.Rotor ? RotorState.Orientation(state) : state;
+
         static void TraceOne(LevelData level, int[] cellToPiece, int[] states, int x, int y, Dir dir,
             LightColor color, List<BeamSegment> segments, Dictionary<int, LightColor> hits, HashSet<int> visited)
         {
@@ -169,8 +167,9 @@ namespace Lumo.Core
                         break;
 
                     case PieceType.Mirror:
+                    case PieceType.Rotor:
                         segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Reflected));
-                        dir = Mirror.Reflect(dir, states[pi]);
+                        dir = Mirror.Reflect(dir, MirrorOrientation(level.Pieces[pi], states[pi]));
                         startX = x;
                         startY = y;
                         break;

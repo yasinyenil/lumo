@@ -9,7 +9,7 @@ namespace Lumo.Core
         readonly int[] _cellToPiece;
         readonly int[] _initial;
         readonly int[] _states;
-        readonly Stack<Move> _history = new Stack<Move>();
+        readonly Stack<int[]> _history = new Stack<int[]>();
         BeamResult _beam;
 
         public LevelData Level { get; }
@@ -30,17 +30,18 @@ namespace Lumo.Core
 
         public int GetState(int pieceIndex) => _states[pieceIndex];
 
-        public bool IsMovable(int pieceIndex) => Level.Pieces[pieceIndex].StateCount > 1;
+        public bool IsMovable(int pieceIndex) =>
+            pieceIndex >= 0 && pieceIndex < Level.Pieces.Count && Level.Pieces[pieceIndex].CanTouch;
 
         public int[] CopyStates() => (int[])_states.Clone();
 
         public bool TryApply(Move move)
         {
-            int i = move.PieceIndex;
-            if (i < 0 || i >= _states.Length || !IsMovable(i)) return false;
+            if (!IsMovable(move.PieceIndex)) return false;
 
-            _states[i] = (_states[i] + 1) % Level.Pieces[i].StateCount;
-            _history.Push(move);
+            var before = (int[])_states.Clone();
+            Rules.ApplyTap(Level, _states, move.PieceIndex);
+            _history.Push(before);
             _beam = null;
             return true;
         }
@@ -49,9 +50,7 @@ namespace Lumo.Core
         {
             if (_history.Count == 0) return false;
 
-            int i = _history.Pop().PieceIndex;
-            int count = Level.Pieces[i].StateCount;
-            _states[i] = (_states[i] + count - 1) % count;
+            Array.Copy(_history.Pop(), _states, _states.Length);
             _beam = null;
             return true;
         }

@@ -94,6 +94,11 @@ namespace Lumo.Core
                     return PieceData.Mirror(x, y, state, OptionalBool(p, "fixed", ctx, false));
                 }
                 case "rotor":
+                {
+                    int state = OptionalInt(p, "state", ctx, 0);
+                    if (state != 0 && state != 1) throw new LevelFormatException($"{ctx}: rotor state must be 0 or 1");
+                    return PieceData.Rotor(x, y, state, OptionalBool(p, "running", ctx, true), OptionalBool(p, "fixed", ctx, false));
+                }
                 case "prism":
                 case "glass":
                 case "ice":

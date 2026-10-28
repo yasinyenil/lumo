@@ -55,7 +55,7 @@ namespace Lumo.Core
                 var p = level.Pieces[i];
                 if (p.Type == PieceType.Source) sources++;
                 if (p.Type == PieceType.Lamp) lamps++;
-                if (p.StateCount > 1) movable++;
+                if (p.CanTouch) movable++;
             }
 
             if (sources == 0) report.Errors.Add("no source");

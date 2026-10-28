@@ -20,7 +20,7 @@ Meta döngü: Ada bitir → kristal parçası → yeni ada + yeni mekanik → ko
 | Fener (hedef) | 1 | Belirtilen rengi bekler (beyaz = herhangi). Işın fenerin içinden geçip devam eder | — |
 | Duvar / kaya | 1 | Işını durdurur | — |
 | Ayna `/` `\` | 1 | Işını 90° yansıtır | Dokun → 90° döner (iki durum) |
-| Döner ayna | 2 | Belirli aralıklarla kendiliğinden döner | Dokun → durdur/başlat |
+| Döner ayna | 2 | Çalışırken oyuncunun **her hamlesinde** kendiliğinden 90° döner (`/` ↔ `\`). Sabit (`fixed`) döner ayna hiç durmaz | Dokun → durdur/başlat (çalıştırınca hemen bir kez döner) |
 | Prizma (bölücü) | 3 | Gelen ışını iki yana böler (T şeklinde) | Dokun → 90° döner (4 durum) |
 | Renk camı | 4 | Geçen ışını boyar (K, S, M temel) | Sürükle-bırak ile taşınır |
 | Renk birleşimi | 4 | Aynı hücrede iki ışın birleşir: K+S=Turuncu, S+M=Yeşil, K+M=Mor, hepsi=Beyaz | — |
@@ -33,6 +33,8 @@ Her ada **bir yeni mekanik** tanıtır ve önceki mekaniklerle birleştirir. İl
 
 ### Hamle tanımı
 - Bir parçayı döndürmek, taşımak veya kaydırmak = **1 hamle**.
+- Her hamle bir **tik**tir: önce dokunulan parça değişir, sonra çalışan bütün döner aynalar bir kez döner. Durdurulan döner ayna o tikte dönmez; yeniden çalıştırılan döner ayna aynı tikte döner. Seviye, hamle sonunda bütün fenerler yanıyorsa biter; döner aynanın o anda çalışıyor olması fark etmez.
+- Döner ayna gerçek zamanlı dönmez: zamanlama refleks değil, hamle sırası bulmacasıdır. Bu sayede par, yıldız ve leaderboard deterministik kalır. Sunumda dönüş, hamleden hemen sonra kısa bir animasyonla gösterilir.
 - Geri al (undo) hamle sayısını düşürür; sınırsızdır.
 - "Sıfırla" seviyeyi baştan başlatır, süre devam eder.
 

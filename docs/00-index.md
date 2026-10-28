@@ -38,5 +38,6 @@ Her yaştan oyuncu için, Android + iOS, offline-first, online leaderboard'lu ı
 | 2026-10-26 | Asıl leaderboard Firebase'de, Game Center / Play Games sadece ayna | Platformlar arası tek sıralama, sunucu tarafı doğrulama |
 | 2026-10-26 | Monetizasyon: ücretsiz + tek seferlik "Tüm Adalar" | Aile dostu, Families politikası uyumu |
 | 2026-10-26 | App Store Kids kategorisine girilmez | Analitik ve dış bağlantı kısıtları; 4+ genel kategori |
+| 2026-10-28 | Döner ayna gerçek zamanlı değil, oyuncunun her hamlesinde bir kez döner (tik); dokunmak durdurur/başlatır | Simülasyon deterministik kalır, par/leaderboard adil olur, çocuktan refleks beklenmez (`04`, `05`) |
 
 Yeni kararlar bu tabloya eklenir; bir dokümanla çelişen karar alınırsa doküman da aynı PR'da güncellenir.

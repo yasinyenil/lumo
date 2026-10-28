@@ -33,7 +33,7 @@ namespace Lumo.Core
         }
     }
 
-    /// <summary>Breadth-first search over the states of the movable pieces.</summary>
+    /// <summary>Breadth-first search over the states of the pieces that can change.</summary>
     public static class Solver
     {
         public const int DefaultMaxStates = 200_000;
@@ -41,13 +41,13 @@ namespace Lumo.Core
         readonly struct Node
         {
             public readonly long Parent;
-            public readonly int Movable;
+            public readonly int Piece;
             public readonly int Depth;
 
-            public Node(long parent, int movable, int depth)
+            public Node(long parent, int piece, int depth)
             {
                 Parent = parent;
-                Movable = movable;
+                Piece = piece;
                 Depth = depth;
             }
         }
@@ -57,16 +57,22 @@ namespace Lumo.Core
             var cells = Board.BuildCellIndex(level);
             var work = startStates != null ? (int[])startStates.Clone() : Board.InitialStates(level);
 
-            var movable = new List<int>();
+            // Pieces whose state is part of the search key (rotors turn even when the player cannot tap them),
+            // and pieces the player can tap.
+            var stateful = new List<int>();
+            var touchable = new List<int>();
             for (int i = 0; i < level.Pieces.Count; i++)
-                if (level.Pieces[i].StateCount > 1) movable.Add(i);
-
-            var radix = new long[movable.Count];
-            var weight = new long[movable.Count];
-            long w = 1;
-            for (int j = 0; j < movable.Count; j++)
             {
-                radix[j] = level.Pieces[movable[j]].StateCount;
+                if (level.Pieces[i].StateCount > 1) stateful.Add(i);
+                if (level.Pieces[i].CanTouch) touchable.Add(i);
+            }
+
+            var radix = new long[stateful.Count];
+            var weight = new long[stateful.Count];
+            long w = 1;
+            for (int j = 0; j < stateful.Count; j++)
+            {
+                radix[j] = level.Pieces[stateful[j]].StateCount;
                 weight[j] = w;
                 if (w > long.MaxValue / radix[j])
                     throw new NotSupportedException($"Level {level.Id}: too many movable pieces for the solver");
@@ -76,13 +82,13 @@ namespace Lumo.Core
             long Encode()
             {
                 long key = 0;
-                for (int j = 0; j < movable.Count; j++) key += work[movable[j]] * weight[j];
+                for (int j = 0; j < stateful.Count; j++) key += work[stateful[j]] * weight[j];
                 return key;
             }
 
             void Decode(long key)
             {
-                for (int j = 0; j < movable.Count; j++) work[movable[j]] = (int)(key / weight[j] % radix[j]);
+                for (int j = 0; j < stateful.Count; j++) work[stateful[j]] = (int)(key / weight[j] % radix[j]);
             }
 
             long start = Encode();
@@ -114,17 +120,18 @@ namespace Lumo.Core
 
                 if (found >= 0) continue;
 
-                for (int j = 0; j < movable.Count; j++)
+                foreach (int piece in touchable)
                 {
-                    long digit = key / weight[j] % radix[j];
-                    long next = key + ((digit + 1) % radix[j] - digit) * weight[j];
+                    Decode(key);
+                    Rules.ApplyTap(level, work, piece);
+                    long next = Encode();
                     if (nodes.ContainsKey(next)) continue;
                     if (nodes.Count >= maxStates)
                     {
                         hitLimit = true;
                         continue;
                     }
-                    nodes[next] = new Node(key, j, node.Depth + 1);
+                    nodes[next] = new Node(key, piece, node.Depth + 1);
                     queue.Enqueue(next);
                 }
             }
@@ -134,7 +141,7 @@ namespace Lumo.Core
 
             var path = new List<Move>(foundDepth);
             for (long k = found; nodes[k].Parent >= 0; k = nodes[k].Parent)
-                path.Add(Move.Rotate(movable[nodes[k].Movable]));
+                path.Add(Move.Rotate(nodes[k].Piece));
             path.Reverse();
 
             return new SolveResult(true, foundDepth, path, optimal, nodes.Count, hitLimit);

@@ -9,6 +9,7 @@ namespace Lumo.Game.Dev
     /// Faz 1 gray-box player: draws a level with plain squares and lines and lets you tap pieces.
     /// Dev-only, so its HUD labels are not localized. Real presentation replaces this in Faz 2.
     /// Keys: Z undo, R reset, H hint, N next, P previous.
+    /// Rotors are orange bars (bright while running, dark when stopped); every move turns the running ones.
     /// </summary>
     public sealed class LevelView : MonoBehaviour
     {
@@ -24,6 +25,8 @@ namespace Lumo.Game.Dev
         static readonly Color FogColor = new Color(0.75f, 0.76f, 0.80f, 0.55f);
         static readonly Color MirrorMovable = new Color(0.75f, 0.92f, 1f);
         static readonly Color MirrorFixed = new Color(0.42f, 0.47f, 0.52f);
+        static readonly Color RotorRunning = new Color(1f, 0.62f, 0.25f);
+        static readonly Color RotorStopped = new Color(0.62f, 0.42f, 0.25f);
         static readonly Color SourceColor = new Color(1f, 0.85f, 0.25f);
         static readonly Color HintColor = new Color(1f, 0.45f, 0.9f);
 
@@ -157,6 +160,11 @@ namespace Lumo.Game.Dev
                     case PieceType.Mirror:
                         body = MakeQuad(pieceRoot, "Body", p.Fixed ? MirrorFixed : MirrorMovable, Vector3.zero, new Vector2(1.2f, 0.12f), 4);
                         break;
+                    case PieceType.Rotor:
+                        // Hub marks a rotor; a fixed rotor cannot be stopped, so its hub is gray.
+                        MakeQuad(pieceRoot, "Hub", p.Fixed ? MirrorFixed : MirrorMovable, Vector3.zero, Vector2.one * 0.26f, 5);
+                        body = MakeQuad(pieceRoot, "Body", RotorRunning, Vector3.zero, new Vector2(1.2f, 0.16f), 4);
+                        break;
                     default:
                         body = MakeQuad(pieceRoot, "Body", SourceColor, Vector3.zero, Vector2.one * 0.62f, 4);
                         MakeQuad(pieceRoot, "Nozzle", SourceColor, new Vector3(0f, 0.38f, 0f), new Vector2(0.22f, 0.22f), 4);
@@ -197,6 +205,14 @@ namespace Lumo.Game.Dev
                         _pieceRoots[i].localRotation = Quaternion.Euler(0f, 0f, _board.GetState(i) == 0 ? 45f : -45f);
                         _pieceBodies[i].color = i == _hintPiece ? Color.Lerp(MirrorMovable, HintColor, pulse) : p.Fixed ? MirrorFixed : MirrorMovable;
                         break;
+                    case PieceType.Rotor:
+                    {
+                        int st = _board.GetState(i);
+                        _pieceRoots[i].localRotation = Quaternion.Euler(0f, 0f, RotorState.Orientation(st) == 0 ? 45f : -45f);
+                        var baseColor = RotorState.IsRunning(st) ? RotorRunning : RotorStopped;
+                        _pieceBodies[i].color = i == _hintPiece ? Color.Lerp(baseColor, HintColor, pulse) : baseColor;
+                        break;
+                    }
                     case PieceType.Source:
                         _pieceRoots[i].localRotation = Quaternion.Euler(0f, 0f, -90f * _board.GetState(i));
                         _pieceBodies[i].color = i == _hintPiece ? Color.Lerp(SourceColor, HintColor, pulse) : SourceColor;

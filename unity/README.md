@@ -20,6 +20,8 @@ Bu klasörde şimdilik yalnızca kaynak kodu ve seviyeler var. Unity, projeyi il
 - Bir parçaya tıkla ya da dokun: ayna döner, dönebilen kaynak (ortasında halka olan) saat yönünde döner.
 - Alt bar: Prev, Undo, Reset, Hint, Next. Klavye: `Z` geri al, `R` sıfırla, `H` ipucu, `N` / `P` sonraki / önceki seviye.
 - Renkler: sarı = Lumo (kaynak), açık mavi = hareketli ayna, gri = sabit ayna, kahverengi = duvar, yarı saydam gri = sis, karanlık / parlak kare = sönük / yanan fener.
+- Turuncu çubuk = döner ayna (Ada 2): parlakken çalışıyor ve her hamlende bir kez döner, koyuyken durmuş. Dokununca durur ya da yeniden çalışır. Göbeği gri olan döner ayna durdurulamaz.
+- Yeni seviyeler eklendiyse **Lumo → Graybox → Create Level Scene** ile sahneyi yeniden üret.
 - Bu sahne sadece Faz 1 playtest'i içindir (`Scripts/Game/Dev/`). Gerçek sunum Faz 2'de yazılır.
 
 ## Unity olmadan

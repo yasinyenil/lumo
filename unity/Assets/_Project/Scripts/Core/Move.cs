@@ -4,7 +4,7 @@ namespace Lumo.Core
 {
     public enum MoveKind
     {
-        /// <summary>Advance a piece to its next state (mirror flips, source turns clockwise).</summary>
+        /// <summary>Tap a piece: a mirror flips, a source turns clockwise, a rotor stops or restarts.</summary>
         Rotate,
     }
 
