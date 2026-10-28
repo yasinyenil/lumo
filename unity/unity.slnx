@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="Lumo.Core.csproj" />
+  <Project Path="Lumo.Core.Tests.csproj" />
+  <Project Path="Lumo.Editor.csproj" />
+  <Project Path="Lumo.Game.csproj" />
+</Solution>
