@@ -1,0 +1,19 @@
+{
+  "id": "03-09",
+  "version": 1,
+  "island": 3,
+  "titleKey": "LVL_03_09_TITLE",
+  "size": { "w": 6, "h": 9 },
+  "par": 5,
+  "mechanics": ["source", "prism", "mirror"],
+  "pieces": [
+    { "type": "source", "x": 4, "y": 8, "dir": "E", "fixed": false },
+    { "type": "mirror", "x": 4, "y": 2, "state": 1, "fixed": false },
+    { "type": "prism", "x": 1, "y": 2, "dir": "N", "fixed": false },
+    { "type": "mirror", "x": 1, "y": 0, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 5, "y": 0, "state": 1, "fixed": false },
+    { "type": "lamp", "x": 5, "y": 4, "color": "white" },
+    { "type": "lamp", "x": 5, "y": 8, "color": "white" }
+  ],
+  "storyTrigger": "DLG_03_MID"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "03-06",
+  "version": 1,
+  "island": 3,
+  "titleKey": "LVL_03_06_TITLE",
+  "size": { "w": 6, "h": 8 },
+  "par": 5,
+  "mechanics": ["prism", "mirror"],
+  "pieces": [
+    { "type": "source", "x": 4, "y": 0, "dir": "N", "fixed": true },
+    { "type": "mirror", "x": 4, "y": 4, "state": 0, "fixed": false },
+    { "type": "prism", "x": 0, "y": 4, "dir": "N", "fixed": false },
+    { "type": "prism", "x": 0, "y": 7, "dir": "N", "fixed": false },
+    { "type": "mirror", "x": 4, "y": 7, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 4, "y": 5, "color": "white" },
+    { "type": "lamp", "x": 0, "y": 1, "color": "white" },
+    { "type": "lamp", "x": 5, "y": 4, "color": "white" }
+  ]
+}

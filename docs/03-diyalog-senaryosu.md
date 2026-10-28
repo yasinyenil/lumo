@@ -91,6 +91,51 @@ Yan karakterler: **Anne Balkabağı** (çiftçi, sıcak ama telaşlı) ve en kü
 | DLG_02_OUTRO_03 | Anne Balkabağı | 🤔 | Sarı adadan mektup gelmiyor... Merak ettim. | No letters from the Yellow island... I wonder why. |
 | DLG_02_OUTRO_04 | Bay Kabuk | 😊 | Sarı Kum mu? Hemen gideriz! Bir haftada! | Yellow Sands? Off we go! In just a week! |
 
+## Ada 3 — Sarı Kum (tam senaryo)
+Yan karakter: deve kuşu postacı **Hızlı**. Çok hızlı konuşur, cümlelerini "Tık tık!" diye kapatır. Mektupları gagasında taşır.
+
+### Sahne ARRIVE (adaya ilk varış, haritada 3-1 açılırken)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_03_ARRIVE_01 | Bay Kabuk | 😊 | Sarı Kum Adası! Tam bir haftada geldik. | Yellow Sands Island! Just one week, as I said. |
+| DLG_03_ARRIVE_02 | Bay Kabuk | 🤔 | Yoksa iki hafta mıydı? Neyse! | Or was it two weeks? Never mind! |
+| DLG_03_ARRIVE_03 | Hızlı | 😮 | Sonunda biri geldi! Mektuplar yığıldı! Tık tık! | Finally, someone's here! Letters piled up! Tick tick! |
+| DLG_03_ARRIVE_04 | Hızlı | 😢 | Sisten yolu göremiyorum, kimseye götüremiyorum. | I can't see the roads in the fog. No deliveries. |
+| DLG_03_ARRIVE_05 | Lumo | 😊 | [ANİM: ışığını parlatır] [SES: kararlı cıvıltı] | [ANIM: glows brighter] [SFX: determined chirp] |
+
+### Sahne PRISM (MECH, seviye 3-1 öncesi; `03-01` `storyTrigger`)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_03_PRISM_01 | Hızlı | 😮 | Kumda bir cam buldum! T harfi gibi! Tık tık! | I found glass in the sand! Shaped like a T! |
+| DLG_03_PRISM_02 | Nine Tüla (uzaktan) | 😊 | O bir prizma. Işığı ikiye böler, yavrum. | That's a prism. It splits light in two, dear. |
+| DLG_03_PRISM_03 | Nine Tüla (uzaktan) | 😊 | Işığı T'nin sapından sok, iki yandan çıksın. | Send light up the T's stem; it comes out both sides. |
+| DLG_03_PRISM_04 | Hızlı | 😊 | İki fener birden! Benim gibi hızlı! | Two lamps at once! Fast, just like me! |
+
+### Seviye 3-1 öğretici (ipucu baloncukları)
+| Anahtar | Tetik | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| TUT_03_01 | Seviye başı | Prizma ışığı ikiye böler. | The prism splits light in two. |
+| TUT_03_02 | 5 sn hareketsiz | Prizmaya dokun, sapı Lumo'ya baksın! | Tap the prism so its stem faces Lumo! |
+| TUT_03_03 | Başarı | İki fener birden yandı! | Two lamps lit at once! |
+
+### Sahne MID (seviye 3-8 sonrası; `03-09` `storyTrigger`)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_03_MID_01 | Hızlı | 🤔 | Bu mektubun adresi yok. İmzası da yok. | This letter has no address. No name, either. |
+| DLG_03_MID_02 | Hızlı | 😮 | Sadece tek satır: "Lütfen biraz karanlık..." | Just one line: "Please, a little darkness..." |
+| DLG_03_MID_03 | Lumo | 🤔 | [ANİM: mektuba eğilir, ışığı titrer] [SES: şaşkın cıvıltı] | [ANIM: leans over the letter, its glow flickers] [SFX: puzzled chirp] |
+| DLG_03_MID_04 | Bay Kabuk | 🤔 | Karanlık isteyen biri mi? Ne tuhaf. | Someone who wants darkness? How odd. |
+| DLG_03_MID_05 | Bay Kabuk | 😊 | Ben de öğle uykusunda gölge severim ama! | Then again, I like shade for my nap too! |
+
+### Sahne OUTRO (seviye 3-15 sonrası, CIN_03)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_03_OUTRO_01 | Hızlı | 😊 | Yollar parlıyor! Hepsini bugün dağıtırım! | The roads are shining! I'll deliver them all today! |
+| DLG_03_OUTRO_02 | Hızlı | 😮 | Ve bakın: sarı bir kristal parçası! Tık tık! | And look: a yellow crystal piece! Tick tick! |
+| DLG_03_OUTRO_03 | Hızlı | 😢 | Yeşil Orman'a mektup yollayamıyorum ama. | But I can't send letters to Green Forest. |
+| DLG_03_OUTRO_04 | Hızlı | 🤔 | Orman sisle dolmuş, diyorlar. | They say the forest is full of fog. |
+| DLG_03_OUTRO_05 | Bay Kabuk | 😊 | Ormana mı? Yüklen, Lumo! Ağır ağır gideriz. | To the forest? Hop on, Lumo! Slow and steady. |
+
 ## Ada 2–7 sahne iskeleti
 Her ada şu sahne kalıbını izler; tam metinler `story-writing` skill'i ile bu tabloya göre üretilir:
 

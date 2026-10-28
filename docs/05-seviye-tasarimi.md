@@ -39,7 +39,7 @@ Dosya yolu: `Assets/Levels/<ada>/<ada>-<seviye>.json` (ör. `Assets/Levels/01/01
 | `par` | int | Minimum hamle. **Elle yazılmaz**, çözücü doldurur ve CI doğrular |
 | `slack` | int | 2★ toleransı |
 | `pieces[].type` | enum | `source, lamp, wall, mirror, rotor, prism, glass, ice, portal, timedLamp, fog` |
-| `pieces[].dir` | enum | `N, E, S, W` |
+| `pieces[].dir` | enum | `N, E, S, W`. Kaynakta ışının yönü; prizmada sapın baktığı yön (varsayılan `S`: aşağıdan gelen ışığı böler) |
 | `pieces[].state` | int | Ayna ve döner ayna için 0=`/` 1=`\`; prizma için 0–3 yön |
 | `pieces[].running` | bool | Sadece döner ayna: başta çalışıyor mu (varsayılan `true`) |
 | `pieces[].color` | enum | `white, red, yellow, blue, orange, green, purple` |
@@ -80,7 +80,7 @@ Hedef par aralıkları:
 | 6 Lacivert (portal) | 3–5 | 5–8 | 7–10 |
 | 7 Mor (zamanlı) | 3–6 | 6–9 | 8–12 |
 
-## Seviye tablosu (Ada 1 ve 2 dolu, diğerleri iskelet)
+## Seviye tablosu (Ada 1–3 dolu, diğerleri iskelet)
 | ID | Fikir | Mekanik | Par |
 |---|---|---|---|
 | 01-01 | Lumo'ya dokun, ışık döner ve fenere gider | kaynak dönebilir | 1 |
@@ -113,10 +113,25 @@ Hedef par aralıkları:
 | 02-13 | İki fener, üç döner ayna: dönenleri ayna hamleleriyle ayarla | döner ayna ×3, ayna | 5 |
 | 02-14 | Duvar kısa yolu kapatır: sabit ve dönen aynalarla büyük tur, iki fener | döner ayna (sabit dahil), ayna, duvar | 6 |
 | 02-15 | Fener gösterisi: tek ışın adanın dört fenerinden geçer | döner ayna, ayna | 4 |
+| 03-01 | Prizma ışığı ikiye böler: iki fener birden yanar | prizma | 2 |
+| 03-02 | Bölünen ışın yeniden bölünür: iki prizma, üç fener | prizma ×2 | 3 |
+| 03-03 | Prizmanın bir kolu fenere gider, öbürü aynalarla dolaşıp ikinci fenere varır | prizma, ayna | 4 |
+| 03-04 | Prizmanın bir kolu boşa gider, öbürü sisin iki yanındaki fenerleri yakar | prizma, ayna, duvar, sis | 3 |
+| 03-05 | Döner ayna ışığı aşağı indirir, prizma onu yukarıdaki iki fenere böler | prizma, döner ayna, ayna | 4 |
+| 03-06 | İki prizma, üç fener: bir kol öbür prizmayı besler | prizma ×2, ayna | 5 |
+| 03-07 | Prizma tepede: bir kol aşağı dolaşır, fenerler ortada | prizma, ayna, sis | 5 |
+| 03-08 | Köşedeki iki prizma ve döner ayna: dört koldan ikisi fenere | prizma ×2, döner ayna, ayna | 6 |
+| 03-09 | Lumo'yu çevir: prizma iki uzak fenere giden yolları açar | kaynak dönebilir, prizma, ayna | 5 |
+| 03-10 | Bölünen ışın kendi etrafından dolaşıp aynı köşeye ikinci kez gelir | prizma ×2, ayna | 5 |
+| 03-11 | Duvarın altından: iki prizma, üç fener | prizma ×2, ayna, duvar | 6 |
+| 03-12 | İki döner ayna, iki prizma: hizalama sırası önemli | prizma ×2, döner ayna ×2, ayna | 7 |
+| 03-13 | Üç prizma: ızgaranın ortasında bölünen ışın dört feneri bulur | prizma ×3, ayna | 7 |
+| 03-14 | Sis ve duvar arasında iki prizma, üç fener | prizma ×2, ayna, sis, duvar | 7 |
+| 03-15 | Fener gösterisi: üç prizma beş feneri birden yakar | prizma ×3, ayna | 6 |
 | ... | | | |
 | 07-15 | Final: alacakaranlık döngüsü | hepsi | 10 |
 
-01-01..01-15 ve 02-01..02-15 dosyaları `unity/Assets/Levels/01/` ve `02/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
+01-01..03-15 dosyaları `unity/Assets/Levels/01/`, `02/` ve `03/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
 
 ## Doğrulama hattı
 1. Tasarımcı JSON'u yazar (`par` alanını boş ya da tahmini bırakır).

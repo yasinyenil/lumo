@@ -1,0 +1,18 @@
+{
+  "id": "03-04",
+  "version": 1,
+  "island": 3,
+  "titleKey": "LVL_03_04_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 3,
+  "mechanics": ["prism", "mirror", "wall", "fog"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 1, "dir": "N", "fixed": true },
+    { "type": "mirror", "x": 0, "y": 6, "state": 1, "fixed": false },
+    { "type": "prism", "x": 4, "y": 6, "dir": "E", "fixed": false },
+    { "type": "lamp", "x": 4, "y": 4, "color": "white" },
+    { "type": "wall", "x": 4, "y": 0 },
+    { "type": "fog", "x": 4, "y": 3 },
+    { "type": "lamp", "x": 4, "y": 2, "color": "white" }
+  ]
+}

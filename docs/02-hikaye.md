@@ -36,7 +36,7 @@ Bir gece Büyük Fener'in kristali yedi parçaya bölünür. Parçalar her yöne
 |---|---|---|
 | Kırmızı Mercan | Minik yengeç **Kıskaç** | Lumo'ya ilk aynayı getirir |
 | Turuncu Hasat | Çiftçi **Balkabağı Ailesi** (Anne Balkabağı, minik Çekirdek) | Dönen yel değirmeni-aynalar |
-| Sarı Kum | Deve kuşu postacı **Hızlı** | Mektup taşır, prizma parçalarını bulur |
+| Sarı Kum | Deve kuşu postacı **Hızlı** | Mektup taşır, prizmayı kumda bulur |
 | Yeşil Orman | Bilge baykuş **Gece Gözü** | Renk filtrelerini öğretir, Sisli hakkında ilk ipucunu verir |
 | Mavi Buzul | Penguen ikizler **Kar ve Tane** | Buz bloklarını kaydırır |
 | Lacivert Mağara | Ateş böceği kolonisi | Lumo'nun "akrabaları", portalları açar |

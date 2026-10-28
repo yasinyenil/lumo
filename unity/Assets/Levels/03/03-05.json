@@ -1,0 +1,17 @@
+{
+  "id": "03-05",
+  "version": 1,
+  "island": 3,
+  "titleKey": "LVL_03_05_TITLE",
+  "size": { "w": 6, "h": 8 },
+  "par": 4,
+  "mechanics": ["prism", "rotor", "mirror"],
+  "pieces": [
+    { "type": "source", "x": 5, "y": 7, "dir": "W", "fixed": true },
+    { "type": "rotor", "x": 0, "y": 7, "state": 0, "running": true, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 0, "state": 0, "fixed": false },
+    { "type": "prism", "x": 4, "y": 0, "dir": "N", "fixed": false },
+    { "type": "lamp", "x": 4, "y": 4, "color": "white" },
+    { "type": "lamp", "x": 4, "y": 6, "color": "white" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "03-01",
+  "version": 1,
+  "island": 3,
+  "titleKey": "LVL_03_01_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 2,
+  "mechanics": ["prism"],
+  "pieces": [
+    { "type": "source", "x": 2, "y": 0, "dir": "N", "fixed": true },
+    { "type": "prism", "x": 2, "y": 3, "dir": "N", "fixed": false },
+    { "type": "lamp", "x": 0, "y": 3, "color": "white" },
+    { "type": "lamp", "x": 4, "y": 3, "color": "white" }
+  ],
+  "storyTrigger": "DLG_03_PRISM"
+}
