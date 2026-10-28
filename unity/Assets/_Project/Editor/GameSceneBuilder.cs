@@ -9,8 +9,9 @@ using UnityEngine.UIElements;
 namespace Lumo.Editor
 {
     /// <summary>
-    /// Builds the Faz 2 game scene: a camera, the UI Toolkit panel (with the default runtime theme) and GameApp
-    /// with every level and string table assigned. Run it again after adding levels or tables.
+    /// Builds the game scene: a camera, the UI Toolkit panel (landscape, with the default runtime theme), GameApp
+    /// with every level, string table and the Lumo.uss style sheet assigned, and landscape-only player settings.
+    /// Run it again after adding levels or tables.
     /// </summary>
     public static class GameSceneBuilder
     {
@@ -18,6 +19,7 @@ namespace Lumo.Editor
         const string UiFolder = "Assets/_Project/UI";
         const string ThemePath = UiFolder + "/LumoTheme.tss";
         const string PanelPath = UiFolder + "/LumoPanel.asset";
+        const string StylePath = UiFolder + "/Lumo.uss";
 
         [MenuItem("Lumo/Game/Create Game Scene")]
         public static void Create()
@@ -48,7 +50,11 @@ namespace Lumo.Editor
             var so = new SerializedObject(app);
             int levelCount = Assign(so.FindProperty("levels"), "t:TextAsset", "Assets/Levels", ".json");
             int tableCount = Assign(so.FindProperty("tables"), "t:TextAsset", "Assets/Localization/Tables", ".txt");
+            var style = AssetDatabase.LoadAssetAtPath<StyleSheet>(StylePath);
+            if (style == null) Debug.LogError($"[Lumo] Could not load {StylePath}; the game will run unstyled.");
+            so.FindProperty("styleSheet").objectReferenceValue = style;
             so.ApplyModifiedPropertiesWithoutUndo();
+            Landscape();
             if (levelCount == 0 || tableCount == 0)
                 Debug.LogError($"[Lumo] Found {levelCount} levels and {tableCount} string tables; expected both. Check Assets/Levels and Assets/Localization/Tables.");
 
@@ -77,7 +83,17 @@ namespace Lumo.Editor
             return assets.Length;
         }
 
-        /// <summary>Panel settings for a portrait phone (1080×1920 reference, scaled by height) with Unity's runtime theme.</summary>
+        /// <summary>The game is landscape only (docs/08): rays, mirrors and targets fit side by side.</summary>
+        static void Landscape()
+        {
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+            PlayerSettings.allowedAutorotateToPortrait = false;
+            PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+            PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+            PlayerSettings.allowedAutorotateToLandscapeRight = true;
+        }
+
+        /// <summary>Panel settings for a landscape phone (1920×1080 reference, scaled by height) with Unity's runtime theme.</summary>
         static PanelSettings PanelSettingsAsset()
         {
             Directory.CreateDirectory(UiFolder);
@@ -104,7 +120,7 @@ namespace Lumo.Editor
             }
             panel.themeStyleSheet = theme;
             panel.scaleMode = PanelScaleMode.ScaleWithScreenSize;
-            panel.referenceResolution = new Vector2Int(1080, 1920);
+            panel.referenceResolution = new Vector2Int(1920, 1080);
             panel.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
             panel.match = 1f;
             panel.clearColor = false;

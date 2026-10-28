@@ -303,7 +303,7 @@ namespace Lumo.Game.Dev
                         _pieceBodies[i].color = i == _hintPiece ? Color.Lerp(PrismColor, HintColor, pulse) : p.Fixed ? MirrorFixed : PrismColor;
                         break;
                     case PieceType.Source:
-                        _pieceRoots[i].localRotation = Quaternion.Euler(0f, 0f, -90f * _board.GetState(i));
+                        _pieceRoots[i].localRotation = Quaternion.Euler(0f, 0f, -90f * (int)SourceState.Facing(_board.GetState(i)));
                         _pieceBodies[i].color = i == _hintPiece ? Color.Lerp(SourceColor, HintColor, pulse) : SourceColor;
                         break;
                     case PieceType.Lamp:

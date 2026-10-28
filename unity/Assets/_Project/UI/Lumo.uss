@@ -1,0 +1,658 @@
+/*
+ * Lumo ve Kayıp Alacakaranlık: the game's look (docs/08 "Görsel dil").
+ * Panel units at a 1920×1080 landscape reference, scaled by height. Touch targets stay ≥ 88 units (≈ 48 dp).
+ * Every selector starts with .lumo so it outranks the runtime theme. Colors and sizes are the tokens below;
+ * screens are built in code (Scripts/UI) and only pick classes.
+ */
+
+.lumo {
+    --c-ink: #0B1026;
+    --c-night: #141B3D;
+    --c-sea: #0E2A47;
+    --c-glass: rgba(22, 28, 62, 0.88);
+    --c-glass-strong: rgba(16, 20, 46, 0.96);
+    --c-line: rgba(255, 255, 255, 0.10);
+    --c-text: #FFF6E5;
+    --c-muted: #A9B3D1;
+    --c-gold: #FFC857;
+    --c-gold-dark: #E0A422;
+    --c-coral: #FF7A59;
+    --c-teal: #4FD1A5;
+    --c-locked: #3A4166;
+
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Inter-Regular.ttf");
+    color: var(--c-text);
+    font-size: 30px;
+    flex-grow: 1;
+}
+
+/* ---------------------------------------------------------------- Text */
+
+.lumo .t-display {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Inter-SemiBold.ttf");
+    font-size: 96px;
+    letter-spacing: 2px;
+    text-shadow: 0 6px 24px rgba(255, 200, 87, 0.45);
+    -unity-text-align: middle-center;
+}
+
+.lumo .t-title {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Inter-SemiBold.ttf");
+    font-size: 44px;
+}
+
+.lumo .t-heading {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Inter-SemiBold.ttf");
+    font-size: 34px;
+}
+
+.lumo .t-body {
+    font-size: 30px;
+    white-space: normal;
+}
+
+.lumo .t-small {
+    font-size: 24px;
+    color: var(--c-muted);
+    white-space: normal;
+}
+
+.lumo .t-strong {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Inter-SemiBold.ttf");
+}
+
+.lumo .t-gold {
+    color: var(--c-gold);
+}
+
+.lumo .t-muted {
+    color: var(--c-muted);
+}
+
+.lumo .t-center {
+    -unity-text-align: middle-center;
+}
+
+/* Text size setting (docs/08): the root gets one of these. */
+.lumo.text-large .t-body, .lumo.text-large .btn__label {
+    font-size: 36px;
+}
+
+.lumo.text-xlarge .t-body, .lumo.text-xlarge .btn__label {
+    font-size: 42px;
+}
+
+/* ---------------------------------------------------------------- Layout */
+
+.lumo .screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.lumo .row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.lumo .col {
+    flex-direction: column;
+}
+
+.lumo .grow {
+    flex-grow: 1;
+}
+
+.lumo .center {
+    align-items: center;
+    justify-content: center;
+}
+
+.lumo .gap-s > * {
+    margin-right: 12px;
+}
+
+.lumo .gap > * {
+    margin-right: 20px;
+}
+
+/* ---------------------------------------------------------------- Surfaces */
+
+.lumo .card {
+    background-color: var(--c-glass);
+    border-width: 2px;
+    border-color: var(--c-line);
+    border-radius: 36px;
+    padding: 36px;
+}
+
+.lumo .sheet {
+    background-color: var(--c-glass-strong);
+    border-width: 2px;
+    border-color: var(--c-line);
+    border-radius: 40px;
+    padding: 40px;
+}
+
+.lumo .scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(5, 8, 22, 0.72);
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.18s;
+}
+
+.lumo .scrim--hidden {
+    opacity: 0;
+}
+
+.lumo .modal {
+    width: 1000px;
+    max-width: 90%;
+    align-items: center;
+    scale: 1 1;
+    transition-property: scale;
+    transition-duration: 0.22s;
+    transition-timing-function: ease-out-back;
+}
+
+.lumo .scrim--hidden .modal {
+    scale: 0.92 0.92;
+}
+
+.lumo .divider {
+    height: 2px;
+    background-color: var(--c-line);
+    margin: 20px 0;
+}
+
+/* ---------------------------------------------------------------- Buttons (Tap elements, not theme Buttons) */
+
+.lumo .btn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 96px;
+    min-width: 96px;
+    padding: 0 40px;
+    margin: 8px;
+    border-radius: 48px;
+    background-color: rgba(255, 255, 255, 0.10);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.14);
+    transition-property: scale, background-color, opacity;
+    transition-duration: 0.10s;
+}
+
+.lumo .btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.lumo .btn:active {
+    scale: 0.95 0.95;
+}
+
+.lumo .btn:disabled {
+    opacity: 0.4;
+}
+
+.lumo .btn__label {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Inter-SemiBold.ttf");
+    font-size: 30px;
+    color: var(--c-text);
+}
+
+.lumo .btn__icon {
+    width: 40px;
+    height: 40px;
+}
+
+.lumo .btn__label--after-icon {
+    margin-left: 14px;
+}
+
+.lumo .btn--primary {
+    background-color: var(--c-gold);
+    border-color: var(--c-gold-dark);
+    border-bottom-width: 6px;
+}
+
+.lumo .btn--primary:hover {
+    background-color: #FFD27A;
+}
+
+.lumo .btn--primary .btn__label {
+    color: var(--c-ink);
+}
+
+.lumo .btn--big {
+    height: 120px;
+    padding: 0 64px;
+    border-radius: 60px;
+}
+
+.lumo .btn--big .btn__label {
+    font-size: 40px;
+}
+
+.lumo .btn--ghost {
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.lumo .btn--icon {
+    width: 96px;
+    padding: 0;
+}
+
+.lumo .btn--tool {
+    flex-direction: column;
+    width: 150px;
+    height: 132px;
+    padding: 0;
+    border-radius: 32px;
+}
+
+.lumo .btn--tool .btn__icon {
+    width: 48px;
+    height: 48px;
+}
+
+.lumo .btn--tool .btn__label--after-icon {
+    margin-left: 0;
+    margin-top: 8px;
+    font-size: 22px;
+}
+
+.lumo .btn--tool.btn--primary {
+    border-bottom-width: 2px;
+}
+
+.lumo .btn--hint {
+    border-color: var(--c-gold);
+}
+
+/* ---------------------------------------------------------------- Chips and segmented controls */
+
+.lumo .chip {
+    flex-direction: row;
+    align-items: center;
+    height: 64px;
+    padding: 0 24px;
+    margin: 6px;
+    border-radius: 32px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-width: 2px;
+    border-color: var(--c-line);
+}
+
+.lumo .chip .btn__icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 10px;
+}
+
+.lumo .chip__label {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Inter-SemiBold.ttf");
+    font-size: 26px;
+}
+
+.lumo .segmented {
+    flex-direction: row;
+    padding: 6px;
+    border-radius: 44px;
+    background-color: rgba(0, 0, 0, 0.28);
+}
+
+.lumo .segmented .btn {
+    margin: 0;
+    height: 76px;
+    padding: 0 28px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.lumo .segmented .btn--on {
+    background-color: var(--c-gold);
+}
+
+.lumo .segmented .btn--on .btn__label {
+    color: var(--c-ink);
+}
+
+/* ---------------------------------------------------------------- Top bar and HUD */
+
+.lumo .topbar {
+    flex-direction: row;
+    align-items: center;
+    height: 136px;
+    padding: 20px 32px;
+}
+
+.lumo .topbar__title {
+    margin-left: 16px;
+    flex-grow: 1;
+}
+
+.lumo .dock {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    right: 0;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.lumo .dock__inner {
+    flex-direction: row;
+    align-items: center;
+    padding: 12px;
+    border-radius: 44px;
+    background-color: var(--c-glass);
+    border-width: 2px;
+    border-color: var(--c-line);
+}
+
+.lumo .dock__inner > .btn {
+    margin: 6px;
+}
+
+.lumo .meter {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 26px;
+    height: 72px;
+    border-radius: 36px;
+    background-color: var(--c-glass);
+    border-width: 2px;
+    border-color: var(--c-line);
+    margin-left: 12px;
+}
+
+/* ---------------------------------------------------------------- Speech and dialogue */
+
+.lumo .bubble {
+    position: absolute;
+    left: 220px;
+    top: 160px;
+    max-width: 560px;
+    padding: 28px 32px;
+    border-radius: 32px;
+    border-top-left-radius: 6px;
+    background-color: #FFF6E5;
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.2s;
+}
+
+.lumo .bubble--hidden {
+    opacity: 0;
+    translate: 0 12px;
+}
+
+.lumo .bubble .t-body {
+    color: var(--c-ink);
+}
+
+.lumo .avatar {
+    position: absolute;
+    left: 40px;
+    top: 150px;
+    width: 160px;
+    height: 160px;
+}
+
+.lumo .dialogue {
+    position: absolute;
+    left: 120px;
+    right: 120px;
+    bottom: 48px;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 36px 44px;
+    min-height: 260px;
+}
+
+.lumo .dialogue__portrait {
+    width: 150px;
+    height: 150px;
+    margin-right: 36px;
+    flex-shrink: 0;
+}
+
+.lumo .dialogue__name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Inter-SemiBold.ttf");
+    font-size: 30px;
+    color: var(--c-gold);
+    margin-bottom: 10px;
+}
+
+.lumo .dialogue__text {
+    font-size: 36px;
+    white-space: normal;
+}
+
+.lumo .dialogue__next {
+    position: absolute;
+    right: 36px;
+    bottom: 28px;
+    width: 36px;
+    height: 36px;
+}
+
+.lumo .skip {
+    position: absolute;
+    top: 32px;
+    right: 40px;
+}
+
+/* ---------------------------------------------------------------- Map */
+
+.lumo .map-track {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 30px;
+}
+
+.lumo .stop {
+    width: 250px;
+    height: 400px;
+    align-items: center;
+    justify-content: center;
+    transition-property: scale;
+    transition-duration: 0.12s;
+}
+
+.lumo .stop:active {
+    scale: 0.96 0.96;
+}
+
+.lumo .stop__art {
+    width: 240px;
+    height: 240px;
+}
+
+.lumo .stop__name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Inter-SemiBold.ttf");
+    font-size: 27px;
+    margin-top: 4px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.lumo .stop__meta {
+    font-size: 24px;
+    color: var(--c-muted);
+    margin-top: 4px;
+    -unity-text-align: middle-center;
+}
+
+.lumo .stop--locked .stop__name {
+    color: var(--c-muted);
+}
+
+.lumo .island-sheet {
+    position: absolute;
+    top: 150px;
+    bottom: 40px;
+    right: 40px;
+    width: 980px;
+    translate: 0 0;
+    transition-property: translate, opacity;
+    transition-duration: 0.22s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.lumo .island-sheet--hidden {
+    translate: 1100px 0;
+    opacity: 0;
+}
+
+.lumo .level-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.lumo .node {
+    width: 156px;
+    height: 156px;
+    margin: 10px;
+    border-radius: 78px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.10);
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.16);
+    transition-property: scale;
+    transition-duration: 0.1s;
+}
+
+.lumo .node:active {
+    scale: 0.94 0.94;
+}
+
+.lumo .node__number {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Inter-SemiBold.ttf");
+    font-size: 40px;
+}
+
+.lumo .node--open {
+    background-color: var(--c-gold);
+    border-color: #FFE3A3;
+}
+
+.lumo .node--open .node__number {
+    color: var(--c-ink);
+}
+
+.lumo .node--solved {
+    background-color: rgba(79, 209, 165, 0.22);
+    border-color: var(--c-teal);
+}
+
+.lumo .node--skipped {
+    border-color: var(--c-coral);
+    border-width: 4px;
+}
+
+.lumo .node--locked {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.lumo .node--locked .node__number {
+    color: var(--c-locked);
+}
+
+.lumo .node__stars {
+    margin-top: 4px;
+}
+
+/* ---------------------------------------------------------------- Age gate and keypad */
+
+.lumo .pick-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.lumo .pick-grid .btn {
+    width: 200px;
+    padding: 0;
+}
+
+.lumo .keypad {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 760px;
+}
+
+.lumo .keypad .btn {
+    width: 160px;
+    padding: 0;
+}
+
+.lumo .entered {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Inter-SemiBold.ttf");
+    font-size: 64px;
+    color: var(--c-gold);
+    min-height: 90px;
+    -unity-text-align: middle-center;
+}
+
+/* ---------------------------------------------------------------- Settings */
+
+.lumo .setting {
+    flex-direction: row;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom-width: 2px;
+    border-color: var(--c-line);
+}
+
+.lumo .setting__text {
+    flex-grow: 1;
+    margin-right: 24px;
+}
+
+/* ---------------------------------------------------------------- Toast */
+
+.lumo .toast {
+    position: absolute;
+    top: 40px;
+    left: 30%;
+    right: 30%;
+    padding: 24px 32px;
+    border-radius: 36px;
+    background-color: var(--c-glass-strong);
+    border-width: 2px;
+    border-color: var(--c-gold);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    opacity: 1;
+    transition-property: opacity, translate;
+    transition-duration: 0.2s;
+}
+
+.lumo .toast--hidden {
+    opacity: 0;
+    translate: 0 -20px;
+}
+
+/* Reduced motion (docs/08): no transitions anywhere. */
+.lumo.reduced-motion * {
+    transition-duration: 0s;
+}
