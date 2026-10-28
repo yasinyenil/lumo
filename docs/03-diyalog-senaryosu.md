@@ -189,6 +189,133 @@ Yan karakter: bilge baykuş **Gece Gözü**. Yavaş ve yumuşak konuşur, sözü
 | DLG_04_OUTRO_04 | Bay Kabuk | 😮 | Buzlara mı? Brrr! Kabuğumu ısıtayım. | To the ice? Brrr! Let me warm up my shell. |
 | DLG_04_OUTRO_05 | Lumo | 😊 | [ANİM: Bay Kabuk'un şapkasına konar, ışığını ısıtır gibi parlatır] | [ANIM: sits on Bay Kabuk's hat and glows warmly] |
 
+## Ada 5 — Mavi Buzul (tam senaryo)
+Yan karakterler: penguen ikizler **Kar** ve **Tane**. Birinin başladığı cümleyi öbürü bitirir; ikisi de kaymayı çok sever ("Vıııız!").
+
+### Sahne ARRIVE (adaya ilk varış, haritada 5-1 açılırken)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_05_ARRIVE_01 | Bay Kabuk | 😮 | Brrr! Şapkam bile üşüdü. | Brrr! Even my hat is cold. |
+| DLG_05_ARRIVE_02 | Kar | 😊 | Merhaba! Biz Kar... | Hello! We're Kar... |
+| DLG_05_ARRIVE_03 | Tane | 😊 | ...ve Tane! Kızakla mı geldiniz? | ...and Tane! Did you come by sled? |
+| DLG_05_ARRIVE_04 | Bay Kabuk | 😊 | Kaplumbağayla geldik. Daha hızlı! | We came by turtle. Much faster! |
+| DLG_05_ARRIVE_05 | Kar | 😢 | Sis yüzünden buzlar hep gri... | The fog made all the ice gray... |
+
+### Sahne ICE (MECH, seviye 5-1 öncesi; `05-01` `storyTrigger`)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_05_ICE_01 | Tane | 😮 | Bak! Bu buzun içinde ayna donmuş! | Look! A mirror is frozen in this ice! |
+| DLG_05_ICE_02 | Nine Tüla (uzaktan) | 😊 | Buzu it, yavrum. Bir şeye çarpana dek kayar. | Push the ice, dear. It slides until it hits something. |
+| DLG_05_ICE_03 | Nine Tüla (uzaktan) | 😊 | Aynası ışığın yoluna gelsin, gerisi kolay. | Get its mirror into the light. The rest is easy. |
+| DLG_05_ICE_04 | Kar | 😊 | Vıııız! Tıpkı bizim gibi kayıyor! | Whoosh! It slides just like us! |
+
+### Seviye 5-1 öğretici (ipucu baloncukları)
+| Anahtar | Tetik | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| TUT_05_01 | Seviye başı | Buzun içindeki aynayı gördün mü? | Do you see the mirror inside the ice? |
+| TUT_05_02 | 5 sn hareketsiz | Buzu kaydır, ışığın yoluna gelsin! | Slide the ice into the light! |
+| TUT_05_03 | Başarı | Vıııız! Tam yerine kaydı! | Whoosh! Right into place! |
+
+### Sahne MID (seviye 5-8 sonrası; `05-09` `storyTrigger`)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_05_MID_01 | Tane | 🤔 | Buraya bakın. Kocaman izler! | Look here. Huge footprints! |
+| DLG_05_MID_02 | Kar | 🤔 | Ama yan yana, sık sık. Hiç koşmamış. | But close together. It never ran. |
+| DLG_05_MID_03 | Tane | 😢 | Kaçan biri değil bu... saklanan biri. | It wasn't running away... it was hiding. |
+| DLG_05_MID_04 | Lumo | 😢 | [ANİM: izlere bakar, ışığı ilk kez soluk maviye döner] [SES: hüzünlü cıvıltı] | [ANIM: looks at the tracks, its glow turns pale blue for the first time] [SFX: sad chirp] |
+| DLG_05_MID_05 | Bay Kabuk | 😊 | Üzülme, minik. Birini bulmak için yola çıktık. | Don't be sad, little one. We set out to find someone. |
+
+### Sahne OUTRO (seviye 5-15 sonrası, CIN_05)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_05_OUTRO_01 | Kar | 😊 | Buzlar yine masmavi! | The ice is bright blue again! |
+| DLG_05_OUTRO_02 | Tane | 😮 | Mavi kristal parçası da burada! | And here's the blue crystal piece! |
+| DLG_05_OUTRO_03 | Kar | 🤔 | Gece gökyüzünde minik ışıklar vardı... | Last night there were tiny lights in the sky... |
+| DLG_05_OUTRO_04 | Tane | 🤔 | ...hepsi mağaraya doğru uçtu! | ...they all flew toward the cave! |
+| DLG_05_OUTRO_05 | Lumo | 😊 | [ANİM: ışıkları görür, rengi yavaşça sarıya döner] [SES: meraklı cıvıltı] | [ANIM: sees the lights, slowly turns yellow again] [SFX: curious chirp] |
+
+## Ada 6 — Lacivert Mağara (tam senaryo)
+Yan karakter: **ateş böceği kolonisi**. Hep birlikte konuşurlar (tek baloncuk, çok küçük yüz); Lumo'ya "kuzen" derler. Orta sahne CIN_06B yüzleşmesidir (aşağıda tam metin).
+
+### Sahne ARRIVE (adaya ilk varış, haritada 6-1 açılırken)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_06_ARRIVE_01 | Bay Kabuk | 🤔 | Mağara mı? Ben dışarıda beklerim. | A cave? I'll wait outside. |
+| DLG_06_ARRIVE_02 | Bay Kabuk | 😊 | Kabuğum tavana takılır, bilirsin. | My shell gets stuck on ceilings, you know. |
+| DLG_06_ARRIVE_03 | Ateş böcekleri | 😊 | Vızzz! Kuzen geldi! Işıklı kuzen! | Bzzz! Cousin's here! Glowing cousin! |
+| DLG_06_ARRIVE_04 | Lumo | 😊 | [ANİM: ateş böcekleriyle aynı ritimde parlar] [SES: neşeli cıvıltı] | [ANIM: blinks in rhythm with the fireflies] [SFX: cheerful chirp] |
+| DLG_06_ARRIVE_05 | Ateş böcekleri | 🤔 | Derinde biri ağlıyor. Hep ağlıyor. | Someone deep inside is crying. Always crying. |
+
+### Sahne PORTAL (MECH, seviye 6-1 öncesi; `06-01` `storyTrigger`)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_06_PORTAL_01 | Ateş böcekleri | 😮 | Bu taş halkalardan geçen, öbüründen çıkar! | Go into one stone ring, come out of the other! |
+| DLG_06_PORTAL_02 | Nine Tüla (uzaktan) | 😊 | Işık bir kapıdan girer, eşinden çıkar. | Light enters one door and leaves its twin. |
+| DLG_06_PORTAL_03 | Nine Tüla (uzaktan) | 😊 | Aynı yöne gider, yavrum. Hiç dönmez. | It keeps going the same way, dear. |
+| DLG_06_PORTAL_04 | Ateş böcekleri | 😊 | Beyaz kenarlı halkayı taşıyabilirsin! Vızzz! | You can carry the white-rimmed ring! Bzzz! |
+
+### Seviye 6-1 öğretici (ipucu baloncukları)
+| Anahtar | Tetik | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| TUT_06_01 | Seviye başı | Aynı renk göbekli halkalar eştir. | Rings with the same center are twins. |
+| TUT_06_02 | 5 sn hareketsiz | Işığı halkaya gönder! | Send the light into a ring! |
+| TUT_06_03 | Başarı | Bir yerden girdi, öbür yerden çıktı! | In one side, out the other! |
+
+### Sahne MID (seviye 6-8 sonrası; `06-09` `storyTrigger`, CIN_06B)
+Tam metin aşağıda "CIN_06B yüzleşme" tablosunda (`DLG_06_FACE_01..08`). `06-09`'un `storyTrigger`'ı `DLG_06_FACE`'tir.
+
+### Sahne OUTRO (seviye 6-15 sonrası, CIN_06)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_06_OUTRO_01 | Ateş böcekleri | 😊 | Mağara parlıyor! Lacivert parça burada! | The cave is glowing! Here's the dark blue piece! |
+| DLG_06_OUTRO_02 | Sisli | 😢 | Kulede son parça var. | The last piece is in the tower. |
+| DLG_06_OUTRO_03 | Sisli | 🤔 | Benimle... gelir misin? | Will you... come with me? |
+| DLG_06_OUTRO_04 | Lumo | 😊 | [ANİM: Sisli'nin elini tutar gibi yanına süzülür, hafif sarı parlar] | [ANIM: floats to Sisli's side as if holding its hand, glows soft yellow] |
+| DLG_06_OUTRO_05 | Bay Kabuk | 😮 | İkisini birden mi taşıyacağım? Peki! Ağır ağır. | I'm carrying both of you? Fine! Slow and steady. |
+
+## Ada 7 — Mor Saat Kulesi (tam senaryo)
+Yan karakter: saatçi kedi **Tik**. Her cümlesini bir saat sesiyle bitirir ("Tik-tak."). Sisli bu adada artık yol arkadaşıdır.
+
+### Sahne ARRIVE (adaya ilk varış, haritada 7-1 açılırken)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_07_ARRIVE_01 | Bay Kabuk | 😊 | Son ada! Tam zamanında geldik. | The last island! Right on time. |
+| DLG_07_ARRIVE_02 | Tik | 🤔 | Tam zamanında mı? Üç gün geciktiniz. Tik-tak. | On time? You're three days late. Tick-tock. |
+| DLG_07_ARRIVE_03 | Sisli | 😢 | Kule çok parlak olacak... değil mi? | The tower will be so bright... won't it? |
+| DLG_07_ARRIVE_04 | Tik | 😊 | Belki de olmaz. Işığın da bir saati var. | Maybe not. Light has a clock too. |
+
+### Sahne CLOCK (MECH, seviye 7-1 öncesi; `07-01` `storyTrigger`)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_07_CLOCK_01 | Tik | 😊 | Bu fenerler sadece kendi saatinde yanar. Tik-tak. | These lamps only light at their own time. Tick-tock. |
+| DLG_07_CLOCK_02 | Nine Tüla (uzaktan) | 😊 | Her hamlen saati bir tik ilerletir, yavrum. | Every move you make ticks the clock once, dear. |
+| DLG_07_CLOCK_03 | Nine Tüla (uzaktan) | 😊 | Beklemen gerekirse saat düğmesine bas. | If you need to wait, press the clock button. |
+| DLG_07_CLOCK_04 | Tik | 🤔 | Ama bekleme de hamledir. Tik-tak. | But waiting is a move too. Tick-tock. |
+
+### Seviye 7-1 öğretici (ipucu baloncukları)
+| Anahtar | Tetik | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| TUT_07_01 | Seviye başı | Fenerin çerçevesi parlıyor mu? | Is the lamp's frame glowing? |
+| TUT_07_02 | 5 sn hareketsiz | Saat düğmesine bas, zamanı bekle! | Press the clock button and wait! |
+| TUT_07_03 | Başarı | Tam saatinde! | Right on time! |
+
+### Sahne MID (seviye 7-8 sonrası; `07-09` `storyTrigger`)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_07_MID_01 | Tik | 🤔 | Güneş hep parlamaz. Gece de gelir. Tik-tak. | The sun doesn't always shine. Night comes too. |
+| DLG_07_MID_02 | Tik | 😊 | Işık da zaman gibi ayarlanır. | Light can be set, just like time. |
+| DLG_07_MID_03 | Sisli | 😮 | Yani gece... yumuşak bir ışık olabilir mi? | So at night... could there be a softer light? |
+| DLG_07_MID_04 | Lumo | 😊 | [ANİM: ışığını yavaşça kısıp açar, nefes alır gibi] [SES: umutlu cıvıltı] | [ANIM: slowly dims and brightens, like breathing] [SFX: hopeful chirp] |
+
+### Sahne OUTRO (seviye 7-15 sonrası, CIN_FIN öncesi)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_07_OUTRO_01 | Tik | 😊 | Son parça! Mor ve parlak. Tik-tak. | The last piece! Purple and bright. Tick-tock. |
+| DLG_07_OUTRO_02 | Nine Tüla | 😊 | Yedi renk bir araya geldi, yavrum. | The seven colors are together again, dear. |
+| DLG_07_OUTRO_03 | Sisli | 🤔 | Gündüz parlak, gece yumuşak... | Bright by day, soft by night... |
+| DLG_07_OUTRO_04 | Sisli | 😊 | Bu ışığa ben de bakabilirim. | I can look at this light too. |
+| DLG_07_OUTRO_05 | Lumo | 😊 | [ANİM: Sisli'nin omzuna konar, yedi renkte parlar] [SES: mutlu cıvıltı] | [ANIM: lands on Sisli's shoulder, glows in seven colors] [SFX: happy chirp] |
+
 ## Ada 2–7 sahne iskeleti
 Her ada şu sahne kalıbını izler; tam metinler `story-writing` skill'i ile bu tabloya göre üretilir:
 
