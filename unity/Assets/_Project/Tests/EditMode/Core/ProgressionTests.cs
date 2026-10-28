@@ -196,6 +196,32 @@ namespace Lumo.Core.Tests
         }
 
         [Test]
+        public void MasterLevelsOpenAfterTheFinaleInMasterMode()
+        {
+            var p = Master();
+            for (int island = 1; island <= Progression.IslandCount; island++) WithIslandSolved(p, island, 2);
+
+            Assert.IsTrue(Progression.IsLevelOpen(p, true, "03-M1"));
+            Assert.IsFalse(Progression.IsLevelOpen(p, true, "03-M2"), "one after another");
+            Progression.Complete(p, Level("03-M1", par: 9), Moves(9), 30000);
+            Assert.IsTrue(Progression.IsLevelOpen(p, true, "03-M2"));
+            Assert.IsFalse(Progression.IsLevelOpen(p, true, "03-M6"));
+            Assert.IsFalse(Progression.CanSkip(p, true, "03-M2"), "no skips on Master levels");
+
+            p.Mode = PlayMode.Explore;
+            Assert.IsFalse(Progression.IsLevelOpen(p, true, "03-M1"), "Master islands are closed in Explore mode");
+        }
+
+        [Test]
+        public void MasterLevelsWaitForTheFinale()
+        {
+            var p = Master();
+            WithIslandSolved(p, 1, 2);
+
+            Assert.IsFalse(Progression.IsLevelOpen(p, true, "01-M1"));
+        }
+
+        [Test]
         public void HintCostsDustInMasterMode()
         {
             var p = Master();

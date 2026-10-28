@@ -98,7 +98,8 @@ Tek cihazda 2–4 profil sırayla aynı seviyeyi oynar; en az hamle kazanır. Ta
 Yerel olarak seviye kurma, çözücü "çözülebilir" onayı verince kaydetme. Paylaşım sadece 13+ ve moderasyonlu (bkz. `10-cocuk-guvenligi-gizlilik.md`).
 
 ## İlerleme ve kilitler
-- Ada içinde seviyeler doğrusal açılır, ancak takılan oyuncuya **2 seviye atlama hakkı** verilir.
+- Ada içinde seviyeler doğrusal açılır, ancak takılan oyuncuya **2 seviye atlama hakkı** verilir (adanın son seviyesi atlanamaz; atlanan seviye sonradan çözülürse hak geri gelir).
+- Usta seviyeleri (`AA-M1..M5`) sadece Usta modunda, final (7-15) çözüldükten sonra ve her adada sırayla açılır; atlanamaz.
 - Hikaye sahneleri seviye eşiğine bağlıdır (bkz. `03-diyalog-senaryosu.md`).
 - İlk 2 ada ücretsiz; Ada 3–7 "Tüm Adalar" satın alımıyla açılır (bkz. `11-monetizasyon.md`). Günlük bulmaca ve düello herkese ücretsizdir.
 

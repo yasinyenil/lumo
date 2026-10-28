@@ -29,6 +29,7 @@ namespace Lumo.Core
         public const int LevelsPerIsland = 15;
         public const int FreeIslands = 2;
         public const int SkipsPerIsland = 2;
+        public const int MasterLevelsPerIsland = 5;
 
         public const int DustFirstSolve = 10;
         public const int DustThreeStars = 5;
@@ -49,6 +50,17 @@ namespace Lumo.Core
             if (id == null || id.Length != 5 || id[2] != '-') return false;
             return int.TryParse(id.Substring(0, 2), out island) && int.TryParse(id.Substring(3, 2), out number) &&
                 island >= 1 && island <= IslandCount && number >= 1 && number <= LevelsPerIsland;
+        }
+
+        public static string MasterLevelId(int island, int number) => $"{island:00}-M{number}";
+
+        /// <summary>Island and number of a Master level id ("03-M2").</summary>
+        public static bool TryParseMasterId(string id, out int island, out int number)
+        {
+            island = number = 0;
+            if (id == null || id.Length != 5 || id[2] != '-' || id[3] != 'M') return false;
+            return int.TryParse(id.Substring(0, 2), out island) && int.TryParse(id.Substring(4, 1), out number) &&
+                island >= 1 && island <= IslandCount && number >= 1 && number <= MasterLevelsPerIsland;
         }
 
         /// <summary>Records a solved level. <paramref name="solution"/> is the move list the player made.</summary>
@@ -152,8 +164,19 @@ namespace Lumo.Core
             return profile.Mode == PlayMode.Explore || TotalStars(profile) >= GateStars(island);
         }
 
+        /// <summary>
+        /// Story levels open one after another inside an open island. Master levels ("Usta Adaları") open only in
+        /// Master mode after the finale, one after another per island (docs/04 "Zorluk katmanları").
+        /// </summary>
         public static bool IsLevelOpen(ProfileData profile, bool allIslands, string levelId)
         {
+            if (TryParseMasterId(levelId, out int mIsland, out int mNumber))
+            {
+                if (profile.Mode != PlayMode.Master || !IsSolved(profile, LevelId(IslandCount, LevelsPerIsland))) return false;
+                if (!IsIslandOpen(profile, allIslands, mIsland)) return false;
+                return mNumber == 1 || IsSolved(profile, MasterLevelId(mIsland, mNumber - 1));
+            }
+
             if (!TryParseLevelId(levelId, out int island, out int number)) return false;
             if (!IsIslandOpen(profile, allIslands, island)) return false;
             if (number == 1) return true;
