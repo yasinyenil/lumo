@@ -36,6 +36,17 @@ namespace Lumo.Core
         public List<LevelHint> Hints { get; set; } = new List<LevelHint>();
         public string StoryTrigger { get; set; }
 
+        /// <summary>Glass may only be put down on Slot pieces when the level has any.</summary>
+        public bool HasSlots
+        {
+            get
+            {
+                foreach (var p in Pieces)
+                    if (p.Type == PieceType.Slot) return true;
+                return false;
+            }
+        }
+
         /// <summary>How many values piece <paramref name="i"/>'s state can take; a movable glass can be on any cell.</summary>
         public int StateCountOf(int i) => Pieces[i].CanCarry ? Width * Height : Pieces[i].StateCount;
 

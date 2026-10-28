@@ -39,7 +39,8 @@ namespace Lumo.Core
             if (move.Kind == MoveKind.Rotate) return pieces[i].CanTouch;
 
             if (!pieces[i].CanCarry || move.Arg < 0 || move.Arg >= cells.Length || move.Arg == states[i]) return false;
-            if (cells[move.Arg] >= 0) return false;
+            int there = cells[move.Arg];
+            if (there >= 0 ? pieces[there].Type != PieceType.Slot : level.HasSlots) return false;
             for (int g = 0; g < pieces.Count; g++)
                 if (g != i && pieces[g].Type == PieceType.Glass && states[g] == move.Arg) return false;
             return true;

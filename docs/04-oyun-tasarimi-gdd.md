@@ -22,8 +22,9 @@ Meta döngü: Ada bitir → kristal parçası → yeni ada + yeni mekanik → ko
 | Ayna `/` `\` | 1 | Işını 90° yansıtır | Dokun → 90° döner (iki durum) |
 | Döner ayna | 2 | Çalışırken oyuncunun **her hamlesinde** kendiliğinden 90° döner (`/` ↔ `\`). Sabit (`fixed`) döner ayna hiç durmaz | Dokun → durdur/başlat (çalıştırınca hemen bir kez döner) |
 | Prizma (bölücü) | 3 | T biçimli: sapın ucundan giren ışın çubuğun iki ucundan çıkar (iki yana böler). Diğer yönlerden gelen ışık engellenir. Her kol kendi sis sayacını taşır | Dokun → saat yönünde 90° döner (4 durum) |
-| Renk camı | 4 | İçinden geçen ışın camın rengini alır (K, S, M temel). Sabit cam taşınamaz | Sürükle-bırak ile boş bir hücreye taşınır (1 hamle). Gri kutuda: dokun → seç, boş hücreye dokun → bırak |
+| Renk camı | 4 | İçinden geçen ışın camın rengini alır (K, S, M temel). Sabit cam taşınamaz | Sürükle-bırak ile boş bir hücreye taşınır (1 hamle); seviyede **kaide** varsa sadece kaidelere. Gri kutuda: dokun → seç, boş hücreye dokun → bırak |
 | Renk birleşimi | 4 | Bir fenere ulaşan ışınların renkleri birleşir: K+S=Turuncu, S+M=Yeşil, K+M=Mor, hepsi=Beyaz. Renkli fener tam kendi rengini ister (beyaz ışık kırmızı feneri yakmaz); beyaz fener her ışıkla yanar | — |
+| Kaide | 4 | Işın üzerinden geçer; camın bırakılabileceği yer. Büyük seviyelerde bırakma hedeflerini gösterir | — |
 | Buz bloğu | 5 | Kaydırılır, engele kadar gider | Kaydır |
 | Portal çifti | 6 | Işın bir portala girip eşinden aynı yönde çıkar | Bazı portallar taşınabilir |
 | Zamanlı fener | 7 | Belirli tikler arasında yanık kalmalı; ışın "tik" bazlı ilerler | Zamanlayıcı düğmesi |

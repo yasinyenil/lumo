@@ -145,6 +145,59 @@ namespace Lumo.Core.Tests
                 ""pieces"": [ { ""type"": ""glass"", ""x"": 1, ""y"": 2, ""color"": ""white"" } ] }"));
         }
 
+        // Same as RedLampLevel, but glass may only go onto two pedestals: one on the beam, one off it.
+        static LevelData SlotLevel() => TestLevels.Make(5, 7,
+            PieceData.Source(0, 3, Dir.E),
+            PieceData.Slot(2, 0),
+            PieceData.Glass(2, 0, LightColor.Red),
+            PieceData.Lamp(4, 3, LightColor.Red),
+            PieceData.Slot(3, 3),
+            PieceData.Slot(0, 6));
+
+        [Test]
+        public void WithSlotsGlassGoesOnlyOntoSlots()
+        {
+            var board = new Board(SlotLevel());
+
+            Assert.IsFalse(board.TryApply(Move.Place(2, 3 * 5 + 2)), "empty cell that is not a slot");
+            Assert.IsTrue(board.TryApply(Move.Place(2, 3 * 5 + 3)));
+            Assert.IsTrue(board.IsSolved, "light passes over a slot and through the glass on it");
+            Assert.AreEqual(2, board.PieceAt(3, 3), "the glass, not the slot under it");
+            Assert.AreEqual(1, board.PieceAt(2, 0), "the slot it left");
+            Assert.IsTrue(board.TryApply(Move.Place(2, 0 * 5 + 2)), "back to where it started");
+        }
+
+        [Test]
+        public void TwoGlassesCannotShareASlot()
+        {
+            var level = SlotLevel();
+            level.Pieces.Add(PieceData.Glass(0, 6, LightColor.Blue));
+            var board = new Board(level);
+
+            Assert.IsFalse(board.TryApply(Move.Place(2, 6 * 5 + 0)));
+        }
+
+        [Test]
+        public void SolverOnlyTriesSlots()
+        {
+            var r = Solver.Solve(SlotLevel());
+
+            Assert.AreEqual(1, r.Par);
+            Assert.AreEqual(1, r.OptimalSolvedStates);
+            Assert.AreEqual(Move.Place(2, 3 * 5 + 3), r.Solution[0]);
+        }
+
+        [Test]
+        public void JsonReadsSlot()
+        {
+            var level = LevelJson.Parse(@"{ ""id"": ""04-99"", ""size"": { ""w"": 5, ""h"": 7 }, ""pieces"": [
+                { ""type"": ""slot"", ""x"": 1, ""y"": 2 }, { ""type"": ""glass"", ""x"": 1, ""y"": 2, ""color"": ""red"" } ] }");
+
+            Assert.AreEqual(PieceType.Slot, level.Pieces[0].Type);
+            Assert.IsTrue(level.HasSlots);
+            Assert.DoesNotThrow(() => new Board(level));
+        }
+
         [Test]
         public void GlassOverlappingAPieceIsRejected()
         {

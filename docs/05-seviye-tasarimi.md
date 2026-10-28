@@ -38,7 +38,7 @@ Dosya yolu: `Assets/Levels/<ada>/<ada>-<seviye>.json` (ör. `Assets/Levels/01/01
 | `size` | {w,h} | Izgara boyutu; koordinat (0,0) sol alttır |
 | `par` | int | Minimum hamle. **Elle yazılmaz**, çözücü doldurur ve CI doğrular |
 | `slack` | int | 2★ toleransı |
-| `pieces[].type` | enum | `source, lamp, wall, mirror, rotor, prism, glass, ice, portal, timedLamp, fog` |
+| `pieces[].type` | enum | `source, lamp, wall, mirror, rotor, prism, glass, slot, ice, portal, timedLamp, fog`. `slot` (kaide) camla aynı hücrede başlayabilen tek parçadır |
 | `pieces[].dir` | enum | `N, E, S, W`. Kaynakta ışının yönü; prizmada sapın baktığı yön (varsayılan `S`: aşağıdan gelen ışığı böler) |
 | `pieces[].state` | int | Ayna ve döner ayna için 0=`/` 1=`\`; prizma için 0–3 yön |
 | `pieces[].running` | bool | Sadece döner ayna: başta çalışıyor mu (varsayılan `true`) |

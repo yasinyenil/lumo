@@ -10,6 +10,8 @@ namespace Lumo.Core
         Rotor,
         Prism,
         Glass,
+        /// <summary>A pedestal: light passes over it; when a level has any, glass can only be put down on them.</summary>
+        Slot,
     }
 
     /// <summary>Immutable description of one piece as authored in the level file.</summary>
@@ -102,6 +104,8 @@ namespace Lumo.Core
 
         public static PieceData Glass(int x, int y, LightColor color, bool isFixed = false) =>
             new PieceData(PieceType.Glass, x, y, color: color, isFixed: isFixed);
+
+        public static PieceData Slot(int x, int y) => new PieceData(PieceType.Slot, x, y);
 
         public static PieceData Prism(int x, int y, Dir stem, bool isFixed = false) =>
             new PieceData(PieceType.Prism, x, y, dir: stem, isFixed: isFixed);

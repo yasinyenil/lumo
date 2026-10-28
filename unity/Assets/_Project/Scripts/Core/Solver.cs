@@ -67,7 +67,7 @@ namespace Lumo.Core
                 if (level.Pieces[i].CanTouch) moves.Add(Move.Rotate(i));
                 if (level.Pieces[i].CanCarry)
                     for (int c = 0; c < cells.Length; c++)
-                        if (cells[c] < 0) moves.Add(Move.Place(i, c));
+                        if (Rules.IsLegal(level, cells, BlankStates(level), Move.Place(i, c))) moves.Add(Move.Place(i, c));
             }
 
             var radix = new long[stateful.Count];
@@ -148,6 +148,14 @@ namespace Lumo.Core
             path.Reverse();
 
             return new SolveResult(true, foundDepth, path, optimal, nodes.Count, hitLimit);
+        }
+
+        // Candidate drop cells for glass i, ignoring where the other glasses are (Rules.Apply checks that per state).
+        static int[] BlankStates(LevelData level)
+        {
+            var s = new int[level.Pieces.Count];
+            for (int i = 0; i < s.Length; i++) s[i] = -1;
+            return s;
         }
 
         /// <summary>The first move of a shortest solution from the board's current state, or null.</summary>

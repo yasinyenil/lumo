@@ -112,6 +112,8 @@ namespace Lumo.Core
                         throw new LevelFormatException($"{ctx}: glass color must be red, yellow, blue, orange, green or purple");
                     return PieceData.Glass(x, y, color, OptionalBool(p, "fixed", ctx, false));
                 }
+                case "slot":
+                    return PieceData.Slot(x, y);
                 case "ice":
                 case "portal":
                 case "timedLamp":

@@ -11,7 +11,7 @@ namespace Lumo.Game.Dev
     /// Keys: Z undo, R reset, H hint, N next, P previous.
     /// Rotors are orange bars (bright while running, dark when stopped); every move turns the running ones.
     /// Prisms are pale yellow T shapes; light coming up the stem splits to both ends of the bar.
-    /// Color glass: tap to pick it up (it pulses), tap an empty cell to put it down.
+    /// Color glass: tap to pick it up (it pulses), tap an empty cell to put it down (only a pedestal, if the level has any).
     /// </summary>
     public sealed class LevelView : MonoBehaviour
     {
@@ -29,6 +29,7 @@ namespace Lumo.Game.Dev
         static readonly Color MirrorFixed = new Color(0.42f, 0.47f, 0.52f);
         static readonly Color RotorRunning = new Color(1f, 0.62f, 0.25f);
         static readonly Color RotorStopped = new Color(0.62f, 0.42f, 0.25f);
+        static readonly Color SlotColor = new Color(0.45f, 0.42f, 0.38f);
         static readonly Color PrismColor = new Color(0.95f, 0.9f, 0.45f);
         static readonly Color SourceColor = new Color(1f, 0.85f, 0.25f);
         static readonly Color HintColor = new Color(1f, 0.45f, 0.9f);
@@ -164,6 +165,11 @@ namespace Lumo.Game.Dev
                         break;
                     case PieceType.Mirror:
                         body = MakeQuad(pieceRoot, "Body", p.Fixed ? MirrorFixed : MirrorMovable, Vector3.zero, new Vector2(1.2f, 0.12f), 4);
+                        break;
+                    case PieceType.Slot:
+                        // Pedestal: a dark frame the glass sits in.
+                        body = MakeQuad(pieceRoot, "Body", SlotColor, Vector3.zero, Vector2.one * 0.9f, 1);
+                        MakeQuad(pieceRoot, "Inner", CellA, Vector3.zero, Vector2.one * 0.7f, 2);
                         break;
                     case PieceType.Glass:
                         // Translucent tinted pane; fixed glass gets a gray frame.
@@ -339,7 +345,7 @@ namespace Lumo.Game.Dev
             if (_carried >= 0)
             {
                 bool inside = x >= 0 && y >= 0 && x < _board.Width && y < _board.Height;
-                if (piece >= 0 || !inside || !_board.TryApply(Move.Place(_carried, y * _board.Width + x))) return;
+                if (!inside || !_board.TryApply(Move.Place(_carried, y * _board.Width + x))) return;
                 _carried = -1;
             }
             else if (piece < 0 || !_board.TryApply(Move.Rotate(piece))) return;
