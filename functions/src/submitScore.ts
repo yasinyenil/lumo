@@ -1,4 +1,4 @@
-import { getFirestore, FieldValue, Timestamp } from 'firebase-admin/firestore';
+import { getFirestore, FieldValue, Timestamp, Transaction } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { logger } from 'firebase-functions';
 import { z } from 'zod';
@@ -71,7 +71,7 @@ export const submitScore = onCall({ enforceAppCheck: true, region: 'europe-west1
   }
 
   const entryRef = db.doc(`leaderboards/${input.boardId}/entries/${uid}`);
-  const improved = await db.runTransaction(async (tx) => {
+  const improved = await db.runTransaction(async (tx: Transaction) => {
     const current = await tx.get(entryRef);
     if (current.exists && (current.get('score') as number) <= result.score) return false;
     tx.set(entryRef, {
@@ -98,7 +98,7 @@ async function checkRateLimit(uid: string): Promise<void> {
   const db = getFirestore();
   const ref = db.doc(`players/${uid}/meta/rate`);
   const minute = Math.floor(Date.now() / 60_000);
-  const allowed = await db.runTransaction(async (tx) => {
+  const allowed = await db.runTransaction(async (tx: Transaction) => {
     const snap = await tx.get(ref);
     const sameMinute = snap.exists && snap.get('minute') === minute;
     const count = sameMinute ? (snap.get('count') as number) : 0;
