@@ -1,0 +1,16 @@
+{
+  "id": "07-03",
+  "version": 1,
+  "island": 7,
+  "titleKey": "LVL_07_03_TITLE",
+  "size": { "w": 6, "h": 8 },
+  "par": 4,
+  "mechanics": ["timedLamp", "mirror", "rotor"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 7, "dir": "E", "fixed": true },
+    { "type": "mirror", "x": 5, "y": 7, "state": 0, "fixed": false },
+    { "type": "rotor", "x": 5, "y": 0, "state": 0, "running": true, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 0, "state": 0, "fixed": false },
+    { "type": "timedLamp", "x": 0, "y": 3, "color": "white", "period": 4, "window": [2, 3], "phase": 2 }
+  ]
+}

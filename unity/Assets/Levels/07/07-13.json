@@ -1,0 +1,25 @@
+{
+  "id": "07-13",
+  "version": 1,
+  "island": 7,
+  "titleKey": "LVL_07_13_TITLE",
+  "size": { "w": 7, "h": 10 },
+  "par": 11,
+  "mechanics": ["timedLamp", "ice", "mirror", "portal", "prism", "glass", "slot"],
+  "pieces": [
+    { "type": "source", "x": 4, "y": 2, "dir": "S", "fixed": true },
+    { "type": "ice", "x": 5, "y": 4, "mirror": "/", "fixed": false },
+    { "type": "mirror", "x": 0, "y": 0, "state": 0, "fixed": false },
+    { "type": "portal", "x": 0, "y": 2, "pair": "A", "fixed": true },
+    { "type": "portal", "x": 3, "y": 2, "pair": "A", "fixed": true },
+    { "type": "mirror", "x": 3, "y": 6, "state": 0, "fixed": false },
+    { "type": "prism", "x": 1, "y": 6, "dir": "N", "fixed": false },
+    { "type": "timedLamp", "x": 1, "y": 3, "color": "blue", "period": 3, "window": [0, 0], "phase": 1 },
+    { "type": "glass", "x": 6, "y": 8, "color": "blue", "fixed": false },
+    { "type": "lamp", "x": 1, "y": 8, "color": "white" },
+    { "type": "timedLamp", "x": 1, "y": 7, "color": "white", "period": 4, "window": [1, 2], "phase": 3 },
+    { "type": "slot", "x": 1, "y": 4 },
+    { "type": "slot", "x": 6, "y": 8 },
+    { "type": "slot", "x": 3, "y": 0 }
+  ]
+}

@@ -83,7 +83,7 @@ Hedef par aralıkları:
 | 6 Lacivert (portal) | 3–5 | 5–8 | 7–10 |
 | 7 Mor (zamanlı) | 3–6 | 6–9 | 8–12 |
 
-## Seviye tablosu (Ada 1–6 dolu, Ada 7 iskelet)
+## Seviye tablosu (105 hikaye seviyesi dolu; Usta seviyeleri sonra)
 | ID | Fikir | Mekanik | Par |
 |---|---|---|---|
 | 01-01 | Lumo'ya dokun, ışık döner ve fenere gider | kaynak dönebilir | 1 |
@@ -176,10 +176,23 @@ Hedef par aralıkları:
 | 06-13 | Portal, buz ve iki cam: kırmızı ve sarı fenerler | portal, buz, prizma, cam ×2, kaide, ayna | 8 |
 | 06-14 | İki çift portal (biri taşınabilir), prizma, buz ve duvar | portal ×2 çift, kaide, prizma, buz, ayna, duvar | 8 |
 | 06-15 | Fener gösterisi: iki portal çifti ve iki prizma beş feneri yakar | portal ×2 çift, prizma ×2, ayna | 7 |
-| ... | | | |
-| 07-15 | Final: alacakaranlık döngüsü | hepsi | 10 |
+| 07-01 | İlk zamanlı fener: iki aynayı düzelt, çerçeve parlayana kadar bekle | zamanlı fener, ayna | 4 |
+| 07-02 | Üç ayna ve saat: hamleler de zamanı ilerletir | zamanlı fener, ayna | 5 |
+| 07-03 | Döner ayna ve zamanlı fener aynı saate bağlı | zamanlı fener, döner ayna, ayna | 4 |
+| 07-04 | Prizmanın iki kolu, iki zamanlı fener | zamanlı fener ×2, prizma, ayna | 5 |
+| 07-05 | Portaldan geçen ışın doğru tikte varmalı | zamanlı fener, portal, ayna | 5 |
+| 07-06 | Buzu kaydır, saati bekle | zamanlı fener, buz, ayna | 6 |
+| 07-07 | Prizma, kırmızı cam ve zamanlı fener | zamanlı fener, prizma, cam, kaide, ayna | 6 |
+| 07-08 | Döner ayna ve iki zamanlı fener: iki saat aynı anda | zamanlı fener ×2, döner ayna, prizma, ayna | 8 |
+| 07-09 | Taşınabilir portal ve saat | zamanlı fener, portal ×2 çift, kaide, ayna | 7 |
+| 07-10 | L itişli buz, prizma ve saat | zamanlı fener, buz, prizma, ayna | 8 |
+| 07-11 | Portal, prizma, kırmızı cam ve iki zamanlı fener | zamanlı fener ×2, portal, prizma, cam, kaide, ayna | 8 |
+| 07-12 | Döner ayna, buz ve prizma: üç fener tek tikte | zamanlı fener, döner ayna, buz, prizma, ayna | 10 |
+| 07-13 | Portal, L itişli buz, prizma, mavi cam ve iki saat | zamanlı fener ×2, portal, buz, prizma, cam, kaide, ayna | 11 |
+| 07-14 | İki portal çifti, buz ve prizma: saatle buluşma | zamanlı fener, portal ×2 çift, buz, prizma, ayna | 10 |
+| 07-15 | Final: alacakaranlık döngüsü. Portal, iki prizma, döner ayna ve mavi cam; iki zamanlı fener aynı tikte | zamanlı fener ×2, portal, prizma ×2, döner ayna, cam, kaide, ayna | 10 |
 
-01-01..06-15 dosyaları `unity/Assets/Levels/01/`..`06/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Cam seviyelerinde aynı işi gören birden çok kaide/hücre olabilir (04-01: 3, 04-04: 6); bunlar giriş seviyeleri olduğu için bilerek affedici bırakıldı. Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
+01-01..07-15 (105 seviye) dosyaları `unity/Assets/Levels/01/`..`07/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Cam seviyelerinde aynı işi gören birden çok kaide/hücre olabilir (04-01: 3, 04-04: 6); bunlar giriş seviyeleri olduğu için bilerek affedici bırakıldı. Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
 
 ## Doğrulama hattı
 1. Tasarımcı JSON'u yazar (`par` alanını boş ya da tahmini bırakır).

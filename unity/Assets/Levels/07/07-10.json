@@ -1,0 +1,19 @@
+{
+  "id": "07-10",
+  "version": 1,
+  "island": 7,
+  "titleKey": "LVL_07_10_TITLE",
+  "size": { "w": 7, "h": 9 },
+  "par": 8,
+  "mechanics": ["timedLamp", "ice", "prism", "mirror", "wall"],
+  "pieces": [
+    { "type": "source", "x": 5, "y": 0, "dir": "W", "fixed": true },
+    { "type": "ice", "x": 3, "y": 3, "mirror": "\\", "fixed": false },
+    { "type": "prism", "x": 2, "y": 6, "dir": "W", "fixed": false },
+    { "type": "mirror", "x": 0, "y": 6, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 3, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 5, "y": 3, "color": "white" },
+    { "type": "timedLamp", "x": 3, "y": 6, "color": "white", "period": 4, "window": [1, 2], "phase": 1 },
+    { "type": "wall", "x": 1, "y": 0 }
+  ]
+}

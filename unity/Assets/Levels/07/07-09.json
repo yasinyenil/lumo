@@ -1,0 +1,25 @@
+{
+  "id": "07-09",
+  "version": 1,
+  "island": 7,
+  "titleKey": "LVL_07_09_TITLE",
+  "size": { "w": 7, "h": 9 },
+  "par": 7,
+  "mechanics": ["timedLamp", "portal", "mirror", "slot"],
+  "pieces": [
+    { "type": "source", "x": 1, "y": 8, "dir": "E", "fixed": true },
+    { "type": "portal", "x": 6, "y": 8, "pair": "A", "fixed": true },
+    { "type": "portal", "x": 1, "y": 7, "pair": "A", "fixed": false },
+    { "type": "portal", "x": 6, "y": 0, "pair": "B", "fixed": true },
+    { "type": "portal", "x": 1, "y": 3, "pair": "B", "fixed": true },
+    { "type": "mirror", "x": 3, "y": 3, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 3, "y": 1, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 6, "y": 1, "state": 1, "fixed": false },
+    { "type": "lamp", "x": 6, "y": 5, "color": "white" },
+    { "type": "timedLamp", "x": 2, "y": 1, "color": "white", "period": 4, "window": [3, 3], "phase": 0 },
+    { "type": "slot", "x": 3, "y": 0 },
+    { "type": "slot", "x": 1, "y": 7 },
+    { "type": "slot", "x": 4, "y": 0 }
+  ],
+  "storyTrigger": "DLG_07_MID"
+}

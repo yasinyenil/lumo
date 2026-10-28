@@ -1,0 +1,21 @@
+{
+  "id": "07-07",
+  "version": 1,
+  "island": 7,
+  "titleKey": "LVL_07_07_TITLE",
+  "size": { "w": 6, "h": 9 },
+  "par": 6,
+  "mechanics": ["timedLamp", "mirror", "prism", "glass", "slot"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 8, "dir": "E", "fixed": true },
+    { "type": "mirror", "x": 5, "y": 8, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 5, "y": 1, "state": 1, "fixed": false },
+    { "type": "prism", "x": 1, "y": 1, "dir": "W", "fixed": false },
+    { "type": "timedLamp", "x": 1, "y": 8, "color": "white", "period": 4, "window": [2, 3], "phase": 0 },
+    { "type": "glass", "x": 3, "y": 6, "color": "red", "fixed": false },
+    { "type": "lamp", "x": 1, "y": 0, "color": "red" },
+    { "type": "slot", "x": 5, "y": 2 },
+    { "type": "slot", "x": 3, "y": 6 },
+    { "type": "slot", "x": 1, "y": 3 }
+  ]
+}
