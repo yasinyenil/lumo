@@ -1,0 +1,20 @@
+{
+  "id": "02-08",
+  "version": 1,
+  "island": 2,
+  "titleKey": "LVL_02_08_TITLE",
+  "size": { "w": 6, "h": 8 },
+  "par": 5,
+  "mechanics": ["rotor", "mirror", "fog"],
+  "pieces": [
+    { "type": "source", "x": 1, "y": 5, "dir": "E", "fixed": true },
+    { "type": "rotor", "x": 4, "y": 5, "state": 1, "running": true, "fixed": false },
+    { "type": "mirror", "x": 4, "y": 7, "state": 0, "fixed": false },
+    { "type": "rotor", "x": 2, "y": 7, "state": 1, "running": false, "fixed": false },
+    { "type": "mirror", "x": 2, "y": 0, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 5, "y": 0, "state": 1, "fixed": false },
+    { "type": "lamp", "x": 5, "y": 2, "color": "white" },
+    { "type": "fog", "x": 2, "y": 4 },
+    { "type": "fog", "x": 4, "y": 4 }
+  ]
+}

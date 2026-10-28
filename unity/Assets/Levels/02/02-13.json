@@ -1,0 +1,20 @@
+{
+  "id": "02-13",
+  "version": 1,
+  "island": 2,
+  "titleKey": "LVL_02_13_TITLE",
+  "size": { "w": 7, "h": 9 },
+  "par": 5,
+  "mechanics": ["rotor", "mirror"],
+  "pieces": [
+    { "type": "source", "x": 6, "y": 8, "dir": "S", "fixed": true },
+    { "type": "rotor", "x": 6, "y": 0, "state": 1, "running": false, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 0, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 2, "state": 1, "fixed": false },
+    { "type": "rotor", "x": 5, "y": 2, "state": 0, "running": true, "fixed": false },
+    { "type": "mirror", "x": 5, "y": 8, "state": 0, "fixed": false },
+    { "type": "rotor", "x": 0, "y": 8, "state": 1, "running": true, "fixed": false },
+    { "type": "lamp", "x": 0, "y": 5, "color": "white" },
+    { "type": "lamp", "x": 5, "y": 7, "color": "white" }
+  ]
+}

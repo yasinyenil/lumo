@@ -1,0 +1,17 @@
+{
+  "id": "02-04",
+  "version": 1,
+  "island": 2,
+  "titleKey": "LVL_02_04_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 3,
+  "mechanics": ["rotor", "mirror", "wall"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 1, "dir": "E", "fixed": true },
+    { "type": "rotor", "x": 1, "y": 1, "state": 1, "running": false, "fixed": false },
+    { "type": "wall", "x": 3, "y": 1 },
+    { "type": "mirror", "x": 1, "y": 5, "state": 1, "fixed": false },
+    { "type": "rotor", "x": 4, "y": 5, "state": 0, "running": false, "fixed": false },
+    { "type": "lamp", "x": 4, "y": 1, "color": "white" }
+  ]
+}

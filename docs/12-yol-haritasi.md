@@ -25,11 +25,12 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 **Kabul:** Kağıt prototipte çocuklar yardımsız 1-1..1-5'i çözebiliyor.
 
 ## Faz 1 — Prototip (3 hafta)
-- [ ] Unity 6 LTS projesi `unity/` altında açıldı; URP 2D, Input System kurulu (bkz. `unity/README.md`)
+- [x] Unity projesi `unity/` altında açıldı, Input System kurulu; `ProjectSettings/`, `Packages/` commit edildi (bkz. `unity/README.md`)
+- [ ] URP 2D ve Test Framework paketleri
 - [x] asmdef yapısı: `Lumo.Core` (motor bağımsız), `Lumo.Game`, `Lumo.Editor`, `Lumo.Core.Tests`
 - [x] `Lumo.Core`: `Board`, `Move`, ışın simülasyonu (kaynak, fener, duvar, ayna, sis), `LevelJson`
 - [x] `Lumo.Core`: `Solver` (BFS), `Scoring`, `LevelValidation`
-- [x] EditMode testleri: her parça tipi için ışın testleri, çözücü, skor, JSON, seviye korpusu (82 test, `dotnet test` ile geçiyor; Unity Test Runner'da henüz çalıştırılmadı)
+- [x] EditMode testleri: her parça tipi için ışın testleri, çözücü, skor, JSON, seviye korpusu (`dotnet test` ile geçiyor; Unity Test Runner'da henüz çalıştırılmadı)
 - [ ] Core kapsam ölçümü (hedef ≥ %90)
 - [x] `LevelValidator` (editör menüsü + batchmode) ve `tools/level-validator` (Unity'siz)
 - [ ] Unity editöründe derlenip denendi
@@ -69,8 +70,8 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 **Kabul:** Uçak modunda oynanan günlük bulmaca, bağlantı gelince doğru skorla leaderboard'a düşüyor; sahte skor (par altı) reddediliyor.
 
 ## Faz 4 — İçerik üretimi (8 hafta)
-- [ ] Ada 2–7 mekanikleri `Lumo.Core`'a (döner ayna, prizma, renk camı + birleşim, buz, portal, zamanlı fener) + TS portları + parity
-- [ ] 90 yeni seviye (ada başına 15) + 35 Usta seviyesi, `level-design` skill'i ile
+- [ ] Ada 2–7 mekanikleri `Lumo.Core`'a (~~döner ayna~~ ✓, prizma, renk camı + birleşim, buz, portal, zamanlı fener) + TS portları + parity (TS portu Faz 3'te `functions/` kurulunca döner aynayı da kapsamalı)
+- [ ] 90 yeni seviye (ada başına 15) + 35 Usta seviyesi, `level-design` skill'i ile (Ada 2: 02-01..02-15 ✓)
 - [ ] Ada 2–7 sanat, müzik, yan karakterler
 - [ ] Tüm diyaloglar (TR + EN), CIN_02..07, CIN_06B, CIN_FIN
 - [ ] Addressables ada paketleri, isteğe bağlı indirme ekranı

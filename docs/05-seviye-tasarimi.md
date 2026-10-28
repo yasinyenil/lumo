@@ -40,12 +40,13 @@ Dosya yolu: `Assets/Levels/<ada>/<ada>-<seviye>.json` (ör. `Assets/Levels/01/01
 | `slack` | int | 2★ toleransı |
 | `pieces[].type` | enum | `source, lamp, wall, mirror, rotor, prism, glass, ice, portal, timedLamp, fog` |
 | `pieces[].dir` | enum | `N, E, S, W` |
-| `pieces[].state` | int | Ayna için 0=`/` 1=`\`; prizma için 0–3 yön |
+| `pieces[].state` | int | Ayna ve döner ayna için 0=`/` 1=`\`; prizma için 0–3 yön |
+| `pieces[].running` | bool | Sadece döner ayna: başta çalışıyor mu (varsayılan `true`) |
 | `pieces[].color` | enum | `white, red, yellow, blue, orange, green, purple` |
 | `pieces[].fixed` | bool | Oyuncu oynatamaz |
 | `pieces[].pair` | string | Portal eşi kimliği |
 | `pieces[].window` | [int,int] | Zamanlı fener için tik aralığı |
-| `hints` | dizi | İsteğe bağlı; yoksa çözücü üretir |
+| `hints` | dizi | İsteğe bağlı; yoksa çözücü üretir. Döner ayna için `targetState` = yön + 2 × çalışıyor (0–3) |
 | `storyTrigger` | string? | Seviye öncesi oynatılacak sahne öneki |
 
 ## Tasarım kuralları
@@ -79,7 +80,7 @@ Hedef par aralıkları:
 | 6 Lacivert (portal) | 3–5 | 5–8 | 7–10 |
 | 7 Mor (zamanlı) | 3–6 | 6–9 | 8–12 |
 
-## Seviye tablosu (Ada 1 tam, diğerleri iskelet)
+## Seviye tablosu (Ada 1 ve 2 dolu, diğerleri iskelet)
 | ID | Fikir | Mekanik | Par |
 |---|---|---|---|
 | 01-01 | Lumo'ya dokun, ışık döner ve fenere gider | kaynak dönebilir | 1 |
@@ -93,11 +94,25 @@ Hedef par aralıkları:
 | 01-09 | Zikzak koridor | ayna | 4 |
 | 01-10 | Sis tanıtımı: düz yol sisde söner, aşağıdan dolaş | kaynak, ayna, sis | 3 |
 | 01-11..15 | `level-design` skill'i ile doldurulacak (taslak fikirler: sisi atlatan kısa yol, spiral, simetri, çok seçenek, fener gösterisi) | ayna, duvar, sis | — |
-| 02-01..15 | `level-design` skill'i ile doldurulacak | döner ayna | — |
+| 02-01 | Döner aynayı doğru anda durdur, sonra Lumo'yu çevir | kaynak dönebilir, döner ayna | 2 |
+| 02-02 | Biri dönüyor biri duruyor: döneni doğru yerdeyken durdur, duranı çalıştır | döner ayna ×2 | 2 |
+| 02-03 | Aynaya dokunmak da döner aynayı döndürür: onu bekleme aracı yap | döner ayna, ayna | 3 |
+| 02-04 | Duvarın etrafından: iki döner ayna son hamlede birlikte doğru yere gelir | döner ayna, ayna, duvar | 3 |
+| 02-05 | Kısa yol iki sisten geçer ve söner: döner aynayı aşağı bakarken durdur | döner ayna, ayna, sis | 3 |
+| 02-06 | Durdurulamayan döner ayna: üç ayna düzelince o da kendiliğinden doğru yöne gelir | sabit döner ayna, ayna | 3 |
+| 02-07 | İki fener, iki döner ayna: uzun tur ikisinden de geçmeli | döner ayna, ayna | 4 |
+| 02-08 | Sis koridorları: dönen ve duran ayna ışını tek sisten geçirmeli | döner ayna, ayna, sis | 5 |
+| 02-09 | Uzun koridor: döner aynayı ilk aynadan sonra durdurmak gerekir | döner ayna, ayna | 5 |
+| 02-10 | Üç döner ayna: ikisi dönüyor biri duruyor, sırayla hizala | döner ayna ×3, ayna | 4 |
+| 02-11 | İki durdurulamayan döner ayna: tek sayıda hamle gerekir | sabit döner ayna ×2, ayna | 5 |
+| 02-12 | Lumo da döner: kaynak, iki döner ayna ve sis aynı anda hizalanmalı | kaynak dönebilir, döner ayna, ayna, sis | 5 |
+| 02-13 | İki fener, üç döner ayna: dönenleri ayna hamleleriyle ayarla | döner ayna ×3, ayna | 5 |
+| 02-14 | Duvar kısa yolu kapatır: sabit ve dönen aynalarla büyük tur, iki fener | döner ayna (sabit dahil), ayna, duvar | 6 |
+| 02-15 | Fener gösterisi: tek ışın adanın dört fenerinden geçer | döner ayna, ayna | 4 |
 | ... | | | |
 | 07-15 | Final: alacakaranlık döngüsü | hepsi | 10 |
 
-01-01..01-10 dosyaları `unity/Assets/Levels/01/` altında, par değerleri çözücüyle doğrulandı. Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
+01-01..01-10 ve 02-01..02-15 dosyaları `unity/Assets/Levels/01/` ve `02/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
 
 ## Doğrulama hattı
 1. Tasarımcı JSON'u yazar (`par` alanını boş ya da tahmini bırakır).
