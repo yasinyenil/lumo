@@ -12,6 +12,8 @@ namespace Lumo.Core
         Glass,
         /// <summary>A pedestal: light passes over it; when a level has any, glass can only be put down on them.</summary>
         Slot,
+        /// <summary>A sliding ice block; frozen mirror orientation in State (0 "/", 1 "\\") or 2 for solid ice.</summary>
+        Ice,
     }
 
     /// <summary>Immutable description of one piece as authored in the level file.</summary>
@@ -53,6 +55,12 @@ namespace Lumo.Core
 
         /// <summary>The player can carry this piece to another cell (a color glass).</summary>
         public bool CanCarry => !Fixed && Type == PieceType.Glass;
+
+        /// <summary>The player can slide this piece (an ice block).</summary>
+        public bool CanSlide => !Fixed && Type == PieceType.Ice;
+
+        /// <summary>The piece changes cell during play, so its state is its cell (y * width + x).</summary>
+        public bool IsMobile => Type == PieceType.Glass || Type == PieceType.Ice;
 
         /// <summary>
         /// How many values this piece's state can take. 1 means it never changes.
@@ -104,6 +112,10 @@ namespace Lumo.Core
 
         public static PieceData Glass(int x, int y, LightColor color, bool isFixed = false) =>
             new PieceData(PieceType.Glass, x, y, color: color, isFixed: isFixed);
+
+        /// <summary>Ice block; state 0 "/" or 1 "\" holds a frozen mirror, 2 is solid ice that stops light.</summary>
+        public static PieceData Ice(int x, int y, int state, bool isFixed = false) =>
+            new PieceData(PieceType.Ice, x, y, state: state, isFixed: isFixed);
 
         public static PieceData Slot(int x, int y) => new PieceData(PieceType.Slot, x, y);
 

@@ -115,6 +115,12 @@ namespace Lumo.Core
                 case "slot":
                     return PieceData.Slot(x, y);
                 case "ice":
+                {
+                    var mirror = OptionalString(p, "mirror", ctx);
+                    int state = mirror == null ? 2 : mirror == "/" ? 0 : mirror == "\\" ? 1 : -1;
+                    if (state < 0) throw new LevelFormatException($"{ctx}: ice mirror must be \"/\" or \"\\\\\"");
+                    return PieceData.Ice(x, y, state, OptionalBool(p, "fixed", ctx, false));
+                }
                 case "portal":
                 case "timedLamp":
                     throw new LevelFormatException($"{ctx}: piece type '{typeName}' is not implemented yet");

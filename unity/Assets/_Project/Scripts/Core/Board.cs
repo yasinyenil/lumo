@@ -31,7 +31,7 @@ namespace Lumo.Core
             if (x < 0 || y < 0 || x >= Width || y >= Height) return -1;
             int c = y * Width + x;
             for (int i = 0; i < _states.Length; i++)
-                if (Level.Pieces[i].Type == PieceType.Glass && _states[i] == c) return i;
+                if (Level.Pieces[i].IsMobile && _states[i] == c) return i;
             return _cellToPiece[c];
         }
 
@@ -39,7 +39,7 @@ namespace Lumo.Core
         public (int x, int y) PositionOf(int pieceIndex)
         {
             var p = Level.Pieces[pieceIndex];
-            if (p.Type != PieceType.Glass) return (p.X, p.Y);
+            if (!p.IsMobile) return (p.X, p.Y);
             return (_states[pieceIndex] % Width, _states[pieceIndex] / Width);
         }
 
@@ -47,7 +47,7 @@ namespace Lumo.Core
 
         public bool IsMovable(int pieceIndex) =>
             pieceIndex >= 0 && pieceIndex < Level.Pieces.Count &&
-            (Level.Pieces[pieceIndex].CanTouch || Level.Pieces[pieceIndex].CanCarry);
+            (Level.Pieces[pieceIndex].CanTouch || Level.Pieces[pieceIndex].CanCarry || Level.Pieces[pieceIndex].CanSlide);
 
         public bool IsLegal(Move move) => Rules.IsLegal(Level, _cellToPiece, _states, move);
 
@@ -96,7 +96,7 @@ namespace Lumo.Core
                 if (p.X < 0 || p.Y < 0 || p.X >= level.Width || p.Y >= level.Height)
                     throw new LevelFormatException($"Level {level.Id}: piece {i} ({p.Type}) at ({p.X},{p.Y}) is outside the grid");
 
-                if (p.Type == PieceType.Glass) continue;
+                if (p.IsMobile) continue;
 
                 int c = p.Y * level.Width + p.X;
                 if (cells[c] >= 0)
@@ -104,14 +104,15 @@ namespace Lumo.Core
                 cells[c] = i;
             }
 
-            // A glass moves, so its cell is part of the state rather than of this index; it may start on a slot,
-            // the one place two pieces share a cell.
+            // Glass and ice move, so their cells are part of the state rather than of this index.
+            // A glass may start on a slot, the one place two pieces share a cell.
             for (int i = 0; i < level.Pieces.Count; i++)
             {
                 var p = level.Pieces[i];
-                if (p.Type != PieceType.Glass) continue;
+                if (!p.IsMobile) continue;
                 for (int j = 0; j < level.Pieces.Count; j++)
-                    if (j != i && level.Pieces[j].X == p.X && level.Pieces[j].Y == p.Y && level.Pieces[j].Type != PieceType.Slot)
+                    if (j != i && level.Pieces[j].X == p.X && level.Pieces[j].Y == p.Y &&
+                        !(p.Type == PieceType.Glass && level.Pieces[j].Type == PieceType.Slot))
                         throw new LevelFormatException($"Level {level.Id}: pieces {Math.Min(i, j)} and {Math.Max(i, j)} share cell ({p.X},{p.Y})");
             }
 

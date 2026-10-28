@@ -18,6 +18,8 @@ namespace Lumo.Core
             int i = move.PieceIndex;
             if (move.Kind == MoveKind.Place)
                 states[i] = move.Arg;
+            else if (move.Kind == MoveKind.Slide)
+                states[i] = SlideTarget(level, cells, states, i, (Dir)move.Arg);
             else if (pieces[i].Type == PieceType.Rotor)
                 states[i] = RotorState.ToggleRunning(states[i]);
             else
@@ -36,14 +38,46 @@ namespace Lumo.Core
             int i = move.PieceIndex;
             if (i < 0 || i >= pieces.Count) return false;
 
-            if (move.Kind == MoveKind.Rotate) return pieces[i].CanTouch;
+            switch (move.Kind)
+            {
+                case MoveKind.Rotate:
+                    return pieces[i].CanTouch;
 
-            if (!pieces[i].CanCarry || move.Arg < 0 || move.Arg >= cells.Length || move.Arg == states[i]) return false;
-            int there = cells[move.Arg];
-            if (there >= 0 ? pieces[there].Type != PieceType.Slot : level.HasSlots) return false;
-            for (int g = 0; g < pieces.Count; g++)
-                if (g != i && pieces[g].Type == PieceType.Glass && states[g] == move.Arg) return false;
-            return true;
+                case MoveKind.Slide:
+                    return pieces[i].CanSlide && move.Arg >= 0 && move.Arg < 4 &&
+                        SlideTarget(level, cells, states, i, (Dir)move.Arg) != states[i];
+
+                default:
+                    if (!pieces[i].CanCarry || move.Arg < 0 || move.Arg >= cells.Length || move.Arg == states[i]) return false;
+                    int there = cells[move.Arg];
+                    if (there >= 0 ? pieces[there].Type != PieceType.Slot : level.HasSlots) return false;
+                    return MobileAt(level, states, move.Arg, i) < 0;
+            }
+        }
+
+        /// <summary>Where an ice block pushed in <paramref name="dir"/> stops: before the edge or any other piece.</summary>
+        public static int SlideTarget(LevelData level, int[] cells, int[] states, int piece, Dir dir)
+        {
+            int w = level.Width, h = level.Height;
+            int x = states[piece] % w, y = states[piece] / w;
+            while (true)
+            {
+                int nx = x + dir.Dx(), ny = y + dir.Dy();
+                if (nx < 0 || ny < 0 || nx >= w || ny >= h) break;
+                int c = ny * w + nx;
+                if (cells[c] >= 0 || MobileAt(level, states, c, piece) >= 0) break;
+                x = nx;
+                y = ny;
+            }
+            return y * w + x;
+        }
+
+        /// <summary>The glass or ice block on <paramref name="cell"/> other than <paramref name="except"/>, or -1.</summary>
+        static int MobileAt(LevelData level, int[] states, int cell, int except)
+        {
+            for (int g = 0; g < level.Pieces.Count; g++)
+                if (g != except && level.Pieces[g].IsMobile && states[g] == cell) return g;
+            return -1;
         }
     }
 

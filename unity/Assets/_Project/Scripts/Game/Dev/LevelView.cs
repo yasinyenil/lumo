@@ -12,6 +12,7 @@ namespace Lumo.Game.Dev
     /// Rotors are orange bars (bright while running, dark when stopped); every move turns the running ones.
     /// Prisms are pale yellow T shapes; light coming up the stem splits to both ends of the bar.
     /// Color glass: tap to pick it up (it pulses), tap an empty cell to put it down (only a pedestal, if the level has any).
+    /// Ice: tap to select, then tap a cell in the direction to push it; it slides until something stops it.
     /// </summary>
     public sealed class LevelView : MonoBehaviour
     {
@@ -29,6 +30,7 @@ namespace Lumo.Game.Dev
         static readonly Color MirrorFixed = new Color(0.42f, 0.47f, 0.52f);
         static readonly Color RotorRunning = new Color(1f, 0.62f, 0.25f);
         static readonly Color RotorStopped = new Color(0.62f, 0.42f, 0.25f);
+        static readonly Color IceColor = new Color(0.72f, 0.88f, 0.98f, 0.8f);
         static readonly Color SlotColor = new Color(0.45f, 0.42f, 0.38f);
         static readonly Color PrismColor = new Color(0.95f, 0.9f, 0.45f);
         static readonly Color SourceColor = new Color(1f, 0.85f, 0.25f);
@@ -166,6 +168,15 @@ namespace Lumo.Game.Dev
                     case PieceType.Mirror:
                         body = MakeQuad(pieceRoot, "Body", p.Fixed ? MirrorFixed : MirrorMovable, Vector3.zero, new Vector2(1.2f, 0.12f), 4);
                         break;
+                    case PieceType.Ice:
+                        // Pale blue block; a frozen mirror shows as a bar inside it.
+                        body = MakeQuad(pieceRoot, "Body", p.Fixed ? MirrorFixed : IceColor, Vector3.zero, Vector2.one * 0.86f, 4);
+                        if (p.State != 2)
+                        {
+                            var bar = MakeQuad(pieceRoot, "Frozen", MirrorMovable, Vector3.zero, new Vector2(1.1f, 0.1f), 5);
+                            bar.transform.localRotation = Quaternion.Euler(0f, 0f, p.State == 0 ? 45f : -45f);
+                        }
+                        break;
                     case PieceType.Slot:
                         // Pedestal: a dark frame the glass sits in.
                         body = MakeQuad(pieceRoot, "Body", SlotColor, Vector3.zero, Vector2.one * 0.9f, 1);
@@ -239,6 +250,15 @@ namespace Lumo.Game.Dev
                         _pieceRoots[i].localRotation = Quaternion.Euler(0f, 0f, RotorState.Orientation(st) == 0 ? 45f : -45f);
                         var baseColor = RotorState.IsRunning(st) ? RotorRunning : RotorStopped;
                         _pieceBodies[i].color = i == _hintPiece ? Color.Lerp(baseColor, HintColor, pulse) : baseColor;
+                        break;
+                    }
+                    case PieceType.Ice:
+                    {
+                        var (ix, iy) = _board.PositionOf(i);
+                        _pieceRoots[i].localPosition = CellToWorld(ix, iy);
+                        var baseColor = p.Fixed ? MirrorFixed : IceColor;
+                        _pieceBodies[i].color = i == _carried ? Color.Lerp(baseColor, Color.white, pulse)
+                            : i == _hintPiece ? Color.Lerp(baseColor, HintColor, pulse) : baseColor;
                         break;
                     }
                     case PieceType.Glass:
@@ -335,8 +355,23 @@ namespace Lumo.Game.Dev
             int y = Mathf.RoundToInt(world.y + (_board.Height - 1) * 0.5f);
             int piece = _board.PieceAt(x, y);
 
+            // Ice: tap it to select, then tap any cell in the direction to push it.
+            if (_carried >= 0 && _board.Level.Pieces[_carried].CanSlide && piece != _carried)
+            {
+                var (ix, iy) = _board.PositionOf(_carried);
+                int dx = x - ix, dy = y - iy;
+                if (dx == 0 && dy == 0) return;
+                var dir = Mathf.Abs(dx) >= Mathf.Abs(dy) ? (dx > 0 ? Dir.E : Dir.W) : (dy > 0 ? Dir.N : Dir.S);
+                if (!_board.TryApply(Move.Slide(_carried, dir))) return;
+                _carried = -1;
+                _hintPiece = -1;
+                if (_board.IsSolved) _solvedTime = Time.time;
+                Refresh();
+                return;
+            }
+
             // Glass: tap it to pick it up, then tap an empty cell to put it down.
-            if (piece >= 0 && _board.Level.Pieces[piece].CanCarry)
+            if (piece >= 0 && (_board.Level.Pieces[piece].CanCarry || _board.Level.Pieces[piece].CanSlide))
             {
                 _carried = _carried == piece ? -1 : piece;
                 Refresh();

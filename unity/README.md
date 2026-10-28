@@ -23,6 +23,7 @@ Bu klasörde şimdilik yalnızca kaynak kodu ve seviyeler var. Unity, projeyi il
 - Turuncu çubuk = döner ayna (Ada 2): parlakken çalışıyor ve her hamlende bir kez döner, koyuyken durmuş. Dokununca durur ya da yeniden çalışır. Göbeği gri olan döner ayna durdurulamaz.
 - Soluk sarı T = prizma (Ada 3): sapın ucundan giren ışık çubuğun iki ucundan çıkar; dokununca saat yönünde döner.
 - Yarı saydam renkli kare = renk camı (Ada 4): dokun, seçilen cam yanıp söner; boş bir hücreye dokun, cam oraya taşınır. Seviyede koyu çerçeveli kaideler varsa cam sadece onlara bırakılır. Renkli fener sadece kendi rengindeki ışıkla yanar.
+- Açık mavi blok = buz (Ada 5): dokun, sonra gitmesini istediğin yöndeki bir hücreye dokun; bir şeye çarpana kadar kayar. İçindeki çubuk donmuş aynadır.
 - Yeni seviyeler eklendiyse **Lumo → Graybox → Create Level Scene** ile sahneyi yeniden üret.
 - Bu sahne sadece Faz 1 playtest'i içindir (`Scripts/Game/Dev/`). Gerçek sunum Faz 2'de yazılır.
 

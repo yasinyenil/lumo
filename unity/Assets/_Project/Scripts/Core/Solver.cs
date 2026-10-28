@@ -68,6 +68,8 @@ namespace Lumo.Core
                 if (level.Pieces[i].CanCarry)
                     for (int c = 0; c < cells.Length; c++)
                         if (Rules.IsLegal(level, cells, BlankStates(level), Move.Place(i, c))) moves.Add(Move.Place(i, c));
+                if (level.Pieces[i].CanSlide)
+                    for (int d = 0; d < 4; d++) moves.Add(Move.Slide(i, (Dir)d));
             }
 
             var radix = new long[stateful.Count];

@@ -25,7 +25,7 @@ Meta döngü: Ada bitir → kristal parçası → yeni ada + yeni mekanik → ko
 | Renk camı | 4 | İçinden geçen ışın camın rengini alır (K, S, M temel). Sabit cam taşınamaz | Sürükle-bırak ile boş bir hücreye taşınır (1 hamle); seviyede **kaide** varsa sadece kaidelere. Gri kutuda: dokun → seç, boş hücreye dokun → bırak |
 | Renk birleşimi | 4 | Bir fenere ulaşan ışınların renkleri birleşir: K+S=Turuncu, S+M=Yeşil, K+M=Mor, hepsi=Beyaz. Renkli fener tam kendi rengini ister (beyaz ışık kırmızı feneri yakmaz); beyaz fener her ışıkla yanar | — |
 | Kaide | 4 | Işın üzerinden geçer; camın bırakılabileceği yer. Büyük seviyelerde bırakma hedeflerini gösterir | — |
-| Buz bloğu | 5 | Kaydırılır, engele kadar gider | Kaydır |
+| Buz bloğu | 5 | Kaydırılınca kenara ya da başka bir parçaya çarpana kadar gider. İçinde donmuş bir ayna (`/` ya da `\`) varsa ışını yansıtır; düz buz ışığı durdurur | Kaydır (4 yön, 1 hamle). Gri kutuda: buza dokun → seç, gitmesini istediğin yöndeki bir hücreye dokun |
 | Portal çifti | 6 | Işın bir portala girip eşinden aynı yönde çıkar | Bazı portallar taşınabilir |
 | Zamanlı fener | 7 | Belirli tikler arasında yanık kalmalı; ışın "tik" bazlı ilerler | Zamanlayıcı düğmesi |
 | Sis hücresi | 1 | Işın tek sis hücresinden geçebilir, girdiği 2. sis hücresinde söner (sayaç aynalardan sonra da sürer) | — |

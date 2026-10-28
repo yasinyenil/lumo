@@ -128,13 +128,13 @@ namespace Lumo.Core
             return new BeamResult(segments, hits, lamps, satisfied);
         }
 
-        /// <summary>The static cell index plus every glass on the cell its state says it is on.</summary>
+        /// <summary>The static cell index plus every glass and ice block on the cell its state says it is on.</summary>
         static int[] WithGlass(LevelData level, int[] cellToPiece, int[] states)
         {
             int[] cells = null;
             for (int i = 0; i < level.Pieces.Count; i++)
             {
-                if (level.Pieces[i].Type != PieceType.Glass) continue;
+                if (!level.Pieces[i].IsMobile) continue;
                 cells ??= (int[])cellToPiece.Clone();
                 cells[states[i]] = i;
             }
@@ -143,7 +143,7 @@ namespace Lumo.Core
 
         /// <summary>0 = "/", 1 = "\" for a mirror or rotor in the given state.</summary>
         public static int MirrorOrientation(PieceData piece, int state) =>
-            piece.Type == PieceType.Rotor ? RotorState.Orientation(state) : state;
+            piece.Type == PieceType.Rotor ? RotorState.Orientation(state) : piece.Type == PieceType.Ice ? piece.State : state;
 
         readonly struct Ray
         {
@@ -203,6 +203,7 @@ namespace Lumo.Core
 
                 switch (level.Pieces[pi].Type)
                 {
+                    case PieceType.Ice when level.Pieces[pi].State == 2:
                     case PieceType.Wall:
                     case PieceType.Source:
                         segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Blocked));
@@ -223,6 +224,7 @@ namespace Lumo.Core
 
                     case PieceType.Mirror:
                     case PieceType.Rotor:
+                    case PieceType.Ice:
                         segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Reflected));
                         dir = Mirror.Reflect(dir, MirrorOrientation(level.Pieces[pi], states[pi]));
                         startX = x;

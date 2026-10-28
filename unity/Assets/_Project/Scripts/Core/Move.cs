@@ -8,6 +8,8 @@ namespace Lumo.Core
         Rotate,
         /// <summary>Carry a color glass to an empty cell; Arg is the target cell (y * width + x).</summary>
         Place,
+        /// <summary>Push an ice block; Arg is the Dir. It slides until the next cell is the edge or taken.</summary>
+        Slide,
     }
 
     public readonly struct Move : IEquatable<Move>
@@ -27,12 +29,16 @@ namespace Lumo.Core
 
         public static Move Place(int pieceIndex, int cell) => new Move(pieceIndex, MoveKind.Place, cell);
 
+        public static Move Slide(int pieceIndex, Dir dir) => new Move(pieceIndex, MoveKind.Slide, (int)dir);
+
         public bool Equals(Move other) => PieceIndex == other.PieceIndex && Kind == other.Kind && Arg == other.Arg;
 
         public override bool Equals(object obj) => obj is Move m && Equals(m);
 
         public override int GetHashCode() => (((PieceIndex * 397) ^ (int)Kind) * 397) ^ Arg;
 
-        public override string ToString() => Kind == MoveKind.Place ? $"Place({PieceIndex}->{Arg})" : $"{Kind}({PieceIndex})";
+        public override string ToString() =>
+            Kind == MoveKind.Place ? $"Place({PieceIndex}->{Arg})" :
+            Kind == MoveKind.Slide ? $"Slide({PieceIndex} {(Dir)Arg})" : $"{Kind}({PieceIndex})";
     }
 }

@@ -44,9 +44,10 @@ Dosya yolu: `Assets/Levels/<ada>/<ada>-<seviye>.json` (ör. `Assets/Levels/01/01
 | `pieces[].running` | bool | Sadece döner ayna: başta çalışıyor mu (varsayılan `true`) |
 | `pieces[].color` | enum | `white, red, yellow, blue, orange, green, purple`. Fenerde istenen renk; camda (zorunlu, beyaz olamaz) boyadığı renk |
 | `pieces[].fixed` | bool | Oyuncu oynatamaz |
+| `pieces[].mirror` | string | Sadece buz: donmuş ayna `"/"` ya da `"\\"`; yoksa düz buz (ışığı durdurur) |
 | `pieces[].pair` | string | Portal eşi kimliği |
 | `pieces[].window` | [int,int] | Zamanlı fener için tik aralığı |
-| `hints` | dizi | İsteğe bağlı; yoksa çözücü üretir. Döner ayna için `targetState` = yön + 2 × çalışıyor (0–3); cam için hedef hücre (y × w + x) |
+| `hints` | dizi | İsteğe bağlı; yoksa çözücü üretir. Döner ayna için `targetState` = yön + 2 × çalışıyor (0–3); cam ve buz için hücre (y × w + x) |
 | `storyTrigger` | string? | Seviye öncesi oynatılacak sahne öneki |
 
 ## Tasarım kuralları

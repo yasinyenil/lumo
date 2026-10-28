@@ -97,13 +97,13 @@ namespace Lumo.Core
         public bool IsSolved { get; }
     }
 
-    public enum MoveKind { Rotate, Place }   // dokun / camı taşı (Arg = hedef hücre, y * w + x)
+    public enum MoveKind { Rotate, Place, Slide }   // dokun / camı taşı (Arg = hedef hücre) / buzu kaydır (Arg = Dir)
     public readonly struct Move { public readonly int PieceIndex; public readonly MoveKind Kind; public readonly int Arg; }
     public sealed class BeamResult { public IReadOnlyList<BeamSegment> Segments; public IReadOnlyDictionary<int, LightColor> LampHits; }
 
     public static class Rules         // tek hamle kuralı: dokunulan parça değişir, sonra saat bir tik ilerler
     {
-        public static bool Apply(LevelData level, int[] cells, int[] states, Move move);   // cam durumu = bulunduğu hücre
+        public static bool Apply(LevelData level, int[] cells, int[] states, Move move);   // cam ve buz durumu = bulunduğu hücre
     }
 
     public static class Solver        // BFS / A*; durum hash'i ile
