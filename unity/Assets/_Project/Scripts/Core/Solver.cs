@@ -61,6 +61,7 @@ namespace Lumo.Core
             // and every move the player could make: taps, and carrying each glass to each cell.
             var stateful = new List<int>();
             var moves = new List<Move>();
+            if (level.HasClock) moves.Add(Move.Wait());
             for (int i = 0; i < level.Pieces.Count; i++)
             {
                 if (level.StateCountOf(i) > 1) stateful.Add(i);

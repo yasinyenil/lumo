@@ -54,7 +54,7 @@ namespace Lumo.Core
             {
                 var p = level.Pieces[i];
                 if (p.Type == PieceType.Source) sources++;
-                if (p.Type == PieceType.Lamp) lamps++;
+                if (p.Type == PieceType.Lamp || p.Type == PieceType.TimedLamp) lamps++;
                 if (p.CanTouch || p.CanCarry || p.CanSlide) movable++;
             }
 

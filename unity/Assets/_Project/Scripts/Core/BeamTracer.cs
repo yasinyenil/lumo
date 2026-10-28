@@ -121,10 +121,10 @@ namespace Lumo.Core
             int lamps = 0, satisfied = 0;
             for (int i = 0; i < pieces.Count; i++)
             {
-                if (pieces[i].Type != PieceType.Lamp) continue;
+                if (pieces[i].Type != PieceType.Lamp && pieces[i].Type != PieceType.TimedLamp) continue;
                 lamps++;
                 hits.TryGetValue(i, out var received);
-                if (LightColors.Satisfies(pieces[i].Color, received)) satisfied++;
+                if (pieces[i].IsAwake(states[i]) && LightColors.Satisfies(pieces[i].Color, received)) satisfied++;
             }
 
             return new BeamResult(segments, hits, lamps, satisfied);
@@ -220,6 +220,7 @@ namespace Lumo.Core
                         return;
 
                     case PieceType.Lamp:
+                    case PieceType.TimedLamp:
                         hits.TryGetValue(pi, out var prev);
                         hits[pi] = LightColors.Mix(prev, color);
                         break;

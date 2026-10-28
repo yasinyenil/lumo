@@ -25,6 +25,7 @@ Bu klasörde şimdilik yalnızca kaynak kodu ve seviyeler var. Unity, projeyi il
 - Yarı saydam renkli kare = renk camı (Ada 4): dokun, seçilen cam yanıp söner; boş bir hücreye dokun, cam oraya taşınır. Seviyede koyu çerçeveli kaideler varsa cam sadece onlara bırakılır. Renkli fener sadece kendi rengindeki ışıkla yanar.
 - Açık mavi blok = buz (Ada 5): dokun, sonra gitmesini istediğin yöndeki bir hücreye dokun; bir şeye çarpana kadar kayar. İçindeki çubuk donmuş aynadır.
 - Mor halka = portal (Ada 6): ışın eşinden (ortası aynı renk) aynı yönde çıkar. Beyaz çerçeveli portal cam gibi taşınır.
+- Lila çerçeveli fener = zamanlı fener (Ada 7): çerçevesi parlakken yanmış sayılır. **Wait** (ya da `W`) saati bir tik ilerletir, 1 hamle sayılır.
 - Yeni seviyeler eklendiyse **Lumo → Graybox → Create Level Scene** ile sahneyi yeniden üret.
 - Bu sahne sadece Faz 1 playtest'i içindir (`Scripts/Game/Dev/`). Gerçek sunum Faz 2'de yazılır.
 

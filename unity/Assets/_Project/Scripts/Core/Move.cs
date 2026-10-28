@@ -10,6 +10,8 @@ namespace Lumo.Core
         Place,
         /// <summary>Push an ice block; Arg is the Dir. It slides until the next cell is the edge or taken.</summary>
         Slide,
+        /// <summary>Press the clock button: nothing changes but time. Only in levels with a timed lamp.</summary>
+        Wait,
     }
 
     public readonly struct Move : IEquatable<Move>
@@ -29,6 +31,8 @@ namespace Lumo.Core
 
         public static Move Place(int pieceIndex, int cell) => new Move(pieceIndex, MoveKind.Place, cell);
 
+        public static Move Wait() => new Move(-1, MoveKind.Wait);
+
         public static Move Slide(int pieceIndex, Dir dir) => new Move(pieceIndex, MoveKind.Slide, (int)dir);
 
         public bool Equals(Move other) => PieceIndex == other.PieceIndex && Kind == other.Kind && Arg == other.Arg;
@@ -39,6 +43,7 @@ namespace Lumo.Core
 
         public override string ToString() =>
             Kind == MoveKind.Place ? $"Place({PieceIndex}->{Arg})" :
-            Kind == MoveKind.Slide ? $"Slide({PieceIndex} {(Dir)Arg})" : $"{Kind}({PieceIndex})";
+            Kind == MoveKind.Slide ? $"Slide({PieceIndex} {(Dir)Arg})" :
+            Kind == MoveKind.Wait ? "Wait" : $"{Kind}({PieceIndex})";
     }
 }

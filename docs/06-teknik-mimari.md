@@ -97,7 +97,7 @@ namespace Lumo.Core
         public bool IsSolved { get; }
     }
 
-    public enum MoveKind { Rotate, Place, Slide }   // dokun / camı taşı (Arg = hedef hücre) / buzu kaydır (Arg = Dir)
+    public enum MoveKind { Rotate, Place, Slide, Wait }   // dokun / taşı (Arg = hedef hücre) / buzu kaydır (Arg = Dir) / bekle
     public readonly struct Move { public readonly int PieceIndex; public readonly MoveKind Kind; public readonly int Arg; }
     public sealed class BeamResult { public IReadOnlyList<BeamSegment> Segments; public IReadOnlyDictionary<int, LightColor> LampHits; }
 

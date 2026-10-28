@@ -43,5 +43,7 @@ Her yaştan oyuncu için, Android + iOS, offline-first, online leaderboard'lu ı
 | 2026-10-28 | Renk camı ışını camın rengine boyar; renkler fenerde birleşir, renkli fener tam rengini ister | Filtre fiziği yerine "boya" çocuk için okunur; birleşimi tek noktada tutmak simülasyonu basit tutar (`04`) |
 | 2026-10-28 | Cam serbestçe taşınır, ama seviyede kaide varsa sadece kaidelere | Her hücre hedef olunca 2–3 camlı seviyelerde çözücü (ve cihazdaki canlı ipucu) patlıyor; kaide çocuğa bırakma yerini de gösterir (`04`, `05`) |
 | 2026-10-28 | Buz bloğu donmuş ayna taşıyabilir ya da düz (ışığı durduran) olabilir; her parçaya ve kenara çarpıp durur | Kaydırma tek başına ışını etkilemez; donmuş ayna konumu bulmacanın kendisi yapar, düz buz durdurucu ve engel olur (`04`, `05`) |
+| 2026-10-28 | Zamanlı fener ve "bekle" düğmesi döner aynayla aynı hamle-tiki kullanır; bekle sadece zamanlı fenerli seviyelerde | Tek saat modeli: deterministik, çözücüye uygun; önceki adaların par'ları değişmez (`04`, `05`) |
+| 2026-10-28 | Portal varsayılan sabit; `fixed: false` olan cam gibi taşınır | GDD'deki "bazı portallar taşınabilir" kuralı, cam/kaide altyapısını yeniden kullanır (`04`) |
 
 Yeni kararlar bu tabloya eklenir; bir dokümanla çelişen karar alınırsa doküman da aynı PR'da güncellenir.

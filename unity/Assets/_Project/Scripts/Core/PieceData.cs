@@ -16,6 +16,8 @@ namespace Lumo.Core
         Ice,
         /// <summary>Light entering a portal leaves its partner (same Pair) in the same direction.</summary>
         Portal,
+        /// <summary>A lamp that only counts on some ticks: its state is the tick within Period, lit-able in [WindowFrom, WindowTo].</summary>
+        TimedLamp,
     }
 
     /// <summary>Immutable description of one piece as authored in the level file.</summary>
@@ -39,11 +41,17 @@ namespace Lumo.Core
 
         public bool Fixed { get; }
 
+        /// <summary>Timed lamp: ticks per cycle, and the inclusive tick range in which it can be lit.</summary>
+        public int Period { get; }
+        public int WindowFrom { get; }
+        public int WindowTo { get; }
+
         /// <summary>Portal pair label; exactly two portals share one.</summary>
         public string Pair { get; }
 
         public PieceData(PieceType type, int x, int y, Dir dir = Dir.N, int state = 0,
-            LightColor color = LightColor.White, bool isFixed = true, bool running = false, string pair = null)
+            LightColor color = LightColor.White, bool isFixed = true, bool running = false, string pair = null,
+            int period = 1, int windowFrom = 0, int windowTo = 0)
         {
             Type = type;
             X = x;
@@ -54,6 +62,9 @@ namespace Lumo.Core
             Fixed = isFixed;
             Running = running;
             Pair = pair;
+            Period = period;
+            WindowFrom = windowFrom;
+            WindowTo = windowTo;
         }
 
         /// <summary>The player can tap this piece.</summary>
@@ -77,6 +88,7 @@ namespace Lumo.Core
             get
             {
                 if (Type == PieceType.Rotor) return Running || !Fixed ? RotorState.Count : 1;
+                if (Type == PieceType.TimedLamp) return Period;
                 if (Fixed) return 1;
                 switch (Type)
                 {
@@ -98,6 +110,7 @@ namespace Lumo.Core
                     case PieceType.Prism: return (int)Dir;
                     case PieceType.Mirror: return State;
                     case PieceType.Rotor: return RotorState.Encode(State, Running);
+                    case PieceType.TimedLamp: return State;
                     default: return 0;
                 }
             }
@@ -125,6 +138,13 @@ namespace Lumo.Core
 
         public static PieceData Portal(int x, int y, string pair, bool isFixed = true) =>
             new PieceData(PieceType.Portal, x, y, isFixed: isFixed, pair: pair);
+
+        /// <summary>Lamp lit-able only while its tick (starting at <paramref name="phase"/>) is in [from, to] of each cycle.</summary>
+        public static PieceData TimedLamp(int x, int y, int period, int from, int to, int phase = 0, LightColor color = LightColor.White) =>
+            new PieceData(PieceType.TimedLamp, x, y, state: phase, color: color, period: period, windowFrom: from, windowTo: to);
+
+        /// <summary>Whether a timed lamp in tick <paramref name="state"/> can count as lit.</summary>
+        public bool IsAwake(int state) => Type != PieceType.TimedLamp || (state >= WindowFrom && state <= WindowTo);
 
         public static PieceData Slot(int x, int y) => new PieceData(PieceType.Slot, x, y);
 

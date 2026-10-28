@@ -47,6 +47,17 @@ namespace Lumo.Core
             }
         }
 
+        /// <summary>The level has a clock button (Move.Wait): it has at least one timed lamp.</summary>
+        public bool HasClock
+        {
+            get
+            {
+                foreach (var p in Pieces)
+                    if (p.Type == PieceType.TimedLamp) return true;
+                return false;
+            }
+        }
+
         /// <summary>How many values piece <paramref name="i"/>'s state can take; a movable glass can be on any cell.</summary>
         public int StateCountOf(int i) => Pieces[i].CanCarry || Pieces[i].CanSlide ? Width * Height : Pieces[i].StateCount;
 

@@ -46,7 +46,9 @@ Dosya yolu: `Assets/Levels/<ada>/<ada>-<seviye>.json` (ör. `Assets/Levels/01/01
 | `pieces[].fixed` | bool | Oyuncu oynatamaz |
 | `pieces[].mirror` | string | Sadece buz: donmuş ayna `"/"` ya da `"\\"`; yoksa düz buz (ışığı durdurur) |
 | `pieces[].pair` | string | Portal eşi kimliği; aynı kimliği tam iki portal taşır. Portalda `fixed` varsayılanı `true` |
-| `pieces[].window` | [int,int] | Zamanlı fener için tik aralığı |
+| `pieces[].window` | [int,int] | Zamanlı fener: yanmış sayıldığı tik aralığı `[from, to]` (dahil, `0 ≤ from ≤ to < period`) |
+| `pieces[].period` | int | Zamanlı fener: döngü uzunluğu (≥ 2) |
+| `pieces[].phase` | int | Zamanlı fener: başlangıç tiki (varsayılan 0) |
 | `hints` | dizi | İsteğe bağlı; yoksa çözücü üretir. Döner ayna için `targetState` = yön + 2 × çalışıyor (0–3); cam, buz ve taşınabilir portal için hücre (y × w + x) |
 | `storyTrigger` | string? | Seviye öncesi oynatılacak sahne öneki |
 

@@ -27,7 +27,7 @@ Meta döngü: Ada bitir → kristal parçası → yeni ada + yeni mekanik → ko
 | Kaide | 4 | Işın üzerinden geçer; camın bırakılabileceği yer. Büyük seviyelerde bırakma hedeflerini gösterir | — |
 | Buz bloğu | 5 | Kaydırılınca kenara ya da başka bir parçaya çarpana kadar gider. İçinde donmuş bir ayna (`/` ya da `\`) varsa ışını yansıtır; düz buz ışığı durdurur | Kaydır (4 yön, 1 hamle). Gri kutuda: buza dokun → seç, gitmesini istediğin yöndeki bir hücreye dokun |
 | Portal çifti | 6 | Işın bir portala girip eşinden aynı yönde çıkar (iki yönde de çalışır). Varsayılan sabittir | Taşınabilir portal (beyaz çerçeveli) cam gibi sürükle-bırak ile taşınır; seviyede kaide varsa sadece kaidelere |
-| Zamanlı fener | 7 | Belirli tikler arasında yanık kalmalı; ışın "tik" bazlı ilerler | Zamanlayıcı düğmesi |
+| Zamanlı fener | 7 | Saat her hamlede bir tik ilerler; zamanlı fener `period` tiklik döngüsünün yalnızca `window` aralığındaki tiklerinde yanmış sayılır. Seviye, bütün fenerler aynı anda yanık sayıldığında biter | Zamanlayıcı düğmesi (**bekle**): hiçbir parçayı değiştirmeden saati bir tik ilerletir, 1 hamle. Sadece zamanlı feneri olan seviyelerde vardır |
 | Sis hücresi | 1 | Işın tek sis hücresinden geçebilir, girdiği 2. sis hücresinde söner (sayaç aynalardan sonra da sürer) | — |
 
 Her ada **bir yeni mekanik** tanıtır ve önceki mekaniklerle birleştirir. İlk 3 seviye yeni mekaniği tek başına öğretir.
@@ -35,6 +35,7 @@ Her ada **bir yeni mekanik** tanıtır ve önceki mekaniklerle birleştirir. İl
 ### Hamle tanımı
 - Bir parçayı döndürmek, taşımak veya kaydırmak = **1 hamle**.
 - Her hamle bir **tik**tir: önce dokunulan parça değişir, sonra çalışan bütün döner aynalar bir kez döner. Durdurulan döner ayna o tikte dönmez; yeniden çalıştırılan döner ayna aynı tikte döner. Seviye, hamle sonunda bütün fenerler yanıyorsa biter; döner aynanın o anda çalışıyor olması fark etmez.
+- Zamanlı fenerler de aynı tikle ilerler; "bekle" düğmesi saati boşuna ilerletmenin tek yoludur ve o da 1 hamledir.
 - Döner ayna gerçek zamanlı dönmez: zamanlama refleks değil, hamle sırası bulmacasıdır. Bu sayede par, yıldız ve leaderboard deterministik kalır. Sunumda dönüş, hamleden hemen sonra kısa bir animasyonla gösterilir.
 - Geri al (undo) hamle sayısını düşürür; sınırsızdır.
 - "Sıfırla" seviyeyi baştan başlatır, süre devam eder.

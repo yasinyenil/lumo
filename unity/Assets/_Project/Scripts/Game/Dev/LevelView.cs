@@ -8,12 +8,13 @@ namespace Lumo.Game.Dev
     /// <summary>
     /// Faz 1 gray-box player: draws a level with plain squares and lines and lets you tap pieces.
     /// Dev-only, so its HUD labels are not localized. Real presentation replaces this in Faz 2.
-    /// Keys: Z undo, R reset, H hint, N next, P previous.
+    /// Keys: Z undo, R reset, H hint, W wait (levels with a timed lamp), N next, P previous.
     /// Rotors are orange bars (bright while running, dark when stopped); every move turns the running ones.
     /// Prisms are pale yellow T shapes; light coming up the stem splits to both ends of the bar.
     /// Color glass: tap to pick it up (it pulses), tap an empty cell to put it down (only a pedestal, if the level has any).
     /// Ice: tap to select, then tap a cell in the direction to push it; it slides until something stops it.
     /// Portals are violet; partners share the core tint. A white rim means it can be carried like glass.
+    /// Timed lamps have a lilac rim that is bright only on the ticks they can be lit; Wait advances the clock.
     /// </summary>
     public sealed class LevelView : MonoBehaviour
     {
@@ -31,6 +32,7 @@ namespace Lumo.Game.Dev
         static readonly Color MirrorFixed = new Color(0.42f, 0.47f, 0.52f);
         static readonly Color RotorRunning = new Color(1f, 0.62f, 0.25f);
         static readonly Color RotorStopped = new Color(0.62f, 0.42f, 0.25f);
+        static readonly Color ClockColor = new Color(0.85f, 0.6f, 1f);
         static readonly Color PortalColor = new Color(0.45f, 0.3f, 0.75f);
         static readonly Color IceColor = new Color(0.72f, 0.88f, 0.98f, 0.8f);
         static readonly Color SlotColor = new Color(0.45f, 0.42f, 0.38f);
@@ -163,7 +165,10 @@ namespace Lumo.Game.Dev
                         body = MakeQuad(pieceRoot, "Body", FogColor, Vector3.zero, Vector2.one, 5);
                         break;
                     case PieceType.Lamp:
-                        MakeQuad(pieceRoot, "Rim", new Color(0.05f, 0.05f, 0.05f), Vector3.zero, Vector2.one * 0.74f, 4);
+                    case PieceType.TimedLamp:
+                        // A timed lamp has a clock-colored rim that brightens while its window is open.
+                        MakeQuad(pieceRoot, "Rim", p.Type == PieceType.TimedLamp ? ClockColor : new Color(0.05f, 0.05f, 0.05f),
+                            Vector3.zero, Vector2.one * 0.74f, 4);
                         body = MakeQuad(pieceRoot, "Body", Color.gray, Vector3.zero, Vector2.one * 0.6f, 4);
                         body.sortingOrder = 5;
                         break;
@@ -302,7 +307,11 @@ namespace Lumo.Game.Dev
                         _pieceBodies[i].color = i == _hintPiece ? Color.Lerp(SourceColor, HintColor, pulse) : SourceColor;
                         break;
                     case PieceType.Lamp:
-                        bool lit = LightColors.Satisfies(p.Color, beam.ReceivedAt(i));
+                    case PieceType.TimedLamp:
+                        bool awake = p.IsAwake(_board.GetState(i));
+                        bool lit = awake && LightColors.Satisfies(p.Color, beam.ReceivedAt(i));
+                        if (p.Type == PieceType.TimedLamp)
+                            _pieceRoots[i].Find("Rim").GetComponent<SpriteRenderer>().color = awake ? ClockColor : Color.Lerp(ClockColor, Color.black, 0.75f);
                         var want = ToColor(p.Color);
                         _pieceBodies[i].color = lit ? want : Color.Lerp(want, Color.black, 0.7f);
                         break;
@@ -356,6 +365,7 @@ namespace Lumo.Game.Dev
                 if (kb.zKey.wasPressedThisFrame) Undo();
                 if (kb.rKey.wasPressedThisFrame) ResetLevel();
                 if (kb.hKey.wasPressedThisFrame) Hint();
+                if (kb.wKey.wasPressedThisFrame) Wait();
             }
 
             var pointer = Pointer.current;
@@ -431,6 +441,15 @@ namespace Lumo.Game.Dev
             Refresh();
         }
 
+        void Wait()
+        {
+            if (_board.IsSolved || !_board.TryApply(Move.Wait())) return;
+            _hintPiece = -1;
+            _carried = -1;
+            if (_board.IsSolved) _solvedTime = Time.time;
+            Refresh();
+        }
+
         void Hint()
         {
             var move = Solver.NextHint(_board);
@@ -474,6 +493,7 @@ namespace Lumo.Game.Dev
             if (GUI.Button(new Rect(16 * 3 + bw * 2, by, bw, 56), "Reset", button)) ResetLevel();
             if (GUI.Button(new Rect(16 * 4 + bw * 3, by, bw, 56), "Hint", button)) Hint();
             if (GUI.Button(new Rect(16 * 5 + bw * 4, by, bw, 56), "Next >", button)) Load(_index + 1);
+            if (_board.Level.HasClock && GUI.Button(new Rect(w - 16 - bw, by - 66, bw, 56), "Wait", button)) Wait();
         }
     }
 }

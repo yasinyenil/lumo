@@ -124,7 +124,18 @@ namespace Lumo.Core
                 case "portal":
                     return PieceData.Portal(x, y, RequireString(p, "pair", ctx), OptionalBool(p, "fixed", ctx, true));
                 case "timedLamp":
-                    throw new LevelFormatException($"{ctx}: piece type '{typeName}' is not implemented yet");
+                {
+                    var colorName = OptionalString(p, "color", ctx) ?? "white";
+                    if (!LightColors.TryParse(colorName, out var color)) throw new LevelFormatException($"{ctx}: bad color '{colorName}'");
+                    int period = RequireInt(p, "period", ctx);
+                    var window = AsList(Require(p, "window", ctx), ctx + " window");
+                    if (window.Count != 2) throw new LevelFormatException($"{ctx}: window must be [from, to]");
+                    int from = ToInt(window[0], "window", ctx), to = ToInt(window[1], "window", ctx);
+                    int phase = OptionalInt(p, "phase", ctx, 0);
+                    if (period < 2 || from < 0 || to < from || to >= period || phase < 0 || phase >= period)
+                        throw new LevelFormatException($"{ctx}: timed lamp needs period >= 2 and 0 <= from <= to < period, 0 <= phase < period");
+                    return PieceData.TimedLamp(x, y, period, from, to, phase, color);
+                }
                 default:
                     throw new LevelFormatException($"{ctx}: unknown piece type '{typeName}'");
             }
