@@ -47,6 +47,50 @@
 | DLG_01_OUTRO_03 | Bay Kabuk | Hı-hımm... Biri ada mı dedi? Ben götürürüm! |
 | DLG_01_OUTRO_04 | Bay Kabuk | Yalnız biraz yavaşım. Sadece yüz yirmi yaşındayım! |
 
+## Ada 2 — Turuncu Hasat (tam senaryo)
+Yan karakterler: **Anne Balkabağı** (çiftçi, sıcak ama telaşlı) ve en küçükleri **Çekirdek** (her şeye "Vıjjj!" der). Nine Tüla bu adada yoktur; ipuçlarını "uzaktan" seslenir.
+
+### Sahne ARRIVE (adaya ilk varış, haritada 2-1 açılırken)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_02_ARRIVE_01 | Bay Kabuk | 😊 | Kara göründü! Turuncu Hasat Adası! | Land ho! Orange Harvest Island! |
+| DLG_02_ARRIVE_02 | Bay Kabuk | 😊 | Sadece üç günde geldik. Rekor! | Only three days. A new record! |
+| DLG_02_ARRIVE_03 | Lumo | 😊 | [SES: sevinçli cıvıltı] [ANİM: kabuktan atlar] | [SFX: happy chirp] [ANIM: hops off the shell] |
+| DLG_02_ARRIVE_04 | Anne Balkabağı | 😢 | Sis geldi, güneş gitti. Kabaklarım üşüyor. | The fog came, the sun left. My pumpkins are cold. |
+| DLG_02_ARRIVE_05 | Anne Balkabağı | 🤔 | Fener yanarsa hasat kurtulur! | If the lighthouse shines, the harvest is saved! |
+
+### Sahne ROTOR (MECH, seviye 2-1 öncesi; `02-01` `storyTrigger`)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_02_ROTOR_01 | Çekirdek | 😮 | Vıjjj! Değirmenin kanadında ayna var! | Whirr! There's a mirror on the windmill! |
+| DLG_02_ROTOR_02 | Nine Tüla (uzaktan) | 😊 | Döner ayna, sen her hamle yaptıkça döner. | A spinning mirror turns each time you move. |
+| DLG_02_ROTOR_03 | Nine Tüla (uzaktan) | 😊 | Doğru yöne gelince dokun, durdur. | When it faces the right way, tap to stop it. |
+| DLG_02_ROTOR_04 | Çekirdek | 😊 | Bir daha dokun, yine döner! Vıjjj! | Tap again and it spins! Whirr! |
+
+### Seviye 2-1 öğretici (ipucu baloncukları)
+| Anahtar | Tetik | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| TUT_02_01 | Seviye başı | Turuncu ayna her hamlende döner. | The orange mirror turns on every move. |
+| TUT_02_02 | 5 sn hareketsiz | Doğru yöne bakınca dokun, durdur! | Tap it when it faces the right way! |
+| TUT_02_03 | Başarı | Rüzgar gibi! Fener yandı! | Like the wind! The lamp is lit! |
+
+### Sahne MID (seviye 2-8 sonrası; `02-09` `storyTrigger`)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_02_MID_01 | Çekirdek | 😮 | Şşş! Tarlanın ucunda bir şey kıpırdadı! | Shh! Something moved at the field's edge! |
+| DLG_02_MID_02 | Lumo | 🤔 | [ANİM: gözlerini kısıp sise bakar] [SES: meraklı cıvıltı] | [ANIM: squints into the fog] [SFX: curious chirp] |
+| DLG_02_MID_03 | Bay Kabuk | 🤔 | Koca bir gölge... Bulut mu bu? | A big shadow... Is that a cloud? |
+| DLG_02_MID_04 | Bay Kabuk | 😮 | Bulutlar bu kadar utangaç olmaz ki. | Clouds aren't usually this shy. |
+| DLG_02_MID_05 | Lumo | 🤔 | [ANİM: gölge sise karışır, Lumo başını yana eğer] | [ANIM: the shadow fades into the fog, Lumo tilts its head] |
+
+### Sahne OUTRO (seviye 2-15 sonrası, CIN_02)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_02_OUTRO_01 | Anne Balkabağı | 😊 | Güneş gibi! Kabaklar yine turuncu! | Like the sun! My pumpkins are orange again! |
+| DLG_02_OUTRO_02 | Çekirdek | 😮 | Bakın! Turuncu bir kristal parçası! | Look! An orange crystal piece! |
+| DLG_02_OUTRO_03 | Anne Balkabağı | 🤔 | Sarı adadan mektup gelmiyor... Merak ettim. | No letters from the Yellow island... I wonder why. |
+| DLG_02_OUTRO_04 | Bay Kabuk | 😊 | Sarı Kum mu? Hemen gideriz! Bir haftada! | Yellow Sands? Off we go! In just a week! |
+
 ## Ada 2–7 sahne iskeleti
 Her ada şu sahne kalıbını izler; tam metinler `story-writing` skill'i ile bu tabloya göre üretilir:
 
