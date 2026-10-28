@@ -1,0 +1,22 @@
+{
+  "id": "04-05",
+  "version": 1,
+  "island": 4,
+  "titleKey": "LVL_04_05_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 3,
+  "mechanics": ["glass", "slot", "mirror"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 1, "dir": "N", "fixed": true },
+    { "type": "mirror", "x": 0, "y": 6, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 4, "y": 6, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 4, "y": 4, "color": "blue" },
+    { "type": "glass", "x": 2, "y": 1, "color": "blue", "fixed": false },
+    { "type": "slot", "x": 0, "y": 2 },
+    { "type": "slot", "x": 2, "y": 1 },
+    { "type": "slot", "x": 4, "y": 0 },
+    { "type": "glass", "x": 3, "y": 3, "color": "red", "fixed": false },
+    { "type": "slot", "x": 3, "y": 3 },
+    { "type": "slot", "x": 2, "y": 6 }
+  ]
+}

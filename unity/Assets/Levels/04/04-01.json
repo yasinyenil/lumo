@@ -1,0 +1,17 @@
+{
+  "id": "04-01",
+  "version": 1,
+  "island": 4,
+  "titleKey": "LVL_04_01_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 2,
+  "mechanics": ["glass", "mirror"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 3, "dir": "E", "fixed": true },
+    { "type": "mirror", "x": 2, "y": 3, "state": 1, "fixed": false },
+    { "type": "lamp", "x": 2, "y": 6, "color": "red" },
+    { "type": "glass", "x": 4, "y": 0, "color": "red", "fixed": false },
+    { "type": "wall", "x": 2, "y": 0 }
+  ],
+  "storyTrigger": "DLG_04_GLASS"
+}

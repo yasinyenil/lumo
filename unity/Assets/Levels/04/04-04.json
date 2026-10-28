@@ -1,0 +1,21 @@
+{
+  "id": "04-04",
+  "version": 1,
+  "island": 4,
+  "titleKey": "LVL_04_04_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 2,
+  "mechanics": ["glass", "prism", "mix"],
+  "pieces": [
+    { "type": "source", "x": 2, "y": 0, "dir": "N", "fixed": true },
+    { "type": "prism", "x": 2, "y": 3, "dir": "E", "fixed": false },
+    { "type": "mirror", "x": 0, "y": 3, "state": 1, "fixed": true },
+    { "type": "mirror", "x": 0, "y": 6, "state": 0, "fixed": true },
+    { "type": "mirror", "x": 4, "y": 3, "state": 0, "fixed": true },
+    { "type": "mirror", "x": 4, "y": 6, "state": 1, "fixed": true },
+    { "type": "lamp", "x": 2, "y": 6, "color": "orange" },
+    { "type": "glass", "x": 1, "y": 3, "color": "red", "fixed": true },
+    { "type": "glass", "x": 4, "y": 0, "color": "yellow", "fixed": false }
+  ],
+  "storyTrigger": "DLG_04_MIX"
+}

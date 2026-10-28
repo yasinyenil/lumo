@@ -81,7 +81,7 @@ Hedef par aralıkları:
 | 6 Lacivert (portal) | 3–5 | 5–8 | 7–10 |
 | 7 Mor (zamanlı) | 3–6 | 6–9 | 8–12 |
 
-## Seviye tablosu (Ada 1–3 dolu, diğerleri iskelet)
+## Seviye tablosu (Ada 1–4 dolu, diğerleri iskelet)
 | ID | Fikir | Mekanik | Par |
 |---|---|---|---|
 | 01-01 | Lumo'ya dokun, ışık döner ve fenere gider | kaynak dönebilir | 1 |
@@ -129,10 +129,25 @@ Hedef par aralıkları:
 | 03-13 | Üç prizma: ızgaranın ortasında bölünen ışın dört feneri bulur | prizma ×3, ayna | 7 |
 | 03-14 | Sis ve duvar arasında iki prizma, üç fener | prizma ×2, ayna, sis, duvar | 7 |
 | 03-15 | Fener gösterisi: üç prizma beş feneri birden yakar | prizma ×3, ayna | 6 |
+| 04-01 | Kırmızı fener kırmızı ışık ister: camı ışığın yoluna taşı | cam, ayna | 2 |
+| 04-02 | Mavi cam ve iki ayna; cam sadece kaidelere konur | cam, kaide, ayna | 3 |
+| 04-03 | Prizmanın iki kolu, iki renk: her kola kendi camı | cam ×2, kaide, prizma, ayna | 4 |
+| 04-04 | Renk birleşimi: kırmızı ve sarı aynı fenerde turuncu olur | cam, prizma, birleşim | 2 |
+| 04-05 | İki cam, tek doğru renk: kırmızı cam tuzak | cam ×2, kaide, ayna | 3 |
+| 04-06 | Sarı ve mavi kollar: prizma iki cama, iki fenere | cam ×2, kaide, prizma, ayna | 5 |
+| 04-07 | Beyaz fener her ışığı kabul eder, kırmızı fener sadece kırmızıyı | cam, kaide, prizma, ayna, sis | 5 |
+| 04-08 | İki prizma, iki renk, üç fener | cam ×2, kaide, prizma ×2, ayna | 6 |
+| 04-09 | Döner ayna ve prizma: mavi kol uzaktaki fenere | cam, kaide, prizma, döner ayna, ayna | 6 |
+| 04-10 | Kırmızı ve mavi kollar: uzun dolaşan ışın | cam ×2, kaide, prizma, ayna | 7 |
+| 04-11 | Mor fener: kırmızı ve mavi bir köşede buluşur | cam ×2, kaide, prizma ×2, ayna, birleşim | 7 |
+| 04-12 | Duvarın yanında iki prizma, iki renk, üç fener | cam ×2, kaide, prizma ×2, ayna, duvar | 8 |
+| 04-13 | Yeşil fener: sarı ve mavi buluşur; döner ayna ve üç cam | cam ×3, kaide, prizma ×2, döner ayna, ayna, birleşim | 8 |
+| 04-14 | Üç cam, üç prizma, iki sis | cam ×3, kaide, prizma ×3, ayna, sis | 8 |
+| 04-15 | Fener gösterisi: kırmızı ve mavi halkada ters yönde döner, altı fener mora boyanır | cam ×2, kaide, prizma, ayna, birleşim | 6 |
 | ... | | | |
 | 07-15 | Final: alacakaranlık döngüsü | hepsi | 10 |
 
-01-01..03-15 dosyaları `unity/Assets/Levels/01/`, `02/` ve `03/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
+01-01..04-15 dosyaları `unity/Assets/Levels/01/`..`04/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Cam seviyelerinde aynı işi gören birden çok kaide/hücre olabilir (04-01: 3, 04-04: 6); bunlar giriş seviyeleri olduğu için bilerek affedici bırakıldı. Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
 
 ## Doğrulama hattı
 1. Tasarımcı JSON'u yazar (`par` alanını boş ya da tahmini bırakır).

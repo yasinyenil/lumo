@@ -136,6 +136,59 @@ Yan karakter: deve kuşu postacı **Hızlı**. Çok hızlı konuşur, cümleleri
 | DLG_03_OUTRO_04 | Hızlı | 🤔 | Orman sisle dolmuş, diyorlar. | They say the forest is full of fog. |
 | DLG_03_OUTRO_05 | Bay Kabuk | 😊 | Ormana mı? Yüklen, Lumo! Ağır ağır gideriz. | To the forest? Hop on, Lumo! Slow and steady. |
 
+## Ada 4 — Yeşil Orman (tam senaryo)
+Yan karakter: bilge baykuş **Gece Gözü**. Yavaş ve yumuşak konuşur, sözüne "Hu-huu" diye başlar. Sisli'yi suçlamaz; onun hakkında ilk ipucunu verir.
+
+### Sahne ARRIVE (adaya ilk varış, haritada 4-1 açılırken)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_04_ARRIVE_01 | Bay Kabuk | 😮 | Ormanın kıyısındayız! Ağaçlar ne kadar uzun! | We've reached the forest! Such tall trees! |
+| DLG_04_ARRIVE_02 | Bay Kabuk | 😊 | Benim kadar yaşlı olanlar da var bence. | Some may be as old as me, I bet. |
+| DLG_04_ARRIVE_03 | Gece Gözü | 😊 | Hu-huu. Hoş geldin, küçük ışık. | Hoo-hoo. Welcome, little light. |
+| DLG_04_ARRIVE_04 | Gece Gözü | 😢 | Sis gelince ormanın renkleri soldu. | When the fog came, the forest lost its colors. |
+| DLG_04_ARRIVE_05 | Lumo | 😊 | [ANİM: bir yaprağa konar, yaprak hafifçe yeşillenir] [SES: umutlu cıvıltı] | [ANIM: lands on a leaf, the leaf turns a little greener] [SFX: hopeful chirp] |
+
+### Sahne GLASS (MECH, seviye 4-1 öncesi; `04-01` `storyTrigger`)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_04_GLASS_01 | Gece Gözü | 😊 | Hu-huu. Bu renkli camlar eski fenerden. | Hoo-hoo. These colored glasses are from the old lighthouse. |
+| DLG_04_GLASS_02 | Nine Tüla (uzaktan) | 😊 | Işık camdan geçince onun rengini alır. | Light takes the color of the glass it passes. |
+| DLG_04_GLASS_03 | Nine Tüla (uzaktan) | 😊 | Camı tut, ışığın yoluna taşı. | Pick up the glass and move it into the light. |
+| DLG_04_GLASS_04 | Gece Gözü | 🤔 | Kırmızı fener, kırmızı ışık ister. | A red lamp wants red light. |
+
+### Seviye 4-1 öğretici (ipucu baloncukları)
+| Anahtar | Tetik | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| TUT_04_01 | Seviye başı | Fener hangi rengi istiyor? Bak! | Which color does the lamp want? Look! |
+| TUT_04_02 | 5 sn hareketsiz | Camı tut, ışığın yoluna bırak! | Pick up the glass, drop it in the light! |
+| TUT_04_03 | Başarı | Renk tuttu! Fener yandı! | The color matched! The lamp is lit! |
+
+### Sahne MIX (seviye 4-4 öncesi; `04-04` `storyTrigger`)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_04_MIX_01 | Gece Gözü | 🤔 | Hu-huu. Bu fener turuncu istiyor. | Hoo-hoo. This lamp wants orange. |
+| DLG_04_MIX_02 | Nine Tüla (uzaktan) | 😊 | Kırmızıyla sarı bir fenerde buluşursa... | If red and yellow meet at one lamp... |
+| DLG_04_MIX_03 | Nine Tüla (uzaktan) | 😊 | ...turuncu olur! Renkler birlikte güzel. | ...they make orange! Colors are lovely together. |
+
+### Sahne MID (seviye 4-8 sonrası; `04-09` `storyTrigger`)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_04_MID_01 | Gece Gözü | 🤔 | Hu-huu. Sis her yerde aynı değil, fark ettin mi? | Hoo-hoo. The fog isn't the same everywhere. Did you notice? |
+| DLG_04_MID_02 | Gece Gözü | 😢 | Birinin ağladığı yerde sis koyulaşır. | Where someone cries, the fog grows thick. |
+| DLG_04_MID_03 | Lumo | 😮 | [ANİM: ağaçların arasında iri, gri, yumuşak bir şekil görür] [SES: şaşkın cıvıltı] | [ANIM: sees a big, gray, soft shape between the trees] [SFX: surprised chirp] |
+| DLG_04_MID_04 | Sisli | 😢 | Işık... çok parlak. | The light... too bright. |
+| DLG_04_MID_05 | Lumo | 😢 | [ANİM: şekil ağaçların arasına kaçar, Lumo'nun ışığı titrer] | [ANIM: the shape slips away into the trees, Lumo's glow flickers] |
+| DLG_04_MID_06 | Gece Gözü | 😊 | Korkma. Bence o da senden korktu. | Don't be scared. I think it was scared of you, too. |
+
+### Sahne OUTRO (seviye 4-15 sonrası, CIN_04)
+| Anahtar | Konuşan | Duygu | Metin (TR) | Metin (EN) |
+|---|---|---|---|---|
+| DLG_04_OUTRO_01 | Gece Gözü | 😊 | Hu-huu! Yapraklar yine yemyeşil! | Hoo-hoo! The leaves are green again! |
+| DLG_04_OUTRO_02 | Gece Gözü | 😮 | Yeşil kristal parçası da burada. | And here is the green crystal piece. |
+| DLG_04_OUTRO_03 | Gece Gözü | 🤔 | O gri şey kuzeye, buzlara doğru gitti. | That gray one went north, toward the ice. |
+| DLG_04_OUTRO_04 | Bay Kabuk | 😮 | Buzlara mı? Brrr! Kabuğumu ısıtayım. | To the ice? Brrr! Let me warm up my shell. |
+| DLG_04_OUTRO_05 | Lumo | 😊 | [ANİM: Bay Kabuk'un şapkasına konar, ışığını ısıtır gibi parlatır] | [ANIM: sits on Bay Kabuk's hat and glows warmly] |
+
 ## Ada 2–7 sahne iskeleti
 Her ada şu sahne kalıbını izler; tam metinler `story-writing` skill'i ile bu tabloya göre üretilir:
 
