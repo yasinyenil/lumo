@@ -1,0 +1,20 @@
+{
+  "id": "05-12",
+  "version": 1,
+  "island": 5,
+  "titleKey": "LVL_05_12_TITLE",
+  "size": { "w": 7, "h": 9 },
+  "par": 7,
+  "mechanics": ["ice", "mirror", "wall"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 8, "dir": "S", "fixed": true },
+    { "type": "ice", "x": 1, "y": 7, "mirror": "\\", "fixed": false },
+    { "type": "mirror", "x": 4, "y": 5, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 4, "y": 7, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 6, "y": 7, "state": 0, "fixed": false },
+    { "type": "ice", "x": 3, "y": 1, "mirror": "/", "fixed": false },
+    { "type": "lamp", "x": 2, "y": 0, "color": "white" },
+    { "type": "lamp", "x": 1, "y": 0, "color": "white" },
+    { "type": "wall", "x": 0, "y": 4 }
+  ]
+}

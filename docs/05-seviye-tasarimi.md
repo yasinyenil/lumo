@@ -83,7 +83,7 @@ Hedef par aralıkları:
 | 6 Lacivert (portal) | 3–5 | 5–8 | 7–10 |
 | 7 Mor (zamanlı) | 3–6 | 6–9 | 8–12 |
 
-## Seviye tablosu (Ada 1–4 dolu, diğerleri iskelet)
+## Seviye tablosu (Ada 1–5 dolu, diğerleri iskelet)
 | ID | Fikir | Mekanik | Par |
 |---|---|---|---|
 | 01-01 | Lumo'ya dokun, ışık döner ve fenere gider | kaynak dönebilir | 1 |
@@ -146,10 +146,25 @@ Hedef par aralıkları:
 | 04-13 | Yeşil fener: sarı ve mavi buluşur; döner ayna ve üç cam | cam ×3, kaide, prizma ×2, döner ayna, ayna, birleşim | 8 |
 | 04-14 | Üç cam, üç prizma, iki sis | cam ×3, kaide, prizma ×3, ayna, sis | 8 |
 | 04-15 | Fener gösterisi: kırmızı ve mavi halkada ters yönde döner, altı fener mora boyanır | cam ×2, kaide, prizma, ayna, birleşim | 6 |
+| 05-01 | Donmuş aynayı kaydır: buz ışığın yoluna kayıp durur | buz, ayna | 3 |
+| 05-02 | İki buz bloğu: biri dönüş noktasına, öbürü fenerin önüne | buz ×2, ayna | 3 |
+| 05-03 | Buz ışığı çevirir, cam boyar: kırmızı fenere iki adım | buz, cam, kaide, ayna | 3 |
+| 05-04 | Prizmanın bir kolunu buzun aynası yakalar | buz, prizma, ayna | 4 |
+| 05-05 | Duvar durdurucu: buz duvara çarpıp tam yerinde durur | buz ×2, ayna, duvar | 4 |
+| 05-06 | Sıra önemli: önce bir buzu it, öbürü ona çarpıp dursun | buz ×2, ayna | 5 |
+| 05-07 | Prizmanın kolları ve tek buz: üç fener bir sırada | buz, prizma, ayna | 6 |
+| 05-08 | L çizen buz: iki itişte köşeyi döner | buz ×2, ayna | 6 |
+| 05-09 | İki buz, prizma ve mavi cam | buz ×2, prizma, cam, kaide, ayna | 7 |
+| 05-10 | Sis koridoru: iki buz uzun yolu kurar | buz ×2, ayna, sis | 5 |
+| 05-11 | Buzlar birbirini durdurur; iki prizma, üç fener | buz ×2, prizma ×2, ayna | 8 |
+| 05-12 | İki L itişi: iki buz da köşelerden dolaşır | buz ×2, ayna, duvar | 7 |
+| 05-13 | L itişi, prizma ve mavi cam: iki mavi fener | buz ×2, prizma, cam, kaide, ayna, duvar | 9 |
+| 05-14 | Duvarlar arasında iki L itişi ve prizma | buz ×2, prizma, ayna, duvar | 9 |
+| 05-15 | Fener gösterisi: tek ışın beş fenerden geçer, buzlar son kapıyı açar | buz ×2, prizma, ayna | 8 |
 | ... | | | |
 | 07-15 | Final: alacakaranlık döngüsü | hepsi | 10 |
 
-01-01..04-15 dosyaları `unity/Assets/Levels/01/`..`04/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Cam seviyelerinde aynı işi gören birden çok kaide/hücre olabilir (04-01: 3, 04-04: 6); bunlar giriş seviyeleri olduğu için bilerek affedici bırakıldı. Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
+01-01..05-15 dosyaları `unity/Assets/Levels/01/`..`05/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Cam seviyelerinde aynı işi gören birden çok kaide/hücre olabilir (04-01: 3, 04-04: 6); bunlar giriş seviyeleri olduğu için bilerek affedici bırakıldı. Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
 
 ## Doğrulama hattı
 1. Tasarımcı JSON'u yazar (`par` alanını boş ya da tahmini bırakır).

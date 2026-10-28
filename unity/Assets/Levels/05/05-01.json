@@ -1,0 +1,17 @@
+{
+  "id": "05-01",
+  "version": 1,
+  "island": 5,
+  "titleKey": "LVL_05_01_TITLE",
+  "size": { "w": 5, "h": 7 },
+  "par": 3,
+  "mechanics": ["ice", "mirror"],
+  "pieces": [
+    { "type": "source", "x": 3, "y": 0, "dir": "W", "fixed": true },
+    { "type": "ice", "x": 0, "y": 3, "mirror": "\\", "fixed": false },
+    { "type": "mirror", "x": 0, "y": 6, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 4, "y": 6, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 4, "y": 3, "color": "white" }
+  ],
+  "storyTrigger": "DLG_05_ICE"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "05-07",
+  "version": 1,
+  "island": 5,
+  "titleKey": "LVL_05_07_TITLE",
+  "size": { "w": 6, "h": 8 },
+  "par": 6,
+  "mechanics": ["ice", "prism", "mirror"],
+  "pieces": [
+    { "type": "source", "x": 4, "y": 6, "dir": "S", "fixed": true },
+    { "type": "ice", "x": 3, "y": 3, "mirror": "/", "fixed": false },
+    { "type": "prism", "x": 0, "y": 3, "dir": "S", "fixed": false },
+    { "type": "mirror", "x": 0, "y": 7, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 5, "y": 7, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 5, "y": 3, "color": "white" },
+    { "type": "lamp", "x": 5, "y": 2, "color": "white" },
+    { "type": "lamp", "x": 5, "y": 1, "color": "white" }
+  ]
+}

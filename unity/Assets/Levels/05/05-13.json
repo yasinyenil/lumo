@@ -1,0 +1,24 @@
+{
+  "id": "05-13",
+  "version": 1,
+  "island": 5,
+  "titleKey": "LVL_05_13_TITLE",
+  "size": { "w": 7, "h": 10 },
+  "par": 9,
+  "mechanics": ["ice", "mirror", "prism", "glass", "slot", "wall"],
+  "pieces": [
+    { "type": "source", "x": 3, "y": 0, "dir": "W", "fixed": true },
+    { "type": "ice", "x": 2, "y": 2, "mirror": "\\", "fixed": false },
+    { "type": "mirror", "x": 1, "y": 2, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 6, "y": 2, "state": 1, "fixed": false },
+    { "type": "ice", "x": 3, "y": 6, "mirror": "\\", "fixed": false },
+    { "type": "prism", "x": 0, "y": 6, "dir": "S", "fixed": false },
+    { "type": "lamp", "x": 0, "y": 8, "color": "blue" },
+    { "type": "glass", "x": 3, "y": 9, "color": "blue", "fixed": false },
+    { "type": "lamp", "x": 0, "y": 9, "color": "blue" },
+    { "type": "slot", "x": 0, "y": 7 },
+    { "type": "slot", "x": 3, "y": 9 },
+    { "type": "slot", "x": 6, "y": 5 },
+    { "type": "wall", "x": 0, "y": 0 }
+  ]
+}
