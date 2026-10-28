@@ -38,7 +38,7 @@ foreach (var path in LevelCorpus.FindLevelFiles(root))
             var probes = new List<(Move move, bool legal)>();
             for (int k = 0; k < 4; k++)
             {
-                var m = new Move(rng.Next(-1, level.Pieces.Count + 1), (MoveKind)rng.Next(4), rng.Next(-1, level.Width * level.Height + 1));
+                var m = new Move(rng.Next(-1, level.Pieces.Count + 1), (MoveKind)rng.Next(5), rng.Next(-1, level.Width * level.Height + 1));
                 probes.Add((m, board.IsLegal(m)));
             }
             var legal = Candidates(level).Where(board.IsLegal).ToList();
@@ -65,6 +65,7 @@ static IEnumerable<Move> Candidates(LevelData level)
     for (int i = 0; i < level.Pieces.Count; i++)
     {
         yield return Move.Rotate(i);
+        yield return Move.Dim(i);
         for (int d = 0; d < 4; d++) yield return Move.Slide(i, (Dir)d);
         for (int c = 0; c < level.Width * level.Height; c++) yield return Move.Place(i, c);
     }
@@ -75,8 +76,8 @@ static string MoveJson(Move m) => $"[{m.PieceIndex},{(int)m.Kind},{m.Arg}]";
 static string Snapshot(Board board)
 {
     var beam = board.Simulate();
-    var hits = beam.LampHits.OrderBy(kv => kv.Key).Select(kv => $"[{kv.Key},{(int)kv.Value}]");
-    var segs = beam.Segments.Select(s => $"[{s.StartX},{s.StartY},{s.EndX},{s.EndY},{(int)s.Dir},{(int)s.Color},{(int)s.End}]");
+    var hits = beam.LampHits.OrderBy(kv => kv.Key).Select(kv => $"[{kv.Key},{(int)kv.Value},{(int)beam.IntensityHits[kv.Key]}]");
+    var segs = beam.Segments.Select(s => $"[{s.StartX},{s.StartY},{s.EndX},{s.EndY},{(int)s.Dir},{(int)s.Color},{(int)s.Intensity},{(int)s.End}]");
     return $"{{\"states\":[{string.Join(",", board.CopyStates())}],\"solved\":{(beam.IsSolved ? "true" : "false")}," +
            $"\"satisfied\":{beam.SatisfiedLampCount},\"hits\":[{string.Join(",", hits)}],\"segments\":[{string.Join(",", segs)}]}}";
 }

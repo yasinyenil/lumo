@@ -7,8 +7,8 @@ namespace Lumo.Core
 
         /// <summary>
         /// Applies one player move to a state vector: the piece changes (a tap turns it, a place carries a glass,
-        /// a slide pushes ice, a wait changes nothing), then the clock ticks once: every running rotor turns
-        /// and every timed lamp moves to its next tick. Returns false and leaves the states alone
+        /// a slide pushes ice, a dim softens a source, a wait changes nothing), then the clock ticks once: every
+        /// running rotor turns and every timed lamp moves to its next tick; last, lit gates latch open (Latch). Returns false and leaves the states alone
         /// if the move is not allowed. <paramref name="cells"/> is the static cell index from Board (glass excluded).
         /// </summary>
         public static bool Apply(LevelData level, int[] cells, int[] states, Move move)
@@ -22,8 +22,12 @@ namespace Lumo.Core
                 states[i] = move.Arg;
             else if (move.Kind == MoveKind.Slide)
                 states[i] = SlideTarget(level, cells, states, i, (Dir)move.Arg);
+            else if (move.Kind == MoveKind.Dim)
+                states[i] = SourceState.Dim(states[i]);
             else if (pieces[i].Type == PieceType.Rotor)
                 states[i] = RotorState.ToggleRunning(states[i]);
+            else if (pieces[i].Type == PieceType.Source)
+                states[i] = SourceState.Turn(states[i]);
             else
                 states[i] = (states[i] + 1) % pieces[i].StateCount;
 
@@ -35,7 +39,28 @@ namespace Lumo.Core
                     states[r] = (states[r] + 1) % pieces[r].Period;
             }
 
+            Latch(level, cells, states);
             return true;
+        }
+
+        /// <summary>
+        /// Opens every gate that light reaches now and whose lower-numbered gates are all open. Gates are checked
+        /// in order, so lighting 1 and 2 together opens both, while lighting 2 alone opens nothing (docs/04).
+        /// An open gate stays open. Runs after each move and on the starting states.
+        /// </summary>
+        public static void Latch(LevelData level, int[] cells, int[] states)
+        {
+            if (!level.HasGates) return;
+            var pieces = level.Pieces;
+            var beam = BeamTracer.Trace(level, cells, states);
+            for (int order = 1; ; order++)
+            {
+                int g = level.GateWithOrder(order);
+                if (g < 0) return;
+                if (states[g] == 1) continue;
+                if (!BeamTracer.IsLit(pieces[g], beam, g)) return;
+                states[g] = 1;
+            }
         }
 
         public static bool IsLegal(LevelData level, int[] cells, int[] states, Move move)
@@ -49,6 +74,9 @@ namespace Lumo.Core
             {
                 case MoveKind.Rotate:
                     return pieces[i].CanTouch;
+
+                case MoveKind.Dim:
+                    return pieces[i].CanDim;
 
                 case MoveKind.Slide:
                     return pieces[i].CanSlide && move.Arg >= 0 && move.Arg < 4 &&

@@ -75,14 +75,27 @@ namespace Lumo.Core
                 {
                     var dirName = RequireString(p, "dir", ctx);
                     if (!DirExtensions.TryParse(dirName, out var dir)) throw new LevelFormatException($"{ctx}: bad dir '{dirName}'");
-                    return PieceData.Source(x, y, dir, OptionalBool(p, "fixed", ctx, true));
+                    return PieceData.Source(x, y, dir, OptionalBool(p, "fixed", ctx, true),
+                        OptionalIntensity(p, "intensity", ctx, Intensity.Bright), OptionalBool(p, "dimmable", ctx, false));
                 }
                 case "lamp":
                 {
                     var colorName = OptionalString(p, "color", ctx) ?? "white";
                     if (!LightColors.TryParse(colorName, out var color)) throw new LevelFormatException($"{ctx}: bad color '{colorName}'");
-                    return PieceData.Lamp(x, y, color);
+                    return PieceData.Lamp(x, y, color, OptionalIntensity(p, "needs", ctx, Intensity.Dim));
                 }
+                case "gate":
+                {
+                    var colorName = OptionalString(p, "color", ctx) ?? "white";
+                    if (!LightColors.TryParse(colorName, out var color)) throw new LevelFormatException($"{ctx}: bad color '{colorName}'");
+                    int order = RequireInt(p, "order", ctx);
+                    if (order < 1) throw new LevelFormatException($"{ctx}: gate order starts at 1");
+                    return PieceData.Gate(x, y, order, color, OptionalIntensity(p, "needs", ctx, Intensity.Dim));
+                }
+                case "sisli":
+                    return PieceData.Sisli(x, y);
+                case "shade":
+                    return PieceData.Shade(x, y);
                 case "wall":
                     return PieceData.Wall(x, y);
                 case "fog":
@@ -163,6 +176,13 @@ namespace Lumo.Core
 
         static int OptionalInt(Dictionary<string, object> o, string key, string ctx, int fallback) =>
             o.TryGetValue(key, out var v) && v != null ? ToInt(v, key, ctx) : fallback;
+
+        static Intensity OptionalIntensity(Dictionary<string, object> o, string key, string ctx, Intensity fallback)
+        {
+            var name = OptionalString(o, key, ctx);
+            if (name == null) return fallback;
+            return Intensities.TryParse(name, out var i) ? i : throw new LevelFormatException($"{ctx}: '{key}' must be bright, soft or dim");
+        }
 
         static bool OptionalBool(Dictionary<string, object> o, string key, string ctx, bool fallback)
         {

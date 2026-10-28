@@ -6,7 +6,7 @@ namespace Lumo.Game.Flow
 {
     public enum HintAccess
     {
-        /// <summary>Explore mode, or Master mode's one free hint for this level.</summary>
+        /// <summary>Hikâye or Macera, or Usta's one free hint for this level.</summary>
         Free,
         /// <summary>Master mode, paid with crystal dust.</summary>
         Paid,
@@ -37,6 +37,9 @@ namespace Lumo.Game.Flow
         public ProfileData Profile { get; }
         public Board Board { get; }
         public bool IsMaster => Profile.Mode == PlayMode.Master;
+
+        /// <summary>Macera and Usta count moves and give stars; Hikâye keeps the counter hidden.</summary>
+        public bool CountsMoves => Profile.Mode != PlayMode.Explore;
 
         /// <summary>Time on the level; it keeps running through Reset (docs/04 "Hamle tanımı").</summary>
         public int ElapsedMs { get; private set; }
@@ -93,8 +96,8 @@ namespace Lumo.Game.Flow
             _autoHintGiven = false;
         }
 
-        /// <summary>Explore mode offers a hint by itself after the configured idle time, once per pause.</summary>
-        public bool AutoHintDue => !IsMaster && !Solved && !_autoHintGiven && _autoHintMs > 0 && IdleMs >= _autoHintMs;
+        /// <summary>Hikâye offers a hint by itself after the configured idle time, once per pause.</summary>
+        public bool AutoHintDue => Profile.Mode == PlayMode.Explore && !Solved && !_autoHintGiven && _autoHintMs > 0 && IdleMs >= _autoHintMs;
 
         public void AutoHintShown()
         {

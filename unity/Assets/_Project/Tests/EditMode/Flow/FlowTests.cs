@@ -248,6 +248,7 @@ namespace Lumo.Game.Flow.Tests
         public void StarGateShowsAsStars()
         {
             var p = Progression.NewProfile("p", "n", AgeBand.ThirteenPlus);
+            p.Mode = PlayMode.Master;
             for (int n = 1; n <= 15; n++)
             {
                 var r = p.Record(Progression.LevelId(1, n));
@@ -332,6 +333,7 @@ namespace Lumo.Game.Flow.Tests
         public void MasterGetsOneFreeHintThenPaysDust()
         {
             var p = Progression.NewProfile("p", "n", AgeBand.ThirteenPlus);
+            p.Mode = PlayMode.Master;
             p.Dust = 20;
             var s = new LevelSession(Doc(), p, 20);
 

@@ -22,14 +22,50 @@ namespace Lumo.Core.Tests
             return list;
         }
 
-        static ProfileData Master() => Progression.NewProfile("p1", "NICK_01", AgeBand.ThirteenPlus);
+        static ProfileData Master()
+        {
+            var p = Progression.NewProfile("p1", "NICK_01", AgeBand.ThirteenPlus);
+            p.Mode = PlayMode.Master;
+            return p;
+        }
+
+        static ProfileData Adventure() => Progression.NewProfile("p3", "NICK_03", AgeBand.ThirteenPlus);
         static ProfileData Child() => Progression.NewProfile("p2", "NICK_02", AgeBand.Under13);
 
         [Test]
         public void NewProfileModeFollowsAgeBand()
         {
-            Assert.AreEqual(PlayMode.Master, Master().Mode);
+            Assert.AreEqual(PlayMode.Adventure, Adventure().Mode, "grown-ups start in Macera");
             Assert.AreEqual(PlayMode.Explore, Child().Mode);
+        }
+
+        [Test]
+        public void AdventureGivesStarsButSendsNoScore()
+        {
+            var p = Adventure();
+
+            var outcome = Progression.Complete(p, Level("01-02"), Moves(4), 9000);
+
+            Assert.Greater(outcome.Stars, 0);
+            Assert.IsFalse(outcome.ScoreQueued);
+            Assert.AreEqual(0, p.PendingScores.Count);
+        }
+
+        [Test]
+        public void AdventureHasNoStarGate()
+        {
+            var p = Adventure();
+            Progression.Complete(p, Level("01-15"), Moves(40), 9000);
+
+            Assert.IsTrue(Progression.IsIslandOpen(p, false, 2));
+        }
+
+        [Test]
+        public void ModesCycleStoryAdventureMaster()
+        {
+            Assert.AreEqual(PlayMode.Adventure, AgeGate.NextMode(PlayMode.Explore));
+            Assert.AreEqual(PlayMode.Master, AgeGate.NextMode(PlayMode.Adventure));
+            Assert.AreEqual(PlayMode.Explore, AgeGate.NextMode(PlayMode.Master));
         }
 
         [Test]
@@ -275,6 +311,7 @@ namespace Lumo.Core.Tests
             save.Settings.ReducedMotion = true;
             save.Settings.Language = "en";
             var p = Progression.NewProfile("p1", "NICK_07", AgeBand.ThirteenPlus);
+            p.Mode = PlayMode.Master;
             save.Profiles.Add(p);
             var level = TestLevels.DocExample();
             level.Id = "01-01";

@@ -28,7 +28,12 @@ namespace Lumo.Core
         /// <summary>Unknown counts as a child until the gate is answered.</summary>
         public static bool IsChild(AgeBand band) => band != AgeBand.ThirteenPlus;
 
-        public static PlayMode DefaultMode(AgeBand band) => IsChild(band) ? PlayMode.Explore : PlayMode.Master;
+        /// <summary>Children start in Hikâye, everyone else in Macera; Usta is a choice (docs/04).</summary>
+        public static PlayMode DefaultMode(AgeBand band) => IsChild(band) ? PlayMode.Explore : PlayMode.Adventure;
+
+        /// <summary>Hikâye → Macera → Usta → Hikâye, for the settings switch.</summary>
+        public static PlayMode NextMode(PlayMode mode) =>
+            mode == PlayMode.Explore ? PlayMode.Adventure : mode == PlayMode.Adventure ? PlayMode.Master : PlayMode.Explore;
 
         /// <summary>Analytics may run only for 13+, and then only with consent.</summary>
         public static bool AnalyticsAllowed(AgeBand band, bool consentGiven) => band == AgeBand.ThirteenPlus && consentGiven;

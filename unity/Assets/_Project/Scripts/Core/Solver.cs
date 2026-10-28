@@ -66,6 +66,7 @@ namespace Lumo.Core
             {
                 if (level.StateCountOf(i) > 1) stateful.Add(i);
                 if (level.Pieces[i].CanTouch) moves.Add(Move.Rotate(i));
+                if (level.Pieces[i].CanDim) moves.Add(Move.Dim(i));
                 if (level.Pieces[i].CanCarry)
                     for (int c = 0; c < cells.Length; c++)
                         if (Rules.IsLegal(level, cells, BlankStates(level), Move.Place(i, c))) moves.Add(Move.Place(i, c));

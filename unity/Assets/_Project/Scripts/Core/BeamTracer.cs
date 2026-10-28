@@ -6,7 +6,7 @@ namespace Lumo.Core
     {
         /// <summary>Turned by a mirror or rotor; the next segment starts at the mirror cell.</summary>
         Reflected,
-        /// <summary>Stopped by a wall or a source; End is the blocking cell.</summary>
+        /// <summary>Stopped by a wall, a source or Sisli; End is the blocking cell.</summary>
         Blocked,
         /// <summary>Left the grid; End is the first cell outside it.</summary>
         Exited,
@@ -27,9 +27,10 @@ namespace Lumo.Core
         public readonly int StartX, StartY, EndX, EndY;
         public readonly Dir Dir;
         public readonly LightColor Color;
+        public readonly Intensity Intensity;
         public readonly BeamEnd End;
 
-        public BeamSegment(int startX, int startY, int endX, int endY, Dir dir, LightColor color, BeamEnd end)
+        public BeamSegment(int startX, int startY, int endX, int endY, Dir dir, LightColor color, Intensity intensity, BeamEnd end)
         {
             StartX = startX;
             StartY = startY;
@@ -37,6 +38,7 @@ namespace Lumo.Core
             EndY = endY;
             Dir = dir;
             Color = color;
+            Intensity = intensity;
             End = end;
         }
     }
@@ -45,23 +47,39 @@ namespace Lumo.Core
     {
         public IReadOnlyList<BeamSegment> Segments { get; }
 
-        /// <summary>Lamp piece index to the mixed color that reached it. Unlit lamps are absent.</summary>
+        /// <summary>Target piece index to the mixed color that reached it. Targets no light reached are absent.</summary>
         public IReadOnlyDictionary<int, LightColor> LampHits { get; }
 
+        /// <summary>Target piece index to the strongest intensity that reached it.</summary>
+        public IReadOnlyDictionary<int, Intensity> IntensityHits { get; }
+
+        /// <summary>Number of targets (lamps, gates, Sisli, shades) and how many are satisfied now.</summary>
         public int LampCount { get; }
         public int SatisfiedLampCount { get; }
         public bool IsSolved => LampCount > 0 && SatisfiedLampCount == LampCount;
 
-        internal BeamResult(List<BeamSegment> segments, Dictionary<int, LightColor> lampHits, int lampCount, int satisfied)
+        readonly HashSet<int> _satisfied;
+
+        internal BeamResult(List<BeamSegment> segments, Dictionary<int, LightColor> lampHits,
+            Dictionary<int, Intensity> intensityHits, HashSet<int> satisfied, int lampCount)
         {
             Segments = segments;
             LampHits = lampHits;
+            IntensityHits = intensityHits;
+            _satisfied = satisfied;
             LampCount = lampCount;
-            SatisfiedLampCount = satisfied;
+            SatisfiedLampCount = satisfied.Count;
         }
 
         public LightColor ReceivedAt(int lampIndex) =>
             LampHits.TryGetValue(lampIndex, out var c) ? c : LightColor.None;
+
+        /// <summary>Strongest light at a target; null when no light reached it.</summary>
+        public Intensity? IntensityAt(int index) =>
+            IntensityHits.TryGetValue(index, out var i) ? i : (Intensity?)null;
+
+        /// <summary>Whether this target is satisfied now (a lamp lit, a gate open, Sisli and shades at peace).</summary>
+        public bool IsSatisfied(int index) => _satisfied.Contains(index);
     }
 
     public static class Mirror
@@ -108,26 +126,49 @@ namespace Lumo.Core
             cellToPiece = WithGlass(level, cellToPiece, states);
             var segments = new List<BeamSegment>();
             var hits = new Dictionary<int, LightColor>();
+            var strength = new Dictionary<int, Intensity>();
             var visited = new HashSet<int>();
 
             for (int i = 0; i < pieces.Count; i++)
             {
                 if (pieces[i].Type != PieceType.Source) continue;
                 visited.Clear();
-                TraceOne(level, cellToPiece, states, pieces[i].X, pieces[i].Y, (Dir)states[i], LightColor.White,
-                    segments, hits, visited);
+                var ray = new Ray(pieces[i].X, pieces[i].Y, SourceState.Facing(states[i]), LightColor.White,
+                    SourceState.Intensity(states[i]), 0);
+                TraceOne(level, cellToPiece, states, ray, segments, hits, strength, visited);
             }
 
-            int lamps = 0, satisfied = 0;
+            int targets = 0;
+            var satisfied = new HashSet<int>();
             for (int i = 0; i < pieces.Count; i++)
             {
-                if (pieces[i].Type != PieceType.Lamp && pieces[i].Type != PieceType.TimedLamp) continue;
-                lamps++;
-                hits.TryGetValue(i, out var received);
-                if (pieces[i].IsAwake(states[i]) && LightColors.Satisfies(pieces[i].Color, received)) satisfied++;
+                if (!pieces[i].IsTarget) continue;
+                targets++;
+                if (IsSatisfied(pieces[i], states[i], hits, strength, i)) satisfied.Add(i);
             }
 
-            return new BeamResult(segments, hits, lamps, satisfied);
+            return new BeamResult(segments, hits, strength, satisfied, targets);
+        }
+
+        /// <summary>Light good enough for this lamp or gate reaches it: the right color and strong enough.</summary>
+        public static bool IsLit(PieceData piece, BeamResult beam, int index) =>
+            IsLit(piece, beam.ReceivedAt(index), beam.IntensityAt(index));
+
+        static bool IsLit(PieceData piece, LightColor received, Intensity? strength) =>
+            LightColors.Satisfies(piece.Color, received) && strength.HasValue && strength.Value >= piece.MinIntensity;
+
+        static bool IsSatisfied(PieceData piece, int state, Dictionary<int, LightColor> hits,
+            Dictionary<int, Intensity> strength, int index)
+        {
+            hits.TryGetValue(index, out var received);
+            Intensity? got = strength.TryGetValue(index, out var g) ? g : (Intensity?)null;
+            switch (piece.Type)
+            {
+                case PieceType.Gate: return state == 1;
+                case PieceType.Sisli: return got.HasValue && got.Value <= Intensity.Soft;
+                case PieceType.Shade: return !got.HasValue || got.Value == Intensity.Dim;
+                default: return piece.IsAwake(state) && IsLit(piece, received, got);
+            }
         }
 
         /// <summary>The static cell index plus every glass, ice block and portal on the cell its state says it is on.</summary>
@@ -160,41 +201,56 @@ namespace Lumo.Core
             public readonly int X, Y, Fog;
             public readonly Dir Dir;
             public readonly LightColor Color;
+            public readonly Intensity Intensity;
 
-            public Ray(int x, int y, Dir dir, LightColor color, int fog)
+            public Ray(int x, int y, Dir dir, LightColor color, Intensity intensity, int fog)
             {
                 X = x;
                 Y = y;
                 Dir = dir;
                 Color = color;
+                Intensity = intensity;
                 Fog = fog;
             }
         }
 
-        static void TraceOne(LevelData level, int[] cellToPiece, int[] states, int x, int y, Dir dir,
-            LightColor color, List<BeamSegment> segments, Dictionary<int, LightColor> hits, HashSet<int> visited)
+        static void TraceOne(LevelData level, int[] cellToPiece, int[] states, Ray start, List<BeamSegment> segments,
+            Dictionary<int, LightColor> hits, Dictionary<int, Intensity> strength, HashSet<int> visited)
         {
             // A prism splits a ray in two, so rays wait on a stack. Each one starts at the cell it leaves from.
             var pending = new Stack<Ray>();
-            pending.Push(new Ray(x, y, dir, color, 0));
-            while (pending.Count > 0) TraceRay(level, cellToPiece, states, pending.Pop(), pending, segments, hits, visited);
+            pending.Push(start);
+            while (pending.Count > 0)
+                TraceRay(level, cellToPiece, states, pending.Pop(), pending, segments, hits, strength, visited);
         }
 
+        static void Hit(Dictionary<int, LightColor> hits, Dictionary<int, Intensity> strength, int pi, LightColor color,
+            Intensity intensity)
+        {
+            hits.TryGetValue(pi, out var prev);
+            hits[pi] = LightColors.Mix(prev, color);
+            if (!strength.TryGetValue(pi, out var was) || intensity > was) strength[pi] = intensity;
+        }
+
+        // Every ray of one source has that source's intensity, and visited is cleared per source,
+        // so intensity need not be part of the loop key.
         static void TraceRay(LevelData level, int[] cellToPiece, int[] states, Ray ray, Stack<Ray> pending,
-            List<BeamSegment> segments, Dictionary<int, LightColor> hits, HashSet<int> visited)
+            List<BeamSegment> segments, Dictionary<int, LightColor> hits, Dictionary<int, Intensity> strength,
+            HashSet<int> visited)
         {
             int w = level.Width, h = level.Height;
             int x = ray.X, y = ray.Y, fog = ray.Fog;
             int startX = x, startY = y;
             var dir = ray.Dir;
             var color = ray.Color;
+            var power = ray.Intensity;
 
             while (true)
             {
                 int nx = x + dir.Dx(), ny = y + dir.Dy();
                 if (nx < 0 || ny < 0 || nx >= w || ny >= h)
                 {
-                    segments.Add(new BeamSegment(startX, startY, nx, ny, dir, color, BeamEnd.Exited));
+                    segments.Add(new BeamSegment(startX, startY, nx, ny, dir, color, power, BeamEnd.Exited));
                     return;
                 }
 
@@ -202,7 +258,7 @@ namespace Lumo.Core
                 int key = ((((ny * w) + nx) * 4 + (int)dir) * Rules.FogLimit + fog) * 8 + (int)color;
                 if (!visited.Add(key))
                 {
-                    segments.Add(new BeamSegment(startX, startY, nx, ny, dir, color, BeamEnd.Looped));
+                    segments.Add(new BeamSegment(startX, startY, nx, ny, dir, color, power, BeamEnd.Looped));
                     return;
                 }
 
@@ -216,19 +272,25 @@ namespace Lumo.Core
                     case PieceType.Ice when level.Pieces[pi].State == 2:
                     case PieceType.Wall:
                     case PieceType.Source:
-                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Blocked));
+                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, power, BeamEnd.Blocked));
                         return;
 
                     case PieceType.Lamp:
                     case PieceType.TimedLamp:
-                        hits.TryGetValue(pi, out var prev);
-                        hits[pi] = LightColors.Mix(prev, color);
+                    case PieceType.Gate:
+                    case PieceType.Shade:
+                        Hit(hits, strength, pi, color, power);
                         break;
+
+                    case PieceType.Sisli:
+                        Hit(hits, strength, pi, color, power);
+                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, power, BeamEnd.Blocked));
+                        return;
 
                     case PieceType.Fog:
                         if (++fog >= Rules.FogLimit)
                         {
-                            segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Faded));
+                            segments.Add(new BeamSegment(startX, startY, x, y, dir, color, power, BeamEnd.Faded));
                             return;
                         }
                         break;
@@ -236,7 +298,7 @@ namespace Lumo.Core
                     case PieceType.Mirror:
                     case PieceType.Rotor:
                     case PieceType.Ice:
-                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Reflected));
+                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, power, BeamEnd.Reflected));
                         dir = Mirror.Reflect(dir, MirrorOrientation(level.Pieces[pi], states[pi]));
                         startX = x;
                         startY = y;
@@ -245,7 +307,7 @@ namespace Lumo.Core
                     case PieceType.Portal:
                     {
                         int partner = Partner(level, pi);
-                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Teleported));
+                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, power, BeamEnd.Teleported));
                         x = states[partner] % w;
                         y = states[partner] / w;
                         startX = x;
@@ -257,7 +319,7 @@ namespace Lumo.Core
                     {
                         var painted = level.Pieces[pi].Color;
                         if (painted == color) break;
-                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Recolored));
+                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, power, BeamEnd.Recolored));
                         color = painted;
                         startX = x;
                         startY = y;
@@ -267,12 +329,12 @@ namespace Lumo.Core
                     case PieceType.Prism:
                         if (!Prism.Accepts((Dir)states[pi], dir))
                         {
-                            segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Blocked));
+                            segments.Add(new BeamSegment(startX, startY, x, y, dir, color, power, BeamEnd.Blocked));
                             return;
                         }
-                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, BeamEnd.Split));
-                        pending.Push(new Ray(x, y, dir.RotateCw().RotateCw().RotateCw(), color, fog));
-                        pending.Push(new Ray(x, y, dir.RotateCw(), color, fog));
+                        segments.Add(new BeamSegment(startX, startY, x, y, dir, color, power, BeamEnd.Split));
+                        pending.Push(new Ray(x, y, dir.RotateCw().RotateCw().RotateCw(), color, power, fog));
+                        pending.Push(new Ray(x, y, dir.RotateCw(), color, power, fog));
                         return;
                 }
             }
