@@ -1,0 +1,141 @@
+# Level titles: key<TAB>tr<TAB>en. Key = the level JSON titleKey.
+LVL_01_01_TITLE	İlk Kıvılcım	First Spark
+LVL_01_02_TITLE	İki Fener Bir Işık	Two Lamps, One Light
+LVL_01_03_TITLE	İlk Ayna	The First Mirror
+LVL_01_04_TITLE	Köşeyi Dön	Round the Corner
+LVL_01_05_TITLE	Duvarın Ardı	Behind the Wall
+LVL_01_06_TITLE	Sabit ve Oynak	Fixed and Free
+LVL_01_07_TITLE	Tek Işın, İki Fener	One Beam, Two Lamps
+LVL_01_08_TITLE	Dokunma Bana	Leave Me Be
+LVL_01_09_TITLE	Zikzak	Zigzag
+LVL_01_10_TITLE	Sisli Yol	The Foggy Path
+LVL_01_11_TITLE	Tek Sis	Just One Fog
+LVL_01_12_TITLE	Sarmal	Spiral
+LVL_01_13_TITLE	Ayna Ayna	Mirror, Mirror
+LVL_01_14_TITLE	Dokuz Ayna	Nine Mirrors
+LVL_01_15_TITLE	Mercan Feneri	Coral Lighthouse
+LVL_02_01_TITLE	Dönen Kanat	The Turning Sail
+LVL_02_02_TITLE	Biri Döner Biri Durur	One Spins, One Rests
+LVL_02_03_TITLE	Bekleme Aracı	Waiting Game
+LVL_02_04_TITLE	Aynı Ritim	Same Rhythm
+LVL_02_05_TITLE	Sisten Kaçış	Fog Dodge
+LVL_02_06_TITLE	Durmayan Kanat	The Restless Sail
+LVL_02_07_TITLE	Uzun Tur	The Long Way
+LVL_02_08_TITLE	Sis Koridoru	Fog Corridor
+LVL_02_09_TITLE	Doğru An	The Right Moment
+LVL_02_10_TITLE	Üç Değirmen	Three Mills
+LVL_02_11_TITLE	Tek mi Çift mi	Odd or Even
+LVL_02_12_TITLE	Hepsi Döner	Everything Turns
+LVL_02_13_TITLE	Hasat Zamanı	Harvest Time
+LVL_02_14_TITLE	Büyük Tur	The Grand Tour
+LVL_02_15_TITLE	Hasat Feneri	Harvest Lighthouse
+LVL_03_01_TITLE	İkiye Böl	Split in Two
+LVL_03_02_TITLE	Bir Daha Böl	Split Again
+LVL_03_03_TITLE	Dolambaçlı Kol	The Winding Arm
+LVL_03_04_TITLE	Sisin İki Yanı	Both Sides of the Fog
+LVL_03_05_TITLE	Yukarı Böl	Split Upward
+LVL_03_06_TITLE	Kol Kola	Arm in Arm
+LVL_03_07_TITLE	Tepedeki Prizma	Prism on Top
+LVL_03_08_TITLE	Köşe Prizmaları	Corner Prisms
+LVL_03_09_TITLE	Uzak Mektuplar	Distant Letters
+LVL_03_10_TITLE	Kendi Etrafında	Around Itself
+LVL_03_11_TITLE	Duvarın Altı	Under the Wall
+LVL_03_12_TITLE	Sıra Önemli	Order Matters
+LVL_03_13_TITLE	Üç Prizma	Three Prisms
+LVL_03_14_TITLE	Kum Fırtınası	Sandstorm
+LVL_03_15_TITLE	Kum Feneri	Sand Lighthouse
+LVL_04_01_TITLE	Kırmızı İster	It Wants Red
+LVL_04_02_TITLE	Mavi Kaide	Blue Pedestal
+LVL_04_03_TITLE	Her Kola Bir Renk	A Color for Each Arm
+LVL_04_04_TITLE	Turuncu	Orange
+LVL_04_05_TITLE	Yanlış Cam	The Wrong Glass
+LVL_04_06_TITLE	Sarı ve Mavi	Yellow and Blue
+LVL_04_07_TITLE	Beyaz Fener	The White Lamp
+LVL_04_08_TITLE	Üç Fener İki Renk	Three Lamps, Two Colors
+LVL_04_09_TITLE	Uzak Mavi	Faraway Blue
+LVL_04_10_TITLE	Uzun Renkler	Long Colors
+LVL_04_11_TITLE	Mor Köşe	Purple Corner
+LVL_04_12_TITLE	Yaprak Gölgesi	Leaf Shadow
+LVL_04_13_TITLE	Yeşil Buluşma	Green Meeting
+LVL_04_14_TITLE	Orman Sisi	Forest Fog
+LVL_04_15_TITLE	Mor Halka	Purple Ring
+LVL_05_01_TITLE	Donmuş Ayna	The Frozen Mirror
+LVL_05_02_TITLE	İki Buz	Two Ice Blocks
+LVL_05_03_TITLE	Buz ve Cam	Ice and Glass
+LVL_05_04_TITLE	Buzda Yakala	Catch on Ice
+LVL_05_05_TITLE	Duvara Kadar	All the Way to the Wall
+LVL_05_06_TITLE	Önce Sen	You First
+LVL_05_07_TITLE	Üç Fener Sırada	Three Lamps in a Row
+LVL_05_08_TITLE	L Çiz	Draw an L
+LVL_05_09_TITLE	Mavi Buz	Blue Ice
+LVL_05_10_TITLE	Buz Koridoru	Ice Corridor
+LVL_05_11_TITLE	Birbirine Dayan	Lean on Each Other
+LVL_05_12_TITLE	Çift L	Double L
+LVL_05_13_TITLE	Saklanan İzler	Hidden Tracks
+LVL_05_14_TITLE	Buz Labirenti	Ice Maze
+LVL_05_15_TITLE	Buzul Feneri	Glacier Lighthouse
+LVL_06_01_TITLE	İlk Kapı	The First Door
+LVL_06_02_TITLE	İki Kapı	Two Doors
+LVL_06_03_TITLE	Taşınan Kapı	The Carried Door
+LVL_06_04_TITLE	Kapı ve Buz	Door and Ice
+LVL_06_05_TITLE	Kestirme	Shortcut
+LVL_06_06_TITLE	Kırmızı Kapı	The Red Door
+LVL_06_07_TITLE	Uzak Köşe	The Far Corner
+LVL_06_08_TITLE	Kolu Taşı	Carry the Arm
+LVL_06_09_TITLE	Derin Mağara	The Deep Cave
+LVL_06_10_TITLE	İkinci Çift	The Second Pair
+LVL_06_11_TITLE	Ateş Böcekleri	Fireflies
+LVL_06_12_TITLE	Kapılar Arası	Between Doors
+LVL_06_13_TITLE	Kısık Işık	Soft Light
+LVL_06_14_TITLE	Gizli Geçit	Secret Passage
+LVL_06_15_TITLE	Mağara Feneri	Cave Lighthouse
+LVL_07_01_TITLE	Tik	Tick
+LVL_07_02_TITLE	Tak	Tock
+LVL_07_03_TITLE	Aynı Saat	Same Clock
+LVL_07_04_TITLE	İki Saat	Two Clocks
+LVL_07_05_TITLE	Tam Zamanında	Right on Time
+LVL_07_06_TITLE	Bekle ve Kay	Wait and Slide
+LVL_07_07_TITLE	Kırmızı Saat	Red Hour
+LVL_07_08_TITLE	Aynı Anda	At the Same Time
+LVL_07_09_TITLE	Taşınan Saat	The Carried Clock
+LVL_07_10_TITLE	Saat Kulesi	Clock Tower
+LVL_07_11_TITLE	Gece Yarısı	Midnight
+LVL_07_12_TITLE	Tek Tik	A Single Tick
+LVL_07_13_TITLE	Gün Batımı	Sunset
+LVL_07_14_TITLE	Buluşma Saati	Meeting Time
+LVL_07_15_TITLE	Alacakaranlık	Twilight
+LVL_01_M1_TITLE	Mercan Yılanı	Coral Snake
+LVL_01_M2_TITLE	Sütunlar	Columns
+LVL_01_M3_TITLE	Mercan Sarmalı	Coral Spiral
+LVL_01_M4_TITLE	Dönen Lumo	Turning Lumo
+LVL_01_M5_TITLE	Mercan Labirenti	Coral Maze
+LVL_02_M1_TITLE	Değirmen Yolu	Mill Road
+LVL_02_M2_TITLE	Dört Kanat	Four Sails
+LVL_02_M3_TITLE	Rüzgarlı Sarmal	Windy Spiral
+LVL_02_M4_TITLE	Durmayan Değirmen	Restless Mill
+LVL_02_M5_TITLE	Hasat Labirenti	Harvest Maze
+LVL_03_M1_TITLE	Kum Kolları	Sand Arms
+LVL_03_M2_TITLE	Çöl Prizması	Desert Prism
+LVL_03_M3_TITLE	Mektup Yolu	Letter Road
+LVL_03_M4_TITLE	Serap	Mirage
+LVL_03_M5_TITLE	Altın Kum	Golden Sand
+LVL_04_M1_TITLE	Renk Ustası	Color Master
+LVL_04_M2_TITLE	Yaprak Renkleri	Leaf Colors
+LVL_04_M3_TITLE	Gökkuşağı Yolu	Rainbow Road
+LVL_04_M4_TITLE	Orman Camları	Forest Glass
+LVL_04_M5_TITLE	Renk Labirenti	Color Maze
+LVL_05_M1_TITLE	Kayan Buzlar	Sliding Ice
+LVL_05_M2_TITLE	Buz Pateni	Ice Skating
+LVL_05_M3_TITLE	Kar Tanesi	Snowflake
+LVL_05_M4_TITLE	Buz Değirmeni	Ice Mill
+LVL_05_M5_TITLE	Buzul Labirenti	Glacier Maze
+LVL_06_M1_TITLE	Derin Kapılar	Deep Doors
+LVL_06_M2_TITLE	Yansıyan Mağara	Mirrored Cave
+LVL_06_M3_TITLE	Kayan Kapılar	Sliding Doors
+LVL_06_M4_TITLE	Gizli Oda	Hidden Room
+LVL_06_M5_TITLE	Mağara Labirenti	Cave Maze
+LVL_07_M1_TITLE	Saat Ustası	Clock Master
+LVL_07_M2_TITLE	Zaman Akışı	Flow of Time
+LVL_07_M3_TITLE	Gece ve Gündüz	Night and Day
+LVL_07_M4_TITLE	Kule Mekanizması	Tower Gears
+LVL_07_M5_TITLE	Yedi Renk	Seven Colors

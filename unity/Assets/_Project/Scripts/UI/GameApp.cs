@@ -523,7 +523,8 @@ namespace Lumo.UI
                 : Progression.TryParseMasterId(level.Id, out island, out number)
                     ? _loc.Get("UI_LEVEL_MASTER_NUMBER", ("island", island), ("number", number))
                     : level.Id;
-            var titleLabel = Ui.Label(title, 1.2f, Ui.Accent, bold: true);
+            if (_loc.Has(level.TitleKey)) title = _loc.Get("UI_LEVEL_TITLE", ("number", title), ("title", T(level.TitleKey)));
+            var titleLabel = Ui.Label(title, 1.1f, Ui.Accent, bold: true);
             titleLabel.style.marginLeft = 16f;
             top.Add(titleLabel);
             _hud = Ui.Label("", 0.85f, Ui.Text);

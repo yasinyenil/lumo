@@ -15,7 +15,7 @@ namespace Lumo.Game.Flow.Tests
         public static string Assets => Directory.GetParent(LevelCorpus.FindLevelsRoot(Directory.GetCurrentDirectory())).FullName;
         public static string Root => Directory.GetParent(Directory.GetParent(Assets).FullName).FullName;
         public static string Table(string name) => File.ReadAllText(Path.Combine(Assets, "Localization", "Tables", name + ".txt"));
-        public static LocTable Loc() => LocTable.Parse(Table("UI"), Table("Dialogue"));
+        public static LocTable Loc() => LocTable.Parse(Table("UI"), Table("Dialogue"), Table("Levels"));
 
         /// <summary>The docs/05 example (two "\\" mirrors to flip, par 2).</summary>
         public static LevelData DocExample()
@@ -141,6 +141,20 @@ namespace Lumo.Game.Flow.Tests
                 Assert.IsNotNull(StoryCatalog.Tutorial(loc, Progression.LevelId(island, 1)), $"island {island} tutorial");
                 Assert.IsTrue(loc.Has($"UI_ISLAND_{island}"));
             }
+        }
+
+        [Test]
+        public void EveryLevelHasATitle()
+        {
+            var loc = Repo.Loc();
+            int n = 0;
+            foreach (var level in Repo.Levels())
+            {
+                Assert.IsFalse(string.IsNullOrEmpty(level.TitleKey), level.Id);
+                Assert.IsTrue(loc.IsComplete(level.TitleKey), $"{level.Id}: {level.TitleKey}");
+                n++;
+            }
+            Assert.AreEqual(n, loc.Keys.Count(k => k.StartsWith("LVL_")), "no orphan titles");
         }
 
         [Test]

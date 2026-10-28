@@ -40,6 +40,7 @@ UI_LEVEL_TIME	{time} sn	{time} s
 UI_LEVEL_NO_DUST	Yeterli kristal tozu yok.	Not enough crystal dust.
 UI_LEVEL_NUMBER	{island}-{number}	{island}-{number}
 UI_LEVEL_MASTER_NUMBER	{island}-U{number}	{island}-M{number}
+UI_LEVEL_TITLE	{number} · {title}	{number} · {title}
 UI_LEVEL_CARRY	Cam seçildi: boş bir hücreye dokun	Glass picked up: tap an empty cell
 UI_LEVEL_PUSH	Buz seçildi: itmek istediğin yöne dokun	Ice picked: tap the way to push it
 UI_RESULT_TITLE	Fener yandı!	The lamp is lit!

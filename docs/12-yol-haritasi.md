@@ -51,7 +51,7 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 - [x] Yerel kayıt, profiller (Aile Modu: çoklu oyuncu, üretilmiş takma ad), yaş kapısı
 - [x] Keşif / Usta modu, ipucu (sonraki parçayı parlatır; Keşif'te 20 sn sonra kendiliğinden, Usta'da 1 ücretsiz sonra 15 toz), atlama hakkı
 - [ ] İpucunun 2. ve 3. kademesi (hayalet yön, adım adım oynatma)
-- [x] Localization: TR + EN tablolar (UI 118, Dialogue 154 anahtar; eksik çeviri ve koddaki anahtarlar testle denetlenir) — seviye başlıkları (`LVL_*`) eksik
+- [x] Localization: TR + EN tablolar (UI 118, Dialogue 154 anahtar; eksik çeviri ve koddaki anahtarlar testle denetlenir); Levels 140 seviye adı
 - [x] Erişilebilirlik temeli: renk sembolleri (ızgarada), metin boyutu (3 kademe), azaltılmış hareket, "seç + hedef hücreye dokun"
 - [ ] iOS build hattı (Xcode, TestFlight dahili test)
 - [ ] Playtest #2 (dikey dilim)
