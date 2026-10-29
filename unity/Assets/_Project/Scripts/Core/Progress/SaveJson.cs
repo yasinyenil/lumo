@@ -88,6 +88,15 @@ namespace Lumo.Core
                     };
                 }
 
+                var dailies = new Dictionary<string, object>();
+                foreach (var kv in p.Dailies)
+                    dailies[kv.Key] = new Dictionary<string, object>
+                    {
+                        ["moves"] = (long)kv.Value.Moves,
+                        ["timeMs"] = (long)kv.Value.TimeMs,
+                        ["stars"] = (long)kv.Value.Stars,
+                    };
+
                 var achievements = new List<string>(p.Achievements);
                 achievements.Sort(string.CompareOrdinal);
                 var seen = new List<string>(p.SeenScenes);
@@ -118,6 +127,7 @@ namespace Lumo.Core
                     ["costume"] = p.Costume,
                     ["dust"] = (long)p.Dust,
                     ["levels"] = levels,
+                    ["dailies"] = dailies,
                     ["achievements"] = achievements,
                     ["seenScenes"] = seen,
                     ["pendingScores"] = pending,
@@ -190,6 +200,20 @@ namespace Lumo.Core
                             Version = (int)Long(r, "version", 0),
                             Skipped = Bool(r, "skipped", false),
                             ThreeStarRewarded = Bool(r, "threeStarRewarded", false),
+                        };
+                    }
+                }
+
+                if (p.TryGetValue("dailies", out var dobj) && dobj is Dictionary<string, object> dailies)
+                {
+                    foreach (var kv in dailies)
+                    {
+                        if (!(kv.Value is Dictionary<string, object> d)) throw new SaveFormatException("daily record must be an object");
+                        profile.Dailies[kv.Key] = new DailyRecord
+                        {
+                            Moves = (int)Long(d, "moves", 0),
+                            TimeMs = (int)Long(d, "timeMs", 0),
+                            Stars = (int)Long(d, "stars", 0),
                         };
                     }
                 }

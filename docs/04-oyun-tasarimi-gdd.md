@@ -106,6 +106,13 @@ Mod, ayarlardan her zaman değiştirilebilir. Aynı cihazda birden fazla profil 
 7 ada × 15 seviye = **105 seviye** + final sonrası 7 × 5 = 35 Usta seviyesi. Tamamen offline.
 
 ### Günlük Bulmaca
+> **v2: "Günlük Işık" (offline).** Bulmaca sunucudan gelmez, cihazda tarihten üretilir (`Lumo.Core.DailyPuzzle`, tohum =
+> takvim günü, SplitMix64): herkes aynı gün aynı bulmacayı alır, internet gerekmez. 02-05 çözülünce (ya da atlanınca) açılır,
+> yalnızca Ada 1–2 mekanikleri (ayna, dönen ayna, sis, duvar) kullanır, böylece ücretsiz adalarla oynanır. Zorluk haftaya
+> yayılır: Pzt–Sal hafif (par ~3), Çar–Per orta (~4–5), Cum–Cmt zorlu (~5–6), Pazar ustası (~7). Günün ilk çözümü
+> 20 kristal tozu; seri (art arda günler) haritada görünür, 7 gün `ACH_DAILY_7` "Haftanın Işığı". Bugün oynanmadıysa seri
+> dünkü sayıda kalır, sabah düşmez. Tarih cihazın yerel takvimidir. Online açılınca aynı üretici leaderboard'a bağlanır
+> (sunucu doğrulaması için TS portu ve sim-parity gerekir).
 - Sunucu her gün 00:00 UTC'de bir seviye yayınlar (önceden tasarlanmış havuzdan veya üretici + çözücü doğrulaması ile).
 - Herkese aynı bulmaca. Sonuç emoji ile paylaşılabilir: `Lumo #142 🔦 7 hamle ⭐⭐⭐`
 - Offline: Son 7 günün bulmacaları önbellektedir, oynanır ama skor ancak bağlantı gelince ve o günün penceresi kapanmadan (UTC+36 saat) gönderilir.

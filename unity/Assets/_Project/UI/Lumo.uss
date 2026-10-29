@@ -623,6 +623,48 @@
     bottom: 34px;
 }
 
+/* Günlük Işık: the map button bottom left, the card's row of the last seven days. */
+.lumo .map-daily {
+    position: absolute;
+    left: 40px;
+    bottom: 34px;
+}
+
+.lumo .daily-card {
+    min-width: 720px;
+    align-items: center;
+}
+
+.lumo .daily-week {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 22px;
+    margin-bottom: 14px;
+}
+
+.lumo .daily-day {
+    width: 46px;
+    height: 46px;
+    margin-left: 8px;
+    margin-right: 8px;
+    border-radius: 23px;
+    border-width: 3px;
+    border-color: var(--c-edge);
+    background-color: var(--c-paper-hi);
+    align-items: center;
+    justify-content: center;
+}
+
+.lumo .daily-day--done {
+    background-color: var(--c-teal);
+    border-color: var(--c-teal);
+}
+
+.lumo .daily-day--today {
+    border-color: var(--c-accent);
+    border-width: 5px;
+}
+
 .lumo .island-sheet {
     position: absolute;
     top: 150px;

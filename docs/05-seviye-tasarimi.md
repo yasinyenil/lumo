@@ -274,5 +274,14 @@ dotnet run --project tools/level-gen -- 07-15 --budget=240
 yatay ekrana `tools/landscape/rotate.py` ile döndürüldü.
 
 ## Günlük bulmaca üretimi
+**v2 (uygulanan):** `DailyPuzzle.Generate(tarih)` geriye doğru kurar: kenardaki kaynaklardan lambalara, her dönüşte bir
+ayna olan ışık yolları çizilir; sonra aynalar bozulur (her biri ¾ olasılıkla ters çevrilir, birkaçı dönen aynaya döner),
+yollardan uzağa yem ayna, duvar ve sis konur. Çözücü süzer: çözülebilir, başta çözülü değil, par günün aralığında, en kısa
+çözümle aynı sonuca giden yapılandırma ≤ 3. Birkaç adaydan par × 10 − gevşeklik × 4 + yayılım puanı en yüksek olan seçilir;
+şanssız bir tohumda aralık gevşetilir, yani her gün bir bulmaca vardır. Bir yıllık test: her gün çözülebilir, günler
+tekrarlanmaz, en yavaş gün masaüstünde < 1 sn (ortalama ~30 ms). Gün/zorluk: Pzt–Sal 7×5 tek yol, Çar–Per 7×5 iki yol,
+Cum–Cmt 8×5 iki yol + dönen ayna, Pazar 9×6 iki uzun yol + dönen ayna.
+
+**Plan (online):**
 - **Faz 3:** 365 adet elle tasarlanmış + doğrulanmış seviye havuzu, Firestore'a rastgele sırayla takvimlenir.
 - **Sonrası:** Prosedürel üretici (rastgele yerleşim → çözücü → par 4–9 aralığı ve "ilginçlik" skoru filtresi), insan onayından sonra havuza eklenir.

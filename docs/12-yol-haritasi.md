@@ -36,6 +36,7 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 - [x] Oyun hissi: parça tween'leri, büyüyen ışın, hedef "pop" + kıvılcım, çözülme kutlaması, kamera itişi, yıldızların tek tek düşmesi
 - [x] Ses (yer tutucu, koddan): renk = pentatonik nota, ada başına katmanlı tema, efektler; Ses/Müzik/Titreşim ayarları
 - [x] Haptik (iOS + Android, SDK'sız)
+- [x] Günlük Işık (offline): tarihten üretilen günlük bulmaca, seri, haftalık takvim, günlük kristal tozu, `ACH_DAILY_7`
 - [ ] Besteci müzikleri ve kayıtlı efektler `AudioDirector` yuvalarına; Lumo cıvıltıları; ses kaydırıcıları
 - [ ] Cihazda performans ölçümü (60 FPS, < 40 draw call, < 15k üçgen, < 200 MB)
 - [ ] Sanatçı modelleri ve animasyonlar (Lumo, Sisli, yan karakterler)

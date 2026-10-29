@@ -38,6 +38,9 @@ namespace Lumo.Game.Flow
         public Board Board { get; }
         public bool IsMaster => Profile.Mode == PlayMode.Master;
 
+        /// <summary>Today's "Günlük Işık" rather than a story or Master level.</summary>
+        public bool IsDaily => DailyPuzzle.IsDailyId(Level.Id);
+
         /// <summary>Macera and Usta count moves and give stars; Hikâye keeps the counter hidden.</summary>
         public bool CountsMoves => Profile.Mode != PlayMode.Explore;
 
@@ -68,7 +71,9 @@ namespace Lumo.Game.Flow
             if (Board.IsSolved)
             {
                 Solved = true;
-                Outcome = Progression.Complete(Profile, Level, _moves, ElapsedMs);
+                Outcome = IsDaily
+                    ? DailyProgress.Complete(Profile, Level, _moves, ElapsedMs)
+                    : Progression.Complete(Profile, Level, _moves, ElapsedMs);
             }
             return true;
         }
