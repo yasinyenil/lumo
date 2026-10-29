@@ -9,26 +9,30 @@ Dosya yolu: `Assets/Levels/<ada>/<ada>-<seviye>.json` (ör. `Assets/Levels/01/01
   "version": 1,
   "island": 1,
   "titleKey": "LVL_01_03_TITLE",
-  "size": { "w": 5, "h": 7 },
+  "size": { "w": 7, "h": 5 },
   "par": 2,
   "slack": 1,
   "mechanics": ["mirror"],
   "pieces": [
-    { "type": "source", "x": 0, "y": 3, "dir": "E", "fixed": true },
-    { "type": "mirror", "x": 2, "y": 3, "state": 1, "fixed": false },
-    { "type": "wall", "x": 2, "y": 0 },
-    { "type": "mirror", "x": 2, "y": 6, "state": 1, "fixed": false },
-    { "type": "lamp", "x": 4, "y": 6, "color": "white" }
+    { "type": "source", "x": 3, "y": 4, "dir": "S", "fixed": true },
+    { "type": "mirror", "x": 3, "y": 2, "state": 0, "fixed": false },
+    { "type": "wall", "x": 0, "y": 2 },
+    { "type": "mirror", "x": 6, "y": 2, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 6, "y": 0, "color": "white" }
   ],
   "hints": [
-    { "pieceIndex": 1, "targetState": 0 },
-    { "pieceIndex": 3, "targetState": 0 }
+    { "pieceIndex": 1, "targetState": 1 },
+    { "pieceIndex": 3, "targetState": 1 }
   ],
   "storyTrigger": "DLG_01_MIRROR"
 }
 ```
 
-Örnekte iki ayna başta `\` durumunda: ışın aşağı sapar ve duvara çarpar. Oyuncu iki aynayı da `/` yapınca ışın yukarı çıkar, sağa döner ve fenere ulaşır (par = 2).
+Örnekte iki ayna başta `/` durumunda: ışın sola sapar ve duvara çarpar. Oyuncu iki aynayı da `\` yapınca ışın sağa döner, aşağı iner ve fenere ulaşır (par = 2).
+
+Izgara **yataydır** (genişlik > yükseklik), 7×5 ile 11×8 arası. Portre dönemindeki 140 seviye `tools/landscape/rotate.py`
+ile çeyrek tur saat yönünde döndürüldü: hücre (x, y) → (y, W−1−x), yönler N→E→S→W→N, `/` ↔ `\`. Döndürme el yönünü
+koruduğu için par'lar değişmedi (ayna görüntüsü/transpoze, saat yönündeki dokunuşları ters çevirdiği için kullanılmaz).
 
 ### Alanlar
 | Alan | Tip | Açıklama |
@@ -38,7 +42,7 @@ Dosya yolu: `Assets/Levels/<ada>/<ada>-<seviye>.json` (ör. `Assets/Levels/01/01
 | `size` | {w,h} | Izgara boyutu; koordinat (0,0) sol alttır |
 | `par` | int | Minimum hamle. **Elle yazılmaz**, çözücü doldurur ve CI doğrular |
 | `slack` | int | 2★ toleransı |
-| `pieces[].type` | enum | `source, lamp, wall, mirror, rotor, prism, glass, slot, ice, portal, timedLamp, fog`. `slot` (kaide) camla aynı hücrede başlayabilen tek parçadır |
+| `pieces[].type` | enum | `source, lamp, wall, mirror, rotor, prism, glass, slot, ice, portal, timedLamp, fog, gate, sisli, shade`. `slot` (kaide) camla aynı hücrede başlayabilen tek parçadır |
 | `pieces[].dir` | enum | `N, E, S, W`. Kaynakta ışının yönü; prizmada sapın baktığı yön (varsayılan `S`: aşağıdan gelen ışığı böler) |
 | `pieces[].state` | int | Ayna ve döner ayna için 0=`/` 1=`\`; prizma için 0–3 yön |
 | `pieces[].running` | bool | Sadece döner ayna: başta çalışıyor mu (varsayılan `true`) |
@@ -49,7 +53,11 @@ Dosya yolu: `Assets/Levels/<ada>/<ada>-<seviye>.json` (ör. `Assets/Levels/01/01
 | `pieces[].window` | [int,int] | Zamanlı fener: yanmış sayıldığı tik aralığı `[from, to]` (dahil, `0 ≤ from ≤ to < period`) |
 | `pieces[].period` | int | Zamanlı fener: döngü uzunluğu (≥ 2) |
 | `pieces[].phase` | int | Zamanlı fener: başlangıç tiki (varsayılan 0) |
-| `hints` | dizi | İsteğe bağlı; yoksa çözücü üretir. Döner ayna için `targetState` = yön + 2 × çalışıyor (0–3); cam, buz ve taşınabilir portal için hücre (y × w + x) |
+| `pieces[].intensity` | enum | Sadece kaynak: başlangıç yoğunluğu `bright` (varsayılan), `soft`, `dim` |
+| `pieces[].dimmable` | bool | Sadece kaynak: oyuncu kısabilir mi (varsayılan `false`). Durumu yön + 4 × kısma adımı (0 parlak, 1 yumuşak, 2 kısık); parlak kaynağın durumu eskisi gibi yalnız yöndür |
+| `pieces[].needs` | enum | Fener ve kapı: yakan en zayıf ışık. `bright` = uyuyan bitki; yoksa her ışık |
+| `pieces[].order` | int | Sadece kapı: sıra numarası. Bir seviyedeki kapılar 1..n, her numara bir kez |
+| `hints` | dizi | İsteğe bağlı; yoksa çözücü üretir. Döner ayna için `targetState` = yön + 2 × çalışıyor (0–3); cam, buz ve taşınabilir portal için hücre (y × w + x); kısılabilir kaynak için yön + 4 × kısma adımı |
 | `storyTrigger` | string? | Seviye öncesi oynatılacak sahne öneki |
 
 ## Tasarım kuralları
@@ -161,41 +169,41 @@ Hedef par aralıkları:
 | 05-13 | L itişi, prizma ve mavi cam: iki mavi fener | buz ×2, prizma, cam, kaide, ayna, duvar | 9 |
 | 05-14 | Duvarlar arasında iki L itişi ve prizma | buz ×2, prizma, ayna, duvar | 9 |
 | 05-15 | Fener gösterisi: tek ışın beş fenerden geçer, buzlar son kapıyı açar | buz ×2, prizma, ayna | 8 |
-| 06-01 | İlk portal: ışın girdiği halkanın eşinden aynı yönde çıkar | portal, ayna | 3 |
-| 06-02 | İki portal çifti: ışın iki kez ışınlanır | portal ×2 çift, ayna | 3 |
-| 06-03 | Taşınabilir portal: eşini ışığın yoluna, kaideye koy | taşınabilir portal, kaide, ayna | 3 |
-| 06-04 | Portal ve L itişli buz | portal, buz, ayna | 4 |
-| 06-05 | Prizmanın bir kolu portaldan geçip uzak fenere gider | portal, prizma, ayna | 4 |
-| 06-06 | Taşınabilir portal, prizma ve kırmızı cam | taşınabilir portal, kaide, prizma, cam, ayna | 6 |
-| 06-07 | İki buz ve portal: uzak köşeye kestirme | portal, buz ×2, ayna, duvar | 6 |
-| 06-08 | Taşınabilir portal prizmanın kolunu kırmızı fenere taşır | taşınabilir portal, kaide, prizma, cam, ayna | 7 |
-| 06-09 | İki portal çifti, prizma ve L itişli buz | portal ×2 çift, prizma, buz, ayna | 7 |
-| 06-10 | Taşınabilir portal ikinci çiftin kapısı: üç fener | portal ×2 çift (biri taşınabilir), kaide, prizma, ayna | 7 |
-| 06-11 | Prizma, buz ve iki portal çifti: üç fener | portal ×2 çift, prizma, buz, ayna | 8 |
-| 06-12 | İki portal çifti arasında L itişli buz ve prizma | portal ×2 çift, prizma, buz, ayna | 8 |
-| 06-13 | Portal, buz ve iki cam: kırmızı ve sarı fenerler | portal, buz, prizma, cam ×2, kaide, ayna | 8 |
-| 06-14 | İki çift portal (biri taşınabilir), prizma, buz ve duvar | portal ×2 çift, kaide, prizma, buz, ayna, duvar | 8 |
-| 06-15 | Fener gösterisi: iki portal çifti ve iki prizma beş feneri yakar | portal ×2 çift, prizma ×2, ayna | 7 |
-| 07-01 | İlk zamanlı fener: iki aynayı düzelt, çerçeve parlayana kadar bekle | zamanlı fener, ayna | 4 |
-| 07-02 | Üç ayna ve saat: hamleler de zamanı ilerletir | zamanlı fener, ayna | 5 |
-| 07-03 | Döner ayna ve zamanlı fener aynı saate bağlı | zamanlı fener, döner ayna, ayna | 4 |
-| 07-04 | Prizmanın iki kolu, iki zamanlı fener | zamanlı fener ×2, prizma, ayna | 5 |
-| 07-05 | Portaldan geçen ışın doğru tikte varmalı | zamanlı fener, portal, ayna | 5 |
-| 07-06 | Buzu kaydır, saati bekle | zamanlı fener, buz, ayna | 6 |
-| 07-07 | Prizma, kırmızı cam ve zamanlı fener | zamanlı fener, prizma, cam, kaide, ayna | 6 |
-| 07-08 | Döner ayna ve iki zamanlı fener: iki saat aynı anda | zamanlı fener ×2, döner ayna, prizma, ayna | 8 |
-| 07-09 | Taşınabilir portal ve saat | zamanlı fener, portal ×2 çift, kaide, ayna | 7 |
-| 07-10 | L itişli buz, prizma ve saat | zamanlı fener, buz, prizma, ayna | 8 |
-| 07-11 | Portal, prizma, kırmızı cam ve iki zamanlı fener | zamanlı fener ×2, portal, prizma, cam, kaide, ayna | 8 |
-| 07-12 | Döner ayna, buz ve prizma: üç fener tek tikte | zamanlı fener, döner ayna, buz, prizma, ayna | 10 |
-| 07-13 | Portal, L itişli buz, prizma, mavi cam ve iki saat | zamanlı fener ×2, portal, buz, prizma, cam, kaide, ayna | 11 |
-| 07-14 | İki portal çifti, buz ve prizma: saatle buluşma | zamanlı fener, portal ×2 çift, buz, prizma, ayna | 10 |
-| 07-15 | Final: alacakaranlık döngüsü. Portal, iki prizma, döner ayna ve mavi cam; iki zamanlı fener aynı tikte | zamanlı fener ×2, portal, prizma ×2, döner ayna, cam, kaide, ayna | 10 |
+| 06-01 | Işığı ilk kez kıs: Sisli yumuşak ışıkta yaklaşır | ışık yoğunluğu, Sisli, ayna, duvar | 1 |
+| 06-02 | Kısılmış ışığı aynalarla Sisli'ye götür | ışık yoğunluğu, Sisli, ayna ×2, duvar | 2 |
+| 06-03 | İki kaynak: parlak ışık bitkiyi uyandırır, yumuşak ışık Sisli'yi rahatlatır | ışık yoğunluğu, uyuyan bitki, Sisli, ayna ×2, duvar | 3 |
+| 06-04 | İlk karanlık köşe: ışığı uyuyanın etrafından dolaştır | karanlık köşe, ayna ×3 | 2 |
+| 06-05 | İki karanlık köşe: ya dolaş ya kıs | ışık yoğunluğu, karanlık köşe ×2, ayna ×2, duvar | 4 |
+| 06-06 | Dönen ve kısılan kaynak, sisin ardındaki Sisli | ışık yoğunluğu, Sisli, ayna ×2, sis, duvar | 5 |
+| 06-07 | Prizmayla bölünen yumuşak ışık: bir kol fenere, bir kol Sisli'ye | ışık yoğunluğu, Sisli, prizma, ayna ×2 | 6 |
+| 06-08 | Prizmanın kolları uyuyan köşeye değmeden iki feneri yakar | karanlık köşe, prizma, ayna ×2, duvar | 5 |
+| 06-09 | Kırmızı cam ve Sisli: iki kaynak, iki ihtiyaç | ışık yoğunluğu, Sisli, cam, ayna ×2, duvar | 4 |
+| 06-10 | Buz ve karanlık köşe: donmuş aynayla kestirme | karanlık köşe, buz ×2, ayna ×2, duvar | 7 |
+| 06-11 | Döner ayna ve iki kaynak: bitki parlak, Sisli yumuşak ister | ışık yoğunluğu, uyuyan bitki, Sisli, döner ayna, ayna ×2, duvar | 4 |
+| 06-12 | Bitki, Sisli ve uyuyan köşe aynı odada | ışık yoğunluğu, uyuyan bitki, Sisli, karanlık köşe, ayna ×3, duvar | 5 |
+| 06-13 | Prizma, mavi cam ve sis; Sisli kolun ucunda | ışık yoğunluğu, Sisli, prizma, cam, ayna ×3, sis | 6 |
+| 06-14 | Prizma, karanlık köşe ve Sisli: her kola doğru ışık | ışık yoğunluğu, Sisli, karanlık köşe, prizma, ayna ×3, duvar | 7 |
+| 06-15 | Yüzleşme: kısılan ışık, uyanmayan köşe, uyanan bitki | ışık yoğunluğu, uyuyan bitki, Sisli, karanlık köşe, prizma, döner ayna, ayna ×2, duvar | 8 |
+| 07-01 | İlk sıralı kapılar: önce 1, sonra 2, sonra fener | sıralı kapı ×2, duvar | 6 |
+| 07-02 | Aynalarla kapıları sırayla aç | sıralı kapı ×2, ayna ×2 | 5 |
+| 07-03 | Üç kapı, tek dönen kaynak | sıralı kapı ×3, ayna, duvar | 7 |
+| 07-04 | Gündüz ve gece: sarı ışık 1. kapıyı, mavi ışık 2. kapıyı açar | sıralı kapı ×2, cam ×2, ayna ×2 | 8 |
+| 07-05 | Prizmanın kolları kapıları sırayla açar | sıralı kapı ×2, prizma, ayna ×2, duvar | 7 |
+| 07-06 | Döner ayna kapıların sırasını tutturur | sıralı kapı ×2, döner ayna, ayna ×2, duvar | 7 |
+| 07-07 | Buzu kaydırıp kapılara yeni yol aç | sıralı kapı ×2, buz, ayna ×2, duvar, sis | 9 |
+| 07-08 | Kısık ışık ve kapılar: Sisli de sırasını bekler | ışık yoğunluğu, sıralı kapı ×2, Sisli, ayna ×2, duvar | 6 |
+| 07-09 | Üç kapı ve uyuyan köşe | sıralı kapı ×3, karanlık köşe, ayna ×2 | 9 |
+| 07-10 | Kırmızı ve mavi kapı: renkli sıra | sıralı kapı ×2, cam ×2, prizma, ayna ×2 | 10 |
+| 07-11 | Parlak ışık isteyen kapı, yumuşak ışık isteyen Sisli | ışık yoğunluğu, sıralı kapı ×2, Sisli, ayna ×2, duvar, sis | 10 |
+| 07-12 | Final 1 · Yolları birleştir: üç fener tek kaynaktan | prizma, ayna ×4, duvar | 6 |
+| 07-13 | Final 2 · Renkleri dağıt: kırmızı ve sarı fenerler | prizma, cam ×2, ayna ×3, duvar | 5 |
+| 07-14 | Final 3 · Zamanı ayarla: üç kapı sırayla | sıralı kapı ×3, döner ayna, ayna ×3 | 6 |
+| 07-15 | Final 4 · Sisli için yer aç: kapılar, kısık ışık, karanlık köşe | ışık yoğunluğu, sıralı kapı ×2, Sisli, karanlık köşe, ayna ×3, duvar | 6 |
 
 01-01..07-15 (105 seviye) dosyaları `unity/Assets/Levels/01/`..`07/` altında, par değerleri çözücüyle doğrulandı. Döner ayna seviyelerinde `optimal` sütunu, aynı yöndeki çalışan ve duran döner aynayı ayrı durum saydığı için 2 olabilir (02-02, 02-08, 02-12). Cam seviyelerinde aynı işi gören birden çok kaide/hücre olabilir (04-01: 3, 04-04: 6); bunlar giriş seviyeleri olduğu için bilerek affedici bırakıldı. Kalan seviyeler için bu tablo, `level-design` skill'i ile seviye üretilirken doldurulur. Tablo ile `Assets/Levels` her zaman senkron tutulur.
 
 ### Usta seviyeleri
-Final sonrası, sadece Usta modunda ve her adada sırayla açılır (`Progression.IsLevelOpen`). Kural 7: `par ≥ 8`, en az 3 mekanik. Ada 1–2 seviyeleri yol noktalarından elle kuruldu (yılan, sütun, spiral: ışın her satırdan geçmek zorunda, kestirme yok); Ada 3–7 yerleşimleri aramayla bulundu ve çözücüyle doğrulandı.
+Final sonrası, sadece Usta modunda ve her adada sırayla açılır (`Progression.IsLevelOpen`). Kural 7: `par ≥ 8`, en az 3 mekanik. Ada 1–2 seviyeleri yol noktalarından elle kuruldu (yılan, sütun, spiral: ışın her satırdan geçmek zorunda, kestirme yok); Ada 3–7 yerleşimleri aramayla bulundu ve çözücüyle doğrulandı. v2'de **portal ve zamanlı fener yalnızca burada** yaşar: 06-M1 portal sahnesini (`DLG_06_PORTAL`), 07-M1 saat sahnesini (`DLG_07_CLOCK`) oynatır.
 
 | ID | Mekanikler | Par |
 |---|---|---|
@@ -250,6 +258,20 @@ Final sonrası, sadece Usta modunda ve her adada sırayla açılır (`Progressio
    - Alternatif çözüm sayısı raporlanır (çok fazla alternatif = seviye fazla kolay olabilir).
 3. CI'da `Lumo.Core.Tests.LevelCorpusTests` (`dotnet test tools/core-tests`) tüm seviyeleri tekrar çözer; `par` eksik ya da uyuşmazsa, başlangıç durumu zaten çözülmüşse veya dosya adı id ile uyuşmazsa build kırılır.
 4. Functions tarafında aynı JSON `functions/levels/` altına kopyalanır (build adımı), `submitScore` buradan okur.
+
+### Seviye üretimi (Ada 6–7)
+Ada 6 ve 7'nin hikaye seviyeleri `tools/level-gen` ile üretildi: her seviyenin kısa bir spesifikasyonu var (boyut,
+parça listesi, par aralığı, "neyi kanıtlamalı"). Üretici sabit tohumla rastgele yerleşimler dener, her birini Core'un
+çözücüsüyle çözer ve şunları sağlayanlar arasından en iyisini yazar: par aralıkta, en fazla 2 en kısa çözüm, oyuncunun
+oynatabildiği parçaların (en fazla biri hariç) hepsi çözümde kullanılıyor, ve seviyenin mekaniği gerçekten gerekli
+(`dim`: çözüm ışığı kısıyor; `order`: kapılar en az iki farklı hamlede açılıyor; `shade`: karanlık köşeler kaldırılınca
+seviye kısalıyor). Başlangıçta zaten açık kapı olan yerleşimler atılır.
+```
+dotnet run --project tools/level-gen                  # bütün spesifikasyonlar
+dotnet run --project tools/level-gen -- 07-15 --budget=240
+```
+Üretilen dosya elle iyileştirilebilir; doğrulayıcı onu her seviye gibi denetler. Ada 1–5 seviyeleri elle tasarlandı ve
+yatay ekrana `tools/landscape/rotate.py` ile döndürüldü.
 
 ## Günlük bulmaca üretimi
 - **Faz 3:** 365 adet elle tasarlanmış + doğrulanmış seviye havuzu, Firestore'a rastgele sırayla takvimlenir.

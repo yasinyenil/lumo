@@ -19,8 +19,21 @@ const COLORS: Record<string, LightColor> = {
 export const satisfies = (required: LightColor, received: LightColor): boolean =>
   required === LightColor.White ? received !== LightColor.None : received === required;
 
+/** Intensity.cs: a source's strength; every ray of the source carries it. */
+export enum Intensity { Dim = 0, Soft = 1, Bright = 2 }
+
+const INTENSITIES: Record<string, Intensity> = { bright: Intensity.Bright, soft: Intensity.Soft, dim: Intensity.Dim };
+
+/** SourceState: facing in bits 0-1, dimming steps (0 bright, 1 soft, 2 dim) in bits 2-3. */
+const sourceState = (dir: Dir, intensity: Intensity): number => dir | ((Intensity.Bright - intensity) << 2);
+const sourceFacing = (state: number): Dir => (state & 3) as Dir;
+const sourceIntensity = (state: number): Intensity => (Intensity.Bright - (state >> 2)) as Intensity;
+const sourceTurn = (state: number): number => (state & ~3) | ((state + 1) & 3);
+const sourceDim = (state: number): number => (state & 3) | ((((state >> 2) + 1) % 3) << 2);
+
 export type PieceType =
-  | 'source' | 'lamp' | 'wall' | 'mirror' | 'fog' | 'rotor' | 'prism' | 'glass' | 'slot' | 'ice' | 'portal' | 'timedLamp';
+  | 'source' | 'lamp' | 'wall' | 'mirror' | 'fog' | 'rotor' | 'prism' | 'glass' | 'slot' | 'ice' | 'portal' | 'timedLamp'
+  | 'gate' | 'sisli' | 'shade';
 
 export interface Piece {
   type: PieceType;
@@ -36,6 +49,14 @@ export interface Piece {
   period: number;
   windowFrom: number;
   windowTo: number;
+  /** Source: starting intensity. */
+  intensity: Intensity;
+  /** Source: the player can dim it. */
+  dimmable: boolean;
+  /** Lamp or gate: weakest light that lights it. */
+  minIntensity: Intensity;
+  /** Gate: place in the sequence, from 1. */
+  order: number;
 }
 
 export interface Level {
@@ -49,7 +70,7 @@ export interface Level {
   pieces: Piece[];
 }
 
-export enum MoveKind { Rotate = 0, Place = 1, Slide = 2, Wait = 3 }
+export enum MoveKind { Rotate = 0, Place = 1, Slide = 2, Wait = 3, Dim = 4 }
 
 export interface Move {
   piece: number;
@@ -73,6 +94,12 @@ function bool(v: unknown, fallback: boolean, what: string): boolean {
   if (v === undefined || v === null) return fallback;
   if (typeof v !== 'boolean') throw new LevelFormatError(`${what} must be true or false`);
   return v;
+}
+
+function intensity(v: unknown, fallback: Intensity, what: string): Intensity {
+  if (v === undefined || v === null) return fallback;
+  if (typeof v !== 'string' || !(v in INTENSITIES)) throw new LevelFormatError(`${what}: intensity must be bright, soft or dim`);
+  return INTENSITIES[v];
 }
 
 function color(v: unknown, fallback: string | null, what: string): LightColor {
@@ -106,6 +133,7 @@ function parsePiece(p: Record<string, unknown>, ctx: string): Piece {
     type: p.type as PieceType, x: int(p.x, `${ctx} x`), y: int(p.y, `${ctx} y`),
     dir: Dir.N, state: 0, color: LightColor.White, fixed: true, running: false, pair: '',
     period: 1, windowFrom: 0, windowTo: 0,
+    intensity: Intensity.Bright, dimmable: false, minIntensity: Intensity.Dim, order: 0,
   };
   const dir = (name: unknown, fallback?: string): Dir => {
     const n = name ?? fallback;
@@ -116,13 +144,24 @@ function parsePiece(p: Record<string, unknown>, ctx: string): Piece {
     case 'source':
       piece.dir = dir(p.dir);
       piece.fixed = bool(p.fixed, true, ctx);
+      piece.intensity = intensity(p.intensity, Intensity.Bright, ctx);
+      piece.dimmable = bool(p.dimmable, false, ctx);
       break;
     case 'lamp':
       piece.color = color(p.color, 'white', ctx);
+      piece.minIntensity = intensity(p.needs, Intensity.Dim, ctx);
+      break;
+    case 'gate':
+      piece.color = color(p.color, 'white', ctx);
+      piece.minIntensity = intensity(p.needs, Intensity.Dim, ctx);
+      piece.order = int(p.order, `${ctx} order`);
+      if (piece.order < 1) throw new LevelFormatError(`${ctx}: gate order starts at 1`);
       break;
     case 'wall':
     case 'fog':
     case 'slot':
+    case 'sisli':
+    case 'shade':
       break;
     case 'mirror':
       piece.state = p.state === undefined ? 0 : int(p.state, `${ctx} state`);
@@ -183,6 +222,9 @@ const canTouch = (p: Piece): boolean =>
   !p.fixed && (p.type === 'mirror' || p.type === 'source' || p.type === 'rotor' || p.type === 'prism');
 const canCarry = (p: Piece): boolean => !p.fixed && (p.type === 'glass' || p.type === 'portal');
 const canSlide = (p: Piece): boolean => !p.fixed && p.type === 'ice';
+const canDim = (p: Piece): boolean => p.type === 'source' && p.dimmable;
+const isTarget = (p: Piece): boolean =>
+  p.type === 'lamp' || p.type === 'timedLamp' || p.type === 'gate' || p.type === 'sisli' || p.type === 'shade';
 const isAwake = (p: Piece, state: number): boolean =>
   p.type !== 'timedLamp' || (state >= p.windowFrom && state <= p.windowTo);
 
@@ -191,11 +233,13 @@ function tapStateCount(p: Piece): number {
   return 4; // source, prism
 }
 
+/** Starting states, with gates already lit at the start latched open (Board.InitialStates). */
 export function initialStates(level: Level): number[] {
-  return level.pieces.map((p) => {
+  const states = level.pieces.map((p) => {
     if (isMobile(p)) return p.y * level.width + p.x;
     switch (p.type) {
       case 'source':
+        return sourceState(p.dir, p.intensity);
       case 'prism':
         return p.dir;
       case 'mirror':
@@ -208,6 +252,8 @@ export function initialStates(level: Level): number[] {
         return 0;
     }
   });
+  latch(level, buildCells(level), states);
+  return states;
 }
 
 /** Static cell index (Board.BuildCellIndex): glass, ice and portals are left out, they live in the states. */
@@ -234,6 +280,11 @@ export function buildCells(level: Level): number[] {
     const same = level.pieces.filter((q) => q.type === 'portal' && q.pair === p.pair).length;
     if (same !== 2) throw new LevelFormatError(`portal pair '${p.pair}' has ${same} portals`);
   });
+  const gates = level.pieces.filter((p) => p.type === 'gate').length;
+  for (let order = 1; order <= gates; order++) {
+    const same = level.pieces.filter((p) => p.type === 'gate' && p.order === order).length;
+    if (same !== 1) throw new LevelFormatError(`gates must be numbered 1..${gates} once each`);
+  }
   return cells;
 }
 
@@ -273,6 +324,8 @@ export function isLegal(level: Level, cells: number[], states: number[], move: M
   switch (move.kind) {
     case MoveKind.Rotate:
       return canTouch(p);
+    case MoveKind.Dim:
+      return canDim(p);
     case MoveKind.Slide:
       return canSlide(p) && move.arg >= 0 && move.arg < 4 && slideTarget(level, cells, states, i, move.arg) !== states[i];
     case MoveKind.Place: {
@@ -294,15 +347,31 @@ export function apply(level: Level, cells: number[], states: number[], move: Mov
   const i = move.piece;
   if (move.kind === MoveKind.Place) states[i] = move.arg;
   else if (move.kind === MoveKind.Slide) states[i] = slideTarget(level, cells, states, i, move.arg);
+  else if (move.kind === MoveKind.Dim) states[i] = sourceDim(states[i]);
   else if (move.kind === MoveKind.Rotate) {
     if (pieces[i].type === 'rotor') states[i] ^= 2;
+    else if (pieces[i].type === 'source') states[i] = sourceTurn(states[i]);
     else states[i] = (states[i] + 1) % tapStateCount(pieces[i]);
   }
   for (let r = 0; r < pieces.length; r++) {
     if (pieces[r].type === 'rotor' && (states[r] & 2) !== 0) states[r] ^= 1;
     else if (pieces[r].type === 'timedLamp') states[r] = (states[r] + 1) % pieces[r].period;
   }
+  latch(level, cells, states);
   return true;
+}
+
+/** Rules.Latch: opens, in order, every lit gate whose lower-numbered gates are open; stops at the first that is not. */
+export function latch(level: Level, cells: number[], states: number[]): void {
+  if (!level.pieces.some((p) => p.type === 'gate')) return;
+  const beam = trace(level, cells, states);
+  for (let order = 1; ; order++) {
+    const g = level.pieces.findIndex((p) => p.type === 'gate' && p.order === order);
+    if (g < 0) return;
+    if (states[g] === 1) continue;
+    if (!isLit(level.pieces[g], beam.hits.get(g) ?? LightColor.None, beam.strength.get(g))) return;
+    states[g] = 1;
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -311,16 +380,31 @@ export function apply(level: Level, cells: number[], states: number[], move: Mov
 export enum BeamEnd { Reflected = 0, Blocked = 1, Exited = 2, Faded = 3, Looped = 4, Recolored = 5, Teleported = 6, Split = 7 }
 
 export interface Segment {
-  sx: number; sy: number; ex: number; ey: number; dir: Dir; color: LightColor; end: BeamEnd;
+  sx: number; sy: number; ex: number; ey: number; dir: Dir; color: LightColor; intensity: Intensity; end: BeamEnd;
 }
 
 export interface BeamResult {
   segments: Segment[];
-  /** Lamp piece index -> mixed color that reached it. */
+  /** Target piece index -> mixed color that reached it. */
   hits: Map<number, LightColor>;
+  /** Target piece index -> strongest intensity that reached it. */
+  strength: Map<number, Intensity>;
+  /** Number of targets (lamps, gates, Sisli, shades). */
   lampCount: number;
   satisfied: number;
   solved: boolean;
+}
+
+const isLit = (p: Piece, received: LightColor, strength: Intensity | undefined): boolean =>
+  satisfies(p.color, received) && strength !== undefined && strength >= p.minIntensity;
+
+function isSatisfied(p: Piece, state: number, received: LightColor, strength: Intensity | undefined): boolean {
+  switch (p.type) {
+    case 'gate': return state === 1;
+    case 'sisli': return strength !== undefined && strength <= Intensity.Soft;
+    case 'shade': return strength === undefined || strength === Intensity.Dim;
+    default: return isAwake(p, state) && isLit(p, received, strength);
+  }
 }
 
 const FOG_LIMIT = 2;
@@ -343,7 +427,7 @@ function partner(level: Level, portal: number): number {
   return portal;
 }
 
-interface Ray { x: number; y: number; dir: Dir; color: LightColor; fog: number }
+interface Ray { x: number; y: number; dir: Dir; color: LightColor; power: Intensity; fog: number }
 
 export function trace(level: Level, staticCells: number[], states: number[]): BeamResult {
   const pieces = level.pieces;
@@ -356,33 +440,43 @@ export function trace(level: Level, staticCells: number[], states: number[]): Be
 
   const segments: Segment[] = [];
   const hits = new Map<number, LightColor>();
+  const strength = new Map<number, Intensity>();
   const visited = new Set<number>();
 
   pieces.forEach((p, i) => {
     if (p.type !== 'source') return;
     visited.clear();
-    const pending: Ray[] = [{ x: p.x, y: p.y, dir: states[i] as Dir, color: LightColor.White, fog: 0 }];
-    while (pending.length > 0) traceRay(level, cells, states, pending.pop() as Ray, pending, segments, hits, visited);
+    const pending: Ray[] = [{
+      x: p.x, y: p.y, dir: sourceFacing(states[i]), color: LightColor.White, power: sourceIntensity(states[i]), fog: 0,
+    }];
+    while (pending.length > 0) traceRay(level, cells, states, pending.pop() as Ray, pending, segments, hits, strength, visited);
   });
 
-  let lamps = 0;
+  let targets = 0;
   let satisfied = 0;
   pieces.forEach((p, i) => {
-    if (p.type !== 'lamp' && p.type !== 'timedLamp') return;
-    lamps++;
-    if (isAwake(p, states[i]) && satisfies(p.color, hits.get(i) ?? LightColor.None)) satisfied++;
+    if (!isTarget(p)) return;
+    targets++;
+    if (isSatisfied(p, states[i], hits.get(i) ?? LightColor.None, strength.get(i))) satisfied++;
   });
 
-  return { segments, hits, lampCount: lamps, satisfied, solved: lamps > 0 && satisfied === lamps };
+  return { segments, hits, strength, lampCount: targets, satisfied, solved: targets > 0 && satisfied === targets };
+}
+
+function hit(hits: Map<number, LightColor>, strength: Map<number, Intensity>, pi: number, color: LightColor, power: Intensity): void {
+  hits.set(pi, (hits.get(pi) ?? LightColor.None) | color);
+  const was = strength.get(pi);
+  if (was === undefined || power > was) strength.set(pi, power);
 }
 
 function traceRay(level: Level, cells: number[], states: number[], ray: Ray, pending: Ray[],
-  segments: Segment[], hits: Map<number, LightColor>, visited: Set<number>): void {
+  segments: Segment[], hits: Map<number, LightColor>, strength: Map<number, Intensity>, visited: Set<number>): void {
   const { width: w, height: h } = level;
   let { x, y, dir, color, fog } = ray;
+  const { power } = ray;
   let sx = x;
   let sy = y;
-  const seg = (ex: number, ey: number, end: BeamEnd) => segments.push({ sx, sy, ex, ey, dir, color, end });
+  const seg = (ex: number, ey: number, end: BeamEnd) => segments.push({ sx, sy, ex, ey, dir, color, intensity: power, end });
 
   for (;;) {
     const nx = x + DX[dir];
@@ -424,8 +518,14 @@ function traceRay(level: Level, cells: number[], states: number[], ray: Ray, pen
         return;
       case 'lamp':
       case 'timedLamp':
-        hits.set(pi, (hits.get(pi) ?? LightColor.None) | color);
+      case 'gate':
+      case 'shade':
+        hit(hits, strength, pi, color, power);
         break;
+      case 'sisli':
+        hit(hits, strength, pi, color, power);
+        seg(x, y, BeamEnd.Blocked);
+        return;
       case 'fog':
         if (++fog >= FOG_LIMIT) {
           seg(x, y, BeamEnd.Faded);
@@ -454,8 +554,8 @@ function traceRay(level: Level, cells: number[], states: number[], ray: Ray, pen
           return;
         }
         seg(x, y, BeamEnd.Split);
-        pending.push({ x, y, dir: cw(cw(cw(dir))), color, fog });
-        pending.push({ x, y, dir: cw(dir), color, fog });
+        pending.push({ x, y, dir: cw(cw(cw(dir))), color, power, fog });
+        pending.push({ x, y, dir: cw(dir), color, power, fog });
         return;
       default:
         break;

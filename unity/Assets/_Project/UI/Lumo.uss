@@ -1,0 +1,801 @@
+/*
+ * Lumo ve Kayıp Alacakaranlık: the game's look (docs/08 "Görsel dil"). Warm paper over a sunny low-poly world:
+ * cream cards with a darker bottom edge, brown ink, honey-orange primary buttons, round paper buttons, Baloo 2.
+ * Panel units at a 1920×1080 landscape reference, scaled by height. Touch targets stay ≥ 96 units (≈ 52 dp).
+ * Every selector starts with .lumo so it outranks the runtime theme. USS has no sibling (+) selector.
+ */
+
+.lumo {
+    --c-ink: #5A3A22;
+    --c-muted: #A4855F;
+    --c-paper: #FFF6E3;
+    --c-paper-hi: #FFFBF2;
+    --c-edge: #E8C99A;
+    --c-edge-dark: #D4A86E;
+    --c-accent: #F29C38;
+    --c-accent-dark: #D27A17;
+    --c-teal: #3DB39E;
+    --c-coral: #F0705F;
+
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Regular.ttf");
+    color: var(--c-ink);
+    font-size: 30px;
+    flex-grow: 1;
+}
+
+/* ---------------------------------------------------------------- Text */
+
+.lumo .t-display {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 132px;
+    color: #E8892A;
+    -unity-text-outline-width: 6px;
+    -unity-text-outline-color: #FFFBF2;
+    text-shadow: 0 6px 0 rgba(150, 90, 30, 0.35);
+    -unity-text-align: middle-center;
+    margin-bottom: -18px;
+}
+
+.lumo .t-title {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 46px;
+}
+
+.lumo .t-heading {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 34px;
+}
+
+.lumo .t-body {
+    font-size: 32px;
+    white-space: normal;
+}
+
+.lumo .t-small {
+    font-size: 25px;
+    color: var(--c-muted);
+    white-space: normal;
+}
+
+.lumo .t-accent {
+    color: #E8892A;
+}
+
+.lumo .t-muted {
+    color: var(--c-muted);
+}
+
+.lumo .t-center {
+    -unity-text-align: middle-center;
+}
+
+/* Text size setting (docs/08): the root gets one of these. */
+.lumo.text-large .t-body, .lumo.text-large .btn__label, .lumo.text-large .dialogue__text {
+    font-size: 38px;
+}
+
+.lumo.text-xlarge .t-body, .lumo.text-xlarge .btn__label, .lumo.text-xlarge .dialogue__text {
+    font-size: 44px;
+}
+
+/* ---------------------------------------------------------------- Layout */
+
+.lumo .screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.lumo .row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.lumo .col {
+    flex-direction: column;
+}
+
+.lumo .grow {
+    flex-grow: 1;
+}
+
+.lumo .center {
+    align-items: center;
+    justify-content: center;
+}
+
+/* A full screen page over the world, softly washed so paper reads well. */
+.lumo .page {
+    background-color: rgba(255, 238, 214, 0.55);
+}
+
+/* ---------------------------------------------------------------- Paper surfaces */
+
+.lumo .card {
+    background-color: var(--c-paper);
+    border-width: 4px;
+    border-bottom-width: 9px;
+    border-color: var(--c-edge);
+    border-bottom-color: var(--c-edge-dark);
+    border-radius: 34px;
+    padding: 30px 36px;
+}
+
+.lumo .sheet {
+    background-color: var(--c-paper);
+    border-width: 5px;
+    border-bottom-width: 11px;
+    border-color: var(--c-edge);
+    border-bottom-color: var(--c-edge-dark);
+    border-radius: 42px;
+    padding: 36px 44px;
+}
+
+.lumo .scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(90, 58, 34, 0.38);
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.18s;
+}
+
+.lumo .scrim--hidden {
+    opacity: 0;
+}
+
+.lumo .modal {
+    width: 1040px;
+    max-width: 90%;
+    align-items: center;
+    scale: 1 1;
+    transition-property: scale;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out-back;
+}
+
+.lumo .scrim--hidden .modal {
+    scale: 0.9 0.9;
+}
+
+/* ---------------------------------------------------------------- Buttons (Tap elements, not theme Buttons) */
+
+.lumo .btn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    min-width: 100px;
+    padding: 0 40px;
+    margin: 8px;
+    border-radius: 50px;
+    background-color: var(--c-paper);
+    border-width: 4px;
+    border-bottom-width: 9px;
+    border-color: var(--c-edge);
+    border-bottom-color: var(--c-edge-dark);
+    transition-property: scale, translate, background-color, opacity;
+    transition-duration: 0.09s;
+}
+
+.lumo .btn:hover {
+    background-color: var(--c-paper-hi);
+}
+
+.lumo .btn:active {
+    scale: 0.95 0.95;
+    translate: 0 3px;
+}
+
+.lumo .btn:disabled {
+    opacity: 0.45;
+}
+
+.lumo .btn__label {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 32px;
+    color: var(--c-ink);
+}
+
+.lumo .btn__icon {
+    width: 40px;
+    height: 40px;
+}
+
+.lumo .btn__label--after-icon {
+    margin-left: 14px;
+}
+
+.lumo .btn--primary {
+    background-color: var(--c-accent);
+    border-color: #F7B865;
+    border-bottom-color: var(--c-accent-dark);
+}
+
+.lumo .btn--primary:hover {
+    background-color: #F5AA4E;
+}
+
+.lumo .btn--primary .btn__label {
+    color: #FFFFFF;
+    text-shadow: 0 2px 0 rgba(160, 80, 10, 0.45);
+}
+
+.lumo .btn--big {
+    height: 124px;
+    padding: 0 70px;
+    border-radius: 62px;
+}
+
+.lumo .btn--big .btn__label {
+    font-size: 44px;
+}
+
+.lumo .btn--big .btn__icon {
+    width: 46px;
+    height: 46px;
+}
+
+.lumo .btn--secondary {
+    background-color: #FCEBCB;
+}
+
+.lumo .btn--ghost {
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.lumo .btn--icon {
+    width: 100px;
+    padding: 0;
+}
+
+/* A round paper button for corners and top bars, like the art's map and settings buttons. */
+.lumo .btn--round {
+    width: 104px;
+    height: 104px;
+    border-radius: 52px;
+}
+
+.lumo .btn--round .btn__icon {
+    width: 46px;
+    height: 46px;
+}
+
+.lumo .btn--paper {
+    height: 96px;
+}
+
+/* Tool cards along the bottom (the art's "Reflect ×2" cards). */
+.lumo .btn--tool {
+    flex-direction: column;
+    width: 158px;
+    height: 150px;
+    padding: 0;
+    border-radius: 30px;
+}
+
+.lumo .btn--tool .btn__icon {
+    width: 54px;
+    height: 54px;
+}
+
+.lumo .btn--tool .btn__label--after-icon {
+    margin-left: 0;
+    margin-top: 6px;
+    font-size: 25px;
+}
+
+.lumo .btn--light {
+    background-color: #FFF0B8;
+    border-color: #F6D56E;
+    border-bottom-color: #E2B33A;
+}
+
+.lumo .btn--hint {
+    background-color: #FFF3C9;
+    border-color: #F6D56E;
+    border-bottom-color: #E2B33A;
+}
+
+.lumo .hint-corner {
+    position: absolute;
+    right: 34px;
+    bottom: 30px;
+    width: 190px;
+}
+
+/* ---------------------------------------------------------------- Chips, progress and segmented controls */
+
+.lumo .chip {
+    flex-direction: row;
+    align-items: center;
+    height: 76px;
+    padding: 0 26px 0 14px;
+    margin: 6px;
+    border-radius: 38px;
+    background-color: var(--c-paper);
+    border-width: 4px;
+    border-bottom-width: 7px;
+    border-color: var(--c-edge);
+    border-bottom-color: var(--c-edge-dark);
+}
+
+.lumo .chip .btn__icon {
+    width: 42px;
+    height: 42px;
+    margin-right: 10px;
+}
+
+.lumo .chip__label {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 30px;
+}
+
+.lumo .progress {
+    height: 16px;
+    width: 180px;
+    border-radius: 8px;
+    background-color: #EAD9BC;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.lumo .progress__fill {
+    height: 100%;
+    border-radius: 8px;
+}
+
+.lumo .segmented {
+    flex-direction: row;
+    padding: 6px;
+    border-radius: 46px;
+    background-color: #F3E2C3;
+}
+
+.lumo .segmented .btn {
+    margin: 0;
+    height: 80px;
+    padding: 0 30px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.lumo .segmented .btn--on {
+    background-color: var(--c-accent);
+    border-bottom-width: 5px;
+    border-bottom-color: var(--c-accent-dark);
+}
+
+.lumo .segmented .btn--on .btn__label {
+    color: #FFFFFF;
+}
+
+/* ---------------------------------------------------------------- Top bar, plaque and dock */
+
+.lumo .topbar {
+    flex-direction: row;
+    align-items: center;
+    height: 140px;
+    padding: 18px 30px;
+}
+
+.lumo .topbar__title {
+    margin-left: 16px;
+    flex-grow: 1;
+}
+
+/* The island name card from the art: island color dot, island, level title. */
+.lumo .plaque {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 12px;
+    padding: 10px 30px 12px 18px;
+    border-radius: 30px;
+    background-color: var(--c-paper);
+    border-width: 4px;
+    border-bottom-width: 9px;
+    border-color: var(--c-edge);
+    border-bottom-color: var(--c-edge-dark);
+}
+
+.lumo .plaque__island {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 25px;
+    color: var(--c-muted);
+    margin-bottom: -8px;
+}
+
+.lumo .plaque__title {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 36px;
+}
+
+.lumo .dock {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    right: 0;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.lumo .dock__inner {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 44px;
+    background-color: rgba(255, 246, 227, 0.72);
+}
+
+.lumo .dock__inner > .btn {
+    margin: 6px;
+}
+
+.lumo .board-slot {
+    position: absolute;
+    left: 250px;
+    right: 250px;
+    top: 150px;
+    bottom: 200px;
+}
+
+/* ---------------------------------------------------------------- Lumo, speech and dialogue */
+
+.lumo .avatar {
+    position: absolute;
+    left: 30px;
+    top: 160px;
+    width: 190px;
+    height: 190px;
+}
+
+.lumo .bubble {
+    position: absolute;
+    left: 210px;
+    top: 175px;
+    max-width: 560px;
+    padding: 24px 32px;
+    border-radius: 34px;
+    border-top-left-radius: 8px;
+    background-color: var(--c-paper-hi);
+    border-width: 4px;
+    border-bottom-width: 8px;
+    border-color: var(--c-edge);
+    border-bottom-color: var(--c-edge-dark);
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.2s;
+}
+
+.lumo .bubble--hidden {
+    opacity: 0;
+    translate: 0 12px;
+}
+
+.lumo .dialogue-layer {
+    background-color: rgba(90, 58, 34, 0.22);
+}
+
+.lumo .dialogue {
+    position: absolute;
+    left: 120px;
+    right: 120px;
+    bottom: 40px;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 34px 44px;
+    min-height: 260px;
+}
+
+.lumo .dialogue__portrait {
+    width: 160px;
+    height: 160px;
+    margin-right: 34px;
+    flex-shrink: 0;
+}
+
+.lumo .portrait {
+    border-radius: 80px;
+    border-width: 6px;
+    border-color: var(--c-paper-hi);
+}
+
+.lumo .portrait__initial {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 78px;
+    color: #FFFFFF;
+    text-shadow: 0 3px 0 rgba(90, 58, 34, 0.35);
+}
+
+.lumo .dialogue__name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 32px;
+    color: #E8892A;
+    margin-bottom: 4px;
+}
+
+.lumo .dialogue__text {
+    font-size: 38px;
+    white-space: normal;
+}
+
+.lumo .dialogue__next {
+    position: absolute;
+    right: 34px;
+    bottom: 26px;
+    width: 40px;
+    height: 40px;
+}
+
+.lumo .skip {
+    position: absolute;
+    top: 30px;
+    right: 36px;
+}
+
+/* ---------------------------------------------------------------- Title */
+
+.lumo .title {
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 70px;
+}
+
+.lumo .title__card {
+    align-items: center;
+    margin-bottom: 26px;
+}
+
+.lumo .title__lumo {
+    width: 230px;
+    height: 230px;
+    margin-bottom: -36px;
+}
+
+.lumo .corner {
+    position: absolute;
+    right: 30px;
+    bottom: 26px;
+}
+
+/* ---------------------------------------------------------------- Map */
+
+.lumo .island-tag {
+    position: absolute;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 24px 12px 16px;
+    border-radius: 28px;
+    background-color: var(--c-paper);
+    border-width: 4px;
+    border-bottom-width: 8px;
+    border-color: var(--c-edge);
+    border-bottom-color: var(--c-edge-dark);
+    transition-property: scale;
+    transition-duration: 0.1s;
+}
+
+.lumo .island-tag:active {
+    scale: 0.95 0.95;
+}
+
+.lumo .island-tag--locked {
+    background-color: #F1E6D2;
+}
+
+.lumo .island-tag__dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    margin-right: 14px;
+    border-width: 4px;
+    border-color: var(--c-paper-hi);
+}
+
+.lumo .island-tag__name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 28px;
+}
+
+.lumo .island-tag__meta {
+    font-size: 23px;
+    color: var(--c-muted);
+}
+
+.lumo .island-tag .btn__icon {
+    width: 32px;
+    height: 32px;
+    margin-left: 10px;
+}
+
+.lumo .map-play {
+    position: absolute;
+    right: 40px;
+    bottom: 34px;
+}
+
+.lumo .island-sheet {
+    position: absolute;
+    top: 150px;
+    bottom: 40px;
+    right: 40px;
+    width: 1000px;
+    translate: 0 0;
+    transition-property: translate, opacity;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.lumo .island-sheet--hidden {
+    translate: 1100px 0;
+    opacity: 0;
+}
+
+.lumo .level-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.lumo .node {
+    width: 160px;
+    height: 160px;
+    margin: 10px;
+    border-radius: 80px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--c-paper-hi);
+    border-width: 4px;
+    border-bottom-width: 9px;
+    border-color: var(--c-edge);
+    border-bottom-color: var(--c-edge-dark);
+    transition-property: scale;
+    transition-duration: 0.1s;
+}
+
+.lumo .node:active {
+    scale: 0.94 0.94;
+}
+
+.lumo .node__number {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 46px;
+    margin-bottom: -8px;
+}
+
+.lumo .node--open {
+    background-color: var(--c-accent);
+    border-color: #F7B865;
+    border-bottom-color: var(--c-accent-dark);
+}
+
+.lumo .node--open .node__number {
+    color: #FFFFFF;
+}
+
+.lumo .node--solved {
+    background-color: #E3F5EE;
+    border-color: #9FDCC9;
+    border-bottom-color: var(--c-teal);
+}
+
+.lumo .node--skipped {
+    border-color: var(--c-coral);
+}
+
+.lumo .node--locked {
+    background-color: #F1E6D2;
+    border-color: #E5D3B4;
+    border-bottom-color: #D6C09C;
+}
+
+.lumo .node--locked .btn__icon {
+    width: 46px;
+    height: 46px;
+}
+
+/* ---------------------------------------------------------------- Age gate, keypad, players, result */
+
+.lumo .pick-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.lumo .pick-grid .btn {
+    width: 210px;
+    padding: 0;
+}
+
+.lumo .keypad {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 780px;
+}
+
+.lumo .keypad .btn {
+    width: 168px;
+    padding: 0;
+}
+
+.lumo .entered {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 70px;
+    color: #E8892A;
+    min-height: 96px;
+    -unity-text-align: middle-center;
+}
+
+.lumo .player {
+    width: 410px;
+    margin: 16px;
+    align-items: center;
+}
+
+.lumo .player--active {
+    border-color: var(--c-accent);
+    border-bottom-color: var(--c-accent-dark);
+}
+
+.lumo .result__lumo {
+    width: 220px;
+    height: 220px;
+    margin-top: -150px;
+}
+
+/* ---------------------------------------------------------------- Settings */
+
+.lumo .setting {
+    flex-direction: row;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom-width: 3px;
+    border-color: #F0DDBC;
+}
+
+.lumo .setting__text {
+    flex-grow: 1;
+    margin-right: 24px;
+}
+
+/* ---------------------------------------------------------------- Toast */
+
+.lumo .toast {
+    position: absolute;
+    top: 40px;
+    left: 30%;
+    right: 30%;
+    padding: 22px 32px;
+    border-radius: 36px;
+    background-color: var(--c-paper-hi);
+    border-width: 4px;
+    border-bottom-width: 8px;
+    border-color: #F6D56E;
+    border-bottom-color: #E2B33A;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    opacity: 1;
+    transition-property: opacity, translate;
+    transition-duration: 0.2s;
+}
+
+.lumo .toast--hidden {
+    opacity: 0;
+    translate: 0 -20px;
+}
+
+/* Reduced effects (docs/08): no transitions anywhere. */
+.lumo.reduced-motion * {
+    transition-duration: 0s;
+}

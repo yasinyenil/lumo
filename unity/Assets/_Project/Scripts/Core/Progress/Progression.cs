@@ -6,7 +6,7 @@ namespace Lumo.Core
     /// <summary>What finishing a level changed for the profile.</summary>
     public sealed class LevelOutcome
     {
-        /// <summary>Master-mode stars for this run; 0 in Explore mode (the screen shows 3, docs/04).</summary>
+        /// <summary>Stars for this run in Macera and Usta; 0 in Hikâye (the screen shows 3, docs/04).</summary>
         public int Stars { get; internal set; }
 
         public bool FirstSolve { get; internal set; }
@@ -81,7 +81,7 @@ namespace Lumo.Core
             record.Solved = true;
             record.Skipped = false;
 
-            if (profile.Mode == PlayMode.Master && level.Par >= 0)
+            if (profile.Mode != PlayMode.Explore && level.Par >= 0)
             {
                 if (record.Version != level.Version)
                 {
@@ -98,15 +98,19 @@ namespace Lumo.Core
                     record.BestMoves = moves;
                     record.BestTimeMs = timeMs;
                     outcome.NewBest = true;
-                    profile.PendingScores.Add(new PendingScore
+                    // Only Usta results go to the leaderboard (docs/04).
+                    if (profile.Mode == PlayMode.Master)
                     {
-                        LevelId = level.Id,
-                        Version = level.Version,
-                        Moves = moves,
-                        TimeMs = timeMs,
-                        Solution = new List<Move>(solution),
-                    });
-                    outcome.ScoreQueued = true;
+                        profile.PendingScores.Add(new PendingScore
+                        {
+                            LevelId = level.Id,
+                            Version = level.Version,
+                            Moves = moves,
+                            TimeMs = timeMs,
+                            Solution = new List<Move>(solution),
+                        });
+                        outcome.ScoreQueued = true;
+                    }
                 }
 
                 if (outcome.Stars == 3 && !record.ThreeStarRewarded)
@@ -153,7 +157,7 @@ namespace Lumo.Core
 
         /// <summary>
         /// Island 1 is always open. Later islands need the previous island's last level solved, the purchase for
-        /// islands past the free ones, and in Master mode the star gate. Explore mode has no star gate (docs/04).
+        /// islands past the free ones, and in Usta mode the star gate. Hikâye and Macera have no star gate (docs/04).
         /// </summary>
         public static bool IsIslandOpen(ProfileData profile, bool allIslands, int island)
         {
@@ -161,7 +165,7 @@ namespace Lumo.Core
             if (island == 1) return true;
             if (island > FreeIslands && !allIslands) return false;
             if (!IsSolved(profile, LevelId(island - 1, LevelsPerIsland))) return false;
-            return profile.Mode == PlayMode.Explore || TotalStars(profile) >= GateStars(island);
+            return profile.Mode != PlayMode.Master || TotalStars(profile) >= GateStars(island);
         }
 
         /// <summary>

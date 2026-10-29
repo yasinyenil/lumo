@@ -3,21 +3,21 @@
   "version": 1,
   "island": 5,
   "titleKey": "LVL_05_M5_TITLE",
-  "size": { "w": 7, "h": 10 },
+  "size": { "w": 10, "h": 7 },
   "par": 10,
   "mechanics": ["ice", "mirror", "prism", "rotor", "wall"],
   "pieces": [
-    { "type": "source", "x": 3, "y": 3, "dir": "E", "fixed": true },
-    { "type": "ice", "x": 4, "y": 0, "mirror": "\\", "fixed": false },
-    { "type": "mirror", "x": 5, "y": 1, "state": 1, "fixed": false },
+    { "type": "source", "x": 3, "y": 3, "dir": "S", "fixed": true },
+    { "type": "ice", "x": 0, "y": 2, "mirror": "/", "fixed": false },
     { "type": "mirror", "x": 1, "y": 1, "state": 0, "fixed": false },
-    { "type": "mirror", "x": 1, "y": 8, "state": 1, "fixed": false },
-    { "type": "prism", "x": 6, "y": 8, "dir": "N", "fixed": false },
-    { "type": "ice", "x": 3, "y": 6, "mirror": "/", "fixed": false },
-    { "type": "rotor", "x": 4, "y": 4, "state": 1, "running": true, "fixed": false },
-    { "type": "lamp", "x": 4, "y": 7, "color": "white" },
-    { "type": "lamp", "x": 4, "y": 9, "color": "white" },
-    { "type": "lamp", "x": 6, "y": 9, "color": "white" },
-    { "type": "wall", "x": 6, "y": 3 }
+    { "type": "mirror", "x": 1, "y": 5, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 8, "y": 5, "state": 0, "fixed": false },
+    { "type": "prism", "x": 8, "y": 0, "dir": "E", "fixed": false },
+    { "type": "ice", "x": 6, "y": 3, "mirror": "\\", "fixed": false },
+    { "type": "rotor", "x": 4, "y": 2, "state": 0, "running": true, "fixed": false },
+    { "type": "lamp", "x": 7, "y": 2, "color": "white" },
+    { "type": "lamp", "x": 9, "y": 2, "color": "white" },
+    { "type": "lamp", "x": 9, "y": 0, "color": "white" },
+    { "type": "wall", "x": 3, "y": 0 }
   ]
 }

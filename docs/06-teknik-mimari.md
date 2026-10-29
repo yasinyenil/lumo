@@ -4,13 +4,14 @@
 | Alan | Seçim | Not |
 |---|---|---|
 | Motor | Unity 6 LTS (6000.x) | Android + iOS tek kod tabanı |
-| Render | URP 2D Renderer, 2D Lights | Işın parlaması için 2D ışıklar + bloom |
+| Render | URP 17 (Universal Renderer), 3 kalite seviyesi (Low/Medium/High) | Gölgeler kapalı, Vulkan (Android) / Metal (iOS), ASTC, lineer renk; bloom + nötr tonemapping (`Lumo → Setup → URP, Quality and Platforms`) |
+| Kamera | Cinemachine 3 (Unity 6.6 paketi) | Genel bakış / ada / bulmaca kameraları, yumuşak geçiş (`MobileCameraController`) |
 | Dil | C# (.NET Standard 2.1) | |
 | Girdi | Input System | Dokunma, fare (editör), gamepad (ileride) |
 | UI | UI Toolkit | Menüler; oyun içi HUD da UI Toolkit |
 | Asset yönetimi | Addressables | Ada paketleri ayrı indirilebilir grup |
 | Lokalizasyon | Kendi tablo okuyucusu (`LocTable`), `Assets/Localization/Tables/*.txt` | TR + EN; Unity Localization'a geçiş açık (karar günlüğü) |
-| Animasyon | 2D Animation (iskelet) + DOTween | |
+| Animasyon | Kodla basit hareketler (şimdilik); sanatçı modelleri gelince Animator | |
 | Backend | Firebase Unity SDK | Auth, Firestore, Functions, Remote Config, Analytics, Crashlytics, App Check |
 | Sunucu kodu | Cloud Functions for Firebase (Node 20, TypeScript) | |
 | IAP | Unity IAP | Google Play Billing + StoreKit 2 |
@@ -71,7 +72,7 @@ Games/
 │   ├── firestore.rules
 │   ├── firestore.indexes.json
 │   └── remoteconfig.template.json
-├── tools/
+├── tools/                    # core, core-tests, services, flow, level-validator, level-gen (Ada 6–7 üretici), landscape (yataya döndürme), sim-parity
 │   ├── core/                      # Lumo.Core'u Unity'siz derleyen csproj (netstandard2.1, C# 9)
 │   ├── core-tests/                # EditMode testlerini `dotnet test` ile çalıştırır
 │   ├── level-validator/           # Seviye doğrulama + par yazma aracı
@@ -97,13 +98,21 @@ namespace Lumo.Core
         public bool IsSolved { get; }
     }
 
-    public enum MoveKind { Rotate, Place, Slide, Wait }   // dokun / taşı (Arg = hedef hücre) / buzu kaydır (Arg = Dir) / bekle
+    // dokun / taşı (Arg = hedef hücre) / buzu kaydır (Arg = Dir) / bekle / kaynağı kıs
+    public enum MoveKind { Rotate, Place, Slide, Wait, Dim }
     public readonly struct Move { public readonly int PieceIndex; public readonly MoveKind Kind; public readonly int Arg; }
-    public sealed class BeamResult { public IReadOnlyList<BeamSegment> Segments; public IReadOnlyDictionary<int, LightColor> LampHits; }
+    public enum Intensity { Dim, Soft, Bright }   // kaynağın gücü; ışınlar ve segmentler taşır
+    public static class SourceState { /* durum = yön | kısma adımı << 2; Facing, Intensity, Turn, Dim */ }
+    public sealed class BeamResult    // hedef = fener, zamanlı fener, kapı, Sisli, karanlık köşe
+    {
+        public IReadOnlyList<BeamSegment> Segments; public IReadOnlyDictionary<int, LightColor> LampHits;
+        public IReadOnlyDictionary<int, Intensity> IntensityHits; public bool IsSatisfied(int target);
+    }
 
-    public static class Rules         // tek hamle kuralı: dokunulan parça değişir, sonra saat bir tik ilerler
+    public static class Rules         // tek hamle: dokunulan parça değişir, saat bir tik ilerler, sonra kapılar kilitlenir
     {
         public static bool Apply(LevelData level, int[] cells, int[] states, Move move);   // cam, buz ve portal durumu = bulunduğu hücre
+        public static void Latch(LevelData level, int[] cells, int[] states);              // ışık alan, sırası gelmiş kapıları açar
     }
 
     public static class Solver        // BFS / A*; durum hash'i ile
@@ -146,7 +155,40 @@ Mevcut kod (`Scripts/Services/`, ikisi de `noEngineReferences: true`, `tools/ser
 ## Sunum katmanları (Faz 2)
 - `Lumo.Game.Flow` (`Scripts/Game/Flow/`, `noEngineReferences: true`, `tools/flow` ile Unity'siz derlenir): `LocTable`, `StoryCatalog` + `DialogueQueue` (hangi sahne ne zaman, bir kez), `MapModel` (ada/seviye durumu ve kilit nedeni), `LevelSession` (süre, ipucu politikası, sonuç kaydı; çözücü `Task.Run` ile ana thread dışında), `Nicknames`, `ParentalGate`, `Profiles`.
 - `Lumo.Game`: `BoardView` ızgarayı yer tutucu şekillerle çizer, renkleri sembolle de gösterir; `Dev/LevelView` gri kutu aracıdır.
-- `Lumo.UI`: `GameApp` (tek MonoBehaviour, UI Toolkit ekranlarını kodla kurar, servisleri Offline implementasyonlarla bağlar). Sahneyi `Lumo → Game → Create Game Scene` üretir.
+- `Lumo.UI` (v2): `GameApp` tek MonoBehaviour; ekranları UI Toolkit öğeleriyle kodla kurar, görünüm `Assets/_Project/UI/Lumo.uss` stil sayfasındadır (renk ve ölçü değişkenleri, `.lumo` köküyle temadan üstün seçiciler, `:hover`/`:active` geçişleri, metin boyutu ve "efektleri azalt" sınıfları). Yazı tipi Inter (SIL OFL, `UI/Fonts/`, lisansı yanında). İkonlar, yıldızlar, gece göğü, adalar, Lumo ve portreler `Painter2D` ve köşe renkli mesh ile çizilir (`Art.cs`): görüntü dosyası yok, her boyutta keskin. Düğmeler temanın `Button`'ı değil, `Clickable` taşıyan `Tap` öğesidir. Panel 1920×1080 yatay referans, yüksekliğe göre ölçeklenir; `Screen.safeArea` uygulanır. Tahta (`Lumo.Game.BoardView`) dünya uzayında çizilir ve HUD'un bıraktığı alana (`boardSlot` öğesinin dikdörtgeni) sığdırılır. Sahneyi `Lumo → Game → Create Game Scene` üretir (yatay yönlendirmeyi ve stil sayfasını da atar).
+- **Unity açıkken derleme denetimi:** Unity batch modu açık proje üzerinde çalışmaz; `Scripts/` ağacı editörün kendi `UnityEngine.*.dll` dosyalarına karşı geçici bir dotnet projesiyle derlenerek denetlenebilir (yerel kontrol, repoda değil).
+
+## 3D dünya ve sahne yapısı (v2)
+Tek sahne `Scenes/Game.unity`, `Lumo → Game → Create Game Scene (build + bake)` ile üretilir (batch:
+`-executeMethod Lumo.Editor.GameSceneBuilder.CreateCli`, `-noBake` ile pişirmesiz):
+```
+Game
+├── World                     WorldDirector (ada seçimi, ilerleme, ortam hareketleri)
+│   ├── Sea, Sun (Baked)
+│   └── Island01_RedCoral … Island07_PurpleClockTower      IslandProgress
+│       ├── Environment       Ground (static, MeshCollider), Lighthouse + LampRoom, Corals/Palms/… (mercan ve
+│       │                     benzerleri GPU instancing, diğerleri static batching)
+│       ├── Life              çiçekler, balıklar (ada kurtarılınca)
+│       ├── Fog               sis bulutları (ada kurtarılana kadar)
+│       ├── Puzzle            tahtanın çapası: bulmaca bu adanın düzlüğünde kurulur
+│       └── Lighting          Lighthouse Light (Mixed, düşük yoğunluk), Light Probes
+├── Cameras                   Main Camera (CinemachineBrain) + CM Overview / CM Island / CM Puzzle, MobileCameraController
+├── Post                      Volume (Bloom, Tonemapping, Color Adjustments, Vignette)
+├── UI                        UIDocument + GameApp
+└── Managers                  PuzzleManager
+```
+- **Işık:** güneş *Baked*, fener *Mixed* + emissive lamba; lightmap CPU ile düşük çözünürlükte (3 texel/birim) pişirilir,
+  dinamik parçalar (bulmaca, Lumo, çiçekler) light probe'lardan ışık alır. Occlusion culling hesaplanır.
+- **Bulmaca betikleri** (`Scripts/Game/World/`): `LightRaySolver` ışının nereye gittiğini ve hedeflere ulaşıp
+  ulaşmadığını dünya uzayında verir ama kuralları **Lumo.Core'un deterministik `BeamTracer`'ından** alır (çözücü, par,
+  sunucu ve testlerle aynı); `MirrorController` dokunulabilir parçayı işaretler (dokun ya da yana sürükle = bir adım
+  döndür); `PuzzleManager` oturumu, 3D tahtayı (`PuzzleView`) ve parmakları yönetir (sürükleyerek buz itme ve cam
+  taşıma dahil); `IslandProgress` fener yanınca adayı dönüştürür; `MobileCameraController` kameraları HUD'un boş
+  bıraktığı alana sığdırır, iki parmakla yakınlaştırma/hafif döndürme sağlar.
+- **Kural değişmedi:** ızgara, hamle, par ve sim-parity aynı; 3D yalnızca sunum katmanıdır.
+- **Performans hedefi:** orta telefonda 60 FPS, < 40 draw call, toplam < 15.000 üçgen (görünür sahne), < 200 MB bellek.
+  Bir ada görünümünde: adanın statik meshleri 1–2 batch, mercanlar instancing, tahta karoları tek mesh. Cihazda
+  ölçülmedi; Faz 6 kontrol listesinde.
 
 ## Kayıt ve senkronizasyon
 - **Yerel kayıt:** `persistentDataPath/save.json` (bütün profiller tek dosyada), `schemaVersion` + SHA-256 checksum. Yazma atomik (geçici dosya → yer değiştirme), önceki sağlam kayıt `save.bak`.

@@ -15,6 +15,30 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 
 ---
 
+## v2 geçişi — "Lumo ve Kayıp Alacakaranlık" (dal `feat/v2-alacakaranlik`)
+- [x] Yeni senaryo: kristal = denge sistemi, Sisli'nin sorumluluk alması, Tüla ve Kabuk yayları, sahneler 1.1–7.5, 4 aşamalı final (`02`, `03`, diyalog tablosu TR + EN)
+- [x] `Lumo.Core`: ışık yoğunluğu (parlak/yumuşak/kısık, `Move.Dim`), uyuyan bitki (`needs: bright`), Sisli, karanlık köşe, sıralı kapı (`Rules.Latch`) + EditMode testleri
+- [x] TS portu (`functions/src/sim`) ve sim-parity aynı kurallarla, 140 seviye
+- [x] Ekran yatay: 140 seviye çeyrek tur döndürüldü (par'lar aynı), panel 1920×1080, oyuncu ayarları yalnız yatay
+- [x] Ada 6 (yoğunluk/karanlık) ve Ada 7 (sıralı kapılar + final) seviyeleri yeniden üretildi (`tools/level-gen`); portal ve zamanlı fener Usta Adaları'na taşındı
+- [x] Üç mod: Hikâye / Macera / Usta
+- [x] UI baştan: stil sayfası, Inter yazı tipi, çizilen ikonlar ve sahneler, başlık ekranı, yatay harita + ada paneli, araç çubuklu seviye HUD'u, portreli diyaloglar, sonuç paneli, segmentli ayarlar
+- [x] Online kapalı (`online_enabled = false`), kod ve Functions duruyor
+- [ ] Unity'de Play ile uçtan uca deneme ve ekran görüntüleri (kullanıcı)
+
+### v2.1 — düşük poligonlu 3D ve kâğıt arayüz
+- [x] URP 17 + Cinemachine, Low/Medium/High kalite, Vulkan/Metal, ASTC, lineer renk, yatay
+- [x] Low-poly kit (palet atlası, 7 ada, fener, mercan…, Lumo, yengeç, bütün bulmaca parçaları) koddan
+- [x] Tek sahnede yedi ada (Environment/Puzzle/Lighting/Life/Fog), Baked güneş, light probes, occlusion culling
+- [x] `LightRaySolver`, `MirrorController`, `PuzzleManager`, `IslandProgress`, `MobileCameraController`
+- [x] Kâğıt temalı arayüz, Baloo 2, karakter kağıdındaki Lumo
+- [ ] Cihazda performans ölçümü (60 FPS, < 40 draw call, < 15k üçgen, < 200 MB)
+- [ ] Sanatçı modelleri ve animasyonlar (Lumo, Sisli, yan karakterler)
+- [ ] Ada anıları (mektuplar, çizimler) ve tohum koleksiyonu; "Lumo'nun kıyısı"
+- [ ] Ada 5'te "fazla parlak ışık buzu çatlatır" bulmacası (şimdilik yalnızca anlatıda)
+- [ ] Gece Bulmacaları (Sisli rehberliğinde, final sonrası)
+- [ ] Kırmızı Mercan dikey dilimi (10–15 dk, 3 ana bulmaca, CIN_00 + CIN_01) gerçek sanat ve sesle
+
 ## Faz 0 — Ön üretim (2 hafta)
 - [ ] Bu doküman setini gözden geçir, `00-index.md` karar günlüğüne onayları yaz
 - [ ] Kağıt prototip: kareli kağıt + ayna kartları ile 10 seviye; 2 çocuk (6–9) + 2 yetişkin ile dene

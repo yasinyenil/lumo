@@ -90,6 +90,13 @@ namespace Lumo.Services
         /// <summary>Seconds before the Explore mode hint pops up by itself (docs/04).</summary>
         public const string AutoHintSeconds = "auto_hint_seconds";
         public const int AutoHintSecondsDefault = 20;
+
+        /// <summary>
+        /// Master switch for the online features (daily puzzle, weekly, duel, leaderboard, cloud save). Off in v2:
+        /// the first release is fully offline and the code waits behind this flag (docs/07, decision 2026-10-28).
+        /// </summary>
+        public const string OnlineEnabled = "online_enabled";
+        public const bool OnlineEnabledDefault = false;
     }
 
     /// <summary>

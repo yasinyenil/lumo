@@ -1,0 +1,251 @@
+using System;
+using Lumo.Core;
+using Lumo.Game.Flow;
+using UnityEngine;
+
+namespace Lumo.Game.World
+{
+    /// <summary>
+    /// Runs the puzzle on an island: one LevelSession (rules, clock, hints, results in Lumo.Core / Lumo.Game.Flow),
+    /// its 3D board (PuzzleView) and the player's fingers. Taps turn pieces; a drag turns a mirror, pushes ice the
+    /// way of the drag or carries a glass to the cell where the finger lifts; tapping still works for every piece
+    /// ("seç + hedef hücreye dokun", docs/08). The UI decides when input reaches it and shows the result.
+    /// </summary>
+    public sealed class PuzzleManager : MonoBehaviour
+    {
+        [SerializeField] WorldDirector world;
+        [SerializeField] Camera cam;
+
+        PuzzleView _view;
+        Vector2 _pressAt;
+        int _pressPiece = -1;
+        bool _pressed;
+        float _pulseTime;
+        bool _wasMarked;
+
+        public LevelSession Session { get; private set; }
+        public int HintPiece { get; set; } = -1;
+        public int Selected { get; private set; } = -1;
+        public bool ReducedMotion { get; set; }
+
+        /// <summary>The source the Light button dims: the last dimmable source touched, else the first.</summary>
+        public int DimTarget { get; private set; } = -1;
+
+        /// <summary>A move went through (or undo/reset); the HUD refreshes.</summary>
+        public event Action Changed;
+
+        /// <summary>A tutorial-style notice for the speech bubble: a loc key.</summary>
+        public event Action<string> Notice;
+
+        public bool Active => Session != null;
+
+        public void Setup(WorldDirector worldDirector, Camera camera)
+        {
+            world = worldDirector;
+            cam = camera;
+        }
+
+        public Bounds BoardBounds => _view?.WorldBounds() ?? new Bounds();
+
+        public void Begin(LevelData level, ProfileData profile, int autoHintSeconds)
+        {
+            End();
+            Session = new LevelSession(level, profile, autoHintSeconds);
+            HintPiece = Selected = DimTarget = -1;
+            for (int i = 0; i < level.Pieces.Count; i++)
+                if (level.Pieces[i].CanDim) { DimTarget = i; break; }
+            _view ??= new PuzzleView(world.Kit);
+            var island = world.Island(level.Island);
+            _view.Show(Session.Board, island != null ? island.PuzzleAnchor : world.transform);
+            _view.Refresh(-1, -1, 0f);
+        }
+
+        public void End()
+        {
+            _view?.Clear();
+            Session = null;
+            _pressed = false;
+        }
+
+        public bool TryMove(Move move)
+        {
+            if (Session == null || !Session.TryMove(move)) return false;
+            if (move.PieceIndex >= 0) Nudge(move.PieceIndex);
+            AfterChange();
+            return true;
+        }
+
+        public void Undo()
+        {
+            if (Session != null && Session.Undo()) AfterChange();
+        }
+
+        public void Reset()
+        {
+            if (Session == null) return;
+            Session.Reset();
+            AfterChange();
+        }
+
+        public void Dim()
+        {
+            if (DimTarget >= 0) TryMove(Move.Dim(DimTarget));
+        }
+
+        void AfterChange()
+        {
+            HintPiece = -1;
+            Selected = -1;
+            _view.Refresh(HintPiece, Selected, 0f);
+            Changed?.Invoke();
+        }
+
+        void Nudge(int piece)
+        {
+            foreach (var mc in _view.Root.GetComponentsInChildren<MirrorController>())
+                if (mc.PieceIndex == piece) mc.Nudge();
+        }
+
+        // ---------------------------------------------------------------------------------------------------- Input
+
+        bool Cell(Vector2 screen, out int x, out int y)
+        {
+            x = y = -1;
+            if (_view?.Root == null || cam == null) return false;
+            var ray = cam.ScreenPointToRay(screen);
+            var plane = new Plane(_view.Root.up, _view.Root.position + _view.Root.up * 0.12f);
+            if (!plane.Raycast(ray, out float d)) return false;
+            var local = _view.Root.InverseTransformPoint(ray.GetPoint(d));
+            return LightRaySolver.LocalToCell(Session.Board.Width, Session.Board.Height, local, out x, out y);
+        }
+
+        int PieceUnder(Vector2 screen)
+        {
+            if (cam == null || _view == null) return -1;
+            var ray = cam.ScreenPointToRay(screen);
+            var hits = Physics.RaycastAll(ray, 500f);
+            float best = float.MaxValue;
+            int piece = -1;
+            foreach (var h in hits)
+            {
+                int p = _view.PieceOf(h.collider);
+                if (p >= 0 && h.distance < best)
+                {
+                    best = h.distance;
+                    piece = p;
+                }
+            }
+            // A tap on a cell holding a carried glass or ice counts too (their colliders move with them).
+            if (piece < 0 && Cell(screen, out int x, out int y)) piece = Session.Board.PieceAt(x, y);
+            return piece;
+        }
+
+        /// <summary>Finger down on the board (the UI already checked nothing of its own is under it).</summary>
+        public void Press(Vector2 screen)
+        {
+            if (Session == null || Session.Solved) return;
+            _pressed = true;
+            _pressAt = screen;
+            _pressPiece = PieceUnder(screen);
+        }
+
+        /// <summary>Finger up: a short press is a tap, a longer slide is a drag from the pressed piece.</summary>
+        public void Release(Vector2 screen)
+        {
+            if (!_pressed || Session == null || Session.Solved) return;
+            _pressed = false;
+            var delta = screen - _pressAt;
+            bool drag = delta.magnitude >= MirrorController.DragThresholdPixels;
+            var board = Session.Board;
+            var pieces = board.Level.Pieces;
+
+            if (drag && _pressPiece >= 0)
+            {
+                var p = pieces[_pressPiece];
+                if (p.CanSlide)
+                {
+                    TryMove(Move.Slide(_pressPiece, DragDir(_pressAt, screen)));
+                    return;
+                }
+                if (p.CanCarry)
+                {
+                    if (Cell(screen, out int tx, out int ty)) TryMove(Move.Place(_pressPiece, ty * board.Width + tx));
+                    return;
+                }
+                if (p.CanTouch)
+                {
+                    TryMove(Move.Rotate(_pressPiece));
+                    return;
+                }
+            }
+            if (!drag) Tap(screen);
+        }
+
+        /// <summary>The board direction of a drag, judged on screen against where the board's axes point.</summary>
+        Dir DragDir(Vector2 from, Vector2 to)
+        {
+            var o = cam.WorldToScreenPoint(_view.Root.position);
+            var east = (Vector2)(cam.WorldToScreenPoint(_view.Root.position + _view.Root.right) - o);
+            var north = (Vector2)(cam.WorldToScreenPoint(_view.Root.position + _view.Root.forward) - o);
+            var d = to - from;
+            float e = Vector2.Dot(d, east.normalized), n = Vector2.Dot(d, north.normalized);
+            return Mathf.Abs(e) >= Mathf.Abs(n) ? (e > 0 ? Dir.E : Dir.W) : (n > 0 ? Dir.N : Dir.S);
+        }
+
+        void Tap(Vector2 screen)
+        {
+            var board = Session.Board;
+            var pieces = board.Level.Pieces;
+            int piece = PieceUnder(screen);
+            bool inside = Cell(screen, out int x, out int y);
+
+            // Ice picked up: the next tap gives the direction to push it.
+            if (Selected >= 0 && pieces[Selected].CanSlide && piece != Selected)
+            {
+                if (!inside) return;
+                var (ix, iy) = board.PositionOf(Selected);
+                int dx = x - ix, dy = y - iy;
+                if (dx == 0 && dy == 0) return;
+                TryMove(Move.Slide(Selected, Mathf.Abs(dx) >= Mathf.Abs(dy) ? (dx > 0 ? Dir.E : Dir.W) : (dy > 0 ? Dir.N : Dir.S)));
+                return;
+            }
+
+            if (piece >= 0 && (pieces[piece].CanCarry || pieces[piece].CanSlide))
+            {
+                Selected = Selected == piece ? -1 : piece;
+                if (Selected >= 0) Notice?.Invoke(pieces[piece].CanSlide ? "UI_LEVEL_PUSH" : "UI_LEVEL_CARRY");
+                _view.Refresh(HintPiece, Selected, 1f);
+                return;
+            }
+
+            if (Selected >= 0)
+            {
+                if (inside) TryMove(Move.Place(Selected, y * board.Width + x));
+                return;
+            }
+
+            if (piece >= 0 && pieces[piece].CanDim)
+            {
+                DimTarget = piece;
+                if (!pieces[piece].CanTouch)
+                {
+                    TryMove(Move.Dim(piece));
+                    return;
+                }
+            }
+
+            if (piece >= 0) TryMove(Move.Rotate(piece));
+        }
+
+        void Update()
+        {
+            if (Session == null || _view == null) return;
+            bool marked = HintPiece >= 0 || Selected >= 0;
+            if (!marked && !_wasMarked) return;
+            _wasMarked = marked;
+            _pulseTime += Time.unscaledDeltaTime;
+            float pulse = marked && !ReducedMotion ? 0.5f + 0.5f * Mathf.Sin(_pulseTime * 6f) : 1f;
+            _view.Refresh(HintPiece, Selected, pulse);
+        }
+    }
+}

@@ -47,7 +47,8 @@ namespace Lumo.Core
 
         public bool IsMovable(int pieceIndex) =>
             pieceIndex >= 0 && pieceIndex < Level.Pieces.Count &&
-            (Level.Pieces[pieceIndex].CanTouch || Level.Pieces[pieceIndex].CanCarry || Level.Pieces[pieceIndex].CanSlide);
+            (Level.Pieces[pieceIndex].CanTouch || Level.Pieces[pieceIndex].CanCarry || Level.Pieces[pieceIndex].CanSlide ||
+             Level.Pieces[pieceIndex].CanDim);
 
         public bool IsLegal(Move move) => Rules.IsLegal(Level, _cellToPiece, _states, move);
 
@@ -129,6 +130,19 @@ namespace Lumo.Core
                     throw new LevelFormatException($"Level {level.Id}: portal pair '{p.Pair}' has {same} portals, needs 2");
             }
 
+            // Gates are numbered 1..n with no gaps or repeats, so the sequence is always clear to the player.
+            int gates = 0;
+            foreach (var p in level.Pieces)
+                if (p.Type == PieceType.Gate) gates++;
+            for (int order = 1; order <= gates; order++)
+            {
+                int same = 0;
+                foreach (var p in level.Pieces)
+                    if (p.Type == PieceType.Gate && p.Order == order) same++;
+                if (same != 1)
+                    throw new LevelFormatException($"Level {level.Id}: gates must be numbered 1..{gates} once each; {order} appears {same} times");
+            }
+
             return cells;
         }
 
@@ -136,6 +150,7 @@ namespace Lumo.Core
         {
             var states = new int[level.Pieces.Count];
             for (int i = 0; i < states.Length; i++) states[i] = level.InitialStateOf(i);
+            Rules.Latch(level, BuildCellIndex(level), states);
             return states;
         }
     }

@@ -3,16 +3,18 @@
   "version": 1,
   "island": 7,
   "titleKey": "LVL_07_05_TITLE",
-  "size": { "w": 6, "h": 8 },
-  "par": 5,
-  "mechanics": ["timedLamp", "mirror", "portal"],
+  "size": { "w": 8, "h": 6 },
+  "par": 7,
+  "mechanics": ["gate", "prism", "mirror"],
   "pieces": [
-    { "type": "source", "x": 3, "y": 7, "dir": "E", "fixed": true },
-    { "type": "mirror", "x": 5, "y": 7, "state": 0, "fixed": false },
-    { "type": "mirror", "x": 5, "y": 0, "state": 1, "fixed": false },
-    { "type": "portal", "x": 0, "y": 0, "pair": "A", "fixed": true },
-    { "type": "portal", "x": 3, "y": 6, "pair": "A", "fixed": true },
-    { "type": "mirror", "x": 0, "y": 6, "state": 1, "fixed": false },
-    { "type": "timedLamp", "x": 0, "y": 1, "color": "white", "period": 3, "window": [2, 2], "phase": 0 }
+    { "type": "source", "x": 6, "y": 5, "dir": "S", "fixed": true },
+    { "type": "gate", "x": 4, "y": 1, "order": 1, "color": "white" },
+    { "type": "gate", "x": 7, "y": 1, "order": 2, "color": "white" },
+    { "type": "lamp", "x": 3, "y": 4, "color": "white" },
+    { "type": "lamp", "x": 0, "y": 2, "color": "white" },
+    { "type": "prism", "x": 0, "y": 4, "dir": "W", "fixed": false },
+    { "type": "mirror", "x": 6, "y": 1, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 1, "state": 0, "fixed": false },
+    { "type": "wall", "x": 7, "y": 0 }
   ]
 }

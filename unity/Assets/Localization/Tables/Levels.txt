@@ -74,35 +74,35 @@ LVL_05_12_TITLE	Çift L	Double L
 LVL_05_13_TITLE	Saklanan İzler	Hidden Tracks
 LVL_05_14_TITLE	Buz Labirenti	Ice Maze
 LVL_05_15_TITLE	Buzul Feneri	Glacier Lighthouse
-LVL_06_01_TITLE	İlk Kapı	The First Door
-LVL_06_02_TITLE	İki Kapı	Two Doors
-LVL_06_03_TITLE	Taşınan Kapı	The Carried Door
-LVL_06_04_TITLE	Kapı ve Buz	Door and Ice
-LVL_06_05_TITLE	Kestirme	Shortcut
-LVL_06_06_TITLE	Kırmızı Kapı	The Red Door
-LVL_06_07_TITLE	Uzak Köşe	The Far Corner
-LVL_06_08_TITLE	Kolu Taşı	Carry the Arm
-LVL_06_09_TITLE	Derin Mağara	The Deep Cave
-LVL_06_10_TITLE	İkinci Çift	The Second Pair
-LVL_06_11_TITLE	Ateş Böcekleri	Fireflies
-LVL_06_12_TITLE	Kapılar Arası	Between Doors
-LVL_06_13_TITLE	Kısık Işık	Soft Light
-LVL_06_14_TITLE	Gizli Geçit	Secret Passage
-LVL_06_15_TITLE	Mağara Feneri	Cave Lighthouse
-LVL_07_01_TITLE	Tik	Tick
-LVL_07_02_TITLE	Tak	Tock
-LVL_07_03_TITLE	Aynı Saat	Same Clock
-LVL_07_04_TITLE	İki Saat	Two Clocks
-LVL_07_05_TITLE	Tam Zamanında	Right on Time
-LVL_07_06_TITLE	Bekle ve Kay	Wait and Slide
-LVL_07_07_TITLE	Kırmızı Saat	Red Hour
-LVL_07_08_TITLE	Aynı Anda	At the Same Time
-LVL_07_09_TITLE	Taşınan Saat	The Carried Clock
-LVL_07_10_TITLE	Saat Kulesi	Clock Tower
+LVL_06_01_TITLE	Kısık Işık	Dim Light
+LVL_06_02_TITLE	Yumuşak Adım	Soft Step
+LVL_06_03_TITLE	Uyuyan Çiçek	Sleeping Flower
+LVL_06_04_TITLE	Ay Köşesi	Moon Corner
+LVL_06_05_TITLE	Sessiz Yol	Quiet Path
+LVL_06_06_TITLE	Sisli Dönemeç	Misty Bend
+LVL_06_07_TITLE	Duvardaki İşaretler	Marks on the Wall
+LVL_06_08_TITLE	Uykucular	Sleepyheads
+LVL_06_09_TITLE	Kırmızı Fısıltı	Red Whisper
+LVL_06_10_TITLE	Buz Gibi Sessizlik	Icy Hush
+LVL_06_11_TITLE	Döner Gölge	Turning Shadow
+LVL_06_12_TITLE	Parlak ve Yumuşak	Bright and Soft
+LVL_06_13_TITLE	Mavi Sığınak	Blue Shelter
+LVL_06_14_TITLE	Derin Nefes	Deep Breath
+LVL_06_15_TITLE	Yüz Yüze	Face to Face
+LVL_07_01_TITLE	Bir, İki	One, Two
+LVL_07_02_TITLE	Sıra Sende	Your Turn
+LVL_07_03_TITLE	Üç Kapı	Three Gates
+LVL_07_04_TITLE	Gündüz ve Gece	Day and Night
+LVL_07_05_TITLE	Bölünen Saat	The Split Hour
+LVL_07_06_TITLE	Dönen Çark	Turning Wheel
+LVL_07_07_TITLE	Kayan Zaman	Sliding Time
+LVL_07_08_TITLE	Sessiz Saat	Quiet Hour
+LVL_07_09_TITLE	Uyuyan Kule	Sleeping Tower
+LVL_07_10_TITLE	Renkli Sıra	Colors in Order
 LVL_07_11_TITLE	Gece Yarısı	Midnight
-LVL_07_12_TITLE	Tek Tik	A Single Tick
-LVL_07_13_TITLE	Gün Batımı	Sunset
-LVL_07_14_TITLE	Buluşma Saati	Meeting Time
+LVL_07_12_TITLE	Yolları Birleştir	Join the Paths
+LVL_07_13_TITLE	Renkleri Dağıt	Share the Colors
+LVL_07_14_TITLE	Zamanı Ayarla	Set the Time
 LVL_07_15_TITLE	Alacakaranlık	Twilight
 LVL_01_M1_TITLE	Mercan Yılanı	Coral Snake
 LVL_01_M2_TITLE	Sütunlar	Columns

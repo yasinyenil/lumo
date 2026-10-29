@@ -20,8 +20,8 @@ function snapshot(level, cells, states) {
     states: [...states],
     solved: beam.solved,
     satisfied: beam.satisfied,
-    hits: [...beam.hits.entries()].sort((a, b) => a[0] - b[0]),
-    segments: beam.segments.map((s) => [s.sx, s.sy, s.ex, s.ey, s.dir, s.color, s.end]),
+    hits: [...beam.hits.entries()].sort((a, b) => a[0] - b[0]).map(([i, c]) => [i, c, beam.strength.get(i)]),
+    segments: beam.segments.map((s) => [s.sx, s.sy, s.ex, s.ey, s.dir, s.color, s.intensity, s.end]),
   };
 }
 

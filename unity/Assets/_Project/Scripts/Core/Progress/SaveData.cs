@@ -10,11 +10,17 @@ namespace Lumo.Core
         ThirteenPlus,
     }
 
-    /// <summary>Exploration (child default: hidden counter, unlimited hints) or Master (stars, leaderboard).</summary>
+    /// <summary>
+    /// The three difficulty modes (docs/04 "Zorluk katmanları"). Saved by name, so the order here is free.
+    /// Explore is "Hikâye": hidden counter, unlimited hints that come by themselves, no gates.
+    /// Adventure is "Macera": the standard game, stars and a move counter, free hints on request.
+    /// Master is "Usta": stars that open islands, paid hints after the first, leaderboard, Usta Adaları.
+    /// </summary>
     public enum PlayMode
     {
         Explore,
         Master,
+        Adventure,
     }
 
     /// <summary>One profile's best result on one level.</summary>

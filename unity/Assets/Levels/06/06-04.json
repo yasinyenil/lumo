@@ -3,16 +3,16 @@
   "version": 1,
   "island": 6,
   "titleKey": "LVL_06_04_TITLE",
-  "size": { "w": 6, "h": 8 },
-  "par": 4,
-  "mechanics": ["portal", "mirror", "ice"],
+  "size": { "w": 7, "h": 5 },
+  "par": 2,
+  "mechanics": ["shade", "mirror"],
   "pieces": [
-    { "type": "source", "x": 4, "y": 3, "dir": "W", "fixed": true },
-    { "type": "mirror", "x": 0, "y": 3, "state": 1, "fixed": false },
-    { "type": "mirror", "x": 0, "y": 0, "state": 0, "fixed": false },
-    { "type": "portal", "x": 5, "y": 0, "pair": "A", "fixed": true },
-    { "type": "portal", "x": 2, "y": 7, "pair": "A", "fixed": true },
-    { "type": "ice", "x": 4, "y": 5, "mirror": "\\", "fixed": false },
-    { "type": "lamp", "x": 5, "y": 4, "color": "white" }
-  ]
+    { "type": "source", "x": 6, "y": 1, "dir": "W", "fixed": true },
+    { "type": "shade", "x": 0, "y": 0 },
+    { "type": "lamp", "x": 3, "y": 3, "color": "white" },
+    { "type": "mirror", "x": 3, "y": 4, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 3, "y": 1, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 0, "y": 4, "state": 0, "fixed": true }
+  ],
+  "storyTrigger": "DLG_06_SHADE"
 }

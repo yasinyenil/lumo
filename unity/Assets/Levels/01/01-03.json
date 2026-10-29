@@ -3,15 +3,15 @@
   "version": 1,
   "island": 1,
   "titleKey": "LVL_01_03_TITLE",
-  "size": { "w": 5, "h": 7 },
+  "size": { "w": 7, "h": 5 },
   "par": 2,
   "mechanics": ["mirror"],
   "pieces": [
-    { "type": "source", "x": 0, "y": 3, "dir": "E", "fixed": true },
-    { "type": "mirror", "x": 2, "y": 3, "state": 1, "fixed": false },
-    { "type": "wall", "x": 2, "y": 0 },
-    { "type": "mirror", "x": 2, "y": 6, "state": 1, "fixed": false },
-    { "type": "lamp", "x": 4, "y": 6, "color": "white" }
+    { "type": "source", "x": 3, "y": 4, "dir": "S", "fixed": true },
+    { "type": "mirror", "x": 3, "y": 2, "state": 0, "fixed": false },
+    { "type": "wall", "x": 0, "y": 2 },
+    { "type": "mirror", "x": 6, "y": 2, "state": 0, "fixed": false },
+    { "type": "lamp", "x": 6, "y": 0, "color": "white" }
   ],
   "storyTrigger": "DLG_01_MIRROR"
 }

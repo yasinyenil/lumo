@@ -5,14 +5,17 @@ UI_COMMON_OK	Tamam	OK
 UI_COMMON_CANCEL	Vazgeç	Cancel
 UI_COMMON_TAP	Devam etmek için dokun	Tap to continue
 UI_COMMON_SKIP	Geç	Skip
+UI_COMMON_LOCKED	Kilitli	Locked
 UI_AGE_TITLE	Doğum yılını seç	Choose your birth year
 UI_AGE_CONTINUE	Devam	Continue
+UI_AGE_RANGE	{from} – {to}	{from} – {to}
+UI_AGE_PICK_YEAR	Hangi yıl?	Which year?
 UI_PROFILE_TITLE	Oyuncular	Players
 UI_PROFILE_ADD	Yeni oyuncu	New player
 UI_PROFILE_PLAY	Oyna	Play
 UI_PROFILE_REROLL	Başka bir ad	Another name
 UI_MAP_TITLE	Işıkadalar	Light Islands
-UI_MAP_PLAY	Oyna	Play
+UI_MAP_PLAY	Devam et	Continue
 UI_MAP_STARS	{stars} yıldız	{stars} stars
 UI_MAP_DUST	{dust} kristal tozu	{dust} crystal dust
 UI_MAP_SETTINGS	Ayarlar	Settings
@@ -21,6 +24,7 @@ UI_MAP_LOCK_PREVIOUS	Önceki adayı bitir	Finish the previous island
 UI_MAP_LOCK_PURCHASE	Tüm Adalar ile açılır	Opens with All Islands
 UI_MAP_LOCK_STARS	{stars} yıldız gerekli	Needs {stars} stars
 UI_MAP_MASTER	Usta seviyeleri	Master levels
+UI_MAP_ISLAND_PROGRESS	{done} / {total}	{done} / {total}
 UI_ISLAND_1	Kırmızı Mercan	Red Coral
 UI_ISLAND_2	Turuncu Hasat	Orange Harvest
 UI_ISLAND_3	Sarı Kum	Yellow Sands
@@ -60,16 +64,22 @@ UI_SETTINGS_LANGUAGE	Dil	Language
 UI_SETTINGS_LANG_TR	Türkçe	Türkçe
 UI_SETTINGS_LANG_EN	English	English
 UI_SETTINGS_MODE	Oyun modu	Game mode
-UI_MODE_EXPLORE	Keşif	Explore
+UI_MODE_EXPLORE	Hikâye	Story
 UI_MODE_MASTER	Usta	Master
+UI_MODE_ADVENTURE	Macera	Adventure
+UI_MODE_EXPLORE_DESC	Bol ipucu, hamle sayacı yok. Ailece ve küçükler için.	Plenty of hints and no move counter. For families and little ones.
+UI_MODE_ADVENTURE_DESC	Yıldız topla; ipucunu istediğinde al.	Collect stars and ask for hints when you want them.
+UI_MODE_MASTER_DESC	Yıldız kapıları, az ipucu ve Usta Adaları.	Star gates, fewer hints and the Master Islands.
 UI_SETTINGS_TEXT	Metin boyutu	Text size
 UI_TEXT_NORMAL	Normal	Normal
 UI_TEXT_LARGE	Büyük	Large
 UI_TEXT_XLARGE	Çok büyük	Extra large
-UI_SETTINGS_MOTION	Azaltılmış hareket	Reduced motion
+UI_SETTINGS_MOTION	Efektleri azalt	Reduce effects
 UI_SETTINGS_ON	Açık	On
 UI_SETTINGS_OFF	Kapalı	Off
-UI_SETTINGS_AGE	Yaş bandını değiştir	Change age band
+UI_SETTINGS_AGE	Yaş grubu	Age group
+UI_SETTINGS_MOTION_DESC	Hareket, parlama ve titreşim azalır.	Less motion, flashing and vibration.
+UI_SETTINGS_AGE_DESC	Bir yetişkin değiştirebilir.	A grown-up can change it.
 UI_GATE_TITLE	Büyükler için	For grown-ups
 UI_GATE_QUESTION	{a} kere {b} kaç eder?	What is {a} times {b}?
 UI_GATE_CLEAR	Sil	Clear
@@ -118,3 +128,9 @@ NAME_ANIMAL_09	Kirpi	Hedgehog
 NAME_ANIMAL_10	Yengeç	Crab
 NAME_ANIMAL_11	Ateşböceği	Firefly
 NAME_ANIMAL_12	Denizatı	Seahorse
+UI_TITLE_GAME	Lumo	Lumo
+UI_TITLE_SUB	ve Kayıp Alacakaranlık	and the Lost Twilight
+UI_TITLE_PLAY	Oyna	Play
+UI_INTENSITY_BRIGHT	Parlak	Bright
+UI_INTENSITY_SOFT	Yumuşak	Soft
+UI_INTENSITY_DIM	Kısık	Dim

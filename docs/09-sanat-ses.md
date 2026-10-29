@@ -1,10 +1,22 @@
 # 09 · Sanat ve Ses
 
-## Görsel stil
-- **El boyaması hissi veren 2D**, yumuşak kenarlar, guaj/suluboya dokusu. Referans ruh hali: Ghibli arka planları + Alto's Odyssey sadeliği.
-- Sis içindeki dünya **desatüre gri-mavi**; fener yanınca ada kademeli olarak renklenir (shader ile saturasyon geçişi). Bu, oyunun en önemli ödül anıdır.
+## Görsel stil (v2: düşük poligonlu 3D)
+- **Sıcak, masalsı, düşük poligonlu 3D** (URP): düz gölgelendirilmiş yüzeyler, yumuşak pastel renkler, gün batımı
+  gökyüzü (şeftali-pembe), turkuaz deniz. Referans görseller: mercan kumsalı, yosunlu ayna, kayalara sıkışmış yengeç,
+  kırmızı-beyaz fener (kullanıcının 2026-10-29 eklediği dört görsel). Sulu boya 2D yerine bu stil seçildi çünkü
+  modeller kodla üretilebiliyor, sanatçı modelleri geldiğinde aynı sahne yapısına yerleşir.
+- **Low-poly kit** (`Scripts/Game/World/Props.cs`): her ada parçası ve bulmaca parçası koddan üretilen bir mesh; bütün
+  renkler tek bir **16×16 palet atlası** (`World/Palette.png`) üzerindeki karelerden gelir, böylece bir adanın statik
+  meshleri tek materyal ve tek batch olur. Bütçeler: ada zemini < 2000 üçgen (gerçekte ~350), mercan < 300, fener < 800.
+- Sis altındaki ada **soluk atlas** (`PaletteFaded.png`) ile gri; adanın son seviyesi çözülünce fener yanar, atlas renkliye
+  döner, çiçekler açar, balıklar döner, sis bulutları kalkar (`IslandProgress`). Oyunun en önemli ödül anı budur.
 - Işın: parlak çekirdek + yumuşak bloom, renk camından geçince rengi değişir. Işın oyunun en kontrastlı öğesidir; hiçbir arka plan öğesi onunla yarışmaz.
 - Karakterler: büyük göz, yuvarlak formlar, 3–4 renkli basit paletler. Lumo her ekranda en parlak nesnedir.
+- **Lumo** (karakter kağıdı, 2026-10-29): yuvarlak sarı ışık ruhu, kocaman kehribar gözler, pembe yanaklar, küçük
+  gülümseme, kısa kollar ve ayaklar, sıcak bir hale. 3D'de ışıldayan (emissive) gövde + yüz; arayüzde aynı tasarım
+  Painter2D ile çizilir (`LumoArt`). Mutlu hâli kapalı gözler ve kalkık kollar.
+- **Arayüz**: kâğıt hissi; krem kartlar, alt kenarı koyu (hafif kabartma), kahverengi yazı, bal turuncusu ana düğme,
+  yuvarlak kâğıt düğmeler, yuvarlak hatlı Baloo 2 yazı tipi (SIL OFL, Türkçe karakterleri tam). Ayrıntı: [08](08-ui-ux-erisilebilirlik.md).
 
 ## Ada paletleri
 | Ada | Ana renk | Destek | Atmosfer |

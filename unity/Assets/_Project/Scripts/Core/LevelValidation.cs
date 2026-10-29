@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
 namespace Lumo.Core
@@ -21,7 +21,7 @@ namespace Lumo.Core
     public static class LevelValidation
     {
         public const int MaxMovablePieces = 12;
-        public const int MinWidth = 5, MinHeight = 7, MaxWidth = 8, MaxHeight = 11;
+        public const int MinWidth = 7, MinHeight = 5, MaxWidth = 11, MaxHeight = 8;
 
         static readonly Regex IdPattern = new Regex(@"^(\d{2})-(\d{2}|M\d+)$");
 
@@ -54,8 +54,8 @@ namespace Lumo.Core
             {
                 var p = level.Pieces[i];
                 if (p.Type == PieceType.Source) sources++;
-                if (p.Type == PieceType.Lamp || p.Type == PieceType.TimedLamp) lamps++;
-                if (p.CanTouch || p.CanCarry || p.CanSlide) movable++;
+                if (p.IsTarget && p.Type != PieceType.Shade) lamps++;
+                if (p.CanTouch || p.CanCarry || p.CanSlide || p.CanDim) movable++;
             }
 
             if (sources == 0) report.Errors.Add("no source");

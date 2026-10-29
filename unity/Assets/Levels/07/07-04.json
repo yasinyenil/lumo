@@ -3,15 +3,18 @@
   "version": 1,
   "island": 7,
   "titleKey": "LVL_07_04_TITLE",
-  "size": { "w": 6, "h": 8 },
-  "par": 5,
-  "mechanics": ["timedLamp", "prism", "mirror"],
+  "size": { "w": 8, "h": 6 },
+  "par": 8,
+  "mechanics": ["gate", "glass", "mirror"],
   "pieces": [
-    { "type": "source", "x": 2, "y": 7, "dir": "S", "fixed": true },
-    { "type": "prism", "x": 2, "y": 0, "dir": "S", "fixed": false },
-    { "type": "mirror", "x": 0, "y": 0, "state": 0, "fixed": false },
-    { "type": "mirror", "x": 0, "y": 6, "state": 1, "fixed": false },
-    { "type": "timedLamp", "x": 4, "y": 6, "color": "white", "period": 3, "window": [0, 1], "phase": 2 },
-    { "type": "timedLamp", "x": 4, "y": 0, "color": "white", "period": 2, "window": [0, 0], "phase": 1 }
-  ]
+    { "type": "source", "x": 6, "y": 5, "dir": "N", "fixed": false },
+    { "type": "gate", "x": 2, "y": 0, "order": 1, "color": "yellow" },
+    { "type": "gate", "x": 6, "y": 2, "order": 2, "color": "blue" },
+    { "type": "lamp", "x": 5, "y": 5, "color": "white" },
+    { "type": "glass", "x": 2, "y": 1, "color": "yellow", "fixed": true },
+    { "type": "glass", "x": 6, "y": 4, "color": "blue", "fixed": true },
+    { "type": "mirror", "x": 7, "y": 0, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 2, "y": 5, "state": 1, "fixed": false }
+  ],
+  "storyTrigger": "DLG_07_DAYNIGHT"
 }

@@ -4,7 +4,11 @@
     "references": [
         "Lumo.Core",
         "Lumo.Game",
-        "Lumo.UI"
+        "Lumo.UI",
+        "Lumo.Game.Flow",
+        "Unity.Cinemachine",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
     ],
     "includePlatforms": [
         "Editor"

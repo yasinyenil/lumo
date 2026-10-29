@@ -1,0 +1,69 @@
+using UnityEngine;
+
+namespace Lumo.Game.World
+{
+    /// <summary>
+    /// The archipelago in the scene: finds islands, shows which are restored, picks an island under a tap and keeps
+    /// the small ambient motions going (fish circling, the sea breathing). Built by Lumo → Game → Create Game Scene.
+    /// </summary>
+    public sealed class WorldDirector : MonoBehaviour
+    {
+        [SerializeField] WorldKit kit;
+        [SerializeField] IslandProgress[] islands = new IslandProgress[0];
+        [SerializeField] Transform sea;
+        [SerializeField] Transform[] swimmers = new Transform[0];
+
+        public WorldKit Kit => kit;
+
+        public void Setup(WorldKit worldKit, IslandProgress[] islandList, Transform seaPlane, Transform[] fish)
+        {
+            kit = worldKit;
+            islands = islandList;
+            sea = seaPlane;
+            swimmers = fish;
+        }
+
+        public IslandProgress Island(int island)
+        {
+            foreach (var i in islands)
+                if (i != null && i.Island == island) return i;
+            return null;
+        }
+
+        public Vector3 IslandCenter(int island) => Island(island)?.transform.position ?? Vector3.zero;
+
+        /// <summary>Restored islands from the profile: <paramref name="restored"/>[i] for island i + 1.</summary>
+        public void ApplyProgress(System.Func<int, bool> restored, bool animate)
+        {
+            foreach (var i in islands)
+                if (i != null) i.Apply(restored(i.Island), animate);
+        }
+
+        /// <summary>The island whose ground is under a screen point, or 0.</summary>
+        public int Pick(Camera cam, Vector2 screen)
+        {
+            if (cam == null) return 0;
+            var ray = cam.ScreenPointToRay(screen);
+            if (!Physics.Raycast(ray, out var hit, 2000f)) return 0;
+            var island = hit.collider.GetComponentInParent<IslandProgress>();
+            return island != null ? island.Island : 0;
+        }
+
+        /// <summary>The bounds that hold every island, for the overview camera.</summary>
+        public Bounds Extent()
+        {
+            var b = new Bounds(transform.position, Vector3.zero);
+            foreach (var i in islands)
+                if (i != null) b.Encapsulate(new Bounds(i.transform.position, new Vector3(28f, 6f, 28f)));
+            return b;
+        }
+
+        void Update()
+        {
+            float t = Time.time;
+            if (sea != null) sea.position = new Vector3(sea.position.x, -0.55f + Mathf.Sin(t * 0.6f) * 0.05f, sea.position.z);
+            for (int i = 0; i < swimmers.Length; i++)
+                if (swimmers[i] != null) swimmers[i].localRotation = Quaternion.Euler(0f, t * (12f + i * 3f) * (i % 2 == 0 ? 1f : -1f), 0f);
+        }
+    }
+}

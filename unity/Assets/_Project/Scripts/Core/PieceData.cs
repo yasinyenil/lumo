@@ -18,6 +18,12 @@ namespace Lumo.Core
         Portal,
         /// <summary>A lamp that only counts on some ticks: its state is the tick within Period, lit-able in [WindowFrom, WindowTo].</summary>
         TimedLamp,
+        /// <summary>A gate that latches open once lit, but only after every gate with a lower Order has (Ada 7).</summary>
+        Gate,
+        /// <summary>Sisli: needs light no stronger than soft. Light stops at him (Ada 6).</summary>
+        Sisli,
+        /// <summary>A shaded corner where someone sleeps: no light stronger than dim may reach it. Light passes over it.</summary>
+        Shade,
     }
 
     /// <summary>Immutable description of one piece as authored in the level file.</summary>
@@ -49,9 +55,22 @@ namespace Lumo.Core
         /// <summary>Portal pair label; exactly two portals share one.</summary>
         public string Pair { get; }
 
+        /// <summary>Source: the intensity it starts at.</summary>
+        public Intensity Intensity { get; }
+
+        /// <summary>Source: the player can dim it (Move.Dim), even when it cannot be turned.</summary>
+        public bool Dimmable { get; }
+
+        /// <summary>Lamp or gate: the weakest light that lights it. Dim means any light.</summary>
+        public Intensity MinIntensity { get; }
+
+        /// <summary>Gate: its place in the sequence, from 1.</summary>
+        public int Order { get; }
+
         public PieceData(PieceType type, int x, int y, Dir dir = Dir.N, int state = 0,
             LightColor color = LightColor.White, bool isFixed = true, bool running = false, string pair = null,
-            int period = 1, int windowFrom = 0, int windowTo = 0)
+            int period = 1, int windowFrom = 0, int windowTo = 0, Intensity intensity = Intensity.Bright,
+            bool dimmable = false, Intensity minIntensity = Intensity.Dim, int order = 0)
         {
             Type = type;
             X = x;
@@ -65,10 +84,21 @@ namespace Lumo.Core
             Period = period;
             WindowFrom = windowFrom;
             WindowTo = windowTo;
+            Intensity = intensity;
+            Dimmable = dimmable;
+            MinIntensity = minIntensity;
+            Order = order;
         }
 
         /// <summary>The player can tap this piece.</summary>
         public bool CanTouch => !Fixed && (Type == PieceType.Mirror || Type == PieceType.Source || Type == PieceType.Rotor || Type == PieceType.Prism);
+
+        /// <summary>The player can change this source's intensity.</summary>
+        public bool CanDim => Type == PieceType.Source && Dimmable;
+
+        /// <summary>The piece is one of the level's goals: every target must be satisfied at once.</summary>
+        public bool IsTarget => Type == PieceType.Lamp || Type == PieceType.TimedLamp || Type == PieceType.Gate ||
+                                Type == PieceType.Sisli || Type == PieceType.Shade;
 
         /// <summary>The player can carry this piece to another cell (a color glass or a movable portal).</summary>
         public bool CanCarry => !Fixed && (Type == PieceType.Glass || Type == PieceType.Portal);
@@ -89,6 +119,8 @@ namespace Lumo.Core
             {
                 if (Type == PieceType.Rotor) return Running || !Fixed ? RotorState.Count : 1;
                 if (Type == PieceType.TimedLamp) return Period;
+                if (Type == PieceType.Gate) return 2;
+                if (Type == PieceType.Source && Dimmable) return SourceState.DimmableCount;
                 if (Fixed) return 1;
                 switch (Type)
                 {
@@ -106,7 +138,7 @@ namespace Lumo.Core
             {
                 switch (Type)
                 {
-                    case PieceType.Source:
+                    case PieceType.Source: return SourceState.Encode(Dir, Intensity);
                     case PieceType.Prism: return (int)Dir;
                     case PieceType.Mirror: return State;
                     case PieceType.Rotor: return RotorState.Encode(State, Running);
@@ -116,11 +148,20 @@ namespace Lumo.Core
             }
         }
 
-        public static PieceData Source(int x, int y, Dir dir, bool isFixed = true) =>
-            new PieceData(PieceType.Source, x, y, dir: dir, isFixed: isFixed);
+        public static PieceData Source(int x, int y, Dir dir, bool isFixed = true,
+            Intensity intensity = Intensity.Bright, bool dimmable = false) =>
+            new PieceData(PieceType.Source, x, y, dir: dir, isFixed: isFixed, intensity: intensity, dimmable: dimmable);
 
-        public static PieceData Lamp(int x, int y, LightColor color = LightColor.White) =>
-            new PieceData(PieceType.Lamp, x, y, color: color);
+        public static PieceData Lamp(int x, int y, LightColor color = LightColor.White, Intensity needs = Intensity.Dim) =>
+            new PieceData(PieceType.Lamp, x, y, color: color, minIntensity: needs);
+
+        /// <summary>Gate number <paramref name="order"/> (from 1); it starts closed.</summary>
+        public static PieceData Gate(int x, int y, int order, LightColor color = LightColor.White, Intensity needs = Intensity.Dim) =>
+            new PieceData(PieceType.Gate, x, y, color: color, minIntensity: needs, order: order);
+
+        public static PieceData Sisli(int x, int y) => new PieceData(PieceType.Sisli, x, y);
+
+        public static PieceData Shade(int x, int y) => new PieceData(PieceType.Shade, x, y);
 
         public static PieceData Wall(int x, int y) => new PieceData(PieceType.Wall, x, y);
 

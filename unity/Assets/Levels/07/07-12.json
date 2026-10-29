@@ -3,19 +3,20 @@
   "version": 1,
   "island": 7,
   "titleKey": "LVL_07_12_TITLE",
-  "size": { "w": 7, "h": 10 },
-  "par": 10,
-  "mechanics": ["timedLamp", "prism", "mirror", "ice", "rotor", "wall"],
+  "size": { "w": 10, "h": 7 },
+  "par": 6,
+  "mechanics": ["mirror", "prism"],
   "pieces": [
-    { "type": "source", "x": 4, "y": 5, "dir": "E", "fixed": true },
-    { "type": "prism", "x": 6, "y": 5, "dir": "N", "fixed": false },
-    { "type": "mirror", "x": 6, "y": 8, "state": 0, "fixed": false },
-    { "type": "mirror", "x": 0, "y": 8, "state": 1, "fixed": false },
-    { "type": "mirror", "x": 0, "y": 2, "state": 0, "fixed": false },
-    { "type": "ice", "x": 4, "y": 2, "mirror": "/", "fixed": false },
-    { "type": "rotor", "x": 5, "y": 4, "state": 1, "running": true, "fixed": false },
-    { "type": "lamp", "x": 2, "y": 4, "color": "white" },
-    { "type": "timedLamp", "x": 6, "y": 3, "color": "white", "period": 4, "window": [3, 3], "phase": 1 },
-    { "type": "wall", "x": 6, "y": 2 }
-  ]
+    { "type": "source", "x": 4, "y": 6, "dir": "S", "fixed": true },
+    { "type": "lamp", "x": 6, "y": 1, "color": "white" },
+    { "type": "lamp", "x": 4, "y": 4, "color": "white" },
+    { "type": "lamp", "x": 7, "y": 3, "color": "white" },
+    { "type": "prism", "x": 6, "y": 5, "dir": "S", "fixed": false },
+    { "type": "mirror", "x": 6, "y": 3, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 8, "y": 1, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 4, "y": 1, "state": 0, "fixed": false },
+    { "type": "mirror", "x": 8, "y": 5, "state": 1, "fixed": true },
+    { "type": "wall", "x": 5, "y": 0 }
+  ],
+  "storyTrigger": "DLG_07_FINAL1"
 }

@@ -12,6 +12,8 @@ namespace Lumo.Core
         Slide,
         /// <summary>Press the clock button: nothing changes but time. Only in levels with a timed lamp.</summary>
         Wait,
+        /// <summary>Dim a dimmable source one step: bright → soft → dim → bright.</summary>
+        Dim,
     }
 
     public readonly struct Move : IEquatable<Move>
@@ -32,6 +34,8 @@ namespace Lumo.Core
         public static Move Place(int pieceIndex, int cell) => new Move(pieceIndex, MoveKind.Place, cell);
 
         public static Move Wait() => new Move(-1, MoveKind.Wait);
+
+        public static Move Dim(int pieceIndex) => new Move(pieceIndex, MoveKind.Dim);
 
         public static Move Slide(int pieceIndex, Dir dir) => new Move(pieceIndex, MoveKind.Slide, (int)dir);
 

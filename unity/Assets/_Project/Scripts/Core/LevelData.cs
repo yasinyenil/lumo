@@ -58,6 +58,35 @@ namespace Lumo.Core
             }
         }
 
+        public bool HasGates
+        {
+            get
+            {
+                foreach (var p in Pieces)
+                    if (p.Type == PieceType.Gate) return true;
+                return false;
+            }
+        }
+
+        /// <summary>The level has a dimmable source, so the HUD shows the intensity control.</summary>
+        public bool HasDimmer
+        {
+            get
+            {
+                foreach (var p in Pieces)
+                    if (p.CanDim) return true;
+                return false;
+            }
+        }
+
+        /// <summary>Index of the gate numbered <paramref name="order"/>, or -1.</summary>
+        public int GateWithOrder(int order)
+        {
+            for (int i = 0; i < Pieces.Count; i++)
+                if (Pieces[i].Type == PieceType.Gate && Pieces[i].Order == order) return i;
+            return -1;
+        }
+
         /// <summary>How many values piece <paramref name="i"/>'s state can take; a movable glass can be on any cell.</summary>
         public int StateCountOf(int i) => Pieces[i].CanCarry || Pieces[i].CanSlide ? Width * Height : Pieces[i].StateCount;
 

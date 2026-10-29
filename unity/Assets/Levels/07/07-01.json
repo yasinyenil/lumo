@@ -3,14 +3,15 @@
   "version": 1,
   "island": 7,
   "titleKey": "LVL_07_01_TITLE",
-  "size": { "w": 5, "h": 7 },
-  "par": 4,
-  "mechanics": ["timedLamp", "mirror"],
+  "size": { "w": 7, "h": 5 },
+  "par": 6,
+  "mechanics": ["gate"],
   "pieces": [
-    { "type": "source", "x": 0, "y": 0, "dir": "N", "fixed": true },
-    { "type": "mirror", "x": 0, "y": 6, "state": 1, "fixed": false },
-    { "type": "mirror", "x": 4, "y": 6, "state": 0, "fixed": false },
-    { "type": "timedLamp", "x": 4, "y": 2, "color": "white", "period": 4, "window": [0, 1], "phase": 0 }
+    { "type": "source", "x": 2, "y": 1, "dir": "S", "fixed": false },
+    { "type": "gate", "x": 6, "y": 1, "order": 1, "color": "white" },
+    { "type": "gate", "x": 0, "y": 1, "order": 2, "color": "white" },
+    { "type": "lamp", "x": 2, "y": 4, "color": "white" },
+    { "type": "wall", "x": 0, "y": 2 }
   ],
-  "storyTrigger": "DLG_07_CLOCK"
+  "storyTrigger": "DLG_07_GATE"
 }
