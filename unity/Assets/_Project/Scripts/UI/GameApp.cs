@@ -136,6 +136,7 @@ namespace Lumo.UI
             if (puzzle == null) puzzle = FindAnyObjectByType<PuzzleManager>();
             if (world == null || cameras == null || puzzle == null)
                 throw new InvalidOperationException("The scene has no 3D world. Run Lumo > Game > Create Game Scene again.");
+            if (GetComponent<FramePacer>() == null) gameObject.AddComponent<FramePacer>();
             puzzle.Changed += OnPuzzleChanged;
             puzzle.Notice += Bubble;
         }
@@ -286,6 +287,7 @@ namespace Lumo.UI
             _sheet = null;
             _mapBar = null;
             _tags.Clear();
+            _tagsKey = default;
             _view = View.None;
         }
 
@@ -315,7 +317,10 @@ namespace Lumo.UI
             _toast.text = text;
             _toast.RemoveFromClassList("toast--hidden");
             _toastUntil = Time.unscaledTime + 2.6f;
+            _toastShown = true;
         }
+
+        bool _toastShown;
 
         /// <summary>A paper page over a softly dimmed world, with a back button and a title.</summary>
         VisualElement Page(string title, Action back)
@@ -526,12 +531,21 @@ namespace Lumo.UI
             }
         }
 
+        Matrix4x4 _tagsView;
+        (int, int, bool, float) _tagsKey;
+
         /// <summary>Keeps each island's tag above its island as the camera moves.</summary>
         void PlaceTags()
         {
             if (_tags.Count == 0 || _root.panel == null) return;
             var cam = cameras.Camera;
             if (cam == null) return;
+            // Only when the view changed: the camera moved, the screen resized, the sheet opened or a tag got its size.
+            var view = cam.projectionMatrix * cam.worldToCameraMatrix;
+            var key = (Screen.width, Screen.height, _sheet != null, _tags[_tags.Count - 1].tag.layout.width);
+            if (view == _tagsView && key == _tagsKey) return;
+            _tagsView = view;
+            _tagsKey = key;
             foreach (var (island, tag) in _tags)
             {
                 var p = world.IslandCenter(island) + Vector3.up * 7.5f;
@@ -835,27 +849,59 @@ namespace Lumo.UI
             }
         }
 
+        // What the HUD shows now; UpdateHud runs every frame but only rewrites what changed (no per-frame strings).
+        Label _hudFor;
+        int _hudMoves, _hudSeconds, _hudHint, _hudDim, _hudSkip;
+
         void UpdateHud()
         {
             var session = Session;
             if (session == null) return;
-            if (_moves != null) _moves.text = _loc.Get("UI_LEVEL_MOVES", ("moves", session.MoveCount), ("par", session.Level.Par));
-            if (_time != null) _time.text = _loc.Get("UI_LEVEL_TIME", ("time", session.ElapsedMs / 1000));
+            if (_hudFor != _moves)
+            {
+                _hudFor = _moves;
+                _hudMoves = _hudSeconds = _hudHint = _hudDim = _hudSkip = -1;
+            }
 
-            _hintButton.text = session.FreeHintLeft ? T("UI_LEVEL_HINT") : _loc.Get("UI_LEVEL_HINT_COST", ("cost", Progression.DustHint));
+            if (_moves != null && session.MoveCount != _hudMoves)
+            {
+                _hudMoves = session.MoveCount;
+                _moves.text = _loc.Get("UI_LEVEL_MOVES", ("moves", session.MoveCount), ("par", session.Level.Par));
+            }
+            int seconds = (int)(session.ElapsedMs / 1000);
+            if (_time != null && seconds != _hudSeconds)
+            {
+                _hudSeconds = seconds;
+                _time.text = _loc.Get("UI_LEVEL_TIME", ("time", seconds));
+            }
+
+            int hint = session.FreeHintLeft ? 1 : 0;
+            if (hint != _hudHint)
+            {
+                _hudHint = hint;
+                _hintButton.text = session.FreeHintLeft ? T("UI_LEVEL_HINT") : _loc.Get("UI_LEVEL_HINT_COST", ("cost", Progression.DustHint));
+            }
 
             if (_dimButton != null)
             {
                 var level = SourceState.Intensity(session.Board.GetState(puzzle.DimTarget));
-                _dimButton.text = T(level == Intensity.Bright ? "UI_INTENSITY_BRIGHT" : level == Intensity.Soft ? "UI_INTENSITY_SOFT" : "UI_INTENSITY_DIM");
-                _dimButton.Q<Icon>("icon")?.Set(level == Intensity.Bright ? IconKind.SunBright : level == Intensity.Soft ? IconKind.SunSoft : IconKind.Moon, Palette.Ink);
-                if (_avatar != null) _avatar.Mood = level == Intensity.Bright ? Palette.Sun : level == Intensity.Soft ? Palette.Hex(0xFFE9A8) : Palette.Hex(0xBFD4F2);
+                if ((int)level != _hudDim)
+                {
+                    _hudDim = (int)level;
+                    _dimButton.text = T(level == Intensity.Bright ? "UI_INTENSITY_BRIGHT" : level == Intensity.Soft ? "UI_INTENSITY_SOFT" : "UI_INTENSITY_DIM");
+                    _dimButton.Q<Icon>("icon")?.Set(level == Intensity.Bright ? IconKind.SunBright : level == Intensity.Soft ? IconKind.SunSoft : IconKind.Moon, Palette.Ink);
+                    if (_avatar != null) _avatar.Mood = level == Intensity.Bright ? Palette.Sun : level == Intensity.Soft ? Palette.Hex(0xFFE9A8) : Palette.Hex(0xBFD4F2);
+                }
             }
 
             // Skips are for stuck players: offered after two hints or three minutes (docs/04 "İlerleme ve kilitler").
             bool stuck = session.HintsUsed >= 2 || session.ElapsedMs >= 180_000;
-            bool canSkip = stuck && !session.Solved && Progression.CanSkip(Profile, AllIslands, session.Level.Id);
-            _skipButton.style.display = canSkip ? DisplayStyle.Flex : DisplayStyle.None;
+            int canSkip = stuck && !session.Solved && Progression.CanSkip(Profile, AllIslands, session.Level.Id) ? 1 : 0;
+            if (canSkip != _hudSkip)
+            {
+                _hudSkip = canSkip;
+                _skipButton.style.display = canSkip == 1 ? DisplayStyle.Flex : DisplayStyle.None;
+            }
         }
 
         async void Hint()
@@ -1091,7 +1137,11 @@ namespace Lumo.UI
         void Update()
         {
             if (_root == null) return;
-            if (Time.unscaledTime > _toastUntil) _toast.AddToClassList("toast--hidden");
+            if (_toastShown && Time.unscaledTime > _toastUntil)
+            {
+                _toastShown = false;
+                _toast.AddToClassList("toast--hidden");
+            }
             if (Screen.safeArea != _safeArea) ApplySafeArea();
 
             var pointer = Pointer.current;

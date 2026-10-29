@@ -32,6 +32,7 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 - [x] Tek sahnede yedi ada (Environment/Puzzle/Lighting/Life/Fog), Baked güneş, light probes, occlusion culling
 - [x] `LightRaySolver`, `MirrorController`, `PuzzleManager`, `IslandProgress`, `MobileCameraController`
 - [x] Kâğıt temalı arayüz, Baloo 2, karakter kağıdındaki Lumo
+- [x] Performans temeli: 60 FPS hedefi, uyarlanır kalite (`FrameBudget`), kare başına simülasyon/HUD/materyal işi kaldırıldı
 - [ ] Cihazda performans ölçümü (60 FPS, < 40 draw call, < 15k üçgen, < 200 MB)
 - [ ] Sanatçı modelleri ve animasyonlar (Lumo, Sisli, yan karakterler)
 - [ ] Ada anıları (mektuplar, çizimler) ve tohum koleksiyonu; "Lumo'nun kıyısı"

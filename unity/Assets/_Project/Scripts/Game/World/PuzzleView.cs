@@ -19,12 +19,17 @@ namespace Lumo.Game.World
             public Material Own;
             public Renderer Extra;
             public Material ExtraOwn;
+            public MirrorController Touch;
         }
 
         readonly WorldKit _kit;
         readonly List<PieceGo> _pieces = new List<PieceGo>();
         readonly List<LineRenderer> _cores = new List<LineRenderer>();
         readonly List<LineRenderer> _glows = new List<LineRenderer>();
+        readonly List<WorldRay> _rays = new List<WorldRay>();
+        // Private materials of this board (colors that change per piece); destroyed with it so levels do not leak them.
+        readonly List<Material> _owned = new List<Material>();
+        Color _markColor;
         Transform _root;
         Board _board;
         Renderer _mark;
@@ -70,7 +75,7 @@ namespace Lumo.Game.World
             Part(_root, "Tiles", M($"tiles{board.Width}x{board.Height}:{design.TileA}:{design.TileB}",
                 () => Props.Tiles(board.Width, board.Height, design.TileA, design.TileB)), _kit.atlas, Vector3.zero);
 
-            _markMat = _kit.Own(_kit.beam, Color.clear);
+            _markMat = Own(_kit.beam, Color.clear);
             _mark = Part(_root, "Mark", M("mark", Props.MarkRing), _markMat, Vector3.zero);
             _mark.gameObject.SetActive(false);
 
@@ -81,11 +86,20 @@ namespace Lumo.Game.World
         public void Clear()
         {
             if (_root != null) Object.Destroy(_root.gameObject);
+            foreach (var m in _owned) Object.Destroy(m);
+            _owned.Clear();
             _root = null;
             _board = null;
             _pieces.Clear();
             _cores.Clear();
             _glows.Clear();
+        }
+
+        Material Own(Material template, Color color)
+        {
+            var m = _kit.Own(template, color);
+            _owned.Add(m);
+            return m;
         }
 
         Vector3 Cell(float x, float y) => LightRaySolver.CellToLocal(_board.Width, _board.Height, x, y, 0.12f);
@@ -152,7 +166,7 @@ namespace Lumo.Game.World
             switch (p.Type)
             {
                 case PieceType.Source:
-                    go.Own = _kit.Own(_kit.glow, Pal.Of(Pal.LumoYellow));
+                    go.Own = Own(_kit.glow, Pal.Of(Pal.LumoYellow));
                     go.Main = Part(turn, "Body", M("lumoBody", Props.LumoBody), go.Own, Vector3.zero);
                     Part(turn, "Face", M("lumoFace", Props.LumoFace), _kit.atlas, Vector3.zero);
                     if (!p.Fixed) Part(root, "Turnable", M("mark", Props.MarkRing), _kit.Colored(_kit.beam, new Color(0.6f, 0.9f, 1f, 0.5f)), Vector3.zero);
@@ -160,11 +174,11 @@ namespace Lumo.Game.World
                 case PieceType.Lamp:
                 case PieceType.TimedLamp:
                     Part(root, "Post", M("lampPost", Props.LampPost), _kit.atlas, Vector3.zero);
-                    go.Own = _kit.Own(_kit.glow, ToColor(p.Color) * 0.3f);
+                    go.Own = Own(_kit.glow, ToColor(p.Color) * 0.3f);
                     go.Main = Part(root, "Orb", M("orb", Props.Orb), go.Own, new Vector3(0f, 0.68f, 0f));
                     if (p.Type == PieceType.TimedLamp)
                     {
-                        go.ExtraOwn = _kit.Own(_kit.glow, Pal.Of(Pal.Purple));
+                        go.ExtraOwn = Own(_kit.glow, Pal.Of(Pal.Purple));
                         go.Extra = Part(root, "Clock", M("clockRing", () =>
                         {
                             var k = new MeshKit();
@@ -189,13 +203,13 @@ namespace Lumo.Game.World
                     break;
                 case PieceType.Mirror:
                     Part(turn, "Frame", M(p.Fixed ? "mirrorFixed" : "mirror", () => Props.MirrorFrame(!p.Fixed)), _kit.atlas, Vector3.zero);
-                    go.Own = _kit.Own(_kit.tint, Pal.Of(Pal.Mirror));
+                    go.Own = Own(_kit.tint, Pal.Of(Pal.Mirror));
                     go.Main = Part(turn, "Glass", M("mirrorGlass", Props.MirrorGlass), go.Own, Vector3.zero);
                     break;
                 case PieceType.Rotor:
                     Part(root, "Base", M("rotor", Props.Rotor), _kit.atlas, Vector3.zero);
                     Part(turn, "Frame", M("mirror", () => Props.MirrorFrame(true)), _kit.atlas, new Vector3(0f, 0.15f, 0f), 0f, 0.85f);
-                    go.Own = _kit.Own(_kit.tint, Pal.Of(Pal.Orange));
+                    go.Own = Own(_kit.tint, Pal.Of(Pal.Orange));
                     go.Main = Part(turn, "Glass", M("mirrorGlass", Props.MirrorGlass), go.Own, new Vector3(0f, 0.15f, 0f), 0f, 0.85f);
                     break;
                 case PieceType.Prism:
@@ -204,7 +218,7 @@ namespace Lumo.Game.World
                 case PieceType.Glass:
                     Part(root, "Stand", M("glassStand", Props.GlassStand), _kit.atlas, Vector3.zero);
                     var c = ToColor(p.Color);
-                    go.Own = _kit.Own(_kit.tintTransparent, new Color(c.r, c.g, c.b, 0.7f));
+                    go.Own = Own(_kit.tintTransparent, new Color(c.r, c.g, c.b, 0.7f));
                     go.Main = Part(root, "Pane", M("glassPane", Props.GlassPane), go.Own, Vector3.zero);
                     Symbol(root, p.Color, 0.5f);
                     break;
@@ -213,19 +227,19 @@ namespace Lumo.Game.World
                     Object.Destroy(box);
                     break;
                 case PieceType.Ice:
-                    go.Own = _kit.Own(_kit.tintTransparent, new Color(0.75f, 0.9f, 1f, 0.75f));
+                    go.Own = Own(_kit.tintTransparent, new Color(0.75f, 0.9f, 1f, 0.75f));
                     go.Main = Part(root, "Ice", M("iceBlock", Props.IceBlock), go.Own, Vector3.zero);
                     if (p.State != 2) Part(root, "Frozen", M("mirrorGlass", Props.MirrorGlass), _kit.Colored(_kit.tint, Pal.Of(Pal.Mirror)),
                         Vector3.down * 0.15f, p.State == 0 ? -45f : 45f, 0.9f);
                     break;
                 case PieceType.Portal:
                     Part(root, "Ring", M("portal", Props.PortalRing), _kit.atlas, Vector3.zero);
-                    go.Own = _kit.Own(_kit.glow, PairTint(p.Pair));
+                    go.Own = Own(_kit.glow, PairTint(p.Pair));
                     go.Main = Part(root, "Core", M("orb", Props.Orb), go.Own, new Vector3(0f, 0.55f, 0f), 0f, 1.3f);
                     break;
                 case PieceType.Gate:
                     Part(root, "Arch", M("gateArch", Props.GateArch), _kit.atlas, Vector3.zero);
-                    go.Own = _kit.Own(_kit.glow, Pal.Of(Pal.Lavender) * 0.5f);
+                    go.Own = Own(_kit.glow, Pal.Of(Pal.Lavender) * 0.5f);
                     go.Main = Part(root, "Door", M("gateDoor", Props.GateDoor), go.Own, Vector3.zero);
                     for (int s = 0; s < p.Order; s++)
                         Part(root, "Stud", M("stud", () =>
@@ -237,17 +251,21 @@ namespace Lumo.Game.World
                     Symbol(root, p.Color, 1.25f);
                     break;
                 case PieceType.Sisli:
-                    go.Own = _kit.Own(_kit.tint, Pal.Of(Pal.Stone));
+                    go.Own = Own(_kit.tint, Pal.Of(Pal.Stone));
                     go.Main = Part(turn, "Body", M("sisli", Props.SisliBody), go.Own, Vector3.zero);
                     Part(turn, "Face", M("sisliFace", Props.SisliFace), _kit.atlas, Vector3.zero);
                     break;
                 case PieceType.Shade:
                     Part(root, "Patch", M("shade", Props.ShadePatch), _kit.Colored(_kit.tint, Pal.Of(Pal.Navy)), Vector3.zero);
-                    go.Own = _kit.Own(_kit.glow, new Color(0.8f, 0.85f, 1f));
+                    go.Own = Own(_kit.glow, new Color(0.8f, 0.85f, 1f));
                     go.Main = Part(root, "Moon", M("moon", Props.Moon), go.Own, Vector3.zero);
                     break;
             }
-            if (p.CanTouch || p.CanDim) root.gameObject.AddComponent<MirrorController>().Init(index);
+            if (p.CanTouch || p.CanDim)
+            {
+                go.Touch = root.gameObject.AddComponent<MirrorController>();
+                go.Touch.Init(index);
+            }
             return go;
         }
 
@@ -267,6 +285,16 @@ namespace Lumo.Game.World
             return -1;
         }
 
+        /// <summary>The short bounce of a piece that just turned.</summary>
+        public void Nudge(int piece)
+        {
+            if (piece >= 0 && piece < _pieces.Count) _pieces[piece].Touch?.Nudge();
+        }
+
+        /// <summary>
+        /// Redraws the board from its state: pieces, colors, beams and the mark. Traces the beam once, so it runs
+        /// after a move, undo, reset or hint only, never per frame; <see cref="Pulse"/> animates the mark in between.
+        /// </summary>
         /// <param name="hintPiece">Piece to mark for a hint, or -1.</param>
         /// <param name="selected">Glass, portal or ice picked up, or -1.</param>
         /// <param name="pulse">0..1; a constant when effects are reduced.</param>
@@ -334,11 +362,12 @@ namespace Lumo.Game.World
             if (marked >= 0)
             {
                 _mark.transform.localPosition = _pieces[marked].Root.localPosition;
-                var c = selected >= 0 ? new Color(1f, 1f, 1f) : new Color(1f, 0.6f, 0.95f);
-                WorldKit.SetColor(_markMat, c * (0.35f + 0.65f * pulse));
+                _markColor = selected >= 0 ? new Color(1f, 1f, 1f) : new Color(1f, 0.6f, 0.95f);
+                Pulse(pulse);
             }
 
-            var rays = LightRaySolver.Rays(_board, _root);
+            LightRaySolver.Rays(_board, beam, _root, _rays);
+            var rays = _rays;
             for (int s = 0; s < rays.Count; s++)
             {
                 if (s >= _cores.Count)
@@ -357,6 +386,12 @@ namespace Lumo.Game.World
                 _cores[s].enabled = false;
                 _glows[s].enabled = false;
             }
+        }
+
+        /// <summary>Brightness of the hint / selection mark (0..1), without touching the rest of the board.</summary>
+        public void Pulse(float pulse)
+        {
+            if (_markMat != null) WorldKit.SetColor(_markMat, _markColor * (0.35f + 0.65f * pulse));
         }
 
         static void Set(LineRenderer line, WorldRay r, float width, Color c)

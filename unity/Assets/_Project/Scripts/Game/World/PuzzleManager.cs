@@ -21,10 +21,22 @@ namespace Lumo.Game.World
         int _pressPiece = -1;
         bool _pressed;
         float _pulseTime;
-        bool _wasMarked;
+        int _hintPiece = -1;
+        readonly RaycastHit[] _hits = new RaycastHit[16];
 
         public LevelSession Session { get; private set; }
-        public int HintPiece { get; set; } = -1;
+
+        /// <summary>Piece the hint points at, or -1; setting it redraws the mark.</summary>
+        public int HintPiece
+        {
+            get => _hintPiece;
+            set
+            {
+                if (_hintPiece == value) return;
+                _hintPiece = value;
+                if (Session != null) _view?.Refresh(_hintPiece, Selected, 1f);
+            }
+        }
         public int Selected { get; private set; } = -1;
         public bool ReducedMotion { get; set; }
 
@@ -51,7 +63,7 @@ namespace Lumo.Game.World
         {
             End();
             Session = new LevelSession(level, profile, autoHintSeconds);
-            HintPiece = Selected = DimTarget = -1;
+            _hintPiece = Selected = DimTarget = -1;
             for (int i = 0; i < level.Pieces.Count; i++)
                 if (level.Pieces[i].CanDim) { DimTarget = i; break; }
             _view ??= new PuzzleView(world.Kit);
@@ -94,17 +106,13 @@ namespace Lumo.Game.World
 
         void AfterChange()
         {
-            HintPiece = -1;
+            _hintPiece = -1;
             Selected = -1;
-            _view.Refresh(HintPiece, Selected, 0f);
+            _view.Refresh(_hintPiece, Selected, 0f);
             Changed?.Invoke();
         }
 
-        void Nudge(int piece)
-        {
-            foreach (var mc in _view.Root.GetComponentsInChildren<MirrorController>())
-                if (mc.PieceIndex == piece) mc.Nudge();
-        }
+        void Nudge(int piece) => _view.Nudge(piece);
 
         // ---------------------------------------------------------------------------------------------------- Input
 
@@ -123,11 +131,12 @@ namespace Lumo.Game.World
         {
             if (cam == null || _view == null) return -1;
             var ray = cam.ScreenPointToRay(screen);
-            var hits = Physics.RaycastAll(ray, 500f);
+            int count = Physics.RaycastNonAlloc(ray, _hits, 500f);
             float best = float.MaxValue;
             int piece = -1;
-            foreach (var h in hits)
+            for (int i = 0; i < count; i++)
             {
+                var h = _hits[i];
                 int p = _view.PieceOf(h.collider);
                 if (p >= 0 && h.distance < best)
                 {
@@ -237,15 +246,12 @@ namespace Lumo.Game.World
             if (piece >= 0) TryMove(Move.Rotate(piece));
         }
 
+        // Only the mark pulses per frame; the board itself redraws on moves (PuzzleView.Refresh).
         void Update()
         {
-            if (Session == null || _view == null) return;
-            bool marked = HintPiece >= 0 || Selected >= 0;
-            if (!marked && !_wasMarked) return;
-            _wasMarked = marked;
+            if (Session == null || _view == null || (_hintPiece < 0 && Selected < 0)) return;
             _pulseTime += Time.unscaledDeltaTime;
-            float pulse = marked && !ReducedMotion ? 0.5f + 0.5f * Mathf.Sin(_pulseTime * 6f) : 1f;
-            _view.Refresh(HintPiece, Selected, pulse);
+            _view.Pulse(ReducedMotion ? 1f : 0.5f + 0.5f * Mathf.Sin(_pulseTime * 6f));
         }
     }
 }
