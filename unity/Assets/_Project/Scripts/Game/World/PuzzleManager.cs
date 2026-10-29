@@ -95,6 +95,7 @@ namespace Lumo.Game.World
                 _view.Lit += (piece, color) => Lit?.Invoke(piece, color);
                 _view.Celebrated += () => Celebrated?.Invoke();
             }
+            _view.Costume = Wardrobe.Worn(profile);
             var island = world.Island(level.Island);
             _view.Show(Session.Board, island != null ? island.PuzzleAnchor : world.transform);
             _view.Refresh(-1, -1, 0f, animate: false);

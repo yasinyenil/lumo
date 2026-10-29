@@ -39,7 +39,7 @@ namespace Lumo.UI
 
         const int SolvedPauseMs = 1100;
 
-        enum View { None, Title, Map, Players, Level, Settings, AgeGate }
+        enum View { None, Title, Map, Players, Level, Settings, AgeGate, Shore }
 
         readonly Dictionary<string, LevelData> _levels = new Dictionary<string, LevelData>();
         readonly System.Random _rng = new System.Random();
@@ -252,6 +252,7 @@ namespace Lumo.UI
             Ui.SetClass(_root, "reduced-motion", _save.Settings.ReducedMotion);
             puzzle.ReducedMotion = _save.Settings.ReducedMotion;
             cameras.ReducedMotion = _save.Settings.ReducedMotion;
+            if (world.Shore != null) world.Shore.ReducedMotion = _save.Settings.ReducedMotion;
             _audio.SoundOn = _save.Settings.Sound;
             _audio.MusicOn = _save.Settings.Music;
             _feedback.Haptics = _save.Settings.Haptics && !_save.Settings.ReducedMotion;
@@ -359,6 +360,7 @@ namespace Lumo.UI
         {
             Clear();
             _view = View.Title;
+            LumoArt.Worn = Wardrobe.Worn(Profile);
             cameras.ShowOverview(world.Extent(), Free(0f, 0f, 380f), drift: true);
             MenuMusic();
 
@@ -508,6 +510,9 @@ namespace Lumo.UI
             var bar = Ui.Box("topbar");
             var who = Ui.Button(Nicknames.Display(_loc, Profile.Nickname), ShowPlayers, IconKind.Players, "btn--paper");
             bar.Add(who);
+            LumoArt.Worn = Wardrobe.Worn(Profile);
+            if (world.Shore != null) bar.Add(Ui.Button(T("UI_SHORE_TITLE"), ShowShore, IconKind.Home, "btn--paper"));
+            bar.Add(Ui.Button(T("UI_WARDROBE_TITLE"), OpenWardrobe, IconKind.Star, "btn--paper"));
             bar.Add(Ui.Box("grow"));
             bar.Add(Ui.Chip(IconKind.Star, Progression.TotalStars(Profile).ToString()));
             bar.Add(Ui.Chip(IconKind.Dust, Profile.Dust.ToString(), Palette.Sky));
@@ -559,6 +564,159 @@ namespace Lumo.UI
                     done ? "btn--paper" : "btn--primary", "map-daily"));
                 DailyLevel(); // made in the background while the player looks at the map
             }
+        }
+
+        // ------------------------------------------------------------------------------------------------------
+        // Lumo'nun Kıyısı and the wardrobe (docs/12 v2.1): crystal dust buys decorations and costumes, never money.
+
+        int _shoreSlot = -1;
+
+        void ShowShore()
+        {
+            if (world.Shore == null) return;
+            Clear();
+            _view = View.Shore;
+            _shoreSlot = -1;
+            LumoArt.Worn = Wardrobe.Worn(Profile);
+            cameras.ShowIsland(world.Shore.Center, Free(150f, 0f, 120f));
+            MenuMusic();
+
+            var bar = Ui.Box("topbar");
+            bar.Add(Ui.IconButton(IconKind.Back, ShowMap, "btn--round"));
+            bar.Add(Ui.Text(T("UI_SHORE_TITLE"), "t-title", "topbar__title"));
+            bar.Add(Ui.Chip(IconKind.Dust, Profile.Dust.ToString(), Palette.Sky));
+            bar.Add(Ui.Button(T("UI_WARDROBE_TITLE"), OpenWardrobe, IconKind.Star, "btn--paper"));
+            _screen.Add(bar);
+            _screen.Add(Ui.Text(T("UI_SHORE_HINT"), "t-body", "t-center", "shore-hint"));
+            RefreshShore();
+        }
+
+        void RefreshShore() => world.Shore?.Show(Shore.Layout(Profile), Wardrobe.Worn(Profile), _shoreSlot);
+
+        void OpenShoreSlot(int slot)
+        {
+            _shoreSlot = slot;
+            RefreshShore();
+            var (_, card) = OpenModal("sheet");
+            card.AddToClassList("picker");
+            card.Add(Ui.Text(_loc.Get("UI_SHORE_SPOT", ("number", slot + 1)), "t-title", "t-accent", "t-center"));
+
+            var current = Shore.Layout(Profile)[slot];
+            var grid = Ui.Box("picker-grid");
+            foreach (var item in Shore.All)
+            {
+                var info = item;
+                string name = T(info.NameKey);
+                if (Shore.Owns(Profile, info.Id))
+                {
+                    bool here = current == info.Id;
+                    grid.Add(Ui.Button(name, () => PlaceOnShore(slot, info.Id), here ? IconKind.Check : IconKind.None,
+                        here ? "btn--primary" : "btn--paper", "picker-item"));
+                }
+                else if (info.Source == ShoreSource.Dust)
+                {
+                    grid.Add(Ui.Button(_loc.Get("UI_SHOP_PRICE", ("name", name), ("price", info.Price)),
+                        () => ConfirmBuy(name, info.Price, () => Shore.TryBuy(Profile, info.Id), () => PlaceOnShore(slot, info.Id)),
+                        IconKind.Dust, "btn--paper", "picker-item"));
+                }
+                else
+                {
+                    var island = T($"UI_ISLAND_{info.Island}");
+                    grid.Add(Ui.Button(name, () => Toast(_loc.Get("UI_SHORE_KEEPSAKE_HINT", ("island", island))), IconKind.Lock,
+                        "btn--paper", "picker-item", "picker-item--locked"));
+                }
+            }
+            card.Add(grid);
+
+            var row = Ui.Box("row");
+            row.style.marginTop = 20f;
+            row.style.justifyContent = Justify.Center;
+            row.Add(Ui.Button(T("UI_COMMON_CLOSE"), () =>
+            {
+                CloseOverlay();
+                _shoreSlot = -1;
+                RefreshShore();
+            }));
+            if (current != "") row.Add(Ui.Button(T("UI_SHORE_EMPTY"), () => PlaceOnShore(slot, ""), IconKind.Reset));
+            card.Add(row);
+        }
+
+        void PlaceOnShore(int slot, string id)
+        {
+            if (Shore.Place(Profile, slot, id)) Persist();
+            ShowShore();
+        }
+
+        void OpenWardrobe()
+        {
+            var (_, card) = OpenModal("sheet");
+            card.AddToClassList("picker");
+            var header = Ui.Box("row");
+            header.Add(Ui.Text(T("UI_WARDROBE_TITLE"), "t-title", "t-accent", "grow"));
+            header.Add(Ui.Chip(IconKind.Dust, Profile.Dust.ToString(), Palette.Sky));
+            header.Add(Ui.IconButton(IconKind.Close, CloseOverlay, "btn--round"));
+            card.Add(header);
+
+            var worn = Wardrobe.Worn(Profile);
+            var grid = Ui.Box("picker-grid");
+            foreach (var costume in Wardrobe.Shown(Profile))
+            {
+                var c = costume;
+                string name = T(c.NameKey);
+                var cell = Ui.Box("costume");
+                var art = new LumoArt { Costume = c.Id, Happy = c.Id == worn };
+                art.AddToClassList("costume__art");
+                cell.Add(art);
+                cell.Add(Ui.Text(name, "t-heading", "t-center"));
+                if (c.Id == worn) cell.Add(Ui.Button(T("UI_WARDROBE_WORN"), null, IconKind.Check, "btn--primary"));
+                else if (Wardrobe.Owns(Profile, c.Id)) cell.Add(Ui.Button(T("UI_WARDROBE_WEAR"), () => WearCostume(c.Id)));
+                else cell.Add(Ui.Button(c.Price.ToString(), () => ConfirmBuy(name, c.Price, () => Wardrobe.TryBuy(Profile, c.Id), () => WearCostume(c.Id)),
+                    IconKind.Dust, "btn--paper"));
+                grid.Add(cell);
+            }
+            card.Add(grid);
+        }
+
+        void WearCostume(string id)
+        {
+            if (Wardrobe.Wear(Profile, id)) Persist();
+            LumoArt.Worn = Wardrobe.Worn(Profile);
+            // Rebuild the screen behind (dust chip, the shore's Lumo), then show the wardrobe again.
+            if (_view == View.Shore) ShowShore();
+            else ShowMap();
+            OpenWardrobe();
+        }
+
+        /// <summary>Spending dust always asks first: a child's mis-tap must not empty the jar (docs/10).</summary>
+        void ConfirmBuy(string name, int price, Func<BuyResult> buy, Action then)
+        {
+            if (Profile.Dust < price)
+            {
+                Toast(T("UI_LEVEL_NO_DUST"));
+                return;
+            }
+            var (_, card) = OpenModal();
+            card.Add(Ui.Text(_loc.Get("UI_SHOP_CONFIRM", ("name", name), ("price", price)), "t-body", "t-center"));
+            var row = Ui.Box("row");
+            row.style.marginTop = 28f;
+            row.style.justifyContent = Justify.Center;
+            row.Add(Ui.Button(T("UI_COMMON_CANCEL"), CloseOverlay));
+            row.Add(Ui.Button(T("UI_SHOP_BUY"), () =>
+            {
+                var result = buy();
+                if (result == BuyResult.Bought || result == BuyResult.AlreadyOwned)
+                {
+                    Persist();
+                    CloseOverlay();
+                    then();
+                }
+                else
+                {
+                    CloseOverlay();
+                    Toast(T("UI_LEVEL_NO_DUST"));
+                }
+            }, IconKind.Dust, "btn--primary"));
+            card.Add(row);
         }
 
         // ------------------------------------------------------------------------------------------------------
@@ -1309,13 +1467,22 @@ namespace Lumo.UI
                 if (pointer != null && pointer.press.wasReleasedThisFrame && _overlay == null && _sheet == null)
                 {
                     var screen = pointer.position.ReadValue();
-                    if (!OverUi(screen))
+                    if (!OverUi(screen) && world.Shore != null && world.Shore.Contains(cameras.Camera, screen))
+                        ShowShore();
+                    else if (!OverUi(screen))
                     {
                         int island = world.Pick(cameras.Camera, screen);
                         var info = _islands?.Find(i => i.Island == island);
                         if (info != null) OnIsland(info);
                     }
                 }
+            }
+
+            if (_view == View.Shore && pointer != null && pointer.press.wasReleasedThisFrame && _overlay == null)
+            {
+                var screen = pointer.position.ReadValue();
+                int slot = OverUi(screen) ? -1 : world.Shore.SlotAt(cameras.Camera, screen);
+                if (slot >= 0) OpenShoreSlot(slot);
             }
 
             if (_view != View.Level || Session == null) return;

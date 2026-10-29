@@ -31,6 +31,9 @@ namespace Lumo.Game.World
 
         public bool ReducedMotion { get; set; }
 
+        /// <summary>The costume Lumo wears on the board (Wardrobe id); set before Show.</summary>
+        public string Costume { get; set; }
+
         readonly TweenSet _tweens = new TweenSet();
         readonly List<WorldRay> _shown = new List<WorldRay>();
         readonly List<float> _grow = new List<float>();
@@ -271,6 +274,8 @@ namespace Lumo.Game.World
                     go.Own = Own(_kit.glow, Pal.Of(Pal.LumoYellow));
                     go.Main = Part(turn, "Body", M("lumoBody", Props.LumoBody), go.Own, Vector3.zero);
                     Part(turn, "Face", M("lumoFace", Props.LumoFace), _kit.atlas, Vector3.zero);
+                    var accessory = Wearables.Costume(Costume);
+                    if (accessory != null) Part(turn, "Costume", accessory, _kit.atlas, Vector3.zero);
                     if (!p.Fixed) Part(root, "Turnable", M("mark", Props.MarkRing), _kit.Colored(_kit.beam, new Color(0.6f, 0.9f, 1f, 0.5f)), Vector3.zero);
                     break;
                 case PieceType.Lamp:

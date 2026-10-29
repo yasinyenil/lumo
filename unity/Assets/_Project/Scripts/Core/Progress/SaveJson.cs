@@ -97,6 +97,11 @@ namespace Lumo.Core
                         ["stars"] = (long)kv.Value.Stars,
                     };
 
+                var costumes = new List<string>(p.Costumes);
+                costumes.Sort(string.CompareOrdinal);
+                var shoreItems = new List<string>(p.ShoreItems);
+                shoreItems.Sort(string.CompareOrdinal);
+
                 var achievements = new List<string>(p.Achievements);
                 achievements.Sort(string.CompareOrdinal);
                 var seen = new List<string>(p.SeenScenes);
@@ -125,6 +130,9 @@ namespace Lumo.Core
                     ["ageBand"] = p.AgeBand.ToString(),
                     ["mode"] = p.Mode.ToString(),
                     ["costume"] = p.Costume,
+                    ["costumes"] = costumes,
+                    ["shoreItems"] = shoreItems,
+                    ["shoreLayout"] = new List<object>(p.ShoreLayout),
                     ["dust"] = (long)p.Dust,
                     ["levels"] = levels,
                     ["dailies"] = dailies,
@@ -217,6 +225,13 @@ namespace Lumo.Core
                         };
                     }
                 }
+
+                foreach (var c in List(p, "costumes"))
+                    if (c is string costume) profile.Costumes.Add(costume);
+                foreach (var si in List(p, "shoreItems"))
+                    if (si is string item) profile.ShoreItems.Add(item);
+                foreach (var spot in List(p, "shoreLayout"))
+                    profile.ShoreLayout.Add(spot as string ?? "");
 
                 foreach (var a in List(p, "achievements"))
                     if (a is string id) profile.Achievements.Add(id);

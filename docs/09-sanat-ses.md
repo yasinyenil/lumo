@@ -33,7 +33,7 @@
 | Kategori | Adet | Not |
 |---|---|---|
 | Karakter rig'leri | 4 ana + 7 yan | Spine benzeri 2D iskelet, her biri 6–12 animasyon |
-| Lumo kostümleri | 12 (lansman) | Şapka/aksesuar katmanı, rig değişmez |
+| Lumo kostümleri | 12 (lansman) | Şapka/aksesuar katmanı, rig değişmez. v2.1: 4 toz kostümü koddan (`Wearables`, 3D) ve Painter2D'de (`LumoArt`) aynı tasarımla |
 | Ada arka planları | 7 × (sisli + renkli) | 3 katman paralaks |
 | Izgara parçaları | ~14 tip × 7 ada teması | Ortak silüet, ada temalı doku |
 | Harita | 1 uzun dikey sahne | Addressables'ta ada bazlı bölünmüş |

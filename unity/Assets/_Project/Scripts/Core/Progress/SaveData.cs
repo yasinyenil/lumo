@@ -80,6 +80,15 @@ namespace Lumo.Core
         public PlayMode Mode { get; set; }
         public string Costume { get; set; } = "default";
 
+        /// <summary>Costumes bought (Wardrobe); the default one is always owned.</summary>
+        public HashSet<string> Costumes { get; } = new HashSet<string>();
+
+        /// <summary>Shore decorations bought with dust; island keepsakes come from progress (Shore).</summary>
+        public HashSet<string> ShoreItems { get; } = new HashSet<string>();
+
+        /// <summary>What stands in each of the shore's spots, "" where empty (Shore.Slots long once used).</summary>
+        public List<string> ShoreLayout { get; } = new List<string>();
+
         /// <summary>Crystal dust as last known locally. The server ledger is authoritative once online (docs/06).</summary>
         public int Dust { get; set; }
 

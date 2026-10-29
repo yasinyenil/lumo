@@ -165,3 +165,42 @@ UI_MONTH_9	Eylül	September
 UI_MONTH_10	Ekim	October
 UI_MONTH_11	Kasım	November
 UI_MONTH_12	Aralık	December
+UI_SHORE_TITLE	Lumo'nun Kıyısı	Lumo's Shore
+UI_SHORE_HINT	Bir yere dokun ve oraya bir süs seç.	Tap a spot and choose something for it.
+UI_SHORE_SPOT	{number}. yer	Spot {number}
+UI_SHORE_EMPTY	Boşalt	Clear
+UI_SHORE_KEEPSAKE_HINT	{island} adasının fenerini yakınca gelir.	Comes when {island}'s lighthouse burns again.
+UI_SHOP_PRICE	{name} · {price}	{name} · {price}
+UI_SHOP_CONFIRM	{name} için {price} kristal tozu harcansın mı?	Spend {price} crystal dust on {name}?
+UI_SHOP_BUY	Al	Get it
+UI_WARDROBE_TITLE	Kostümler	Costumes
+UI_WARDROBE_WEAR	Giy	Wear
+UI_WARDROBE_WORN	Giyili	Wearing
+UI_COSTUME_DEFAULT	Sade Lumo	Plain Lumo
+UI_COSTUME_CAPTAIN	Kaptan Şapkası	Captain's Hat
+UI_COSTUME_FLOWERS	Çiçek Tacı	Flower Crown
+UI_COSTUME_SCARF	Kırmızı Atkı	Red Scarf
+UI_COSTUME_CROWN	Kristal Taç	Crystal Crown
+UI_COSTUME_PIRATE	Korsan	Pirate
+UI_COSTUME_ASTRONAUT	Astronot	Astronaut
+UI_COSTUME_CHEF	Aşçı	Chef
+UI_COSTUME_WIZARD	Sihirbaz	Wizard
+UI_COSTUME_DINO	Dinozor	Dinosaur
+UI_COSTUME_BEE	Arı	Bee
+UI_COSTUME_SNOWFLAKE	Kar Tanesi	Snowflake
+UI_COSTUME_KNIGHT	Şövalye	Knight
+UI_COSTUME_GOLD	Altın Lumo	Golden Lumo
+UI_SHORE_ITEM_CORAL	Mercan Dalı	Coral Branch
+UI_SHORE_ITEM_PUMPKIN	Balkabağı	Pumpkin
+UI_SHORE_ITEM_CACTUS	Kaktüs	Cactus
+UI_SHORE_ITEM_PINE	Çam	Pine Tree
+UI_SHORE_ITEM_ICE	Buz Parçası	Ice Chunk
+UI_SHORE_ITEM_CRYSTAL	Mağara Kristali	Cave Crystal
+UI_SHORE_ITEM_CLOCK	Saat Kulesi	Clock Tower
+UI_SHORE_ITEM_FLOWER	Çiçek	Flower
+UI_SHORE_ITEM_SHELL	Deniz Kabuğu	Seashell
+UI_SHORE_ITEM_MAILBOX	Posta Kutusu	Mailbox
+UI_SHORE_ITEM_TREE	Ağaç	Tree
+UI_SHORE_ITEM_PALM	Palmiye	Palm Tree
+UI_SHORE_ITEM_LAMP	Fener Direği	Lamp Post
+UI_SHORE_ITEM_CRAB	Yengeç	Crab

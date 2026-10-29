@@ -216,7 +216,7 @@ namespace Lumo.Editor
             var islands = new List<IslandProgress>();
             var fish = new List<Transform>();
             foreach (var d in IslandDesign.All) islands.Add(Island(d, world.transform, kit, fish));
-            director.Setup(kit, islands.ToArray(), sea.transform, fish.ToArray());
+            director.Setup(kit, islands.ToArray(), sea.transform, fish.ToArray(), Shore(world.transform, kit));
 
             var built = new Built { World = director, Kit = kit };
             Cameras(built);
@@ -344,6 +344,78 @@ namespace Lumo.Editor
 
             progress.Setup(d.Island, kit, renderers.ToArray(), lamp.GetComponent<Renderer>(), lhLight, life, fog, puzzle.transform, spinner);
             return progress;
+        }
+
+        /// <summary>
+        /// Lumo's shore (docs/12): a sandy island west of Red Coral, where the archipelago's S begins. Palms, rocks and
+        /// shells on the rim, the old broken lamp Lumo was born from (docs/02 CIN_00), Lumo's spot in the middle and
+        /// eight decoration spots in a ring around it. ShoreView puts Lumo and the decorations on it at runtime.
+        /// </summary>
+        static ShoreView Shore(Transform parent, WorldKit kit)
+        {
+            var design = new IslandDesign
+            {
+                Island = 0, Name = "Shore", Top = Pal.Sand, Rim = Pal.SandDark, Cliff = Pal.Rock, Beach = Pal.Sand,
+                Props = new[] { (PropKind.Palm, 3), (PropKind.Rock, 3), (PropKind.Shell, 4) },
+            };
+            var root = Node("Shore", parent);
+            root.transform.position = design.Position;
+            var env = Node("Environment", root.transform).transform;
+
+            var ground = Model("Ground", env, Save("Shore_Ground", Props.Ground(5, design.Top, design.Rim, design.Cliff, design.Beach), true), kit.atlas,
+                Vector3.zero, 0f, 1f, Static);
+            var collider = ground.AddComponent<MeshCollider>();
+            collider.sharedMesh = ground.GetComponent<MeshFilter>().sharedMesh;
+            Physics.SyncTransforms();
+
+            float GroundY(Vector3 local)
+            {
+                var from = root.transform.TransformPoint(local) + Vector3.up * 20f;
+                return collider.Raycast(new Ray(from, Vector3.down), out var hit, 40f) ? root.transform.InverseTransformPoint(hit.point).y : 0f;
+            }
+
+            foreach (var spot in design.Spots(design.Props, 0))
+            {
+                var (mesh, instanced) = PropMesh(spot.Kind, spot.Variant);
+                var at = spot.Position;
+                at.y = GroundY(at) - 0.05f;
+                Model(spot.Kind.ToString(), env, mesh, kit.atlas, at, spot.Yaw, spot.Scale, instanced ? Instanced : Static);
+            }
+
+            // The broken lamp Lumo came from, half sunk in the sand behind its spot.
+            var lampAt = new Vector3(1.6f, 0f, 2.4f);
+            lampAt.y = GroundY(lampAt) + 0.15f;
+            var oldLamp = Model("Old Lamp", env, Save("LampRoom", Props.LampRoom(), false), kit.atlas, lampAt, 30f, 0.55f, Static);
+            oldLamp.transform.localRotation = Quaternion.Euler(0f, 30f, 78f);
+
+            var lumo = Node("Lumo Spot", root.transform).transform;
+            lumo.localPosition = new Vector3(0f, GroundY(Vector3.zero) + 0.02f, 0.4f);
+
+            var spots = new List<Transform>();
+            for (int i = 0; i < Lumo.Core.Shore.Slots; i++)
+            {
+                float a = (i * 45f + 22.5f) * Mathf.Deg2Rad;
+                var at = new Vector3(Mathf.Cos(a) * 4.3f, 0f, Mathf.Sin(a) * 3.6f + 0.4f);
+                at.y = GroundY(at) + 0.02f;
+                var slot = Node($"Spot {i + 1}", root.transform);
+                slot.transform.localPosition = at;
+                var box = slot.AddComponent<BoxCollider>();
+                box.center = new Vector3(0f, 0.6f, 0f);
+                box.size = new Vector3(1.6f, 1.2f, 1.6f);
+                spots.Add(slot.transform);
+            }
+
+            var probes = Node("Light Probes", root.transform).AddComponent<LightProbeGroup>();
+            var points = new List<Vector3>();
+            for (int x = -2; x <= 2; x++)
+            for (int z = -2; z <= 2; z++)
+            foreach (float y in new[] { 0.5f, 2.5f })
+                points.Add(new Vector3(x * 2.8f, y, z * 2.4f));
+            probes.probePositions = points.ToArray();
+
+            var view = root.AddComponent<ShoreView>();
+            view.Setup(kit, spots.ToArray(), lumo);
+            return view;
         }
 
         static readonly Dictionary<string, Material> SavedMaterials = new Dictionary<string, Material>();

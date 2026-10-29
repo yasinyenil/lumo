@@ -9,7 +9,11 @@
 ```
 Online Günlük Bulmaca (leaderboard'lu), Haftalık, Düello ve Mağaza v2'de görünmez (online kapalı, docs/07). Offline
 **Günlük Işık** haritanın sol altındadır: 02-05'ten sonra görünür; kartında son 7 gün (çözülenler dolu, bugün halkalı),
-seri ve günün zorluğu yazar. Seviye ekranında plakada "Günlük Işık" ve tarih, sonuçta seri çipi ve "Haritaya dön" vardır. Mağaza ve ödeme alanı oyun
+seri ve günün zorluğu yazar.
+Haritanın üst çubuğunda **Kıyı** ve **Kostümler** düğmeleri vardır (kıyıya haritada dokunmak da açar). Kıyıda bir yere
+dokunulur, açılan listeden süs seçilir: sahip olunanlar konur, tozla alınabilenler fiyatıyla, kilitli hatıralar
+"hangi adanın fenerini yakınca gelir" ipucuyla görünür. Kostümler ekranı her kostümü Lumo'nun üzerinde önizler.
+Kristal tozu harcayan her düğme önce onay sorar. Seviye ekranında plakada "Günlük Işık" ve tarih, sonuçta seri çipi ve "Haritaya dön" vardır. Mağaza ve ödeme alanı oyun
 ekranından ayrı tutulur ve ebeveyn kapısının arkasındadır.
 
 ## Görsel dil (v2.1: sıcak kâğıt + düşük poligonlu dünya)
