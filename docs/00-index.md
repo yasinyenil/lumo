@@ -1,6 +1,6 @@
 # Lumo ve Kayıp Alacakaranlık · Doküman Dizini
 
-Her yaştan oyuncu için, Android + iOS, yatay ekran, offline-first, hikaye odaklı ışık bulmacası macerası.
+Her yaştan oyuncu için, Android + iOS, yatay ekran, düşük poligonlu 3D (URP), offline-first, hikaye odaklı ışık bulmacası macerası.
 Önceki çalışma adı: *Lumo ve Sönen Fenerler* (v1).
 **Yığın:** Unity 6 LTS (C#) · Firebase · GitHub Actions + GameCI
 
@@ -58,5 +58,10 @@ Her yaştan oyuncu için, Android + iOS, yatay ekran, offline-first, hikaye odak
 | 2026-10-28 | v2'de online özellikler kapalı (`online_enabled = false`); Functions, Rules ve TS simülasyonu güncel tutulur | İlk sürümde hesap, canlı servis ve bulut ekonomisi gereksiz karmaşıklık; talep olursa açılır (`07`) |
 | 2026-10-28 | Açık dünya yürüyüşü yok: harita + hikaye sahneleri + ızgara bulmacalar korunur | Mobilde kontrol kolay, hikaye sıkı, mevcut 140 seviye korunur (`02`) |
 | 2026-10-28 | UI baştan, profesyonel görünüm: USS stil sayfası (belirteçler, geçişler), Inter (OFL), Painter2D ile çizilen ikon ve sahneler, tema `Button`'ı yerine `Tap`; yatay harita + ada paneli, araç çubuklu HUD | Önceki satır içi stilli arayüz yetersizdi; görüntü dosyası olmadan keskin ve tutarlı bir görünüm, sanat gelince sadece çizimler değişir (`06`, `08`) |
+| 2026-10-29 | Görsel yön düşük poligonlu 3D (URP 17, Cinemachine); sulu boya 2D değil | Kullanıcının referans görselleri ve 3D brief'i; modeller koddan üretilebiliyor (`Props`), sanatçı modelleri aynı sahne yapısına girer (`06`, `09`) |
+| 2026-10-29 | Kurallar ızgarada kalır, 3D yalnız sunum: bulmaca adanın düzlüğünde kurulur, `LightRaySolver` Core'un `BeamTracer`'ını kullanır | Par, çözücü, ipucu, sim-parity ve 140 seviye korunur; serbest açılı ışın deterministikliği ve sunucu doğrulamasını bozardı (`04`, `06`) |
+| 2026-10-29 | Tek sahne, yedi ada birlikte; tek palet atlası + tek materyal, adada static batching, mercanlarda GPU instancing, güneş Baked + light probes, gölge yok | Mobil bütçesi (< 40 draw call, < 15k üçgen) ve harita-seviye arası kesintisiz kamera geçişi (`06`) |
+| 2026-10-29 | Arayüz sıcak kâğıt temasına geçti, yazı tipi Baloo 2 (OFL); Fredoka Türkçe ğ/ş/İ içermediği için kullanılmadı | "Çok daha profesyonel ve şirin" isteği ve referans görsellerdeki kart dili (`08`) |
+| 2026-10-29 | TextMeshPro eklenmedi | Arayüz UI Toolkit'te; kendi metin motoru var, TMP gereksiz bir ikinci metin sistemi olurdu (`06`) |
 
 Yeni kararlar bu tabloya eklenir; bir dokümanla çelişen karar alınırsa doküman da aynı PR'da güncellenir.

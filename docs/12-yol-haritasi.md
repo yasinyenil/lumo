@@ -25,6 +25,15 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 - [x] UI baştan: stil sayfası, Inter yazı tipi, çizilen ikonlar ve sahneler, başlık ekranı, yatay harita + ada paneli, araç çubuklu seviye HUD'u, portreli diyaloglar, sonuç paneli, segmentli ayarlar
 - [x] Online kapalı (`online_enabled = false`), kod ve Functions duruyor
 - [ ] Unity'de Play ile uçtan uca deneme ve ekran görüntüleri (kullanıcı)
+
+### v2.1 — düşük poligonlu 3D ve kâğıt arayüz
+- [x] URP 17 + Cinemachine, Low/Medium/High kalite, Vulkan/Metal, ASTC, lineer renk, yatay
+- [x] Low-poly kit (palet atlası, 7 ada, fener, mercan…, Lumo, yengeç, bütün bulmaca parçaları) koddan
+- [x] Tek sahnede yedi ada (Environment/Puzzle/Lighting/Life/Fog), Baked güneş, light probes, occlusion culling
+- [x] `LightRaySolver`, `MirrorController`, `PuzzleManager`, `IslandProgress`, `MobileCameraController`
+- [x] Kâğıt temalı arayüz, Baloo 2, karakter kağıdındaki Lumo
+- [ ] Cihazda performans ölçümü (60 FPS, < 40 draw call, < 15k üçgen, < 200 MB)
+- [ ] Sanatçı modelleri ve animasyonlar (Lumo, Sisli, yan karakterler)
 - [ ] Ada anıları (mektuplar, çizimler) ve tohum koleksiyonu; "Lumo'nun kıyısı"
 - [ ] Ada 5'te "fazla parlak ışık buzu çatlatır" bulmacası (şimdilik yalnızca anlatıda)
 - [ ] Gece Bulmacaları (Sisli rehberliğinde, final sonrası)

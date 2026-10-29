@@ -10,14 +10,16 @@
 Günlük Bulmaca, Haftalık, Düello ve Mağaza v2'de görünmez (online kapalı, docs/07). Mağaza ve ödeme alanı oyun
 ekranından ayrı tutulur ve ebeveyn kapısının arkasındadır.
 
-## Görsel dil
-- **Sıcak masalsı gece:** lacivert gökyüzü degradesi, ufukta (seçili adanın renginde) sıcak parıltı, yıldızlar,
-  yumuşak dalga çizgileri. Yarı saydam "cam" kartlar, ince açık kenar, 36 birim köşe yarıçapı.
-- **Renk belirteçleri** (`Lumo.uss`): gece `#141B3D`, mürekkep `#0B1026`, metin krem `#FFF6E5`, ikincil `#A9B3D1`,
-  vurgu altın `#FFC857`, mercan `#FF7A59`, başarı turkuaz `#4FD1A5`. Her adanın bir rengi var (haritada ve seviyede).
-- **Yazı:** Inter; başlıklar SemiBold. Gövde 30, başlık 44, büyük başlık 96 birim (1080 yükseklikte).
-- **Düğmeler:** hap biçimi; birincil altın zemin, koyu metin, alt kenar gölgesi; ikincil yarı saydam. Basınca %95
-  küçülür. Araç düğmeleri ikon + kısa etiket; ikon tek başına bilgi taşımaz.
+## Görsel dil (v2.1: sıcak kâğıt + düşük poligonlu dünya)
+- Arka planda her zaman 3D takımada (gün batımı gökyüzü, turkuaz deniz). UI onun üzerinde **kâğıt** gibi durur:
+  krem kartlar (`#FFF6E3`), açık kahve kenar (`#E8C99A`) ve daha koyu, kalın alt kenar (hafif kabartma), 34–42 birim
+  köşe yarıçapı. Referans: kullanıcının eklediği görsellerdeki "Goal / Moves / Light Beam" kartları.
+- **Renk belirteçleri** (`Lumo.uss`): mürekkep (yazı) `#5A3A22`, soluk `#A4855F`, vurgu bal turuncusu `#F29C38`
+  (koyu kenar `#D27A17`), güneş `#FFD54A`, turkuaz `#3DB39E`, mercan `#F0705F`. Her adanın bir rengi var.
+- **Yazı:** Baloo 2 (yuvarlak, sevimli; Türkçe tam). Gövde 32, başlık 46, logo 132 birim.
+- **Düğmeler:** kâğıt hapı; birincil turuncu zemin + beyaz yazı; köşelerde yuvarlak kâğıt düğmeler (ev, ayarlar,
+  oyuncular); araç kartları (Geri al, Sıfırla, Işık, Atla) altta ortada, İpucu sağ altta ampul kartı. Basınca %95
+  küçülür ve hafifçe iner. İkon tek başına bilgi taşımaz.
 
 ## Ekran tarifleri
 ### Başlık
@@ -28,16 +30,21 @@ Ortada parıldayan Lumo, "Lumo" ve "ve Kayıp Alacakaranlık", büyük **Oyna** 
 ipucu yok; yalnızca yaş grubu saklanır (docs/10).
 
 ### Harita
-- Yatay deniz; yedi ada soldan sağa, basamak taşı gibi inip çıkarak dizilir, noktalı bir rota onları bağlar.
-- Her ada kendi renginde bir tepe ve feneriyle çizilir; bitmiş adanın feneri yanar, kilitli ada soluk ve kilitlidir.
-  Altında adı ve "8 / 15" ilerlemesi.
+- 3D takımada; Cinemachine genel bakış kamerası yedi adayı birden gösterir. Her adanın üstünde kâğıt bir **etiket**
+  süzülür: ada rengi noktası, adı, ilerleme çubuğu (kilitliyse kilit). Etikete ya da adanın kendisine dokunmak seçer.
+- Seçilen adaya kamera yumuşakça uçar; ada sol yarıda kalır, sağdan **ada paneli** gelir.
+- Sis altındaki adalar soluk ve sisli, kurtarılmış adalarda fener yanar.
 - Üst bar: oyuncu (dokununca Oyuncular), yıldız, kristal tozu, ayarlar. Sağ altta **Devam et** (sıradaki seviye).
 - Açık adaya dokununca sağdan **ada paneli** kayar: 15 bölüm yuvarlak düğmelerle (açık altın, çözülmüş turkuaz +
   yıldızlar, atlanmış mercan kenar, kilitli kilit ikonu), Usta açıksa altında Usta bölümleri. Denize dokunmak paneli
   kapatır. Kilitli adaya dokununca nedenini söyleyen kısa bir bildirim çıkar.
 
 ### Seviye
-- Üst bar: ev düğmesi, ada adı (adanın renginde) ve seviye adı; Macera ve Usta'da hamle / par, Usta'da süre.
+- Bulmaca, adanın düzlüğünde 3D oynanır: kaldırım taşı karolar, yosunlu aynalar, fener direkleri, taş kemer kapılar,
+  gri bulut Sisli; Lumo ışık kaynağıdır ve baktığı yöne ışık saçar. Kamera tahtayı HUD'un boş bıraktığı alana sığdırır;
+  iki parmakla biraz yakınlaşır ve yana döner.
+- Dokun = döndür / seç; sürükle = aynayı döndür, buzu sürükleme yönüne it, camı bırakılan hücreye taşı.
+- Üst bar: yuvarlak ev düğmesi, ada plaketi (ada rengi, ada adı, seviye adı); Macera ve Usta'da hamle / par, Usta'da süre.
 - Sol: Lumo (ışık kısılınca rengi soluklaşır) ve öğretici konuşma balonu. Orta: ızgara, HUD'un bıraktığı alanın tamamı.
 - Alt ortada araç çubuğu: **Geri al**, **Sıfırla**, (zamanlı fenerde) **Bekle**, (kısılabilir kaynakta) **Işık:
   Parlak / Yumuşak / Kısık**, **İpucu**, takılınca **Atla**. Araç düğmeleri ≥ 132 birim yüksek.
