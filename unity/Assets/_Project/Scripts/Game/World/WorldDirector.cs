@@ -12,15 +12,20 @@ namespace Lumo.Game.World
         [SerializeField] IslandProgress[] islands = new IslandProgress[0];
         [SerializeField] Transform sea;
         [SerializeField] Transform[] swimmers = new Transform[0];
+        [SerializeField] ShoreView shore;
 
         public WorldKit Kit => kit;
 
-        public void Setup(WorldKit worldKit, IslandProgress[] islandList, Transform seaPlane, Transform[] fish)
+        /// <summary>Lumo's shore; null in a scene built before it existed (the game then hides it).</summary>
+        public ShoreView Shore => shore;
+
+        public void Setup(WorldKit worldKit, IslandProgress[] islandList, Transform seaPlane, Transform[] fish, ShoreView shoreView)
         {
             kit = worldKit;
             islands = islandList;
             sea = seaPlane;
             swimmers = fish;
+            shore = shoreView;
         }
 
         public IslandProgress Island(int island)
@@ -55,6 +60,7 @@ namespace Lumo.Game.World
             var b = new Bounds(transform.position, Vector3.zero);
             foreach (var i in islands)
                 if (i != null) b.Encapsulate(new Bounds(i.transform.position, new Vector3(28f, 6f, 28f)));
+            if (shore != null) b.Encapsulate(new Bounds(shore.Center, new Vector3(28f, 6f, 28f)));
             return b;
         }
 

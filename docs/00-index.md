@@ -65,6 +65,7 @@ Her yaştan oyuncu için, Android + iOS, yatay ekran, düşük poligonlu 3D (URP
 | 2026-10-29 | 60 FPS hedefi ve yalnızca aşağı inen uyarlanır kalite (`FrameBudget`); renkli parçalarda MaterialPropertyBlock değil kendi materyali | Unity mobilde varsayılan 30 FPS; SRP Batcher MPB ile bozulur, materyal başına maliyet SRP Batcher'da düşük (`06`) |
 | 2026-10-29 | Yer tutucu sesler koddan üretilir (`Synth`), ışık rengi = pentatonik nota; tween ve haptik için SDK yok | Lisans/indirme yok, çocuk kulağı için −6 dBFS testle korunur; yeni SDK docs/10 yükü getirmez (`09`, `08`) |
 | 2026-10-30 | Günlük bulmaca v2'de offline: cihazda tarihten üretilir (SplitMix64 + çözücü), Ada 1–2 mekanikleri, 02-05'ten sonra | Online kapalıyken de her gün yeni içerik ve geri dönüş sebebi; herkes aynı bulmacayı alır, sonradan leaderboard'a bağlanabilir (`04`, `05`) |
+| 2026-10-30 | Kristal tozunun harcama yerleri: 4 kostüm ve "Lumo'nun Kıyısı" süsleri; her kurtarılan ada kıyıya bir hatıra bırakır; v2'de satın alınamayan paket kostümleri gösterilmez | Para ödemeden ulaşılan yol (`11`) ve ada ilerlemesine bağlı, ölçüsü belli bir meta; çocuğa ulaşamayacağı ürünü göstermemek (`10`) |
 | 2026-10-29 | TextMeshPro eklenmedi | Arayüz UI Toolkit'te; kendi metin motoru var, TMP gereksiz bir ikinci metin sistemi olurdu (`06`) |
 
 Yeni kararlar bu tabloya eklenir; bir dokümanla çelişen karar alınırsa doküman da aynı PR'da güncellenir.

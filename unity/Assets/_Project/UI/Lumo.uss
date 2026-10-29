@@ -623,6 +623,50 @@
     bottom: 34px;
 }
 
+/* Lumo'nun Kıyısı and the wardrobe: pickers in a wide sheet, costume cards with a Lumo preview. */
+.lumo .shore-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 44px;
+}
+
+.lumo .picker {
+    width: 1500px;
+    max-height: 900px;
+}
+
+.lumo .picker-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+.lumo .picker-item {
+    margin: 8px;
+}
+
+.lumo .picker-item--locked {
+    opacity: 0.55;
+}
+
+.lumo .costume {
+    width: 260px;
+    margin: 10px;
+    padding: 14px;
+    align-items: center;
+    background-color: var(--c-paper-hi);
+    border-width: 3px;
+    border-color: var(--c-edge);
+    border-radius: 28px;
+}
+
+.lumo .costume__art {
+    width: 170px;
+    height: 170px;
+}
+
 /* Günlük Işık: the map button bottom left, the card's row of the last seven days. */
 .lumo .map-daily {
     position: absolute;

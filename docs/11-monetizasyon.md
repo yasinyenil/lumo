@@ -11,7 +11,11 @@ Oyun ücretsiz indirilir. İlk 2 ada (30 seviye) ve aile modu herkese açıktır
 | `lumo.costume_pack_2` | Non-consumable | $1.99 / ₺59 | 4 kostüm (Dinozor, Arı, Kar Tanesi, Şövalye) |
 | `lumo.supporter` | Non-consumable | $9.99 / ₺299 | Hepsi + "Fener Dostu" rozeti + özel altın Lumo kostümü |
 
-- Kostümlerin 4'ü kristal tozuyla da açılabilir (para ödemeden ulaşılabilir yol her zaman var).
+- Kostümlerin 4'ü kristal tozuyla da açılabilir (para ödemeden ulaşılabilir yol her zaman var): Kaptan Şapkası 100,
+  Çiçek Tacı 200, Kırmızı Atkı 300, Kristal Taç 400 (`Lumo.Core.Wardrobe`). v2'de mağaza kapalı olduğu için kostüm
+  ekranı yalnız bunları ve sahip olunanları gösterir; satın alınamayan paket kostümleri gösterilmez.
+- Kristal tozunun ikinci harcama yeri "Lumo'nun Kıyısı" süsleridir (40–200); toz hiçbir zaman parayla satılmaz. Her
+  harcama onay sorar (çocuğun yanlış dokunuşu kavanozu boşaltmasın).
 - Fiyatlar ülke bazlı App Store / Play fiyat kademeleriyle yerelleştirilir.
 - **Aile Paylaşımı** (iOS) ve Play Family Library açık.
 
