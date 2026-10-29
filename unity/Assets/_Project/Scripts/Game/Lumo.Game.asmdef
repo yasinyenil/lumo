@@ -3,7 +3,10 @@
     "rootNamespace": "Lumo.Game",
     "references": [
         "Lumo.Core",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.Cinemachine",
+        "Lumo.Game.Flow",
+        "Lumo.Services.Abstractions"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
