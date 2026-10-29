@@ -9,6 +9,9 @@ namespace Lumo.Core.Tests
     {
         static readonly DateTime Start = new DateTime(2026, 11, 1);
 
+        static readonly HashSet<PieceType> IslandOneAndTwo = new HashSet<PieceType>
+            { PieceType.Source, PieceType.Lamp, PieceType.Mirror, PieceType.Rotor, PieceType.Wall, PieceType.Fog };
+
         [Test]
         public void SameDaySamePuzzle()
         {
@@ -53,8 +56,7 @@ namespace Lumo.Core.Tests
                 Assert.AreEqual(r.Par, level.Par, level.Id);
                 Assert.That(level.Par, Is.InRange(2, 11), level.Id);
                 foreach (var p in level.Pieces)
-                    Assert.That(p.Type, Is.AnyOf(PieceType.Source, PieceType.Lamp, PieceType.Mirror, PieceType.Rotor, PieceType.Wall, PieceType.Fog),
-                        $"{level.Id}: only island 1–2 mechanics");
+                    Assert.IsTrue(IslandOneAndTwo.Contains(p.Type), $"{level.Id}: only island 1–2 mechanics, found {p.Type}");
                 layouts.Add(string.Join(";", level.Pieces.ConvertAll(p => $"{p.Type}{p.X},{p.Y}")));
             }
             Assert.Greater(layouts.Count, 360, "days do not repeat");
