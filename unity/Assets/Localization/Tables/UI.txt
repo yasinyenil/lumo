@@ -80,6 +80,10 @@ UI_SETTINGS_OFF	Kapalı	Off
 UI_SETTINGS_AGE	Yaş grubu	Age group
 UI_SETTINGS_MOTION_DESC	Hareket, parlama ve titreşim azalır.	Less motion, flashing and vibration.
 UI_SETTINGS_AGE_DESC	Bir yetişkin değiştirebilir.	A grown-up can change it.
+UI_SETTINGS_SOUND	Ses efektleri	Sound effects
+UI_SETTINGS_MUSIC	Müzik	Music
+UI_SETTINGS_HAPTICS	Titreşim	Vibration
+UI_SETTINGS_HAPTICS_DESC	Efektleri azaltınca da kapanır.	Also off when effects are reduced.
 UI_GATE_TITLE	Büyükler için	For grown-ups
 UI_GATE_QUESTION	{a} kere {b} kaç eder?	What is {a} times {b}?
 UI_GATE_CLEAR	Sil	Clear

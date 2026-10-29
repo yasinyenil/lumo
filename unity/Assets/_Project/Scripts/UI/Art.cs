@@ -218,6 +218,18 @@ namespace Lumo.UI
     sealed class StarsView : VisualElement
     {
         readonly int _count;
+        int _shown = 3;
+
+        /// <summary>How many of the earned stars are filled yet; the result card raises it one by one.</summary>
+        public int Shown
+        {
+            get => _shown;
+            set
+            {
+                _shown = value;
+                MarkDirtyRepaint();
+            }
+        }
 
         public StarsView(int count, float size)
         {
@@ -233,8 +245,9 @@ namespace Lumo.UI
                 {
                     var c = new Vector2(h * 0.5f + i * h * 1.15f, h * 0.53f);
                     var pts = Icon.StarPoints(c, h * 0.5f, h * 0.23f);
-                    p.fillColor = i < _count ? Palette.Sun : Palette.WithAlpha(Palette.PaperEdge, 0.9f);
-                    p.strokeColor = i < _count ? Palette.Accent : Palette.WithAlpha(Palette.Muted, 0.5f);
+                    bool on = i < _count && i < _shown;
+                    p.fillColor = on ? Palette.Sun : Palette.WithAlpha(Palette.PaperEdge, 0.9f);
+                    p.strokeColor = on ? Palette.Accent : Palette.WithAlpha(Palette.Muted, 0.5f);
                     p.lineWidth = Mathf.Max(1.5f, h * 0.06f);
                     p.lineJoin = LineJoin.Round;
                     p.BeginPath();

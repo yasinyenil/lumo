@@ -204,6 +204,10 @@ Game
 - Açılış ≤ 4 sn (orta segment Android). İlk indirme ≤ 150 MB; Ada 3–7 Addressables ile isteğe bağlı indirilir (~40 MB/ada).
 - Simülasyon < 1 ms/hamle; çözücü ipucu < 50 ms (ana thread dışı, `Task.Run`).
 - Draw call < 80, bellek < 400 MB.
+- **Kare hızı:** `FramePacer` (`Scripts/Game/World`) `Application.targetFrameRate = 60` ister (Unity'nin mobil varsayılanı 30). `FrameBudget` (`Lumo.Game.Flow`, EditMode testli) 2 sn'lik pencerelerde ortalama kare süresine bakar; art arda iki pencere bütçenin 1,2 katını aşarsa kalite seviyesini bir indirir (High → Medium → Low). Oturum içinde geri yükseltmez: kare hızı sınırlıyken boşluk ölçülemez ve seviyeler arası gidip gelme daha kötü görünür. 250 ms üstü tek kareler (yükleme, arka plandan dönüş) sayılmaz.
+- **Kare başına iş yok:** tahta (`PuzzleView.Refresh`) yalnızca hamle, geri alma, sıfırlama ve ipucunda çizilir ve ışını bir kez izler; arada yalnızca işaret halkası nabız atar (`PuzzleView.Pulse`). HUD metinleri yalnızca değer değişince yazılır (süre saniyede bir), harita etiketleri yalnızca kamera/ekran değişince yerleşir, dokunma ışını `RaycastNonAlloc` kullanır.
+- **Materyaller:** SRP Batcher açık olduğu için renk değiştiren parçalar kendi materyalini taşır (MaterialPropertyBlock SRP Batcher'ı bozardı); bu materyaller tahtayla birlikte yok edilir, seviye geçişlerinde sızmaz.
+- **GPU:** ek ışıklar (fener lambaları) Low'da vertex başına, Medium'da nesne başına en fazla 2. Bloom çeyrek çözünürlükten başlar, en fazla 5 geçiş. Ayarlar `Lumo → Setup → URP, Quality and Platforms` ve sahne kurulumuyla uygulanır.
 
 ## Sürümleme
 - Uygulama: `MAJOR.MINOR.PATCH` + platform build numarası (CI run numarası).

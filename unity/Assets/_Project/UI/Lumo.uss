@@ -754,6 +754,17 @@
     margin-top: -150px;
 }
 
+/* Each earned star lands with a small bump (and a note, docs/09). */
+.lumo .result__stars {
+    transition-property: scale;
+    transition-duration: 0.14s;
+    transition-timing-function: ease-out-back;
+}
+
+.lumo .result__stars--bump {
+    scale: 1.12 1.12;
+}
+
 /* ---------------------------------------------------------------- Settings */
 
 .lumo .setting {

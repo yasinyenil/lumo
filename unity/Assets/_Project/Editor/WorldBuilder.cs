@@ -411,6 +411,9 @@ namespace Lumo.Editor
             bloom.threshold.Override(0.9f);
             bloom.intensity.Override(0.7f);
             bloom.scatter.Override(0.65f);
+            // Soft glow only: starting from a quarter-size image with fewer passes is the cheap path on phone GPUs.
+            bloom.downscale.Override(BloomDownscaleMode.Quarter);
+            bloom.maxIterations.Override(5);
             var tone = profile.Add<Tonemapping>(true);
             tone.mode.Override(TonemappingMode.Neutral);
             var color = profile.Add<ColorAdjustments>(true);

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Lumo.Core;
 using Lumo.Game.Flow;
+using Lumo.Game.Fx;
 using Lumo.Game.World;
 using Lumo.Services;
 using Lumo.Services.Offline;
@@ -88,6 +89,8 @@ namespace Lumo.UI
         bool OpenAll => DevAllowed && devOpenAllLevels;
 
         Exception _startupError;
+        AudioDirector _audio;
+        PuzzleFeedback _feedback;
 
         void Awake()
         {
@@ -136,6 +139,11 @@ namespace Lumo.UI
             if (puzzle == null) puzzle = FindAnyObjectByType<PuzzleManager>();
             if (world == null || cameras == null || puzzle == null)
                 throw new InvalidOperationException("The scene has no 3D world. Run Lumo > Game > Create Game Scene again.");
+            if (GetComponent<FramePacer>() == null) gameObject.AddComponent<FramePacer>();
+            _audio = GetComponent<AudioDirector>();
+            if (_audio == null) _audio = gameObject.AddComponent<AudioDirector>();
+            _feedback = new PuzzleFeedback(puzzle, _audio, cameras);
+            Tap.Pressed += _audio.UiPop;
             puzzle.Changed += OnPuzzleChanged;
             puzzle.Notice += Bubble;
         }
@@ -225,6 +233,13 @@ namespace Lumo.UI
 
         void Persist() => _saveService.Save(_save);
 
+        /// <summary>Title, map and menus play the map theme, calm (two layers).</summary>
+        void MenuMusic()
+        {
+            _audio.Theme(0);
+            _audio.SetLayers(2);
+        }
+
         string T(string key) => _loc.Get(key);
 
         void ApplySettings()
@@ -236,6 +251,9 @@ namespace Lumo.UI
             Ui.SetClass(_root, "reduced-motion", _save.Settings.ReducedMotion);
             puzzle.ReducedMotion = _save.Settings.ReducedMotion;
             cameras.ReducedMotion = _save.Settings.ReducedMotion;
+            _audio.SoundOn = _save.Settings.Sound;
+            _audio.MusicOn = _save.Settings.Music;
+            _feedback.Haptics = _save.Settings.Haptics && !_save.Settings.ReducedMotion;
         }
 
         /// <summary>Islands whose last level is solved burn their lighthouse again (docs/02).</summary>
@@ -286,6 +304,7 @@ namespace Lumo.UI
             _sheet = null;
             _mapBar = null;
             _tags.Clear();
+            _tagsKey = default;
             _view = View.None;
         }
 
@@ -315,7 +334,10 @@ namespace Lumo.UI
             _toast.text = text;
             _toast.RemoveFromClassList("toast--hidden");
             _toastUntil = Time.unscaledTime + 2.6f;
+            _toastShown = true;
         }
+
+        bool _toastShown;
 
         /// <summary>A paper page over a softly dimmed world, with a back button and a title.</summary>
         VisualElement Page(string title, Action back)
@@ -337,6 +359,7 @@ namespace Lumo.UI
             Clear();
             _view = View.Title;
             cameras.ShowOverview(world.Extent(), Free(0f, 0f, 380f), drift: true);
+            MenuMusic();
 
             var column = Ui.Box("screen", "title");
             var card = Ui.Box("title__card");
@@ -479,6 +502,7 @@ namespace Lumo.UI
             _view = View.Map;
             _islands = MapModel.Build(Profile, AllIslands, id => _levels.ContainsKey(id), OpenAll);
             cameras.ShowOverview(world.Extent(), Free(150f, 0f, 120f));
+            MenuMusic();
 
             var bar = Ui.Box("topbar");
             var who = Ui.Button(Nicknames.Display(_loc, Profile.Nickname), ShowPlayers, IconKind.Players, "btn--paper");
@@ -526,12 +550,21 @@ namespace Lumo.UI
             }
         }
 
+        Matrix4x4 _tagsView;
+        (int, int, bool, float) _tagsKey;
+
         /// <summary>Keeps each island's tag above its island as the camera moves.</summary>
         void PlaceTags()
         {
             if (_tags.Count == 0 || _root.panel == null) return;
             var cam = cameras.Camera;
             if (cam == null) return;
+            // Only when the view changed: the camera moved, the screen resized, the sheet opened or a tag got its size.
+            var view = cam.projectionMatrix * cam.worldToCameraMatrix;
+            var key = (Screen.width, Screen.height, _sheet != null, _tags[_tags.Count - 1].tag.layout.width);
+            if (view == _tagsView && key == _tagsKey) return;
+            _tagsView = view;
+            _tagsKey = key;
             foreach (var (island, tag) in _tags)
             {
                 var p = world.IslandCenter(island) + Vector3.up * 7.5f;
@@ -724,6 +757,9 @@ namespace Lumo.UI
             Clear();
             _view = View.Level;
             puzzle.Begin(level, Profile, _config.Get(ConfigKeys.AutoHintSeconds, ConfigKeys.AutoHintSecondsDefault));
+            _audio.Theme(level.Island);
+            _audio.Whoosh();
+            _feedback.UpdateLayers();
             _solvedFor = 0;
             _resultShown = false;
             _idleBubbleShown = false;
@@ -835,27 +871,59 @@ namespace Lumo.UI
             }
         }
 
+        // What the HUD shows now; UpdateHud runs every frame but only rewrites what changed (no per-frame strings).
+        Label _hudFor;
+        int _hudMoves, _hudSeconds, _hudHint, _hudDim, _hudSkip;
+
         void UpdateHud()
         {
             var session = Session;
             if (session == null) return;
-            if (_moves != null) _moves.text = _loc.Get("UI_LEVEL_MOVES", ("moves", session.MoveCount), ("par", session.Level.Par));
-            if (_time != null) _time.text = _loc.Get("UI_LEVEL_TIME", ("time", session.ElapsedMs / 1000));
+            if (_hudFor != _moves)
+            {
+                _hudFor = _moves;
+                _hudMoves = _hudSeconds = _hudHint = _hudDim = _hudSkip = -1;
+            }
 
-            _hintButton.text = session.FreeHintLeft ? T("UI_LEVEL_HINT") : _loc.Get("UI_LEVEL_HINT_COST", ("cost", Progression.DustHint));
+            if (_moves != null && session.MoveCount != _hudMoves)
+            {
+                _hudMoves = session.MoveCount;
+                _moves.text = _loc.Get("UI_LEVEL_MOVES", ("moves", session.MoveCount), ("par", session.Level.Par));
+            }
+            int seconds = (int)(session.ElapsedMs / 1000);
+            if (_time != null && seconds != _hudSeconds)
+            {
+                _hudSeconds = seconds;
+                _time.text = _loc.Get("UI_LEVEL_TIME", ("time", seconds));
+            }
+
+            int hint = session.FreeHintLeft ? 1 : 0;
+            if (hint != _hudHint)
+            {
+                _hudHint = hint;
+                _hintButton.text = session.FreeHintLeft ? T("UI_LEVEL_HINT") : _loc.Get("UI_LEVEL_HINT_COST", ("cost", Progression.DustHint));
+            }
 
             if (_dimButton != null)
             {
                 var level = SourceState.Intensity(session.Board.GetState(puzzle.DimTarget));
-                _dimButton.text = T(level == Intensity.Bright ? "UI_INTENSITY_BRIGHT" : level == Intensity.Soft ? "UI_INTENSITY_SOFT" : "UI_INTENSITY_DIM");
-                _dimButton.Q<Icon>("icon")?.Set(level == Intensity.Bright ? IconKind.SunBright : level == Intensity.Soft ? IconKind.SunSoft : IconKind.Moon, Palette.Ink);
-                if (_avatar != null) _avatar.Mood = level == Intensity.Bright ? Palette.Sun : level == Intensity.Soft ? Palette.Hex(0xFFE9A8) : Palette.Hex(0xBFD4F2);
+                if ((int)level != _hudDim)
+                {
+                    _hudDim = (int)level;
+                    _dimButton.text = T(level == Intensity.Bright ? "UI_INTENSITY_BRIGHT" : level == Intensity.Soft ? "UI_INTENSITY_SOFT" : "UI_INTENSITY_DIM");
+                    _dimButton.Q<Icon>("icon")?.Set(level == Intensity.Bright ? IconKind.SunBright : level == Intensity.Soft ? IconKind.SunSoft : IconKind.Moon, Palette.Ink);
+                    if (_avatar != null) _avatar.Mood = level == Intensity.Bright ? Palette.Sun : level == Intensity.Soft ? Palette.Hex(0xFFE9A8) : Palette.Hex(0xBFD4F2);
+                }
             }
 
             // Skips are for stuck players: offered after two hints or three minutes (docs/04 "İlerleme ve kilitler").
             bool stuck = session.HintsUsed >= 2 || session.ElapsedMs >= 180_000;
-            bool canSkip = stuck && !session.Solved && Progression.CanSkip(Profile, AllIslands, session.Level.Id);
-            _skipButton.style.display = canSkip ? DisplayStyle.Flex : DisplayStyle.None;
+            int canSkip = stuck && !session.Solved && Progression.CanSkip(Profile, AllIslands, session.Level.Id) ? 1 : 0;
+            if (canSkip != _hudSkip)
+            {
+                _hudSkip = canSkip;
+                _skipButton.style.display = canSkip == 1 ? DisplayStyle.Flex : DisplayStyle.None;
+            }
         }
 
         async void Hint()
@@ -906,9 +974,12 @@ namespace Lumo.UI
             lumo.AddToClassList("result__lumo");
             card.Add(lumo);
             card.Add(Ui.Text(T("UI_RESULT_TITLE"), "t-title", "t-accent", "t-center"));
-            var stars = new StarsView(session.CountsMoves ? outcome.Stars : 3, 76f);
+            int earned = session.CountsMoves ? outcome.Stars : 3;
+            var stars = new StarsView(earned, 76f);
+            stars.AddToClassList("result__stars");
             stars.style.marginTop = stars.style.marginBottom = 20f;
             card.Add(stars);
+            RevealStars(stars, earned);
 
             var chips = Ui.Box("row");
             chips.style.flexWrap = Wrap.Wrap;
@@ -929,6 +1000,25 @@ namespace Lumo.UI
             row.Add(Ui.Button(T("UI_RESULT_RETRY"), () => StartLevel(level), IconKind.Reset));
             row.Add(Ui.Button(T("UI_RESULT_NEXT"), () => AfterLevel(level.Id, () => GoNext(level.Id)), IconKind.Next, "btn--primary", "btn--big"));
             card.Add(row);
+        }
+
+        /// <summary>The earned stars land one after another, each with a rising note (docs/09 "Yıldız").</summary>
+        void RevealStars(StarsView stars, int earned)
+        {
+            bool motion = !_save.Settings.ReducedMotion;
+            if (motion) stars.Shown = 0;
+            for (int i = 0; i < earned; i++)
+            {
+                int n = i;
+                stars.schedule.Execute(() =>
+                {
+                    _audio.Star(n);
+                    if (!motion) return;
+                    stars.Shown = n + 1;
+                    stars.AddToClassList("result__stars--bump");
+                    stars.schedule.Execute(() => stars.RemoveFromClassList("result__stars--bump")).StartingIn(140);
+                }).StartingIn(300 + n * 280);
+            }
         }
 
         /// <summary>An island's last level ends with its OUTRO scene, and its lighthouse lights up.</summary>
@@ -985,6 +1075,13 @@ namespace Lumo.UI
                 ShowSettings();
             }
 
+            VisualElement OnOff(bool value, Action<bool> set) =>
+                Ui.Segmented(new[] { T("UI_SETTINGS_OFF"), T("UI_SETTINGS_ON") }, value ? 1 : 0, i =>
+                {
+                    set(i == 1);
+                    Changed();
+                });
+
             void Row(string titleKey, string detail, VisualElement control)
             {
                 var row = Ui.Box("setting");
@@ -1020,6 +1117,10 @@ namespace Lumo.UI
                     s.TextScale = i;
                     Changed();
                 }));
+
+            Row("UI_SETTINGS_SOUND", null, OnOff(s.Sound, on => s.Sound = on));
+            Row("UI_SETTINGS_MUSIC", null, OnOff(s.Music, on => s.Music = on));
+            Row("UI_SETTINGS_HAPTICS", T("UI_SETTINGS_HAPTICS_DESC"), OnOff(s.Haptics, on => s.Haptics = on));
 
             Row("UI_SETTINGS_MOTION", T("UI_SETTINGS_MOTION_DESC"), Ui.Segmented(new[] { T("UI_SETTINGS_OFF"), T("UI_SETTINGS_ON") },
                 s.ReducedMotion ? 1 : 0, i =>
@@ -1091,7 +1192,11 @@ namespace Lumo.UI
         void Update()
         {
             if (_root == null) return;
-            if (Time.unscaledTime > _toastUntil) _toast.AddToClassList("toast--hidden");
+            if (_toastShown && Time.unscaledTime > _toastUntil)
+            {
+                _toastShown = false;
+                _toast.AddToClassList("toast--hidden");
+            }
             if (Screen.safeArea != _safeArea) ApplySafeArea();
 
             var pointer = Pointer.current;

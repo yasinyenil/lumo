@@ -27,6 +27,7 @@ namespace Lumo.Game.World
         bool _drift;
         Vector2 _lastMid;
         float _lastSpan;
+        float _punch;
 
         public Camera Camera => cam;
         public bool ReducedMotion { get; set; }
@@ -107,7 +108,7 @@ namespace Lumo.Game.World
             float halfW = size.x * 0.5f;
             float halfH = (size.z * sinP + size.y * cosP) * 0.5f;
             float dist = Mathf.Max(halfW / (tanH * fw), halfH / (tanV * fh)) * (_shot == Shot.Overview ? 1.22f : _shot == Shot.Island ? 1.12f : 1.04f);
-            if (_shot == Shot.Puzzle) dist /= _zoom;
+            if (_shot == Shot.Puzzle) dist /= _zoom * (1f + 0.05f * Mathf.Sin((1f - _punch) * Mathf.PI));
 
             float ox = (free.center.x / sw - 0.5f) * 2f, oy = (free.center.y / sh - 0.5f) * 2f;
             var pos = _subject.center - rot * Vector3.forward * dist
@@ -119,12 +120,23 @@ namespace Lumo.Game.World
             c.Lens = lens;
         }
 
+        /// <summary>A short push towards the board when it is solved (not with effects reduced, docs/08).</summary>
+        public void Punch()
+        {
+            if (!ReducedMotion && _shot == Shot.Puzzle) _punch = 1f;
+        }
+
         void Update()
         {
             if (_drift) Place();
             if (_shot != Shot.Puzzle) return;
 
             bool changed = false;
+            if (_punch > 0f)
+            {
+                _punch = Mathf.Max(0f, _punch - Time.unscaledDeltaTime / 0.45f);
+                changed = true;
+            }
             var mouse = Mouse.current;
             if (mouse != null)
             {
