@@ -39,7 +39,7 @@ namespace Lumo.UI
             b.AddToClassList("btn");
             foreach (var c in classes)
                 if (!string.IsNullOrEmpty(c)) b.AddToClassList(c);
-            if (icon != IconKind.None) b.Add(new Icon(icon, IsDark(classes) ? Palette.Ink : Palette.Text) { name = "icon" });
+            if (icon != IconKind.None) b.Add(new Icon(icon, OnAccent(classes) ? Palette.White : Palette.Ink) { name = "icon" });
             if (!string.IsNullOrEmpty(label))
                 b.Add(icon != IconKind.None ? Text(label, "btn__label", "btn__label--after-icon") : Text(label, "btn__label"));
             return b;
@@ -52,12 +52,12 @@ namespace Lumo.UI
             return b;
         }
 
-        static bool IsDark(string[] classes) => Array.IndexOf(classes, "btn--primary") >= 0;
+        static bool OnAccent(string[] classes) => Array.IndexOf(classes, "btn--primary") >= 0;
 
         public static VisualElement Chip(IconKind icon, string text, Color? iconColor = null)
         {
             var c = Box("chip");
-            if (icon != IconKind.None) c.Add(new Icon(icon, iconColor ?? Palette.Gold));
+            if (icon != IconKind.None) c.Add(new Icon(icon, iconColor ?? Palette.Accent));
             c.Add(Text(text, "chip__label"));
             return c;
         }
@@ -123,32 +123,33 @@ namespace Lumo.UI
         }
     }
 
-    /// <summary>Colors shared by painted elements and the board, matching the tokens in Lumo.uss.</summary>
+    /// <summary>The warm paper palette of the UI (docs/08 "Görsel dil"), matching the tokens in Lumo.uss.</summary>
     static class Palette
     {
-        public static readonly Color Ink = Hex(0x0B1026);
-        public static readonly Color Night = Hex(0x141B3D);
-        public static readonly Color Sea = Hex(0x0E2A47);
-        public static readonly Color Text = Hex(0xFFF6E5);
-        public static readonly Color Muted = Hex(0xA9B3D1);
-        public static readonly Color Gold = Hex(0xFFC857);
-        public static readonly Color Coral = Hex(0xFF7A59);
-        public static readonly Color Teal = Hex(0x4FD1A5);
-        public static readonly Color Locked = Hex(0x3A4166);
+        public static readonly Color Ink = Hex(0x5A3A22);
+        public static readonly Color Paper = Hex(0xFFF6E3);
+        public static readonly Color PaperEdge = Hex(0xE8C99A);
+        public static readonly Color Muted = Hex(0xA4855F);
+        public static readonly Color Accent = Hex(0xF29C38);
+        public static readonly Color Sun = Hex(0xFFD54A);
+        public static readonly Color Sky = Hex(0x5BB8E8);
+        public static readonly Color Coral = Hex(0xF0705F);
+        public static readonly Color Teal = Hex(0x3DB39E);
+        public static readonly Color White = Color.white;
 
         /// <summary>Each island's color, 1-based (docs/09): coral red, harvest orange, sand yellow, forest green, ice blue, cave indigo, tower purple.</summary>
         public static Color Island(int island)
         {
             switch (island)
             {
-                case 1: return Hex(0xFF6B6B);
-                case 2: return Hex(0xFF9F43);
-                case 3: return Hex(0xFFD93D);
-                case 4: return Hex(0x6BCB77);
-                case 5: return Hex(0x4D96FF);
+                case 1: return Hex(0xF0605A);
+                case 2: return Hex(0xF59A3C);
+                case 3: return Hex(0xF2C12E);
+                case 4: return Hex(0x5FB35A);
+                case 5: return Hex(0x4D9DE0);
                 case 6: return Hex(0x5B6CF0);
                 case 7: return Hex(0x9B5DE5);
-                default: return Gold;
+                default: return Accent;
             }
         }
 
@@ -157,17 +158,18 @@ namespace Lumo.UI
         {
             switch (key)
             {
-                case "UI_SPEAKER_LUMO": return Gold;
+                case "UI_SPEAKER_LUMO": return Sun;
                 case "UI_SPEAKER_TULA":
-                case "UI_SPEAKER_TULA_FAR": return Hex(0xFF8FA3);
-                case "UI_SPEAKER_KABUK": return Hex(0x4FD1A5);
-                case "UI_SPEAKER_SISLI": return Hex(0x9AA5C8);
+                case "UI_SPEAKER_TULA_FAR": return Hex(0xFF9FB2);
+                case "UI_SPEAKER_KABUK": return Hex(0x6FCFB0);
+                case "UI_SPEAKER_SISLI": return Hex(0xB9C0D8);
                 case "UI_SPEAKER_TIK": return Island(7);
                 case "UI_SPEAKER_FIREFLIES": return Hex(0xD4F06B);
+                case "UI_SPEAKER_KISKAC": return Hex(0xEE6A4C);
                 default:
                     int h = 0;
                     foreach (char ch in key ?? "") h = h * 31 + ch;
-                    return Color.HSVToRGB(Mathf.Abs(h % 360) / 360f, 0.45f, 0.95f);
+                    return Color.HSVToRGB(Mathf.Abs(h % 360) / 360f, 0.4f, 0.97f);
             }
         }
 

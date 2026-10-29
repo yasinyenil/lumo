@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Lumo.Core;
-using Lumo.Game;
 using Lumo.Game.Flow;
+using Lumo.Game.World;
 using Lumo.Services;
 using Lumo.Services.Offline;
 using UnityEngine;
@@ -14,9 +14,10 @@ namespace Lumo.UI
 {
     /// <summary>
     /// The game: title → age gate → map → story scenes → level → result, plus players, settings and the parent gate
-    /// (docs/08 "Ekran akışı"). Landscape, built in code with UI Toolkit; the look is UI/Lumo.uss. Rules live in
-    /// Lumo.Core and Lumo.Game.Flow, this class only wires them to the screen. Works fully offline.
-    /// Build the scene with Lumo → Game → Create Game Scene.
+    /// (docs/08 "Ekran akışı"). Landscape. The world is the low-poly archipelago in the scene (Lumo.Game.World): the
+    /// title and the map look at it through Cinemachine, and a level is played on its island's plateau. This class
+    /// builds the UI Toolkit screens (look: UI/Lumo.uss) and wires them to the rules in Lumo.Core and Lumo.Game.Flow.
+    /// Works fully offline. Build the scene with Lumo → Game → Create Game Scene.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class GameApp : MonoBehaviour
@@ -24,6 +25,9 @@ namespace Lumo.UI
         [SerializeField] TextAsset[] levels = new TextAsset[0];
         [SerializeField] TextAsset[] tables = new TextAsset[0];
         [SerializeField] StyleSheet styleSheet;
+        [SerializeField] WorldDirector world;
+        [SerializeField] MobileCameraController cameras;
+        [SerializeField] PuzzleManager puzzle;
 
         [Header("Developer (Editor and development builds only)")]
         [Tooltip("Acts as if the \"Tüm Adalar\" purchase were made, so islands 3-7 open.")]
@@ -40,7 +44,6 @@ namespace Lumo.UI
 
         UIDocument _doc;
         VisualElement _root;
-        Backdrop _backdrop;
         VisualElement _screen;
         VisualElement _overlay;
         Label _toast;
@@ -50,15 +53,15 @@ namespace Lumo.UI
         IRemoteConfig _config;
         SaveData _save;
         LocTable _loc;
-        BoardView _board;
         View _view;
 
         // Map
         VisualElement _sheet;
-        int _sheetIsland;
+        VisualElement _mapBar;
+        readonly List<(int island, VisualElement tag)> _tags = new List<(int, VisualElement)>();
+        List<IslandInfo> _islands;
 
         // Level
-        LevelSession _session;
         VisualElement _boardSlot;
         Label _moves;
         Label _time;
@@ -68,9 +71,6 @@ namespace Lumo.UI
         Tap _hintButton;
         Tap _skipButton;
         Tap _dimButton;
-        int _dimTarget = -1;
-        int _hintPiece = -1;
-        int _selected = -1;
         int _solvedFor;
         bool _resultShown;
         bool _idleBubbleShown;
@@ -80,6 +80,7 @@ namespace Lumo.UI
         Rect _safeArea;
 
         ProfileData Profile => _save.ActiveProfile;
+        LevelSession Session => puzzle != null ? puzzle.Session : null;
 
         // Developer switches never apply to a release build.
         static bool DevAllowed => Application.isEditor || Debug.isDebugBuild;
@@ -129,7 +130,14 @@ namespace Lumo.UI
             ServiceLocator.Register<IAnalytics>(new GatedAnalytics(new NoOpAnalytics(), () => _save?.ActiveProfile, () => false));
 
             _save = _saveService.Load();
-            _board = new BoardView(Camera.main);
+
+            if (world == null) world = FindAnyObjectByType<WorldDirector>();
+            if (cameras == null) cameras = FindAnyObjectByType<MobileCameraController>();
+            if (puzzle == null) puzzle = FindAnyObjectByType<PuzzleManager>();
+            if (world == null || cameras == null || puzzle == null)
+                throw new InvalidOperationException("The scene has no 3D world. Run Lumo > Game > Create Game Scene again.");
+            puzzle.Changed += OnPuzzleChanged;
+            puzzle.Notice += Bubble;
         }
 
         // The UI is built in Start, after every component (UIDocument included) is enabled.
@@ -183,15 +191,11 @@ namespace Lumo.UI
             if (styleSheet != null) _root.styleSheets.Add(styleSheet);
             else
             {
-                // Without the stylesheet the game still runs, with Unity's built-in font and plain boxes.
                 Debug.LogWarning("[Lumo] GameApp has no style sheet; run Lumo > Game > Create Game Scene again.");
                 var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
                 if (font != null) _root.style.unityFontDefinition = FontDefinition.FromFont(font);
             }
             ApplySettings();
-
-            _backdrop = new Backdrop();
-            _root.Add(_backdrop);
 
             _screen = Ui.Box("screen");
             _root.Add(_screen);
@@ -200,6 +204,7 @@ namespace Lumo.UI
             _root.Add(_toast);
 
             ApplySafeArea();
+            RefreshWorld(animate: false);
             ShowTitle();
         }
 
@@ -229,6 +234,15 @@ namespace Lumo.UI
             Ui.SetClass(_root, "text-large", scale == 1);
             Ui.SetClass(_root, "text-xlarge", scale == 2);
             Ui.SetClass(_root, "reduced-motion", _save.Settings.ReducedMotion);
+            puzzle.ReducedMotion = _save.Settings.ReducedMotion;
+            cameras.ReducedMotion = _save.Settings.ReducedMotion;
+        }
+
+        /// <summary>Islands whose last level is solved burn their lighthouse again (docs/02).</summary>
+        void RefreshWorld(bool animate)
+        {
+            world.ApplyProgress(island => _save.Profiles.Count > 0 && Profile.Levels.TryGetValue(
+                Progression.LevelId(island, Progression.LevelsPerIsland), out var r) && r.Solved, animate);
         }
 
         /// <summary>Keeps everything out of notches and rounded corners (Screen.safeArea, in panel units).</summary>
@@ -245,15 +259,34 @@ namespace Lumo.UI
             _screen.style.bottom = _safeArea.yMin * sy;
         }
 
+        /// <summary>An element's rectangle in screen pixels (origin bottom left), for camera framing.</summary>
+        Rect ScreenRect(VisualElement e)
+        {
+            var wb = e.worldBound;
+            float pw = _root.panel.visualTree.layout.width, ph = _root.panel.visualTree.layout.height;
+            if (pw <= 0f || ph <= 0f || float.IsNaN(wb.width)) return new Rect(0, 0, Screen.width, Screen.height);
+            float sx = Screen.width / pw, sy = Screen.height / ph;
+            return new Rect(wb.x * sx, Screen.height - wb.yMax * sy, wb.width * sx, wb.height * sy);
+        }
+
+        /// <summary>The screen with a band at the top (and optionally the right) kept for UI, in pixels.</summary>
+        Rect Free(float topUnits, float rightUnits = 0f, float bottomUnits = 0f)
+        {
+            float ph = _root.panel?.visualTree.layout.height ?? 1080f;
+            if (float.IsNaN(ph) || ph < 1f) ph = 1080f; // before the first layout pass
+            float k = Screen.height / ph;
+            return new Rect(0f, bottomUnits * k, Screen.width - rightUnits * k, Screen.height - (topUnits + bottomUnits) * k);
+        }
+
         void Clear()
         {
             _screen.Clear();
             CloseOverlay();
             if (_view == View.Level) LeaveLevel();
             _sheet = null;
+            _mapBar = null;
+            _tags.Clear();
             _view = View.None;
-            _backdrop.style.display = DisplayStyle.Flex;
-            _backdrop.SetGlow(Palette.Gold);
         }
 
         VisualElement Overlay(VisualElement layer)
@@ -284,14 +317,16 @@ namespace Lumo.UI
             _toastUntil = Time.unscaledTime + 2.6f;
         }
 
-        /// <summary>A top bar with an optional back button and a title; returns the bar so callers can add to its right.</summary>
-        VisualElement TopBar(string title, Action back, IconKind backIcon = IconKind.Back)
+        /// <summary>A paper page over a softly dimmed world, with a back button and a title.</summary>
+        VisualElement Page(string title, Action back)
         {
+            var page = Ui.Solid("screen", "page");
             var bar = Ui.Box("topbar");
-            if (back != null) bar.Add(Ui.IconButton(backIcon, back));
-            var t = Ui.Text(title, "t-title", "topbar__title");
-            bar.Add(t);
-            return bar;
+            if (back != null) bar.Add(Ui.IconButton(IconKind.Back, back, "btn--round"));
+            bar.Add(Ui.Text(title, "t-title", "topbar__title"));
+            page.Add(bar);
+            _screen.Add(page);
+            return page;
         }
 
         // ------------------------------------------------------------------------------------------------------
@@ -301,16 +336,16 @@ namespace Lumo.UI
         {
             Clear();
             _view = View.Title;
+            cameras.ShowOverview(world.Extent(), Free(0f, 0f, 380f), drift: true);
 
-            var column = Ui.Box("screen", "center");
+            var column = Ui.Box("screen", "title");
+            var card = Ui.Box("title__card");
             var lumo = new LumoArt();
-            lumo.style.width = lumo.style.height = 300f;
-            column.Add(lumo);
-            column.Add(Ui.Text(T("UI_TITLE_GAME"), "t-display"));
-            var sub = Ui.Text(T("UI_TITLE_SUB"), "t-title", "t-gold", "t-center");
-            sub.style.marginTop = -6f;
-            sub.style.marginBottom = 48f;
-            column.Add(sub);
+            lumo.AddToClassList("title__lumo");
+            card.Add(lumo);
+            card.Add(Ui.Text(T("UI_TITLE_GAME"), "t-display"));
+            card.Add(Ui.Text(T("UI_TITLE_SUB"), "t-title", "t-accent", "t-center"));
+            column.Add(card);
             column.Add(Ui.Button(T("UI_TITLE_PLAY"), () =>
             {
                 if (_save.Profiles.Count == 0) ShowAgeGate(StartNewProfile, null);
@@ -320,12 +355,9 @@ namespace Lumo.UI
 
             if (_save.Profiles.Count > 0)
             {
-                var corner = Ui.Box("row");
-                corner.style.position = Position.Absolute;
-                corner.style.right = 32f;
-                corner.style.bottom = 28f;
-                corner.Add(Ui.IconButton(IconKind.Players, ShowPlayers));
-                corner.Add(Ui.IconButton(IconKind.Settings, ShowSettings));
+                var corner = Ui.Box("corner", "row");
+                corner.Add(Ui.IconButton(IconKind.Players, ShowPlayers, "btn--round"));
+                corner.Add(Ui.IconButton(IconKind.Settings, ShowSettings, "btn--round"));
                 _screen.Add(corner);
             }
         }
@@ -340,7 +372,7 @@ namespace Lumo.UI
             int now = DateTime.UtcNow.Year;
             int consentAge = _config.Get(ConfigKeys.ConsentAge, ConfigKeys.ConsentAgeDefault);
 
-            var page = Ui.Box("screen", "center");
+            var page = Ui.Solid("screen", "page", "center");
             var sheet = Ui.Solid("sheet");
             sheet.style.width = 1240f;
             sheet.style.alignItems = Align.Center;
@@ -351,7 +383,7 @@ namespace Lumo.UI
             header.style.alignSelf = Align.Stretch;
             var title = Ui.Text(T("UI_AGE_TITLE"), "t-title", "grow");
             header.Add(title);
-            if (back != null) header.Add(Ui.IconButton(IconKind.Close, back));
+            if (back != null) header.Add(Ui.IconButton(IconKind.Close, back, "btn--round"));
             sheet.Add(header);
 
             var grid = Ui.Box("pick-grid");
@@ -387,6 +419,7 @@ namespace Lumo.UI
         {
             Profiles.Create(_save, band, _rng);
             Persist();
+            RefreshWorld(animate: false);
             ShowMap();
         }
 
@@ -394,7 +427,7 @@ namespace Lumo.UI
         {
             Clear();
             _view = View.Players;
-            _screen.Add(TopBar(T("UI_PROFILE_TITLE"), ShowMap));
+            var page = Page(T("UI_PROFILE_TITLE"), ShowMap);
 
             var row = Ui.Box("row");
             row.style.flexWrap = Wrap.Wrap;
@@ -405,21 +438,17 @@ namespace Lumo.UI
             {
                 var profile = p;
                 bool active = p == Profile;
-                var card = Ui.Solid("card");
-                card.style.width = 400f;
-                card.style.marginLeft = card.style.marginRight = card.style.marginTop = card.style.marginBottom = 16f;
-                card.style.alignItems = Align.Center;
-                if (active) card.style.borderTopColor = card.style.borderBottomColor = card.style.borderLeftColor = card.style.borderRightColor = Palette.Gold;
+                var card = Ui.Solid("card", "player");
+                if (active) card.AddToClassList("player--active");
                 var name = Nicknames.Display(_loc, p.Nickname);
                 card.Add(Portrait.For(null, name));
-                var label = Ui.Text(name, "t-heading", "t-center");
-                label.style.marginTop = 16f;
-                card.Add(label);
+                card.Add(Ui.Text(name, "t-heading", "t-center"));
                 card.Add(Ui.Chip(IconKind.None, ModeName(p.Mode)));
                 card.Add(Ui.Button(T("UI_PROFILE_PLAY"), () =>
                 {
                     _save.ActiveProfileId = profile.Id;
                     Persist();
+                    RefreshWorld(animate: false);
                     ShowMap();
                 }, IconKind.Play, active ? "btn--primary" : "btn--secondary"));
                 if (active)
@@ -432,68 +461,88 @@ namespace Lumo.UI
                 row.Add(card);
             }
 
-            var add = Ui.Solid("card", "center");
-            add.style.width = 400f;
-            add.style.marginLeft = add.style.marginRight = add.style.marginTop = add.style.marginBottom = 16f;
+            var add = Ui.Solid("card", "player", "center");
             add.Add(Ui.Button(T("UI_PROFILE_ADD"), () => ShowAgeGate(StartNewProfile, ShowPlayers), IconKind.Players));
             row.Add(add);
-            _screen.Add(row);
+            page.Add(row);
         }
 
         string ModeName(PlayMode mode) =>
             T(mode == PlayMode.Master ? "UI_MODE_MASTER" : mode == PlayMode.Adventure ? "UI_MODE_ADVENTURE" : "UI_MODE_EXPLORE");
 
         // ------------------------------------------------------------------------------------------------------
-        // Map: the seven islands across the sea; tapping one opens its levels in a side sheet.
+        // Map: the seven 3D islands; a paper tag floats over each one. Tapping an island flies to it and opens its levels.
 
         void ShowMap()
         {
             Clear();
             _view = View.Map;
-            var islands = MapModel.Build(Profile, AllIslands, id => _levels.ContainsKey(id), OpenAll);
+            _islands = MapModel.Build(Profile, AllIslands, id => _levels.ContainsKey(id), OpenAll);
+            cameras.ShowOverview(world.Extent(), Free(150f, 0f, 120f));
 
             var bar = Ui.Box("topbar");
-            var who = Ui.Button(Nicknames.Display(_loc, Profile.Nickname), ShowPlayers, IconKind.Players);
+            var who = Ui.Button(Nicknames.Display(_loc, Profile.Nickname), ShowPlayers, IconKind.Players, "btn--paper");
             bar.Add(who);
             bar.Add(Ui.Box("grow"));
             bar.Add(Ui.Chip(IconKind.Star, Progression.TotalStars(Profile).ToString()));
-            bar.Add(Ui.Chip(IconKind.Dust, Profile.Dust.ToString(), Palette.Hex(0x9BE7FF)));
-            bar.Add(Ui.IconButton(IconKind.Settings, ShowSettings));
+            bar.Add(Ui.Chip(IconKind.Dust, Profile.Dust.ToString(), Palette.Sky));
+            bar.Add(Ui.IconButton(IconKind.Settings, ShowSettings, "btn--round"));
             _screen.Add(bar);
+            _mapBar = bar;
 
-            var track = Ui.Box("map-track");
-            track.style.position = Position.Absolute;
-            track.style.left = track.style.right = 0f;
-            track.style.top = 130f;
-            track.style.bottom = 120f;
-            var route = new RouteArt();
-            track.Add(route);
-
-            foreach (var island in islands)
+            foreach (var island in _islands)
             {
                 var info = island;
-                var stop = new Tap(() => OnIsland(info));
-                stop.AddToClassList("stop");
-                if (!info.Open) stop.AddToClassList("stop--locked");
-                // Islands bob up and down along the route, like stepping stones.
-                stop.style.translate = new Translate(0f, info.Island % 2 == 0 ? 70f : -50f);
-                stop.Add(new IslandArt(info.Island, !info.Open, info.Finished));
-                stop.Add(Ui.Text(T($"UI_ISLAND_{info.Island}"), "stop__name"));
+                var tag = new Tap(() => OnIsland(info));
+                tag.AddToClassList("island-tag");
+                if (!info.Open) tag.AddToClassList("island-tag--locked");
+                var dot = Ui.Box("island-tag__dot");
+                dot.style.backgroundColor = Palette.Island(info.Island);
+                tag.Add(dot);
+                var col = Ui.Box("col");
+                col.Add(Ui.Text(T($"UI_ISLAND_{info.Island}"), "island-tag__name"));
                 int solved = info.Levels.FindAll(n => n.State == NodeState.Solved).Count;
-                stop.Add(Ui.Text(info.Open ? _loc.Get("UI_MAP_ISLAND_PROGRESS", ("done", solved), ("total", info.Levels.Count)) : T("UI_COMMON_LOCKED"), "stop__meta"));
-                track.Add(stop);
-                route.Stops.Add(stop);
+                if (info.Open)
+                {
+                    var progress = Ui.Box("progress");
+                    var fill = Ui.Box("progress__fill");
+                    fill.style.width = Length.Percent(info.Levels.Count == 0 ? 0f : 100f * solved / info.Levels.Count);
+                    fill.style.backgroundColor = Palette.Island(info.Island);
+                    progress.Add(fill);
+                    col.Add(progress);
+                }
+                else col.Add(Ui.Text(T("UI_COMMON_LOCKED"), "island-tag__meta"));
+                tag.Add(col);
+                if (!info.Open) tag.Add(new Icon(IconKind.Lock, Palette.Muted));
+                _screen.Add(tag);
+                _tags.Add((info.Island, tag));
             }
-            _screen.Add(track);
 
-            var next = MapModel.NextLevel(islands);
+            var next = MapModel.NextLevel(_islands);
             if (next != null)
             {
-                var play = Ui.Button(T("UI_MAP_PLAY"), () => OpenLevel(next), IconKind.Play, "btn--primary", "btn--big");
-                play.style.position = Position.Absolute;
-                play.style.right = 36f;
-                play.style.bottom = 24f;
+                var play = Ui.Button(T("UI_MAP_PLAY"), () => OpenLevel(next), IconKind.Play, "btn--primary", "btn--big", "map-play");
                 _screen.Add(play);
+            }
+        }
+
+        /// <summary>Keeps each island's tag above its island as the camera moves.</summary>
+        void PlaceTags()
+        {
+            if (_tags.Count == 0 || _root.panel == null) return;
+            var cam = cameras.Camera;
+            if (cam == null) return;
+            foreach (var (island, tag) in _tags)
+            {
+                var p = world.IslandCenter(island) + Vector3.up * 7.5f;
+                var sp = cam.WorldToScreenPoint(p);
+                bool visible = sp.z > 0f && _sheet == null;
+                tag.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+                if (!visible) continue;
+                var panelPos = RuntimePanelUtils.ScreenToPanel(_root.panel, new Vector2(sp.x, Screen.height - sp.y));
+                var local = _screen.WorldToLocal(panelPos);
+                tag.style.left = local.x - tag.layout.width * 0.5f;
+                tag.style.top = local.y - tag.layout.height;
             }
         }
 
@@ -512,8 +561,7 @@ namespace Lumo.UI
         void OpenIslandSheet(IslandInfo island)
         {
             _sheet?.RemoveFromHierarchy();
-            _sheetIsland = island.Island;
-            _backdrop.SetGlow(Palette.Island(island.Island));
+            cameras.ShowIsland(world.IslandCenter(island.Island), Free(150f, 1040f, 40f));
 
             // A clear layer behind the sheet: tapping the sea closes it.
             var catcher = Ui.Solid("screen");
@@ -525,29 +573,26 @@ namespace Lumo.UI
 
             var sheet = Ui.Solid("sheet", "island-sheet", "island-sheet--hidden");
             var header = Ui.Box("row");
-            var dot = Ui.Box();
-            dot.style.width = dot.style.height = 28f;
-            dot.style.borderTopLeftRadius = dot.style.borderTopRightRadius = dot.style.borderBottomLeftRadius = dot.style.borderBottomRightRadius = 14f;
+            var dot = Ui.Box("island-tag__dot");
             dot.style.backgroundColor = Palette.Island(island.Island);
-            dot.style.marginRight = 18f;
             header.Add(dot);
             header.Add(Ui.Text(T($"UI_ISLAND_{island.Island}"), "t-title", "grow"));
             header.Add(Ui.Chip(IconKind.Star, island.Stars.ToString()));
-            header.Add(Ui.IconButton(IconKind.Close, CloseIslandSheet));
+            header.Add(Ui.IconButton(IconKind.Close, CloseIslandSheet, "btn--round"));
             sheet.Add(header);
 
             var scroll = new ScrollView(ScrollViewMode.Vertical);
             scroll.style.flexGrow = 1f;
             scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             sheet.Add(scroll);
-            scroll.Add(LevelGrid(island, island.Levels, master: false));
+            scroll.Add(LevelGrid(island.Levels, master: false));
 
             if (island.Master.Exists(n => n.State != NodeState.Locked))
             {
-                var m = Ui.Text(T("UI_MAP_MASTER"), "t-heading", "t-gold");
+                var m = Ui.Text(T("UI_MAP_MASTER"), "t-heading", "t-accent");
                 m.style.marginTop = 24f;
                 scroll.Add(m);
-                scroll.Add(LevelGrid(island, island.Master, master: true));
+                scroll.Add(LevelGrid(island.Master, master: true));
             }
 
             catcher.Add(sheet);
@@ -560,10 +605,10 @@ namespace Lumo.UI
         {
             _sheet?.RemoveFromHierarchy();
             _sheet = null;
-            _backdrop.SetGlow(Palette.Gold);
+            cameras.ShowOverview(world.Extent(), Free(150f, 0f, 120f));
         }
 
-        VisualElement LevelGrid(IslandInfo island, List<LevelNode> nodes, bool master)
+        VisualElement LevelGrid(List<LevelNode> nodes, bool master)
         {
             var grid = Ui.Box("level-grid");
             bool showStars = Profile.Mode != PlayMode.Explore;
@@ -575,7 +620,7 @@ namespace Lumo.UI
                 n.AddToClassList(node.State == NodeState.Solved ? "node--solved" : node.State == NodeState.Skipped ? "node--skipped"
                     : node.State == NodeState.Open ? "node--open" : "node--locked");
                 n.SetEnabled(node.State != NodeState.Locked);
-                if (node.State == NodeState.Locked) n.Add(new Icon(IconKind.Lock, Palette.Locked));
+                if (node.State == NodeState.Locked) n.Add(new Icon(IconKind.Lock, Palette.Muted));
                 else n.Add(Ui.Text(master ? $"M{node.Number}" : node.Number.ToString(), "node__number"));
                 if (node.State == NodeState.Solved)
                 {
@@ -602,8 +647,7 @@ namespace Lumo.UI
             }
 
             var queue = new DialogueQueue(scene, lines);
-            var layer = Ui.Solid("screen");
-            layer.style.backgroundColor = new Color(0.02f, 0.03f, 0.1f, 0.55f);
+            var layer = Ui.Solid("screen", "dialogue-layer");
 
             var panel = Ui.Solid("card", "dialogue");
             var portraitSlot = Ui.Box();
@@ -614,12 +658,12 @@ namespace Lumo.UI
             col.Add(speaker);
             col.Add(text);
             panel.Add(col);
-            var next = new Icon(IconKind.Next, Palette.Gold);
+            var next = new Icon(IconKind.Next, Palette.Accent);
             next.AddToClassList("dialogue__next");
             panel.Add(next);
             layer.Add(panel);
 
-            var skip = Ui.Button(T("UI_COMMON_SKIP"), null, IconKind.Skip, "skip");
+            var skip = Ui.Button(T("UI_COMMON_SKIP"), null, IconKind.Skip, "skip", "btn--paper");
             layer.Add(skip);
 
             void Finish()
@@ -651,7 +695,7 @@ namespace Lumo.UI
         }
 
         // ------------------------------------------------------------------------------------------------------
-        // Level
+        // Level: played in 3D on the island's plateau; the HUD frames it.
 
         void OpenLevel(string id)
         {
@@ -679,49 +723,42 @@ namespace Lumo.UI
         {
             Clear();
             _view = View.Level;
-            _backdrop.style.display = DisplayStyle.None;
-            _session = new LevelSession(level, Profile, _config.Get(ConfigKeys.AutoHintSeconds, ConfigKeys.AutoHintSecondsDefault));
-            _hintPiece = _selected = -1;
+            puzzle.Begin(level, Profile, _config.Get(ConfigKeys.AutoHintSeconds, ConfigKeys.AutoHintSecondsDefault));
             _solvedFor = 0;
             _resultShown = false;
             _idleBubbleShown = false;
             _tutorial = StoryCatalog.Tutorial(_loc, level.Id);
-            _dimTarget = -1;
-            for (int i = 0; i < level.Pieces.Count; i++)
-                if (level.Pieces[i].CanDim) { _dimTarget = i; break; }
-            _board.SetIslandTint(Palette.Island(level.Island));
-            _board.Show(_session.Board);
 
-            // Where the board goes: whatever the HUD leaves free. The board fits itself into this element's rectangle.
-            _boardSlot = Ui.Box();
-            _boardSlot.style.position = Position.Absolute;
-            _boardSlot.style.left = 250f;
-            _boardSlot.style.right = 60f;
-            _boardSlot.style.top = 140f;
-            _boardSlot.style.bottom = 190f;
-            _boardSlot.RegisterCallback<GeometryChangedEvent>(_ => FitBoard());
+            // Where the board goes: whatever the HUD leaves free. The puzzle camera fits the board into it.
+            _boardSlot = Ui.Box("board-slot");
+            _boardSlot.RegisterCallback<GeometryChangedEvent>(_ => FrameBoard());
             _screen.Add(_boardSlot);
 
             var bar = Ui.Box("topbar");
-            bar.Add(Ui.IconButton(IconKind.Home, ShowMap));
-            var titles = Ui.Box("col", "topbar__title");
-            var island = Ui.Text(T($"UI_ISLAND_{level.Island}"), "t-small");
-            island.style.color = Palette.Island(level.Island);
-            titles.Add(island);
-            titles.Add(Ui.Text(LevelTitle(level), "t-heading"));
-            bar.Add(titles);
+            bar.Add(Ui.IconButton(IconKind.Home, ShowMap, "btn--round"));
+            var plaque = Ui.Box("plaque");
+            var dot = Ui.Box("island-tag__dot");
+            dot.style.backgroundColor = Palette.Island(level.Island);
+            plaque.Add(dot);
+            var titles = Ui.Box("col");
+            titles.Add(Ui.Text(T($"UI_ISLAND_{level.Island}"), "plaque__island"));
+            titles.Add(Ui.Text(LevelTitle(level), "plaque__title"));
+            plaque.Add(titles);
+            bar.Add(plaque);
+            bar.Add(Ui.Box("grow"));
             _moves = Ui.Text("", "chip__label");
             _time = Ui.Text("", "chip__label");
-            if (_session.CountsMoves)
+            if (Session.CountsMoves)
             {
-                var m = Ui.Box("meter");
+                var m = Ui.Box("chip");
+                m.Add(new Icon(IconKind.Undo, Palette.Accent));
                 m.Add(_moves);
                 bar.Add(m);
             }
-            if (_session.IsMaster)
+            if (Session.IsMaster)
             {
-                var t = Ui.Box("meter");
-                t.Add(new Icon(IconKind.Clock, Palette.Muted));
+                var t = Ui.Box("chip");
+                t.Add(new Icon(IconKind.Clock, Palette.Accent));
                 t.Add(_time);
                 bar.Add(t);
             }
@@ -737,32 +774,31 @@ namespace Lumo.UI
 
             var dock = Ui.Box("dock");
             var tools = Ui.Solid("dock__inner");
-            tools.Add(Ui.Button(T("UI_LEVEL_UNDO"), () => { if (_session.Undo()) Changed(); }, IconKind.Undo, "btn--tool"));
-            tools.Add(Ui.Button(T("UI_LEVEL_RESET"), () => { _session.Reset(); Changed(); }, IconKind.Reset, "btn--tool"));
-            if (level.HasClock) tools.Add(Ui.Button(T("UI_LEVEL_WAIT"), () => TryMove(Move.Wait()), IconKind.Clock, "btn--tool"));
+            tools.Add(Ui.Button(T("UI_LEVEL_UNDO"), puzzle.Undo, IconKind.Undo, "btn--tool"));
+            tools.Add(Ui.Button(T("UI_LEVEL_RESET"), puzzle.Reset, IconKind.Reset, "btn--tool"));
+            if (level.HasClock) tools.Add(Ui.Button(T("UI_LEVEL_WAIT"), () => puzzle.TryMove(Move.Wait()), IconKind.Clock, "btn--tool"));
             _dimButton = null;
-            if (_dimTarget >= 0)
+            if (puzzle.DimTarget >= 0)
             {
-                _dimButton = Ui.Button(T("UI_INTENSITY_BRIGHT"), () => TryMove(Move.Dim(_dimTarget)), IconKind.SunBright, "btn--tool");
+                _dimButton = Ui.Button(T("UI_INTENSITY_BRIGHT"), puzzle.Dim, IconKind.SunBright, "btn--tool", "btn--light");
                 tools.Add(_dimButton);
             }
-            _hintButton = Ui.Button(T("UI_LEVEL_HINT"), Hint, IconKind.Hint, "btn--tool", "btn--hint");
-            tools.Add(_hintButton);
             _skipButton = Ui.Button(T("UI_LEVEL_SKIP"), AskSkip, IconKind.Skip, "btn--tool");
             _skipButton.style.display = DisplayStyle.None;
             tools.Add(_skipButton);
             dock.Add(tools);
             _screen.Add(dock);
 
+            _hintButton = Ui.Button(T("UI_LEVEL_HINT"), Hint, IconKind.Hint, "btn--tool", "btn--hint", "hint-corner");
+            _screen.Add(_hintButton);
+
             if (_tutorial.HasValue) Bubble(_tutorial.Value.start);
             UpdateHud();
-            _board.Refresh(_hintPiece, _selected, 0f);
         }
 
         void LeaveLevel()
         {
-            _board.Clear();
-            _session = null;
+            puzzle.End();
             _moves = _time = null;
             _bubble = null;
             _bubbleText = null;
@@ -771,16 +807,10 @@ namespace Lumo.UI
             _dimButton = null;
         }
 
-        /// <summary>Fits the board into the board slot's rectangle, converted from panel units to screen pixels.</summary>
-        void FitBoard()
+        void FrameBoard()
         {
-            if (_boardSlot?.panel == null) return;
-            var wb = _boardSlot.worldBound;
-            float pw = _root.panel.visualTree.layout.width, ph = _root.panel.visualTree.layout.height;
-            if (pw <= 0f || ph <= 0f || float.IsNaN(wb.width)) return;
-            float sx = Screen.width / pw, sy = Screen.height / ph;
-            _board.Fit(new Rect(wb.x * sx, Screen.height - wb.yMax * sy, wb.width * sx, wb.height * sy));
-            _board.Refresh(_hintPiece, _selected, 0f);
+            if (_boardSlot?.panel == null || !puzzle.Active) return;
+            cameras.ShowPuzzle(puzzle.BoardBounds, ScreenRect(_boardSlot));
         }
 
         void Bubble(string key)
@@ -792,64 +822,56 @@ namespace Lumo.UI
 
         void HideBubble() => _bubble?.AddToClassList("bubble--hidden");
 
-        void Changed()
+        void OnPuzzleChanged()
         {
-            _hintPiece = -1;
-            _selected = -1;
             _dimButton?.RemoveFromClassList("btn--primary");
             if (!_tutorial.HasValue) HideBubble();
             UpdateHud();
-            _board.Refresh(_hintPiece, _selected, 0f);
+            if (Session != null && Session.Solved)
+            {
+                Persist();
+                if (_tutorial.HasValue) Bubble(_tutorial.Value.success);
+                if (_avatar != null) _avatar.Mood = Palette.Sun;
+            }
         }
 
         void UpdateHud()
         {
-            if (_session == null) return;
-            if (_moves != null) _moves.text = _loc.Get("UI_LEVEL_MOVES", ("moves", _session.MoveCount), ("par", _session.Level.Par));
-            if (_time != null) _time.text = _loc.Get("UI_LEVEL_TIME", ("time", _session.ElapsedMs / 1000));
+            var session = Session;
+            if (session == null) return;
+            if (_moves != null) _moves.text = _loc.Get("UI_LEVEL_MOVES", ("moves", session.MoveCount), ("par", session.Level.Par));
+            if (_time != null) _time.text = _loc.Get("UI_LEVEL_TIME", ("time", session.ElapsedMs / 1000));
 
-            _hintButton.text = _session.FreeHintLeft ? T("UI_LEVEL_HINT") : _loc.Get("UI_LEVEL_HINT_COST", ("cost", Progression.DustHint));
+            _hintButton.text = session.FreeHintLeft ? T("UI_LEVEL_HINT") : _loc.Get("UI_LEVEL_HINT_COST", ("cost", Progression.DustHint));
 
             if (_dimButton != null)
             {
-                var level = SourceState.Intensity(_session.Board.GetState(_dimTarget));
+                var level = SourceState.Intensity(session.Board.GetState(puzzle.DimTarget));
                 _dimButton.text = T(level == Intensity.Bright ? "UI_INTENSITY_BRIGHT" : level == Intensity.Soft ? "UI_INTENSITY_SOFT" : "UI_INTENSITY_DIM");
-                _dimButton.Q<Icon>("icon")?.Set(level == Intensity.Bright ? IconKind.SunBright : level == Intensity.Soft ? IconKind.SunSoft : IconKind.Moon, Palette.Text);
-                if (_avatar != null) _avatar.Mood = level == Intensity.Bright ? Palette.Gold : level == Intensity.Soft ? Palette.Hex(0xFFE3A3) : Palette.Hex(0xA8C8FF);
+                _dimButton.Q<Icon>("icon")?.Set(level == Intensity.Bright ? IconKind.SunBright : level == Intensity.Soft ? IconKind.SunSoft : IconKind.Moon, Palette.Ink);
+                if (_avatar != null) _avatar.Mood = level == Intensity.Bright ? Palette.Sun : level == Intensity.Soft ? Palette.Hex(0xFFE9A8) : Palette.Hex(0xBFD4F2);
             }
 
             // Skips are for stuck players: offered after two hints or three minutes (docs/04 "İlerleme ve kilitler").
-            bool stuck = _session.HintsUsed >= 2 || _session.ElapsedMs >= 180_000;
-            bool canSkip = stuck && !_session.Solved && Progression.CanSkip(Profile, AllIslands, _session.Level.Id);
+            bool stuck = session.HintsUsed >= 2 || session.ElapsedMs >= 180_000;
+            bool canSkip = stuck && !session.Solved && Progression.CanSkip(Profile, AllIslands, session.Level.Id);
             _skipButton.style.display = canSkip ? DisplayStyle.Flex : DisplayStyle.None;
-        }
-
-        void TryMove(Move move)
-        {
-            if (_session == null || !_session.TryMove(move)) return;
-            Changed();
-            if (_session.Solved)
-            {
-                Persist();
-                if (_tutorial.HasValue) Bubble(_tutorial.Value.success);
-                if (_avatar != null) _avatar.Mood = Palette.Gold;
-            }
         }
 
         async void Hint()
         {
-            if (_session == null || _session.Solved) return;
-            var access = _session.RequestHint();
+            var session = Session;
+            if (session == null || session.Solved) return;
+            var access = session.RequestHint();
             if (access == HintAccess.NotEnoughDust)
             {
                 Toast(T("UI_LEVEL_NO_DUST"));
                 return;
             }
             if (access == HintAccess.Paid) Persist();
-            var session = _session;
             var move = await session.ComputeHint();
-            if (session != _session || !move.HasValue) return;
-            _hintPiece = move.Value.PieceIndex;
+            if (session != Session || !move.HasValue) return;
+            puzzle.HintPiece = move.Value.PieceIndex;
             if (move.Value.Kind == MoveKind.Dim) _dimButton?.AddToClassList("btn--primary");
             UpdateHud();
         }
@@ -857,14 +879,14 @@ namespace Lumo.UI
         void AskSkip()
         {
             var (_, card) = OpenModal();
-            int left = Progression.SkipsLeft(Profile, _session.Level.Island) - 1;
+            int left = Progression.SkipsLeft(Profile, Session.Level.Island) - 1;
             card.Add(Ui.Text(_loc.Get("UI_LEVEL_SKIP_CONFIRM", ("left", left)), "t-body", "t-center"));
             var row = Ui.Box("row");
             row.style.marginTop = 28f;
             row.Add(Ui.Button(T("UI_COMMON_CANCEL"), CloseOverlay));
             row.Add(Ui.Button(T("UI_LEVEL_SKIP"), () =>
             {
-                var id = _session.Level.Id;
+                var id = Session.Level.Id;
                 if (Progression.Skip(Profile, AllIslands, id)) Persist();
                 CloseOverlay();
                 GoNext(id);
@@ -872,95 +894,48 @@ namespace Lumo.UI
             card.Add(row);
         }
 
-        void HandleBoardTap(Vector2 screen)
-        {
-            if (_session == null || _session.Solved || _overlay != null) return;
-            bool inside = _board.ScreenToCell(screen, out int x, out int y);
-            var board = _session.Board;
-            int piece = inside ? board.PieceAt(x, y) : -1;
-
-            // Ice picked up: a tap anywhere gives the direction to push it.
-            if (_selected >= 0 && board.Level.Pieces[_selected].CanSlide && piece != _selected)
-            {
-                var (ix, iy) = board.PositionOf(_selected);
-                if (!inside) return;
-                int dx = x - ix, dy = y - iy;
-                if (dx == 0 && dy == 0) return;
-                var dir = Mathf.Abs(dx) >= Mathf.Abs(dy) ? (dx > 0 ? Dir.E : Dir.W) : (dy > 0 ? Dir.N : Dir.S);
-                TryMove(Move.Slide(_selected, dir));
-                return;
-            }
-
-            // Glass, portal or ice: tap to pick up ("seç + hedef hücreye dokun", docs/08 motor accessibility).
-            if (piece >= 0 && (board.Level.Pieces[piece].CanCarry || board.Level.Pieces[piece].CanSlide))
-            {
-                _selected = _selected == piece ? -1 : piece;
-                if (_selected >= 0) Bubble(board.Level.Pieces[piece].CanSlide ? "UI_LEVEL_PUSH" : "UI_LEVEL_CARRY");
-                _board.Refresh(_hintPiece, _selected, 0f);
-                return;
-            }
-
-            if (_selected >= 0)
-            {
-                if (inside) TryMove(Move.Place(_selected, y * board.Width + x));
-                return;
-            }
-
-            // A source that can be dimmed but not turned: tapping it dims it, like the dock button.
-            if (piece >= 0 && board.Level.Pieces[piece].CanDim)
-            {
-                _dimTarget = piece;
-                if (!board.Level.Pieces[piece].CanTouch)
-                {
-                    TryMove(Move.Dim(piece));
-                    return;
-                }
-            }
-
-            if (piece >= 0) TryMove(Move.Rotate(piece));
-        }
-
         void ShowResult()
         {
             _resultShown = true;
-            var outcome = _session.Outcome;
-            var level = _session.Level;
+            var session = Session;
+            var outcome = session.Outcome;
+            var level = session.Level;
             var (_, card) = OpenModal("sheet");
 
-            var lumo = new LumoArt();
-            lumo.style.width = lumo.style.height = 170f;
-            lumo.style.marginTop = -110f;
+            var lumo = new LumoArt { Mood = Palette.Sun, Happy = true };
+            lumo.AddToClassList("result__lumo");
             card.Add(lumo);
-            card.Add(Ui.Text(T("UI_RESULT_TITLE"), "t-title", "t-gold", "t-center"));
-            var stars = new StarsView(_session.CountsMoves ? outcome.Stars : 3, 76f);
-            stars.style.marginTop = stars.style.marginBottom = 24f;
+            card.Add(Ui.Text(T("UI_RESULT_TITLE"), "t-title", "t-accent", "t-center"));
+            var stars = new StarsView(session.CountsMoves ? outcome.Stars : 3, 76f);
+            stars.style.marginTop = stars.style.marginBottom = 20f;
             card.Add(stars);
 
             var chips = Ui.Box("row");
             chips.style.flexWrap = Wrap.Wrap;
             chips.style.justifyContent = Justify.Center;
-            if (_session.CountsMoves)
-                chips.Add(Ui.Chip(IconKind.Check, _loc.Get("UI_RESULT_MOVES", ("moves", _session.MoveCount), ("time", _session.ElapsedMs / 1000))));
-            if (outcome.DustEarned > 0) chips.Add(Ui.Chip(IconKind.Dust, _loc.Get("UI_RESULT_DUST", ("dust", outcome.DustEarned)), Palette.Hex(0x9BE7FF)));
-            if (_session.IsMaster && outcome.NewBest) chips.Add(Ui.Chip(IconKind.Star, T("UI_RESULT_BEST")));
+            if (session.CountsMoves)
+                chips.Add(Ui.Chip(IconKind.Check, _loc.Get("UI_RESULT_MOVES", ("moves", session.MoveCount), ("time", session.ElapsedMs / 1000))));
+            if (outcome.DustEarned > 0) chips.Add(Ui.Chip(IconKind.Dust, _loc.Get("UI_RESULT_DUST", ("dust", outcome.DustEarned)), Palette.Sky));
+            if (session.IsMaster && outcome.NewBest) chips.Add(Ui.Chip(IconKind.Star, T("UI_RESULT_BEST")));
             foreach (var ach in outcome.NewAchievements)
                 chips.Add(Ui.Chip(IconKind.Star, _loc.Get("UI_RESULT_ACHIEVEMENT", ("name", T("UI_" + ach)))));
             card.Add(chips);
-            if (_session.IsMaster && outcome.ScoreQueued && !ServiceLocator.Get<IConnectivity>().IsOnline)
+            if (session.IsMaster && outcome.ScoreQueued && !ServiceLocator.Get<IConnectivity>().IsOnline)
                 card.Add(Ui.Text(T("UI_RESULT_SYNC"), "t-small", "t-center"));
 
             var row = Ui.Box("row");
-            row.style.marginTop = 28f;
+            row.style.marginTop = 24f;
             row.Add(Ui.Button(T("UI_RESULT_MAP"), () => AfterLevel(level.Id, ShowMap), IconKind.Map));
             row.Add(Ui.Button(T("UI_RESULT_RETRY"), () => StartLevel(level), IconKind.Reset));
             row.Add(Ui.Button(T("UI_RESULT_NEXT"), () => AfterLevel(level.Id, () => GoNext(level.Id)), IconKind.Next, "btn--primary", "btn--big"));
             card.Add(row);
         }
 
-        /// <summary>An island's last level ends with its OUTRO scene.</summary>
+        /// <summary>An island's last level ends with its OUTRO scene, and its lighthouse lights up.</summary>
         void AfterLevel(string levelId, Action then)
         {
             CloseOverlay();
+            RefreshWorld(animate: true);
             PlayScene(StoryCatalog.After(levelId), then);
         }
 
@@ -989,19 +964,19 @@ namespace Lumo.UI
             Clear();
             _view = View.Settings;
             Action back = _save.Profiles.Count > 0 ? (Action)ShowMap : ShowTitle;
-            _screen.Add(TopBar(T("UI_SETTINGS_TITLE"), back));
+            var page = Page(T("UI_SETTINGS_TITLE"), back);
             var s = _save.Settings;
 
-            var page = Ui.Box("row");
-            page.style.justifyContent = Justify.Center;
-            page.style.flexGrow = 1f;
+            var body = Ui.Box("row");
+            body.style.justifyContent = Justify.Center;
+            body.style.flexGrow = 1f;
             var scroll = new ScrollView(ScrollViewMode.Vertical);
             scroll.style.width = 1400f;
             scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
-            var card = Ui.Solid("card");
+            var card = Ui.Solid("sheet");
             scroll.Add(card);
-            page.Add(scroll);
-            _screen.Add(page);
+            body.Add(scroll);
+            page.Add(body);
 
             void Changed()
             {
@@ -1068,7 +1043,7 @@ namespace Lumo.UI
         {
             var gate = new ParentalGate(_rng);
             var (_, card) = OpenModal("sheet");
-            card.Add(Ui.Text(T("UI_GATE_TITLE"), "t-title", "t-gold"));
+            card.Add(Ui.Text(T("UI_GATE_TITLE"), "t-title", "t-accent"));
             var question = Ui.Text(_loc.Get("UI_GATE_QUESTION", ("a", T(gate.KeyA)), ("b", T(gate.KeyB))), "t-body", "t-center");
             question.style.marginTop = 12f;
             card.Add(question);
@@ -1106,102 +1081,73 @@ namespace Lumo.UI
         // ------------------------------------------------------------------------------------------------------
         // Frame
 
+        bool OverUi(Vector2 screen)
+        {
+            var panel = _root.panel;
+            var panelPos = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(screen.x, Screen.height - screen.y));
+            return panel.Pick(panelPos) != null;
+        }
+
         void Update()
         {
             if (_root == null) return;
             if (Time.unscaledTime > _toastUntil) _toast.AddToClassList("toast--hidden");
             if (Screen.safeArea != _safeArea) ApplySafeArea();
 
-            if (_view != View.Level || _session == null) return;
+            var pointer = Pointer.current;
+            if (_view == View.Map)
+            {
+                PlaceTags();
+                if (pointer != null && pointer.press.wasReleasedThisFrame && _overlay == null && _sheet == null)
+                {
+                    var screen = pointer.position.ReadValue();
+                    if (!OverUi(screen))
+                    {
+                        int island = world.Pick(cameras.Camera, screen);
+                        var info = _islands?.Find(i => i.Island == island);
+                        if (info != null) OnIsland(info);
+                    }
+                }
+            }
+
+            if (_view != View.Level || Session == null) return;
 
             if (Screen.width != _screenW || Screen.height != _screenH)
             {
                 _screenW = Screen.width;
                 _screenH = Screen.height;
-                FitBoard();
+                FrameBoard();
             }
 
             int delta = Mathf.RoundToInt(Time.unscaledDeltaTime * 1000f);
-            if (_overlay == null) _session.Tick(delta);
+            if (_overlay == null) Session.Tick(delta);
 
-            var pointer = Pointer.current;
-            if (pointer != null && pointer.press.wasPressedThisFrame && _overlay == null)
+            if (pointer != null && _overlay == null && !cameras.Gesturing)
             {
-                Vector2 screen = pointer.position.ReadValue();
-                var panel = _root.panel;
-                var panelPos = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(screen.x, Screen.height - screen.y));
-                if (panel.Pick(panelPos) == null) HandleBoardTap(screen);
+                var screen = pointer.position.ReadValue();
+                if (pointer.press.wasPressedThisFrame && !OverUi(screen)) puzzle.Press(screen);
+                if (pointer.press.wasReleasedThisFrame) puzzle.Release(screen);
             }
 
-            if (_session.Solved)
+            if (Session.Solved)
             {
                 _solvedFor += delta;
                 if (!_resultShown && _solvedFor >= SolvedPauseMs) ShowResult();
             }
             else
             {
-                if (_tutorial.HasValue && !_idleBubbleShown && _session.MoveCount == 0 && _session.IdleMs >= StoryCatalog.TutorialIdleMs)
+                if (_tutorial.HasValue && !_idleBubbleShown && Session.MoveCount == 0 && Session.IdleMs >= StoryCatalog.TutorialIdleMs)
                 {
                     _idleBubbleShown = true;
                     Bubble(_tutorial.Value.idle);
                 }
-                if (_session.AutoHintDue)
+                if (Session.AutoHintDue)
                 {
-                    _session.AutoHintShown();
+                    Session.AutoHintShown();
                     Hint();
                 }
             }
-
             UpdateHud();
-            bool marked = _hintPiece >= 0 || _selected >= 0;
-            float pulse = marked && !_save.Settings.ReducedMotion ? 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 6f) : marked ? 1f : 0f;
-            _board.Refresh(_hintPiece, _selected, pulse);
-        }
-    }
-
-    /// <summary>The dotted sea route that links the islands on the map, drawn through the stops' centers.</summary>
-    sealed class RouteArt : VisualElement
-    {
-        public readonly List<VisualElement> Stops = new List<VisualElement>();
-
-        public RouteArt()
-        {
-            pickingMode = PickingMode.Ignore;
-            style.position = Position.Absolute;
-            style.left = style.right = style.top = style.bottom = 0f;
-            generateVisualContent += Draw;
-            RegisterCallback<AttachToPanelEvent>(_ =>
-            {
-                foreach (var s in Stops) s.RegisterCallback<GeometryChangedEvent>(__ => MarkDirtyRepaint());
-            });
-        }
-
-        void Draw(MeshGenerationContext ctx)
-        {
-            if (Stops.Count < 2) return;
-            var p = ctx.painter2D;
-            p.fillColor = new Color(1f, 0.96f, 0.86f, 0.35f);
-            for (int i = 0; i + 1 < Stops.Count; i++)
-            {
-                var a = Center(Stops[i]);
-                var b = Center(Stops[i + 1]);
-                var mid = (a + b) * 0.5f + new Vector2(0f, 40f);
-                for (int k = 2; k <= 14; k++)
-                {
-                    float t = k / 16f;
-                    var pt = (1 - t) * (1 - t) * a + 2 * (1 - t) * t * mid + t * t * b;
-                    p.BeginPath();
-                    p.Arc(pt, 5f, Icon.Deg(0f), Icon.Deg(360f));
-                    p.Fill();
-                }
-            }
-        }
-
-        Vector2 Center(VisualElement stop)
-        {
-            var art = stop.Q(className: "stop__art") ?? stop;
-            var r = art.worldBound;
-            return this.WorldToLocal(r.center);
         }
     }
 }

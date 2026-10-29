@@ -7,7 +7,8 @@
         "Lumo.Game.Flow",
         "Lumo.Services.Abstractions",
         "Lumo.Services.Offline",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.Cinemachine"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
