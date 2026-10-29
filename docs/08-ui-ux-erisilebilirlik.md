@@ -63,7 +63,8 @@ Sağ üstte **Geç**. Her dokunuş bir satır.
 - Tek dokunuş = döndür. Basılı tut + sürükle = taşı (taşınabilir parçalarda). Kaydır = buz bloğu.
 - Tüm etkileşimler **geri alınabilir**; yanlış dokunuşun cezası yok.
 - Hareketli parçalar hafif nefes alan bir parıltıyla, sabit parçalar mat görünür.
-- Haptik: döndürmede hafif tık, fener yanınca orta titreşim (ayarlardan kapatılabilir).
+- Haptik: döndürmede hafif tık, fener yanınca orta titreşim, çözülünce "başarı" titreşimi. Ayarlar → Titreşim ile kapatılır; "Efektleri azalt" açıkken de kapalıdır. iOS'ta `UIImpactFeedbackGenerator`/`UINotificationFeedbackGenerator` (`Plugins/iOS/LumoHaptics.mm`), Android'de `View.performHapticFeedback` (izin gerekmez, telefonun dokunma titreşimi ayarına uyar). SDK yok.
+- Ayarlar: Ses efektleri, Müzik ve Titreşim için Açık/Kapalı.
 
 ## Erişilebilirlik
 | Özellik | Uygulama |

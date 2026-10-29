@@ -38,7 +38,18 @@ namespace Lumo.Game.World
             }
         }
         public int Selected { get; private set; } = -1;
-        public bool ReducedMotion { get; set; }
+
+        public bool ReducedMotion
+        {
+            get => _reducedMotion;
+            set
+            {
+                _reducedMotion = value;
+                if (_view != null) _view.ReducedMotion = value;
+            }
+        }
+
+        bool _reducedMotion;
 
         /// <summary>The source the Light button dims: the last dimmable source touched, else the first.</summary>
         public int DimTarget { get; private set; } = -1;
@@ -48,6 +59,18 @@ namespace Lumo.Game.World
 
         /// <summary>A tutorial-style notice for the speech bubble: a loc key.</summary>
         public event Action<string> Notice;
+
+        /// <summary>A move went through (turn, place, slide, wait, dim): sound and haptics react.</summary>
+        public event Action<Move> Moved;
+
+        /// <summary>The last move was taken back.</summary>
+        public event Action Undone;
+
+        /// <summary>Light reached a target and satisfied it (after the beam's growth): piece index and color.</summary>
+        public event Action<int, LightColor> Lit;
+
+        /// <summary>The solved board's celebration started (just before the result card).</summary>
+        public event Action Celebrated;
 
         public bool Active => Session != null;
 
@@ -66,10 +89,15 @@ namespace Lumo.Game.World
             _hintPiece = Selected = DimTarget = -1;
             for (int i = 0; i < level.Pieces.Count; i++)
                 if (level.Pieces[i].CanDim) { DimTarget = i; break; }
-            _view ??= new PuzzleView(world.Kit);
+            if (_view == null)
+            {
+                _view = new PuzzleView(world.Kit, transform) { ReducedMotion = _reducedMotion };
+                _view.Lit += (piece, color) => Lit?.Invoke(piece, color);
+                _view.Celebrated += () => Celebrated?.Invoke();
+            }
             var island = world.Island(level.Island);
             _view.Show(Session.Board, island != null ? island.PuzzleAnchor : world.transform);
-            _view.Refresh(-1, -1, 0f);
+            _view.Refresh(-1, -1, 0f, animate: false);
         }
 
         public void End()
@@ -84,12 +112,15 @@ namespace Lumo.Game.World
             if (Session == null || !Session.TryMove(move)) return false;
             if (move.PieceIndex >= 0) Nudge(move.PieceIndex);
             AfterChange();
+            Moved?.Invoke(move);
             return true;
         }
 
         public void Undo()
         {
-            if (Session != null && Session.Undo()) AfterChange();
+            if (Session == null || !Session.Undo()) return;
+            AfterChange();
+            Undone?.Invoke();
         }
 
         public void Reset()
@@ -109,6 +140,7 @@ namespace Lumo.Game.World
             _hintPiece = -1;
             Selected = -1;
             _view.Refresh(_hintPiece, Selected, 0f);
+            if (Session.Solved) _view.Celebrate();
             Changed?.Invoke();
         }
 
@@ -246,10 +278,12 @@ namespace Lumo.Game.World
             if (piece >= 0) TryMove(Move.Rotate(piece));
         }
 
-        // Only the mark pulses per frame; the board itself redraws on moves (PuzzleView.Refresh).
+        // Animations and the mark's pulse run per frame; the board itself redraws on moves only (PuzzleView.Refresh).
         void Update()
         {
-            if (Session == null || _view == null || (_hintPiece < 0 && Selected < 0)) return;
+            if (Session == null || _view == null) return;
+            _view.Tick(Time.unscaledDeltaTime);
+            if (_hintPiece < 0 && Selected < 0) return;
             _pulseTime += Time.unscaledDeltaTime;
             _view.Pulse(ReducedMotion ? 1f : 0.5f + 0.5f * Mathf.Sin(_pulseTime * 6f));
         }

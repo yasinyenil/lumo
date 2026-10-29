@@ -91,6 +91,7 @@ namespace Lumo.Core
         public bool Sound { get; set; } = true;
         public bool Music { get; set; } = true;
         public bool ReducedMotion { get; set; }
+        public bool Haptics { get; set; } = true;
 
         /// <summary>Text size step: 0 normal, 1 large, 2 extra large (docs/08).</summary>
         public int TextScale { get; set; }

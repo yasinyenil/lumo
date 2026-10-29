@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Lumo.Core;
 using Lumo.Game.Flow;
+using Lumo.Game.Fx;
 using Lumo.Game.World;
 using Lumo.Services;
 using Lumo.Services.Offline;
@@ -88,6 +89,8 @@ namespace Lumo.UI
         bool OpenAll => DevAllowed && devOpenAllLevels;
 
         Exception _startupError;
+        AudioDirector _audio;
+        PuzzleFeedback _feedback;
 
         void Awake()
         {
@@ -137,6 +140,10 @@ namespace Lumo.UI
             if (world == null || cameras == null || puzzle == null)
                 throw new InvalidOperationException("The scene has no 3D world. Run Lumo > Game > Create Game Scene again.");
             if (GetComponent<FramePacer>() == null) gameObject.AddComponent<FramePacer>();
+            _audio = GetComponent<AudioDirector>();
+            if (_audio == null) _audio = gameObject.AddComponent<AudioDirector>();
+            _feedback = new PuzzleFeedback(puzzle, _audio, cameras);
+            Tap.Pressed += _audio.UiPop;
             puzzle.Changed += OnPuzzleChanged;
             puzzle.Notice += Bubble;
         }
@@ -226,6 +233,13 @@ namespace Lumo.UI
 
         void Persist() => _saveService.Save(_save);
 
+        /// <summary>Title, map and menus play the map theme, calm (two layers).</summary>
+        void MenuMusic()
+        {
+            _audio.Theme(0);
+            _audio.SetLayers(2);
+        }
+
         string T(string key) => _loc.Get(key);
 
         void ApplySettings()
@@ -237,6 +251,9 @@ namespace Lumo.UI
             Ui.SetClass(_root, "reduced-motion", _save.Settings.ReducedMotion);
             puzzle.ReducedMotion = _save.Settings.ReducedMotion;
             cameras.ReducedMotion = _save.Settings.ReducedMotion;
+            _audio.SoundOn = _save.Settings.Sound;
+            _audio.MusicOn = _save.Settings.Music;
+            _feedback.Haptics = _save.Settings.Haptics && !_save.Settings.ReducedMotion;
         }
 
         /// <summary>Islands whose last level is solved burn their lighthouse again (docs/02).</summary>
@@ -342,6 +359,7 @@ namespace Lumo.UI
             Clear();
             _view = View.Title;
             cameras.ShowOverview(world.Extent(), Free(0f, 0f, 380f), drift: true);
+            MenuMusic();
 
             var column = Ui.Box("screen", "title");
             var card = Ui.Box("title__card");
@@ -484,6 +502,7 @@ namespace Lumo.UI
             _view = View.Map;
             _islands = MapModel.Build(Profile, AllIslands, id => _levels.ContainsKey(id), OpenAll);
             cameras.ShowOverview(world.Extent(), Free(150f, 0f, 120f));
+            MenuMusic();
 
             var bar = Ui.Box("topbar");
             var who = Ui.Button(Nicknames.Display(_loc, Profile.Nickname), ShowPlayers, IconKind.Players, "btn--paper");
@@ -738,6 +757,9 @@ namespace Lumo.UI
             Clear();
             _view = View.Level;
             puzzle.Begin(level, Profile, _config.Get(ConfigKeys.AutoHintSeconds, ConfigKeys.AutoHintSecondsDefault));
+            _audio.Theme(level.Island);
+            _audio.Whoosh();
+            _feedback.UpdateLayers();
             _solvedFor = 0;
             _resultShown = false;
             _idleBubbleShown = false;
@@ -952,9 +974,12 @@ namespace Lumo.UI
             lumo.AddToClassList("result__lumo");
             card.Add(lumo);
             card.Add(Ui.Text(T("UI_RESULT_TITLE"), "t-title", "t-accent", "t-center"));
-            var stars = new StarsView(session.CountsMoves ? outcome.Stars : 3, 76f);
+            int earned = session.CountsMoves ? outcome.Stars : 3;
+            var stars = new StarsView(earned, 76f);
+            stars.AddToClassList("result__stars");
             stars.style.marginTop = stars.style.marginBottom = 20f;
             card.Add(stars);
+            RevealStars(stars, earned);
 
             var chips = Ui.Box("row");
             chips.style.flexWrap = Wrap.Wrap;
@@ -975,6 +1000,25 @@ namespace Lumo.UI
             row.Add(Ui.Button(T("UI_RESULT_RETRY"), () => StartLevel(level), IconKind.Reset));
             row.Add(Ui.Button(T("UI_RESULT_NEXT"), () => AfterLevel(level.Id, () => GoNext(level.Id)), IconKind.Next, "btn--primary", "btn--big"));
             card.Add(row);
+        }
+
+        /// <summary>The earned stars land one after another, each with a rising note (docs/09 "Yıldız").</summary>
+        void RevealStars(StarsView stars, int earned)
+        {
+            bool motion = !_save.Settings.ReducedMotion;
+            if (motion) stars.Shown = 0;
+            for (int i = 0; i < earned; i++)
+            {
+                int n = i;
+                stars.schedule.Execute(() =>
+                {
+                    _audio.Star(n);
+                    if (!motion) return;
+                    stars.Shown = n + 1;
+                    stars.AddToClassList("result__stars--bump");
+                    stars.schedule.Execute(() => stars.RemoveFromClassList("result__stars--bump")).StartingIn(140);
+                }).StartingIn(300 + n * 280);
+            }
         }
 
         /// <summary>An island's last level ends with its OUTRO scene, and its lighthouse lights up.</summary>
@@ -1031,6 +1075,13 @@ namespace Lumo.UI
                 ShowSettings();
             }
 
+            VisualElement OnOff(bool value, Action<bool> set) =>
+                Ui.Segmented(new[] { T("UI_SETTINGS_OFF"), T("UI_SETTINGS_ON") }, value ? 1 : 0, i =>
+                {
+                    set(i == 1);
+                    Changed();
+                });
+
             void Row(string titleKey, string detail, VisualElement control)
             {
                 var row = Ui.Box("setting");
@@ -1066,6 +1117,10 @@ namespace Lumo.UI
                     s.TextScale = i;
                     Changed();
                 }));
+
+            Row("UI_SETTINGS_SOUND", null, OnOff(s.Sound, on => s.Sound = on));
+            Row("UI_SETTINGS_MUSIC", null, OnOff(s.Music, on => s.Music = on));
+            Row("UI_SETTINGS_HAPTICS", T("UI_SETTINGS_HAPTICS_DESC"), OnOff(s.Haptics, on => s.Haptics = on));
 
             Row("UI_SETTINGS_MOTION", T("UI_SETTINGS_MOTION_DESC"), Ui.Segmented(new[] { T("UI_SETTINGS_OFF"), T("UI_SETTINGS_ON") },
                 s.ReducedMotion ? 1 : 0, i =>
