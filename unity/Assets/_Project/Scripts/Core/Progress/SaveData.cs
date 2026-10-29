@@ -44,6 +44,17 @@ namespace Lumo.Core
         public bool ThreeStarRewarded { get; set; }
     }
 
+    /// <summary>One day's "Günlük Işık" result; the key in ProfileData.Dailies is the date ("2026-10-30").</summary>
+    public sealed class DailyRecord
+    {
+        /// <summary>Fewest moves that day.</summary>
+        public int Moves { get; set; }
+        public int TimeMs { get; set; }
+
+        /// <summary>Stars in Macera and Usta; 0 when solved in Hikâye mode.</summary>
+        public int Stars { get; set; }
+    }
+
     /// <summary>A score waiting for the network, sent by the SyncQueue in order.</summary>
     public sealed class PendingScore
     {
@@ -73,6 +84,9 @@ namespace Lumo.Core
         public int Dust { get; set; }
 
         public Dictionary<string, LevelRecord> Levels { get; } = new Dictionary<string, LevelRecord>();
+
+        /// <summary>Daily puzzles solved, by date (DailyPuzzle.Key).</summary>
+        public Dictionary<string, DailyRecord> Dailies { get; } = new Dictionary<string, DailyRecord>();
         public HashSet<string> Achievements { get; } = new HashSet<string>();
 
         /// <summary>Story scenes already shown (by line prefix, e.g. "DLG_02_ROTOR"); each plays once per profile.</summary>

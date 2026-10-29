@@ -138,3 +138,30 @@ UI_TITLE_PLAY	Oyna	Play
 UI_INTENSITY_BRIGHT	Parlak	Bright
 UI_INTENSITY_SOFT	Yumuşak	Soft
 UI_INTENSITY_DIM	Kısık	Dim
+UI_DAILY_TITLE	Günlük Işık	Daily Light
+UI_DAILY_BUTTON_STREAK	Günlük Işık · {days}. gün	Daily Light · day {days}
+UI_DAILY_DATE	{day} {month}	{month} {day}
+UI_DAILY_SUBTITLE	{date} · {level}	{date} · {level}
+UI_DAILY_LEVEL_0	Hafif	Gentle
+UI_DAILY_LEVEL_1	Orta	Medium
+UI_DAILY_LEVEL_2	Zorlu	Tricky
+UI_DAILY_LEVEL_3	Pazar ustası	Sunday challenge
+UI_DAILY_STREAK	Seri: {days} gün	Streak: {days}
+UI_DAILY_STREAK_NONE	Bugün yeni bir seri başlat!	Start a new streak today!
+UI_DAILY_DONE	Bugünün ışığını yaktın. Yarın yeni bir bulmaca var!	You lit today's light. A new puzzle comes tomorrow!
+UI_DAILY_PLAY	Oyna	Play
+UI_DAILY_REPLAY	Yeniden oyna	Play again
+UI_DAILY_ERROR	Günün bulmacası hazırlanamadı. Biraz sonra tekrar dene.	Today's puzzle could not be made. Try again in a moment.
+UI_ACH_DAILY_7	Haftanın Işığı	Light of the Week
+UI_MONTH_1	Ocak	January
+UI_MONTH_2	Şubat	February
+UI_MONTH_3	Mart	March
+UI_MONTH_4	Nisan	April
+UI_MONTH_5	Mayıs	May
+UI_MONTH_6	Haziran	June
+UI_MONTH_7	Temmuz	July
+UI_MONTH_8	Ağustos	August
+UI_MONTH_9	Eylül	September
+UI_MONTH_10	Ekim	October
+UI_MONTH_11	Kasım	November
+UI_MONTH_12	Aralık	December
