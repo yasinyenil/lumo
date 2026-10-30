@@ -91,6 +91,16 @@ static class Specs
         S("07-13", 10, 7, 4, 10, N("used"), N("prism", "glass", "mirror"), "DLG_07_FINAL2", "src", "lamp:red", "lamp:yellow", "prism", "glass:red:fixed", "glass:yellow:fixed", "mirror", "mirror", "mirror", "wall"),
         S("07-14", 11, 7, 6, 10, N("order", "used"), N("gate", "rotor", "mirror"), "DLG_07_FINAL3", "src", "gate:1", "gate:2", "gate:3", "lamp", "rotor", "mirror", "mirror", "mirror"),
         S("07-15", 11, 8, 6, 12, N("order", "dim"), N("gate", "intensity", "sisli", "shade", "mirror"), "DLG_07_FINAL4", "src:dim", "src", "gate:1", "gate:2", "sisli", "shade", "lamp", "mirror", "mirror", "mirror", "wall"),
+
+        // Gece Bulmacaları (after the finale, on Sisli's island): keep the dark corners dark, give Sisli soft light.
+        S("06-N1", 7, 5, 2, 3, N("dim", "used"), N("intensity", "sisli", "shade"), "DLG_06_NIGHT", "src:dim", "sisli", "shade", "mirror", "wall"),
+        S("06-N2", 7, 5, 2, 4, N("shade", "used"), N("shade", "mirror"), null, "src", "shade", "shade", "lamp", "mirror", "mirror", "wall"),
+        S("06-N3", 8, 5, 3, 5, N("dim", "used"), N("intensity", "sisli", "shade", "mirror", "fog"), null, "src:dim", "src", "sisli", "shade", "mirror", "mirror", "fog"),
+        S("06-N4", 8, 6, 3, 6, N("shade", "used"), N("shade", "intensity", "prism", "mirror"), null, "src:dim", "shade", "lamp:bright", "prism", "mirror", "mirror"),
+        S("06-N5", 8, 6, 4, 7, N("dim", "shade", "used"), N("intensity", "sisli", "shade", "rotor", "mirror"), null, "src:dim", "sisli", "shade", "lamp", "mirror", "mirror", "rotor"),
+        S("06-N6", 9, 6, 4, 7, N("dim", "used"), N("intensity", "sisli", "shade", "prism", "mirror"), null, "src:rotdim", "sisli", "shade", "lamp", "prism", "mirror", "mirror", "wall"),
+        S("06-N7", 9, 6, 5, 8, N("dim", "shade", "used"), N("intensity", "sisli", "shade", "mirror"), null, "src:dim", "src", "sisli", "shade", "shade", "lamp:bright", "mirror", "mirror", "mirror"),
+        S("06-N8", 9, 7, 6, 10, N("dim", "used"), N("intensity", "sisli", "shade", "prism", "mirror"), null, "src:dim", "src", "sisli", "shade", "lamp:bright", "prism", "mirror", "mirror", "mirror", "wall"),
     };
 }
 

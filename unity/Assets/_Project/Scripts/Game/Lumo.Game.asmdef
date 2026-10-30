@@ -6,7 +6,8 @@
         "Unity.InputSystem",
         "Unity.Cinemachine",
         "Lumo.Game.Flow",
-        "Lumo.Services.Abstractions"
+        "Lumo.Services.Abstractions",
+        "Unity.RenderPipelines.Core.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

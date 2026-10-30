@@ -34,6 +34,10 @@ namespace Lumo.Core
         public const int SkipsPerIsland = 2;
         public const int MasterLevelsPerIsland = 5;
 
+        /// <summary>Gece Bulmacaları: on Sisli's island, after the finale, for every mode (docs/04).</summary>
+        public const int NightLevels = 8;
+        public const int NightIsland = 6;
+
         public const int DustFirstSolve = 10;
         public const int DustThreeStars = 5;
         public const int DustDaily = 20;
@@ -59,6 +63,19 @@ namespace Lumo.Core
         }
 
         public static string MasterLevelId(int island, int number) => $"{island:00}-M{number}";
+
+        public static string NightLevelId(int number) => $"{NightIsland:00}-N{number}";
+
+        /// <summary>The number of a night level id ("06-N3").</summary>
+        public static bool TryParseNightId(string id, out int number)
+        {
+            number = 0;
+            return id != null && id.Length == 5 && id.StartsWith($"{NightIsland:00}-N", StringComparison.Ordinal) &&
+                int.TryParse(id.Substring(4, 1), out number) && number >= 1 && number <= NightLevels;
+        }
+
+        /// <summary>The night opens once the finale is solved (the new twilight balance, docs/02).</summary>
+        public static bool NightOpen(ProfileData profile) => IsSolved(profile, LevelId(IslandCount, LevelsPerIsland));
 
         /// <summary>Island and number of a Master level id ("03-M2").</summary>
         public static bool TryParseMasterId(string id, out int island, out int number)
@@ -117,8 +134,8 @@ namespace Lumo.Core
                     record.BestMoves = moves;
                     record.BestTimeMs = timeMs;
                     outcome.NewBest = true;
-                    // Only Usta results go to the leaderboard (docs/04).
-                    if (profile.Mode == PlayMode.Master)
+                    // Only Usta results of story and Master levels go to the leaderboard (docs/04); night levels have none.
+                    if (profile.Mode == PlayMode.Master && !TryParseNightId(level.Id, out _))
                     {
                         profile.PendingScores.Add(new PendingScore
                         {
@@ -181,6 +198,9 @@ namespace Lumo.Core
         /// </summary>
         public static bool IsLevelOpen(ProfileData profile, bool allIslands, string levelId)
         {
+            if (TryParseNightId(levelId, out int night))
+                return NightOpen(profile) && (night == 1 || IsSolved(profile, NightLevelId(night - 1)));
+
             if (TryParseMasterId(levelId, out int mIsland, out int mNumber))
             {
                 if (profile.Mode != PlayMode.Master || !IsSolved(profile, LevelId(IslandCount, LevelsPerIsland))) return false;

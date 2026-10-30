@@ -1,0 +1,20 @@
+{
+  "id": "06-N6",
+  "version": 1,
+  "island": 6,
+  "titleKey": "LVL_06_N6_TITLE",
+  "size": { "w": 9, "h": 6 },
+  "par": 7,
+  "spark": { "x": 4, "y": 0 },
+  "mechanics": ["intensity", "sisli", "shade", "prism", "mirror"],
+  "pieces": [
+    { "type": "source", "x": 3, "y": 0, "dir": "S", "fixed": false, "dimmable": true },
+    { "type": "sisli", "x": 6, "y": 5 },
+    { "type": "shade", "x": 1, "y": 0 },
+    { "type": "lamp", "x": 3, "y": 1, "color": "white" },
+    { "type": "prism", "x": 3, "y": 2, "dir": "W", "fixed": false },
+    { "type": "mirror", "x": 7, "y": 3, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 6, "y": 2, "state": 1, "fixed": false },
+    { "type": "wall", "x": 8, "y": 5 }
+  ]
+}

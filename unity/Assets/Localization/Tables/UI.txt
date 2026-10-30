@@ -257,3 +257,8 @@ UI_ACH_SPARK_FIRST	İlk Kıvılcım	First Spark
 UI_ACH_SPARK_FIRST_DESC	Bir bulmacadaki gizli kıvılcımı ışıkla yak.	Light up a puzzle's hidden spark.
 UI_ACH_SPARKS_20	Kıvılcım Avcısı	Spark Hunter
 UI_ACH_SPARKS_20_DESC	20 kıvılcım topla.	Collect 20 sparks.
+UI_MAP_NIGHT	Gece Bulmacaları	Night Puzzles
+UI_MAP_NIGHT_OPEN	Gece Bulmacaları açıldı! Sisli seni Lacivert Mağara'da bekliyor.	Night Puzzles are open! Misty is waiting for you in Indigo Cave.
+UI_LEVEL_NIGHT_NUMBER	Gece {number}	Night {number}
+UI_ACH_NIGHT	Gece Bekçisi	Night Keeper
+UI_ACH_NIGHT_DESC	Sekiz Gece Bulmacasının hepsini çöz.	Solve all eight Night Puzzles.

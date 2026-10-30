@@ -131,6 +131,14 @@ yıldız, ipucu ve leaderboard etkilenmez; ışın kuralı değişmediği için 
 - Herkese aynı bulmaca. Sonuç emoji ile paylaşılabilir: `Lumo #142 🔦 7 hamle ⭐⭐⭐`
 - Offline: Son 7 günün bulmacaları önbellektedir, oynanır ama skor ancak bağlantı gelince ve o günün penceresi kapanmadan (UTC+36 saat) gönderilir.
 
+### Gece Bulmacaları (v2.1)
+Final (07-15) çözülünce Lacivert Mağara'nın ada kartında **Gece Bulmacaları** bölümü açılır; harita bunu bir kez
+bildirir. 8 seviye (`06-N1`..`06-N8`), her modda açık, sırayla. Yeni kural yoktur: karanlık köşeler (en fazla kısık),
+Sisli (en fazla yumuşak) ve kısma düğmesi öne çıkar; "ışığını gerektiği kadar yak" fikri. Sisli açılış sahnesiyle
+(DLG_06_NIGHT) karşılar, son bulmacadan sonra kapanış sahnesi (DLG_06_NIGHT_END) gelir. Bulmaca oynanırken sahneye
+"gece" görüntüsü iner (koyu, mavi; yanan fenerler bloom ile daha çok parlar). Gece sonuçları leaderboard'a gitmez;
+yıldızları toplam yıldıza sayılır. Seviyeler `tools/level-gen` ile üretildi; başarım: Gece Bekçisi.
+
 ### Haftalık Meydan Okuma
 Pazartesi açılan 5 seviyelik zor bir set. Toplam skor leaderboard'a gider. Derecelere göre rozet (Altın %1, Gümüş %10, Bronz %30).
 

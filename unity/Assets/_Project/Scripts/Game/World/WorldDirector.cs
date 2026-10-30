@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Lumo.Game.World
 {
@@ -13,20 +14,28 @@ namespace Lumo.Game.World
         [SerializeField] Transform sea;
         [SerializeField] Transform[] swimmers = new Transform[0];
         [SerializeField] ShoreView shore;
+        [Tooltip("Global volume with the night look (darker, bluer); its weight fades in for Gece Bulmacaları.")]
+        [SerializeField] Volume night;
+
+        float _nightTarget;
 
         public WorldKit Kit => kit;
 
         /// <summary>Lumo's shore; null in a scene built before it existed (the game then hides it).</summary>
         public ShoreView Shore => shore;
 
-        public void Setup(WorldKit worldKit, IslandProgress[] islandList, Transform seaPlane, Transform[] fish, ShoreView shoreView)
+        public void Setup(WorldKit worldKit, IslandProgress[] islandList, Transform seaPlane, Transform[] fish, ShoreView shoreView, Volume nightVolume)
         {
             kit = worldKit;
             islands = islandList;
             sea = seaPlane;
             swimmers = fish;
             shore = shoreView;
+            night = nightVolume;
         }
+
+        /// <summary>Night falls (Gece Bulmacaları) or the evening comes back; the look fades over about a second.</summary>
+        public void SetNight(bool on) => _nightTarget = on ? 1f : 0f;
 
         public IslandProgress Island(int island)
         {
@@ -66,6 +75,8 @@ namespace Lumo.Game.World
 
         void Update()
         {
+            if (night != null && !Mathf.Approximately(night.weight, _nightTarget))
+                night.weight = Mathf.MoveTowards(night.weight, _nightTarget, Time.unscaledDeltaTime);
             float t = Time.time;
             if (sea != null) sea.position = new Vector3(sea.position.x, -0.55f + Mathf.Sin(t * 0.6f) * 0.05f, sea.position.z);
             for (int i = 0; i < swimmers.Length; i++)

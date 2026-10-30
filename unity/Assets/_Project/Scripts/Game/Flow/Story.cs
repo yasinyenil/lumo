@@ -20,10 +20,13 @@ namespace Lumo.Game.Flow
             return level.Id == Progression.LevelId(1, 1) ? Intro : null;
         }
 
+        /// <summary>Played after the night's last puzzle.</summary>
+        public const string NightEnd = "DLG_06_NIGHT_END";
+
         public static string After(string levelId) =>
             Progression.TryParseLevelId(levelId, out int island, out int number) && number == Progression.LevelsPerIsland
                 ? $"DLG_{island:00}_OUTRO"
-                : null;
+                : Progression.TryParseNightId(levelId, out int night) && night == Progression.NightLevels ? NightEnd : null;
 
         /// <summary>Lines of a scene the profile has not seen yet; empty when there is nothing to play.</summary>
         public static List<string> Unseen(LocTable loc, ProfileData profile, string scene)

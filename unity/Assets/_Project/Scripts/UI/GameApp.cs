@@ -572,6 +572,13 @@ namespace Lumo.UI
                 _screen.Add(play);
             }
 
+            // The night opens with the finale: say so once (the island sheet of island 6 shows the levels).
+            if (Progression.NightOpen(Profile) && Profile.SeenScenes.Add(NightNotice))
+            {
+                Persist();
+                Toast(T("UI_MAP_NIGHT_OPEN"));
+            }
+
             if (DailyProgress.IsUnlocked(Profile))
             {
                 int streak = DailyProgress.Streak(Profile, DateTime.Today);
@@ -587,6 +594,9 @@ namespace Lumo.UI
         // Lumo'nun Kıyısı and the wardrobe (docs/12 v2.1): crystal dust buys decorations and costumes, never money.
 
         int _shoreSlot = -1;
+
+        /// <summary>Marker in ProfileData.SeenScenes: the "night puzzles are open" toast was shown.</summary>
+        const string NightNotice = "NOTICE_NIGHT";
 
         void ShowShore()
         {
@@ -942,14 +952,23 @@ namespace Lumo.UI
             scroll.style.flexGrow = 1f;
             scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             sheet.Add(scroll);
-            scroll.Add(LevelGrid(island.Levels, master: false));
+            scroll.Add(LevelGrid(island.Levels, ""));
 
             if (island.Master.Exists(n => n.State != NodeState.Locked))
             {
                 var m = Ui.Text(T("UI_MAP_MASTER"), "t-heading", "t-accent");
                 m.style.marginTop = 24f;
                 scroll.Add(m);
-                scroll.Add(LevelGrid(island.Master, master: true));
+                scroll.Add(LevelGrid(island.Master, "M"));
+            }
+
+            // Gece Bulmacaları on Sisli's island, after the finale (docs/04).
+            if (island.Night.Count > 0 && Progression.NightOpen(Profile))
+            {
+                var night = Ui.Text(T("UI_MAP_NIGHT"), "t-heading", "t-accent");
+                night.style.marginTop = 24f;
+                scroll.Add(night);
+                scroll.Add(LevelGrid(island.Night, ""));
             }
 
             catcher.Add(sheet);
@@ -965,7 +984,8 @@ namespace Lumo.UI
             cameras.ShowOverview(world.Extent(), Free(150f, 0f, 120f));
         }
 
-        VisualElement LevelGrid(List<LevelNode> nodes, bool master)
+        /// <param name="prefix">Before the node number: "M" for Master levels, nothing otherwise.</param>
+        VisualElement LevelGrid(List<LevelNode> nodes, string prefix)
         {
             var grid = Ui.Box("level-grid");
             bool showStars = Profile.Mode != PlayMode.Explore;
@@ -978,7 +998,7 @@ namespace Lumo.UI
                     : node.State == NodeState.Open ? "node--open" : "node--locked");
                 n.SetEnabled(node.State != NodeState.Locked);
                 if (node.State == NodeState.Locked) n.Add(new Icon(IconKind.Lock, Palette.Muted));
-                else n.Add(Ui.Text(master ? $"M{node.Number}" : node.Number.ToString(), "node__number"));
+                else n.Add(Ui.Text(prefix + node.Number, "node__number"));
                 if (node.State == NodeState.Solved)
                 {
                     var stars = new StarsView(showStars ? node.Stars : 3, 24f);
@@ -1073,7 +1093,9 @@ namespace Lumo.UI
                 ? _loc.Get("UI_LEVEL_NUMBER", ("island", island), ("number", n))
                 : Progression.TryParseMasterId(level.Id, out island, out n)
                     ? _loc.Get("UI_LEVEL_MASTER_NUMBER", ("island", island), ("number", n))
-                    : level.Id;
+                    : Progression.TryParseNightId(level.Id, out n)
+                        ? _loc.Get("UI_LEVEL_NIGHT_NUMBER", ("number", n))
+                        : level.Id;
             return _loc.Has(level.TitleKey) ? _loc.Get("UI_LEVEL_TITLE", ("number", number), ("title", T(level.TitleKey))) : number;
         }
 
@@ -1082,6 +1104,7 @@ namespace Lumo.UI
             Clear();
             _view = View.Level;
             puzzle.Begin(level, Profile, _config.Get(ConfigKeys.AutoHintSeconds, ConfigKeys.AutoHintSecondsDefault));
+            world.SetNight(Progression.TryParseNightId(level.Id, out _));
             _audio.Theme(level.Island);
             _audio.Whoosh();
             _feedback.UpdateLayers();
@@ -1160,6 +1183,7 @@ namespace Lumo.UI
         void LeaveLevel()
         {
             puzzle.End();
+            world.SetNight(false);
             _moves = _time = null;
             _bubble = null;
             _bubbleText = null;
@@ -1388,6 +1412,10 @@ namespace Lumo.UI
             else if (Progression.TryParseMasterId(levelId, out island, out number) && number < Progression.MasterLevelsPerIsland)
             {
                 next = Progression.MasterLevelId(island, number + 1);
+            }
+            else if (Progression.TryParseNightId(levelId, out number) && number < Progression.NightLevels)
+            {
+                next = Progression.NightLevelId(number + 1);
             }
 
             if (next != null && _levels.ContainsKey(next) && (OpenAll || Progression.IsLevelOpen(Profile, AllIslands, next))) OpenLevel(next);

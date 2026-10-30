@@ -197,3 +197,10 @@ DLG_07_CLOCK_01	UI_SPEAKER_TIK	Bu fenerler sadece kendi saatinde yanar. Tik-tak.
 DLG_07_CLOCK_02	UI_SPEAKER_TULA_FAR	Her hamlen saati bir tik ilerletir, yavrum.	Every move you make ticks the clock once, dear.
 DLG_07_CLOCK_03	UI_SPEAKER_TULA_FAR	Beklemen gerekirse saat düğmesine bas.	If you need to wait, press the clock button.
 DLG_07_CLOCK_04	UI_SPEAKER_TIK	Ama bekleme de hamledir. Tik-tak.	But waiting is a move too. Tick-tock.
+DLG_06_NIGHT_01	UI_SPEAKER_SISLI	Gündüz senin, Lumo. Ama gece... gece benim bahçem.	Daytime is yours, Lumo. But night... night is my garden.
+DLG_06_NIGHT_02	UI_SPEAKER_SISLI	Burada bazı köşeler karanlık kalmak ister. Ateş böcekleri öyle uyur.	Here some corners want to stay dark. That is how the fireflies sleep.
+DLG_06_NIGHT_03	UI_SPEAKER_LUMO	[ANİM: ışığını yarıya kısar] [SES: meraklı cıvıltı]	[ANIM: dims its light halfway] [SFX: curious chirp]
+DLG_06_NIGHT_04	UI_SPEAKER_SISLI	Işığını gerektiği kadar yak. Ne fazla, ne az. Bana göster.	Shine only as much as you need. Not too much, not too little. Show me.
+DLG_06_NIGHT_END_01	UI_SPEAKER_SISLI	Gece hiç bu kadar huzurlu olmamıştı.	The night has never been this peaceful.
+DLG_06_NIGHT_END_02	UI_SPEAKER_SISLI	Karanlık da ışık da aynı gökyüzünü paylaşıyor. Sen bunu bana öğrettin.	Dark and light share the same sky. You taught me that.
+DLG_06_NIGHT_END_03	UI_SPEAKER_LUMO	[ANİM: Sisli'nin yanına oturur, birlikte yıldızlara bakarlar]	[ANIM: sits next to Misty; they watch the stars together]
