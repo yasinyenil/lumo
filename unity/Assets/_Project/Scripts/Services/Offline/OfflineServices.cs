@@ -129,6 +129,7 @@ namespace Lumo.Services.Offline
         {
             [ConfigKeys.ConsentAge] = ConfigKeys.ConsentAgeDefault,
             [ConfigKeys.AutoHintSeconds] = ConfigKeys.AutoHintSecondsDefault,
+            [ConfigKeys.StoreEnabled] = ConfigKeys.StoreEnabledDefault,
         };
 
         public void Set(string key, object value) => _values[key] = value;

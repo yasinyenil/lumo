@@ -136,7 +136,8 @@ Yerel olarak seviye kurma, çözücü "çözülebilir" onayı verince kaydetme. 
 - Ada içinde seviyeler doğrusal açılır, ancak takılan oyuncuya **2 seviye atlama hakkı** verilir (adanın son seviyesi atlanamaz; atlanan seviye sonradan çözülürse hak geri gelir).
 - Usta seviyeleri (`AA-M1..M5`) sadece Usta modunda, final (7-15) çözüldükten sonra ve her adada sırayla açılır; atlanamaz.
 - Hikaye sahneleri seviye eşiğine bağlıdır (bkz. `03-diyalog-senaryosu.md`).
-- İlk 2 ada ücretsiz; Ada 3–7 "Tüm Adalar" satın alımıyla açılır (bkz. `11-monetizasyon.md`). Günlük bulmaca ve düello herkese ücretsizdir.
+- İlk 2 ada ücretsiz; Ada 3–7 "Tüm Adalar" satın alımıyla açılır (bkz. `11-monetizasyon.md`). v2'de mağaza olmadığı
+  için (`store_enabled` kapalı) Ada 3–7 herkese açıktır. Günlük bulmaca ve düello herkese ücretsizdir.
 
 ## Başarımlar (örnek)
 | Kod | Ad | Koşul |

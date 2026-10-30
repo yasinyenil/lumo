@@ -55,6 +55,12 @@ namespace Lumo.Game.Flow
     /// <summary>What the map shows, computed from the profile with the same rules Progression enforces.</summary>
     public static class MapModel
     {
+        /// <summary>
+        /// Whether islands 3–7 count as bought: the "Tüm Adalar" purchase, or no store at all yet (store_enabled off,
+        /// v2), since a lock nobody can open would end the game after island 2.
+        /// </summary>
+        public static bool AllIslandsOpen(bool purchased, bool storeEnabled) => purchased || !storeEnabled;
+
         /// <param name="exists">Whether a level file ships with this build (Master levels may not, yet).</param>
         /// <param name="openAll">Developer switch: every island and level open (never in a release build).</param>
         public static List<IslandInfo> Build(ProfileData profile, bool allIslands, Func<string, bool> exists, bool openAll = false)

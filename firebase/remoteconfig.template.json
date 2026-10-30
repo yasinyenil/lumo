@@ -1,6 +1,7 @@
 {
   "parameters": {
     "online_enabled": { "defaultValue": { "value": "false" }, "valueType": "BOOLEAN" },
+    "store_enabled": { "defaultValue": { "value": "false" }, "valueType": "BOOLEAN" },
     "daily_enabled": { "defaultValue": { "value": "false" }, "valueType": "BOOLEAN" },
     "duel_enabled": { "defaultValue": { "value": "false" }, "valueType": "BOOLEAN" },
     "hint_dust_cost": { "defaultValue": { "value": "15" }, "valueType": "NUMBER" },

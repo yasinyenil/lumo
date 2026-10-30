@@ -245,6 +245,25 @@ namespace Lumo.Game.Flow.Tests
         }
 
         [Test]
+        public void WithoutAStoreIslandThreeOpensAfterIslandTwo()
+        {
+            var p = Progression.NewProfile("p", "n", AgeBand.ThirteenPlus);
+            for (int n = 1; n <= Progression.LevelsPerIsland; n++)
+            {
+                p.Record(Progression.LevelId(1, n)).Solved = true;
+                p.Record(Progression.LevelId(2, n)).Solved = true;
+            }
+            Assert.IsTrue(MapModel.AllIslandsOpen(purchased: false, storeEnabled: false), "no store: nothing to buy, so open");
+            Assert.IsFalse(MapModel.AllIslandsOpen(purchased: false, storeEnabled: true));
+            Assert.IsTrue(MapModel.AllIslandsOpen(purchased: true, storeEnabled: true));
+
+            var open = MapModel.Build(p, MapModel.AllIslandsOpen(false, false), All);
+            Assert.IsTrue(open[2].Open);
+            var locked = MapModel.Build(p, MapModel.AllIslandsOpen(false, true), All);
+            Assert.AreEqual(IslandLock.Purchase, locked[2].Lock);
+        }
+
+        [Test]
         public void StarGateShowsAsStars()
         {
             var p = Progression.NewProfile("p", "n", AgeBand.ThirteenPlus);
