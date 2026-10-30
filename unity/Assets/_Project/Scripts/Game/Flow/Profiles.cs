@@ -63,9 +63,15 @@ namespace Lumo.Game.Flow
 
     public static class Profiles
     {
-        /// <summary>Creates a profile for the age band from the gate and makes it active.</summary>
+        /// <summary>Players on one device: a family (docs/04 "Aile Modu", 2–4 profiles), and one row on the screen.</summary>
+        public const int Max = 4;
+
+        public static bool CanAdd(SaveData save) => save.Profiles.Count < Max;
+
+        /// <summary>Creates a profile for the age band from the gate and makes it active; null when the device is full.</summary>
         public static ProfileData Create(SaveData save, AgeBand band, Random rng)
         {
+            if (!CanAdd(save)) return null;
             var id = "p" + (save.Profiles.Count + 1) + "_" + rng.Next(1000, 10000);
             var profile = Progression.NewProfile(id, Nicknames.Generate(rng), band);
             save.Profiles.Add(profile);

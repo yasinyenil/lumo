@@ -126,7 +126,8 @@ Pazartesi açılan 5 seviyelik zor bir set. Toplam skor leaderboard'a gider. Der
 - 13 yaş altı profillerde düello ebeveyn kapısı arkasındadır.
 
 ### Aile Modu
-Tek cihazda 2–4 profil sırayla aynı seviyeyi oynar; en az hamle kazanır. Tamamen offline.
+Tek cihazda 2–4 profil sırayla aynı seviyeyi oynar; en az hamle kazanır. Tamamen offline. Bir cihazda en fazla
+**4 oyuncu** olabilir (`Profiles.Max`); dördüncüden sonra "Oyuncu ekle" kartı görünmez.
 
 ### Seviye Editörü (yayın sonrası)
 Yerel olarak seviye kurma, çözücü "çözülebilir" onayı verince kaydetme. Paylaşım sadece 13+ ve moderasyonlu (bkz. `10-cocuk-guvenligi-gizlilik.md`).

@@ -829,6 +829,10 @@
     align-items: center;
 }
 
+.lumo .players-full {
+    margin-bottom: 36px;
+}
+
 .lumo .player--active {
     border-color: var(--c-accent);
     border-bottom-color: var(--c-accent-dark);

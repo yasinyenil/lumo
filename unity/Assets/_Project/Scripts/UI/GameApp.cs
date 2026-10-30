@@ -443,7 +443,11 @@ namespace Lumo.UI
 
         void StartNewProfile(AgeBand band)
         {
-            Profiles.Create(_save, band, _rng);
+            if (Profiles.Create(_save, band, _rng) == null)
+            {
+                ShowPlayers();
+                return;
+            }
             Persist();
             RefreshWorld(animate: false);
             ShowMap();
@@ -459,6 +463,11 @@ namespace Lumo.UI
             row.style.flexWrap = Wrap.Wrap;
             row.style.justifyContent = Justify.Center;
             row.style.marginTop = 40f;
+            // Saves from before the limit may hold more players than fit: they scroll instead of running off screen.
+            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll.style.flexGrow = 1f;
+            scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            scroll.Add(row);
 
             foreach (var p in _save.Profiles)
             {
@@ -487,10 +496,15 @@ namespace Lumo.UI
                 row.Add(card);
             }
 
-            var add = Ui.Solid("card", "player", "center");
-            add.Add(Ui.Button(T("UI_PROFILE_ADD"), () => ShowAgeGate(StartNewProfile, ShowPlayers), IconKind.Players));
-            row.Add(add);
-            page.Add(row);
+            if (Profiles.CanAdd(_save))
+            {
+                var add = Ui.Solid("card", "player", "center");
+                add.Add(Ui.Button(T("UI_PROFILE_ADD"), () => ShowAgeGate(StartNewProfile, ShowPlayers), IconKind.Players));
+                row.Add(add);
+            }
+            page.Add(scroll);
+            if (!Profiles.CanAdd(_save))
+                page.Add(Ui.Text(_loc.Get("UI_PROFILE_FULL", ("max", Profiles.Max)), "t-small", "t-center", "players-full"));
         }
 
         string ModeName(PlayMode mode) =>

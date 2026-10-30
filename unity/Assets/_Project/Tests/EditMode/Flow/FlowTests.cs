@@ -377,6 +377,19 @@ namespace Lumo.Game.Flow.Tests
     public class ProfileFlowTests
     {
         [Test]
+        public void AtMostFourPlayersOnADevice()
+        {
+            var save = new SaveData();
+            var rng = new Random(3);
+            for (int i = 0; i < Profiles.Max; i++) Assert.IsNotNull(Profiles.Create(save, AgeBand.Under13, rng));
+            Assert.IsFalse(Profiles.CanAdd(save));
+            var active = save.ActiveProfileId;
+            Assert.IsNull(Profiles.Create(save, AgeBand.ThirteenPlus, rng));
+            Assert.AreEqual(Profiles.Max, save.Profiles.Count);
+            Assert.AreEqual(active, save.ActiveProfileId, "a refused profile does not change the active player");
+        }
+
+        [Test]
         public void NicknameIsBuiltFromWords()
         {
             var loc = LocTable.Parse("NAME_ADJ_03\tMeraklı\tCurious\nNAME_ANIMAL_07\tSincap\tSquirrel\n");
