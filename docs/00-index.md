@@ -71,6 +71,7 @@ Her yaştan oyuncu için, Android + iOS, yatay ekran, düşük poligonlu 3D (URP
 | 2026-10-31 | Kıvılcım denemenin herhangi bir anında ışın geçince sayılır (yalnızca çözüm anında değil); en kısa çözüm yolunun dışına konur | Çoğu seviyede çözülmüş durum tek bir ışın yolu verir, "çözüm anında" kuralıyla kıvılcım neredeyse hiç konamıyordu; keşfi ödüllendirir, par'ı değiştirmez (`04`, `05`) |
 | 2026-10-31 | Gece Bulmacaları yeni kural getirmez: Ada 6 mekanikleriyle 8 seviye (`06-N*`), final sonrası her modda, leaderboard'sız | Kural değişikliği sim-parity ve sunucu işi doğururdu; Sisli'nin "gerektiği kadar ışık" teması mevcut mekaniklerle anlatılıyor (`04`) |
 | 2026-10-31 | Atölye yalnız yerel ve ödülsüz: paylaşım yok, isim yazma yok, tasarım oynamak yıldız/toz vermez | Çocuk güvenliği (`10`: serbest içerik ve paylaşım yok) ve ekonomiyi kendi kolay seviyeleriyle şişirmeyi önlemek (`04`) |
+| 2026-10-31 | Renk körlüğü için 3D dünyaya daltonize kanal karıştırıcı; GameApp ekranlara göre partial dosyalara bölündü | Şekil işaretlerine ek olarak ışın renklerinin kendisini ayırt etmek (`08`); 1800 satırlık tek dosya bakımı zorlaştırıyordu (`06`) |
 | 2026-10-29 | TextMeshPro eklenmedi | Arayüz UI Toolkit'te; kendi metin motoru var, TMP gereksiz bir ikinci metin sistemi olurdu (`06`) |
 
 Yeni kararlar bu tabloya eklenir; bir dokümanla çelişen karar alınırsa doküman da aynı PR'da güncellenir.

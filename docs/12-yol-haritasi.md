@@ -124,7 +124,8 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 - [ ] Arkadaş Düellosu (kod + QR, hazır tepkiler)
 - [ ] Aile Modu
 - [ ] Başarımlar + Game Center / Play Games yansıtma
-- [ ] Ekran okuyucu desteği, renk körü filtreleri
+- [x] Renk körü filtreleri (protan, döteran, tritan), ilk açılışta cihaz yazı boyutu
+- [ ] Ekran okuyucu desteği
 - [ ] Performans: düşük segment cihaz profili, bellek ve açılış süresi
 - [ ] Gizlilik politikası, kullanım şartları, destek sayfası
 **Kabul:** Özellik listesi tamam, kritik/major hata yok.

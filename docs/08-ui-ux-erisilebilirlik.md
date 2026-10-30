@@ -75,9 +75,9 @@ Sağ üstte **Geç**. Her dokunuş bir satır.
 ## Erişilebilirlik
 | Özellik | Uygulama |
 |---|---|
-| Renk körlüğü | Her ışık rengi + sembol: Kırmızı ●, Sarı ▲, Mavi ■, Turuncu ◆, Yeşil ✚, Mor ★. Renk camları ve fenerler sembolü taşır. Ayrıca 3 filtre modu (protan/deutan/tritan) |
+| Renk körlüğü | Her ışık rengi + sembol: Kırmızı ●, Sarı ▲, Mavi ■, Turuncu ◆, Yeşil ✚, Mor ★. Renk camları ve fenerler sembolü taşır. Ayrıca Ayarlar → Renk görüşü: Normal / Protan / Döteran / Tritan; seçilen tür için 3D dünyaya "daltonize" kanal karıştırıcı uygulanır (`WorldBuilder.ColorVisionVolumes`, sahne yeniden kurulunca), arayüz şekil ve ikonlarla ayrışır |
 | Okuma | Tüm öğretici adımları animasyonlu el ikonu ile; metin isteğe bağlı |
-| Metin boyutu | 3 kademe (Normal / Büyük / Çok büyük), Dynamic Type ve Android font ölçeğine saygı |
+| Metin boyutu | 3 kademe (Normal / Büyük / Çok büyük). İlk açılışta telefonun yazı boyutuyla başlar (Android `fontScale`, iOS Dynamic Type; ≥1,15 Büyük, ≥1,35 Çok büyük; `TextSize`, `DeviceText`), sonra oyuncunun seçimi geçerlidir |
 | Hareket ve parlama | "Efektleri azalt": UI geçişleri, nabız animasyonları, ekran sarsıntısı, parlak flaşlar ve titreşim kapanır |
 | Renk dışı ipuçları | Kapılar sırasını nokta sayısıyla, uyuyan bitkiler ışın halkasıyla, karanlık köşeler ay işaretiyle gösterir; Sisli parlak ışıkta küçülür |
 | İşitme | Ses gerektiren ipucu yok; tüm ses olaylarının görsel karşılığı var |

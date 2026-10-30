@@ -157,6 +157,7 @@ namespace Lumo.Core
                     ["music"] = st.Music,
                     ["reducedMotion"] = st.ReducedMotion,
                     ["haptics"] = st.Haptics,
+                    ["colorVision"] = (long)st.ColorVision,
                     ["textScale"] = (long)st.TextScale,
                     ["language"] = st.Language,
                 },
@@ -179,6 +180,7 @@ namespace Lumo.Core
                     Music = Bool(s, "music", true),
                     ReducedMotion = Bool(s, "reducedMotion", false),
                     Haptics = Bool(s, "haptics", true),
+                    ColorVision = (int)Long(s, "colorVision", 0),
                     TextScale = (int)Long(s, "textScale", 0),
                     Language = Str(s, "language", "tr"),
                 };
