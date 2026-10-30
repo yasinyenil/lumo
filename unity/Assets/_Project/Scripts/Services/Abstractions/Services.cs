@@ -97,6 +97,13 @@ namespace Lumo.Services
         /// </summary>
         public const string OnlineEnabled = "online_enabled";
         public const bool OnlineEnabledDefault = false;
+
+        /// <summary>
+        /// The store (docs/11) is built and sells "Tüm Adalar". Off in v2: there is no store yet, so islands 3–7 are
+        /// open to everyone rather than locked behind a purchase nobody can make (decision 2026-10-30).
+        /// </summary>
+        public const string StoreEnabled = "store_enabled";
+        public const bool StoreEnabledDefault = false;
     }
 
     /// <summary>

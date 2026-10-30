@@ -86,7 +86,9 @@ namespace Lumo.UI
 
         // Developer switches never apply to a release build.
         static bool DevAllowed => Application.isEditor || Debug.isDebugBuild;
-        bool AllIslands => _save.AllIslands || (DevAllowed && (devAllIslands || devOpenAllLevels));
+        bool AllIslands =>
+            MapModel.AllIslandsOpen(_save.AllIslands, _config.Get(ConfigKeys.StoreEnabled, ConfigKeys.StoreEnabledDefault)) ||
+            (DevAllowed && (devAllIslands || devOpenAllLevels));
         bool OpenAll => DevAllowed && devOpenAllLevels;
 
         Exception _startupError;

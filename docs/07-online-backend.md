@@ -97,6 +97,7 @@ Kurallar `firebase/firestore.rules` içinde tutulur ve `@firebase/rules-unit-tes
 | Anahtar | Varsayılan | Amaç |
 |---|---|---|
 | `online_enabled` | false | v2 ana anahtarı: kapalıyken oyun hiçbir online özelliği göstermez ve ağa çıkmaz |
+| `store_enabled` | false | Mağaza (docs/11) hazır mı. Kapalıyken "Tüm Adalar" kilidi uygulanmaz, Ada 3–7 herkese açıktır |
 | `daily_enabled` | false | Günlük bulmacayı kapatma anahtarı (`online_enabled` açıkken anlamlı) |
 | `duel_enabled` | false | |
 | `hint_dust_cost` | 15 | Ekonomi ayarı |

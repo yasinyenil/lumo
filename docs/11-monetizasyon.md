@@ -11,6 +11,9 @@ Oyun ücretsiz indirilir. İlk 2 ada (30 seviye) ve aile modu herkese açıktır
 | `lumo.costume_pack_2` | Non-consumable | $1.99 / ₺59 | 4 kostüm (Dinozor, Arı, Kar Tanesi, Şövalye) |
 | `lumo.supporter` | Non-consumable | $9.99 / ₺299 | Hepsi + "Fener Dostu" rozeti + özel altın Lumo kostümü |
 
+- **v2 (mağaza yokken):** `store_enabled` Remote Config anahtarı varsayılan olarak `false`; bu durumda "Tüm Adalar" kilidi
+  uygulanmaz ve Ada 3–7 herkese açıktır. Satın alınamayan bir kilit oyunu 2. adada bitirirdi. Mağaza gelince anahtar
+  açılır, kilit geri gelir (o zamana kadar ilerleyenlerin açtığı adaların ne olacağı mağaza paketinde karara bağlanır).
 - Kostümlerin 4'ü kristal tozuyla da açılabilir (para ödemeden ulaşılabilir yol her zaman var): Kaptan Şapkası 100,
   Çiçek Tacı 200, Kırmızı Atkı 300, Kristal Taç 400 (`Lumo.Core.Wardrobe`). v2'de mağaza kapalı olduğu için kostüm
   ekranı yalnız bunları ve sahip olunanları gösterir; satın alınamayan paket kostümleri gösterilmez.
