@@ -204,3 +204,4 @@ UI_SHORE_ITEM_TREE	Ağaç	Tree
 UI_SHORE_ITEM_PALM	Palmiye	Palm Tree
 UI_SHORE_ITEM_LAMP	Fener Direği	Lamp Post
 UI_SHORE_ITEM_CRAB	Yengeç	Crab
+UI_PROFILE_FULL	Bu cihazda en fazla {max} oyuncu olabilir.	This device can have up to {max} players.
