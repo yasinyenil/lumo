@@ -290,3 +290,9 @@ UI_TOOL_PRISM	Prizma	Prism
 UI_TOOL_WALL	Kaya	Rock
 UI_TOOL_FOG	Sis	Fog
 UI_TOOL_ERASE	Sil	Erase
+UI_SETTINGS_COLOR	Renk görüşü	Color vision
+UI_SETTINGS_COLOR_DESC	Işık renklerini ayırt etmeyi kolaylaştırır. Parçaların şekil işaretleri her zaman vardır.	Makes the light colors easier to tell apart. Pieces always keep their shape marks.
+UI_COLOR_NONE	Normal	Normal
+UI_COLOR_PROTAN	Protan	Protan
+UI_COLOR_DEUTAN	Döteran	Deutan
+UI_COLOR_TRITAN	Tritan	Tritan

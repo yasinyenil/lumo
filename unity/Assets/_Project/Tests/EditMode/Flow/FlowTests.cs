@@ -451,6 +451,17 @@ namespace Lumo.Game.Flow.Tests
 
     public class ProfileFlowTests
     {
+        [TestCase(1f, 0)]
+        [TestCase(1.1f, 0)]
+        [TestCase(1.15f, 1)]
+        [TestCase(1.3f, 1)]
+        [TestCase(1.5f, 2)]
+        [TestCase(2f, 2)]
+        public void ThePhonesTextSizeBecomesATextStep(float scale, int step)
+        {
+            Assert.AreEqual(step, TextSize.StepFor(scale));
+        }
+
         [Test]
         public void AtMostFourPlayersOnADevice()
         {

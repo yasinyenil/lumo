@@ -16,6 +16,8 @@ namespace Lumo.Game.World
         [SerializeField] ShoreView shore;
         [Tooltip("Global volume with the night look (darker, bluer); its weight fades in for Gece Bulmacaları.")]
         [SerializeField] Volume night;
+        [Tooltip("Color correction for protan, deutan and tritan vision (docs/08), in that order; weight 1 when chosen.")]
+        [SerializeField] Volume[] colorVision = new Volume[0];
 
         float _nightTarget;
 
@@ -24,14 +26,23 @@ namespace Lumo.Game.World
         /// <summary>Lumo's shore; null in a scene built before it existed (the game then hides it).</summary>
         public ShoreView Shore => shore;
 
-        public void Setup(WorldKit worldKit, IslandProgress[] islandList, Transform seaPlane, Transform[] fish, ShoreView shoreView, Volume nightVolume)
+        public void Setup(WorldKit worldKit, IslandProgress[] islandList, Transform seaPlane, Transform[] fish, ShoreView shoreView, Volume nightVolume,
+            Volume[] colorVisionVolumes)
         {
+            colorVision = colorVisionVolumes;
             kit = worldKit;
             islands = islandList;
             sea = seaPlane;
             swimmers = fish;
             shore = shoreView;
             night = nightVolume;
+        }
+
+        /// <summary>Settings.ColorVision: 0 off, 1 protan, 2 deutan, 3 tritan. The 3D world only; the UI keeps shapes and icons.</summary>
+        public void SetColorVision(int mode)
+        {
+            for (int i = 0; i < colorVision.Length; i++)
+                if (colorVision[i] != null) colorVision[i].weight = mode == i + 1 ? 1f : 0f;
         }
 
         /// <summary>Night falls (Gece Bulmacaları) or the evening comes back; the look fades over about a second.</summary>

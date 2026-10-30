@@ -125,6 +125,9 @@ namespace Lumo.Core
         public bool ReducedMotion { get; set; }
         public bool Haptics { get; set; } = true;
 
+        /// <summary>Color correction (docs/08): 0 none, 1 protan, 2 deutan, 3 tritan.</summary>
+        public int ColorVision { get; set; }
+
         /// <summary>Text size step: 0 normal, 1 large, 2 extra large (docs/08).</summary>
         public int TextScale { get; set; }
 

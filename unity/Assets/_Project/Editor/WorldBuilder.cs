@@ -216,7 +216,7 @@ namespace Lumo.Editor
             var islands = new List<IslandProgress>();
             var fish = new List<Transform>();
             foreach (var d in IslandDesign.All) islands.Add(Island(d, world.transform, kit, fish));
-            director.Setup(kit, islands.ToArray(), sea.transform, fish.ToArray(), Shore(world.transform, kit), NightVolume());
+            director.Setup(kit, islands.ToArray(), sea.transform, fish.ToArray(), Shore(world.transform, kit), NightVolume(), ColorVisionVolumes());
 
             var built = new Built { World = director, Kit = kit };
             Cameras(built);
@@ -528,6 +528,61 @@ namespace Lumo.Editor
             volume.weight = 0f;
             volume.sharedProfile = profile;
             return volume;
+        }
+
+        /// <summary>
+        /// Color correction for color-blind players (docs/08), one global volume per type, weight 0 until chosen in the
+        /// settings. Each is a "daltonize" channel mixer: the colors a type cannot tell apart are shifted into channels
+        /// it can (C = I + E·(I − S), S the simulation of that vision, E the usual error shift). Pieces still carry their
+        /// shape tokens; this makes the beams and lamps themselves easier to tell apart.
+        /// </summary>
+        static Volume[] ColorVisionVolumes()
+        {
+            var sim = new[]
+            {
+                new[,] { { 0.567f, 0.433f, 0f }, { 0.558f, 0.442f, 0f }, { 0f, 0.242f, 0.758f } }, // protan
+                new[,] { { 0.625f, 0.375f, 0f }, { 0.7f, 0.3f, 0f }, { 0f, 0.3f, 0.7f } },         // deutan
+                new[,] { { 0.95f, 0.05f, 0f }, { 0f, 0.433f, 0.567f }, { 0f, 0.475f, 0.525f } },   // tritan
+            };
+            var shift = new[,] { { 0f, 0f, 0f }, { 0.7f, 1f, 0f }, { 0.7f, 0f, 1f } };
+            string[] names = { "Protan", "Deutan", "Tritan" };
+            var volumes = new Volume[3];
+            for (int v = 0; v < 3; v++)
+            {
+                var c = new float[3, 3];
+                for (int r = 0; r < 3; r++)
+                    for (int col = 0; col < 3; col++)
+                    {
+                        float e = 0f;
+                        for (int k = 0; k < 3; k++) e += shift[r, k] * ((k == col ? 1f : 0f) - sim[v][k, col]);
+                        c[r, col] = (r == col ? 1f : 0f) + e;
+                    }
+
+                string path = $"{Root}/LumoColor{names[v]}.asset";
+                AssetDatabase.DeleteAsset(path);
+                var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+                AssetDatabase.CreateAsset(profile, path);
+                var mixer = profile.Add<ChannelMixer>(true);
+                mixer.redOutRedIn.Override(c[0, 0] * 100f);
+                mixer.redOutGreenIn.Override(c[0, 1] * 100f);
+                mixer.redOutBlueIn.Override(c[0, 2] * 100f);
+                mixer.greenOutRedIn.Override(c[1, 0] * 100f);
+                mixer.greenOutGreenIn.Override(c[1, 1] * 100f);
+                mixer.greenOutBlueIn.Override(c[1, 2] * 100f);
+                mixer.blueOutRedIn.Override(c[2, 0] * 100f);
+                mixer.blueOutGreenIn.Override(c[2, 1] * 100f);
+                mixer.blueOutBlueIn.Override(c[2, 2] * 100f);
+                foreach (var comp in profile.components) AssetDatabase.AddObjectToAsset(comp, profile);
+                EditorUtility.SetDirty(profile);
+
+                var volume = Node($"Color {names[v]}", null).AddComponent<Volume>();
+                volume.isGlobal = true;
+                volume.priority = 2f;
+                volume.weight = 0f;
+                volume.sharedProfile = profile;
+                volumes[v] = volume;
+            }
+            return volumes;
         }
 
         /// <summary>Warm evening sky, sky-lit ambient and a light haze over the far islands, as in the reference art.</summary>
