@@ -69,6 +69,7 @@ Her yaştan oyuncu için, Android + iOS, yatay ekran, düşük poligonlu 3D (URP
 | 2026-10-30 | Mağaza yapılana kadar Ada 3–7 herkese açık (`store_enabled` = false) | v2'de satın alma yok; kilit 2. adadan sonra oyunu bitiriyordu (`11`, `07`) |
 | 2026-10-30 | Bir cihazda en fazla 4 oyuncu | Aile Modu 2–4 profil; ekran tek sıraya sığar (`04`) |
 | 2026-10-31 | Kıvılcım denemenin herhangi bir anında ışın geçince sayılır (yalnızca çözüm anında değil); en kısa çözüm yolunun dışına konur | Çoğu seviyede çözülmüş durum tek bir ışın yolu verir, "çözüm anında" kuralıyla kıvılcım neredeyse hiç konamıyordu; keşfi ödüllendirir, par'ı değiştirmez (`04`, `05`) |
+| 2026-10-31 | Gece Bulmacaları yeni kural getirmez: Ada 6 mekanikleriyle 8 seviye (`06-N*`), final sonrası her modda, leaderboard'sız | Kural değişikliği sim-parity ve sunucu işi doğururdu; Sisli'nin "gerektiği kadar ışık" teması mevcut mekaniklerle anlatılıyor (`04`) |
 | 2026-10-29 | TextMeshPro eklenmedi | Arayüz UI Toolkit'te; kendi metin motoru var, TMP gereksiz bir ikinci metin sistemi olurdu (`06`) |
 
 Yeni kararlar bu tabloya eklenir; bir dokümanla çelişen karar alınırsa doküman da aynı PR'da güncellenir.

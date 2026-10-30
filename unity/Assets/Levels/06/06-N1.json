@@ -1,0 +1,17 @@
+{
+  "id": "06-N1",
+  "version": 1,
+  "island": 6,
+  "titleKey": "LVL_06_N1_TITLE",
+  "size": { "w": 7, "h": 5 },
+  "par": 2,
+  "mechanics": ["intensity", "sisli", "shade"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 0, "dir": "E", "fixed": true, "dimmable": true },
+    { "type": "sisli", "x": 6, "y": 0 },
+    { "type": "shade", "x": 1, "y": 0 },
+    { "type": "mirror", "x": 3, "y": 4, "state": 0, "fixed": false },
+    { "type": "wall", "x": 6, "y": 1 }
+  ],
+  "storyTrigger": "DLG_06_NIGHT"
+}

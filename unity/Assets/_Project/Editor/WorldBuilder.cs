@@ -216,7 +216,7 @@ namespace Lumo.Editor
             var islands = new List<IslandProgress>();
             var fish = new List<Transform>();
             foreach (var d in IslandDesign.All) islands.Add(Island(d, world.transform, kit, fish));
-            director.Setup(kit, islands.ToArray(), sea.transform, fish.ToArray(), Shore(world.transform, kit));
+            director.Setup(kit, islands.ToArray(), sea.transform, fish.ToArray(), Shore(world.transform, kit), NightVolume());
 
             var built = new Built { World = director, Kit = kit };
             Cameras(built);
@@ -500,6 +500,34 @@ namespace Lumo.Editor
             var volume = Node("Post", null).AddComponent<Volume>();
             volume.isGlobal = true;
             volume.sharedProfile = profile;
+        }
+
+        /// <summary>
+        /// The night look for Gece Bulmacaları: a second global volume, weight 0 until a night level starts. Darker and
+        /// bluer, a stronger vignette; lit lamps and Lumo glow brighter against it through the bloom.
+        /// </summary>
+        static Volume NightVolume()
+        {
+            string path = $"{Root}/LumoNight.asset";
+            AssetDatabase.DeleteAsset(path);
+            var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            AssetDatabase.CreateAsset(profile, path);
+            var color = profile.Add<ColorAdjustments>(true);
+            color.postExposure.Override(-1.3f);
+            color.saturation.Override(-22f);
+            color.colorFilter.Override(new Color(0.62f, 0.7f, 1f));
+            var vignette = profile.Add<Vignette>(true);
+            vignette.intensity.Override(0.38f);
+            vignette.color.Override(new Color(0.05f, 0.06f, 0.16f));
+            foreach (var c in profile.components) AssetDatabase.AddObjectToAsset(c, profile);
+            EditorUtility.SetDirty(profile);
+
+            var volume = Node("Night", null).AddComponent<Volume>();
+            volume.isGlobal = true;
+            volume.priority = 1f;
+            volume.weight = 0f;
+            volume.sharedProfile = profile;
+            return volume;
         }
 
         /// <summary>Warm evening sky, sky-lit ambient and a light haze over the far islands, as in the reference art.</summary>

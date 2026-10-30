@@ -47,7 +47,7 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 - [ ] Mağaza kostümleri (Korsan … Altın Lumo) için modeller; mağaza açılınca
 - [ ] Ada anıları (mektuplar, çizimler) ve tohum koleksiyonu
 - [ ] Ada 5'te "fazla parlak ışık buzu çatlatır" bulmacası (şimdilik yalnızca anlatıda)
-- [ ] Gece Bulmacaları (Sisli rehberliğinde, final sonrası)
+- [x] Gece Bulmacaları (Sisli rehberliğinde, final sonrası): 8 seviye, sahneler, gece görüntüsü
 - [ ] Kırmızı Mercan dikey dilimi (10–15 dk, 3 ana bulmaca, CIN_00 + CIN_01) gerçek sanat ve sesle
 
 ## Faz 0 — Ön üretim (2 hafta)

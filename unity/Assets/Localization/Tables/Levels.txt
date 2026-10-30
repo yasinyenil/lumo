@@ -139,3 +139,11 @@ LVL_07_M2_TITLE	Zaman Akışı	Flow of Time
 LVL_07_M3_TITLE	Gece ve Gündüz	Night and Day
 LVL_07_M4_TITLE	Kule Mekanizması	Tower Gears
 LVL_07_M5_TITLE	Yedi Renk	Seven Colors
+LVL_06_N1_TITLE	Gece Bahçesi	Night Garden
+LVL_06_N2_TITLE	İki Gölge	Two Shadows
+LVL_06_N3_TITLE	Yarım Işık	Half Light
+LVL_06_N4_TITLE	Uyuyan Ateş Böcekleri	Sleeping Fireflies
+LVL_06_N5_TITLE	Ay Işığı Yolu	Moonlit Path
+LVL_06_N6_TITLE	Sessiz Köşeler	Quiet Corners
+LVL_06_N7_TITLE	Yıldız Nöbeti	Star Watch
+LVL_06_N8_TITLE	Alacakaranlık Bahçesi	Twilight Garden

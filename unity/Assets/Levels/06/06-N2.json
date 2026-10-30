@@ -1,0 +1,18 @@
+{
+  "id": "06-N2",
+  "version": 1,
+  "island": 6,
+  "titleKey": "LVL_06_N2_TITLE",
+  "size": { "w": 7, "h": 5 },
+  "par": 2,
+  "mechanics": ["shade", "mirror"],
+  "pieces": [
+    { "type": "source", "x": 3, "y": 0, "dir": "N", "fixed": true },
+    { "type": "shade", "x": 0, "y": 2 },
+    { "type": "shade", "x": 6, "y": 4 },
+    { "type": "lamp", "x": 5, "y": 2, "color": "white" },
+    { "type": "mirror", "x": 3, "y": 2, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 6, "y": 2, "state": 0, "fixed": false },
+    { "type": "wall", "x": 4, "y": 1 }
+  ]
+}

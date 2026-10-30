@@ -57,6 +57,7 @@ namespace Lumo.Core
             list.Add(new AchievementInfo("ACH_MASTER_ALL", AchievementGroup.Master,
                 p => MasterSolved(p) >= Progression.IslandCount * Progression.MasterLevelsPerIsland));
 
+            list.Add(new AchievementInfo("ACH_NIGHT", AchievementGroup.Master, NightDone));
             list.Add(new AchievementInfo("ACH_SPARK_FIRST", AchievementGroup.Stars, p => Sparks(p) >= 1));
             list.Add(new AchievementInfo("ACH_SPARKS_20", AchievementGroup.Stars, p => Sparks(p) >= 20));
 
@@ -103,6 +104,13 @@ namespace Lumo.Core
         }
 
         static bool Solved(ProfileData p, string id) => p.Levels.TryGetValue(id, out var r) && r.Solved;
+
+        static bool NightDone(ProfileData p)
+        {
+            for (int n = 1; n <= Progression.NightLevels; n++)
+                if (!Solved(p, Progression.NightLevelId(n))) return false;
+            return true;
+        }
 
         static int Sparks(ProfileData p)
         {

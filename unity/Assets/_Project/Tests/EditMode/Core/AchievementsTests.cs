@@ -31,6 +31,34 @@ namespace Lumo.Core.Tests
         }
 
         [Test]
+        public void NightPuzzlesOpenAfterTheFinaleInOrderForEveryMode()
+        {
+            var p = Player();
+            p.Mode = PlayMode.Explore;
+            Assert.IsTrue(Progression.TryParseNightId("06-N3", out int n) && n == 3);
+            Assert.IsFalse(Progression.TryParseNightId("06-M3", out _));
+            Assert.IsFalse(Progression.IsLevelOpen(p, true, "06-N1"), "not before the finale");
+            p.Record(Progression.LevelId(7, 15)).Solved = true;
+            Assert.IsTrue(Progression.IsLevelOpen(p, true, "06-N1"));
+            Assert.IsFalse(Progression.IsLevelOpen(p, true, "06-N2"));
+            for (int i = 1; i <= Progression.NightLevels; i++) p.Record(Progression.NightLevelId(i)).Solved = true;
+            CollectionAssert.Contains(Achievements.Update(p), "ACH_NIGHT");
+        }
+
+        [Test]
+        public void NightResultsNeverQueueForTheLeaderboard()
+        {
+            var p = Player();
+            p.Mode = PlayMode.Master;
+            var level = TestLevels.DocExample();
+            level.Id = "06-N2";
+            level.Island = 6;
+            level.Par = 2;
+            Progression.Complete(p, level, new List<Move> { Move.Rotate(1), Move.Rotate(3) }, 1000);
+            Assert.IsEmpty(p.PendingScores);
+        }
+
+        [Test]
         public void AnIslandWithoutHintsEarnsKendiYolum()
         {
             var p = Player();

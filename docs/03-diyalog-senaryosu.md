@@ -428,3 +428,18 @@ Tablo kaynaktır; metni orada değiştir, buraya aynısını yaz. Hikâyenin bü
 - Takılma (Hikâye modu, 20 sn): `FB_STUCK_01..05` ("Bir aynayı çevirmeyi dene.")
 - Asla olumsuz geri bildirim yok ("Yanlış!", "Başaramadın" kullanılmaz). Sisli'nin geri çekilmesi de ceza değildir:
   oyuncu ışığı yumuşatıp yeniden dener.
+
+### Sahne NIGHT (Gece Bulmacaları, final sonrası) · `06-N1` öncesi
+| Anahtar | Konuşan | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| DLG_06_NIGHT_01 | Sisli | Gündüz senin, Lumo. Ama gece... gece benim bahçem. | Daytime is yours, Lumo. But night... night is my garden. |
+| DLG_06_NIGHT_02 | Sisli | Burada bazı köşeler karanlık kalmak ister. Ateş böcekleri öyle uyur. | Here some corners want to stay dark. That is how the fireflies sleep. |
+| DLG_06_NIGHT_03 | Lumo | [ANİM: ışığını yarıya kısar] [SES: meraklı cıvıltı] | [ANIM: dims its light halfway] [SFX: curious chirp] |
+| DLG_06_NIGHT_04 | Sisli | Işığını gerektiği kadar yak. Ne fazla, ne az. Bana göster. | Shine only as much as you need. Not too much, not too little. Show me. |
+
+### Sahne NIGHT_END (gecenin sonu) · `06-N8` sonrası
+| Anahtar | Konuşan | Metin (TR) | Metin (EN) |
+|---|---|---|---|
+| DLG_06_NIGHT_END_01 | Sisli | Gece hiç bu kadar huzurlu olmamıştı. | The night has never been this peaceful. |
+| DLG_06_NIGHT_END_02 | Sisli | Karanlık da ışık da aynı gökyüzünü paylaşıyor. Sen bunu bana öğrettin. | Dark and light share the same sky. You taught me that. |
+| DLG_06_NIGHT_END_03 | Lumo | [ANİM: Sisli'nin yanına oturur, birlikte yıldızlara bakarlar] | [ANIM: sits next to Misty; they watch the stars together] |

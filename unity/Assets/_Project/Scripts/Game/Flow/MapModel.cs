@@ -50,6 +50,9 @@ namespace Lumo.Game.Flow
         public bool Finished { get; internal set; }
         public List<LevelNode> Levels { get; } = new List<LevelNode>();
         public List<LevelNode> Master { get; } = new List<LevelNode>();
+
+        /// <summary>Gece Bulmacaları, on Sisli's island only; empty elsewhere.</summary>
+        public List<LevelNode> Night { get; } = new List<LevelNode>();
     }
 
     /// <summary>What the map shows, computed from the profile with the same rules Progression enforces.</summary>
@@ -88,6 +91,13 @@ namespace Lumo.Game.Flow
                     var id = Progression.MasterLevelId(island, n);
                     if (exists(id)) info.Master.Add(Node(profile, allIslands, id, n, openAll));
                 }
+
+                if (island == Progression.NightIsland)
+                    for (int n = 1; n <= Progression.NightLevels; n++)
+                    {
+                        var id = Progression.NightLevelId(n);
+                        if (exists(id)) info.Night.Add(Node(profile, allIslands, id, n, openAll));
+                    }
 
                 islands.Add(info);
             }

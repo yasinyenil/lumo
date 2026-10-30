@@ -1,0 +1,18 @@
+{
+  "id": "06-N3",
+  "version": 1,
+  "island": 6,
+  "titleKey": "LVL_06_N3_TITLE",
+  "size": { "w": 8, "h": 5 },
+  "par": 3,
+  "mechanics": ["intensity", "sisli", "shade", "mirror", "fog"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 0, "dir": "E", "fixed": true, "dimmable": true },
+    { "type": "source", "x": 6, "y": 4, "dir": "S", "fixed": true },
+    { "type": "sisli", "x": 5, "y": 4 },
+    { "type": "shade", "x": 3, "y": 0 },
+    { "type": "mirror", "x": 4, "y": 4, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 5, "y": 0, "state": 1, "fixed": false },
+    { "type": "fog", "x": 7, "y": 3 }
+  ]
+}
