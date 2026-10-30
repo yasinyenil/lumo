@@ -95,6 +95,9 @@ namespace Lumo.Core
         /// <summary>What stands in each of the shore's spots, "" where empty (Shore.Slots long once used).</summary>
         public List<string> ShoreLayout { get; } = new List<string>();
 
+        /// <summary>Atölye designs (Workshop), at most one per slot, ids "W-1".."W-6".</summary>
+        public List<LevelData> Workshop { get; } = new List<LevelData>();
+
         /// <summary>Crystal dust as last known locally. The server ledger is authoritative once online (docs/06).</summary>
         public int Dust { get; set; }
 

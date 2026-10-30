@@ -162,6 +162,13 @@ namespace Lumo.Game.World
 
         // ---------------------------------------------------------------------------------------------------- Input
 
+        /// <summary>The board cell under a screen point (the Atölye places pieces with it); false outside the board.</summary>
+        public bool CellAt(Vector2 screen, out int x, out int y)
+        {
+            x = y = -1;
+            return Session != null && Cell(screen, out x, out y);
+        }
+
         bool Cell(Vector2 screen, out int x, out int y)
         {
             x = y = -1;

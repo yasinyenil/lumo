@@ -86,6 +86,17 @@ namespace Lumo.Core
                 island >= 1 && island <= IslandCount && number >= 1 && number <= MasterLevelsPerIsland;
         }
 
+        /// <summary>
+        /// A solved Atölye design: stars for the screen, nothing recorded, no dust (a sandbox, docs/04 "Seviye Editörü").
+        /// </summary>
+        public static LevelOutcome Preview(ProfileData profile, LevelData level, int moves)
+        {
+            var outcome = new LevelOutcome();
+            if (profile.Mode != PlayMode.Explore && level.Par >= 0)
+                outcome.Stars = Scoring.Stars(moves, level.Par, level.EffectiveSlack(level.Par));
+            return outcome;
+        }
+
         /// <summary>Records a solved level. <paramref name="solution"/> is the move list the player made.</summary>
         /// <param name="hintsUsed">Hints asked for on the way; a solve without any counts towards ACH_NO_HINT.</param>
         /// <param name="sparkSeen">The beam crossed the level's spark at some point of this attempt.</param>

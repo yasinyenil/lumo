@@ -39,7 +39,7 @@ namespace Lumo.UI
 
         const int SolvedPauseMs = 1100;
 
-        enum View { None, Title, Map, Players, Level, Settings, AgeGate, Shore }
+        enum View { None, Title, Map, Players, Level, Settings, AgeGate, Shore, Workshop }
 
         readonly Dictionary<string, LevelData> _levels = new Dictionary<string, LevelData>();
         readonly System.Random _rng = new System.Random();
@@ -305,6 +305,11 @@ namespace Lumo.UI
             _screen.Clear();
             CloseOverlay();
             if (_view == View.Level) LeaveLevel();
+            if (_view == View.Workshop)
+            {
+                puzzle.End();
+                _boardSlot = null;
+            }
             _sheet = null;
             _mapBar = null;
             _tags.Clear();
@@ -530,6 +535,7 @@ namespace Lumo.UI
             if (world.Shore != null) bar.Add(Ui.Button(T("UI_SHORE_TITLE"), ShowShore, IconKind.Home, "btn--paper"));
             bar.Add(Ui.Button(T("UI_WARDROBE_TITLE"), OpenWardrobe, IconKind.Star, "btn--paper"));
             bar.Add(Ui.Button(T("UI_ALBUM_TITLE"), OpenAlbum, IconKind.Check, "btn--paper"));
+            bar.Add(Ui.Button(T("UI_WORKSHOP_TITLE"), ShowWorkshopList, IconKind.Build, "btn--paper"));
             bar.Add(Ui.Box("grow"));
             bar.Add(Ui.Chip(IconKind.Star, Progression.TotalStars(Profile).ToString()));
             bar.Add(Ui.Chip(IconKind.Dust, Profile.Dust.ToString(), Palette.Sky));
@@ -681,6 +687,140 @@ namespace Lumo.UI
             if (earned.Count == 0) return;
             Persist();
             Toast(_loc.Get("UI_RESULT_ACHIEVEMENT", ("name", T(Achievements.Find(earned[earned.Count - 1]).NameKey))));
+        }
+
+        // ------------------------------------------------------------------------------------------------------
+        // Atölye (docs/04 "Seviye Editörü"): the player's own puzzles, on this device only, played for fun.
+
+        LevelData _design;
+        WorkshopTool _tool = WorkshopTool.Mirror;
+        Label _designStatus;
+        int _checkVersion;
+
+        static readonly WorkshopTool[] Tools =
+        {
+            WorkshopTool.Source, WorkshopTool.Lamp, WorkshopTool.Mirror, WorkshopTool.FixedMirror, WorkshopTool.Rotor,
+            WorkshopTool.Prism, WorkshopTool.Wall, WorkshopTool.Fog, WorkshopTool.Erase,
+        };
+
+        void ShowWorkshopList()
+        {
+            Clear();
+            _view = View.Players;
+            var page = Page(T("UI_WORKSHOP_TITLE"), ShowMap);
+            page.Add(Ui.Text(T("UI_WORKSHOP_INTRO"), "t-body", "t-center"));
+            var row = Ui.Box("row");
+            row.style.flexWrap = Wrap.Wrap;
+            row.style.justifyContent = Justify.Center;
+            row.style.marginTop = 24f;
+            for (int slot = 1; slot <= Workshop.Slots; slot++)
+            {
+                int s = slot;
+                var design = Workshop.Load(Profile, s);
+                var card = Ui.Solid("card", "player");
+                card.Add(Ui.Text(_loc.Get("UI_WORKSHOP_SLOT", ("number", s)), "t-heading", "t-center"));
+                card.Add(Ui.Text(design.Pieces.Count == 0 ? T("UI_WORKSHOP_EMPTY") : _loc.Get("UI_WORKSHOP_PIECES", ("count", design.Pieces.Count)),
+                    "t-small", "t-center"));
+                card.Add(Ui.Button(T(design.Pieces.Count == 0 ? "UI_WORKSHOP_NEW" : "UI_WORKSHOP_EDIT"), () => ShowWorkshop(s), IconKind.Build,
+                    "btn--secondary"));
+                row.Add(card);
+            }
+            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll.style.flexGrow = 1f;
+            scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            scroll.Add(row);
+            page.Add(scroll);
+        }
+
+        void ShowWorkshop(int slot)
+        {
+            Clear();
+            _view = View.Workshop;
+            _design = Workshop.Load(Profile, slot);
+            puzzle.Begin(_design, Profile, 0);
+            world.SetNight(false);
+            _audio.Theme(1);
+
+            _boardSlot = Ui.Box("board-slot");
+            _boardSlot.RegisterCallback<GeometryChangedEvent>(_ => FrameBoard());
+            _screen.Add(_boardSlot);
+
+            var bar = Ui.Box("topbar");
+            bar.Add(Ui.IconButton(IconKind.Back, ShowWorkshopList, "btn--round"));
+            bar.Add(Ui.Text(_loc.Get("UI_WORKSHOP_SLOT", ("number", slot)), "t-title", "topbar__title"));
+            _designStatus = Ui.Text("", "t-body");
+            bar.Add(_designStatus);
+            bar.Add(Ui.Button(T("UI_WORKSHOP_CLEAR"), () => ConfirmClearDesign(slot), IconKind.Reset, "btn--paper"));
+            bar.Add(Ui.Button(T("UI_WORKSHOP_PLAY"), PlayDesign, IconKind.Play, "btn--primary"));
+            _screen.Add(bar);
+
+            var tools = Ui.Box("row", "workshop-tools");
+            foreach (var tool in Tools)
+            {
+                var t = tool;
+                tools.Add(Ui.Button(T($"UI_TOOL_{t.ToString().ToUpperInvariant()}"), () =>
+                {
+                    _tool = t;
+                    ShowWorkshop(slot);
+                }, t == WorkshopTool.Erase ? IconKind.Close : IconKind.None, t == _tool ? "btn--primary" : "btn--paper", "workshop-tool"));
+            }
+            _screen.Add(tools);
+            CheckDesign();
+        }
+
+        void EditCell(int x, int y)
+        {
+            if (_design == null || !Workshop.Apply(_design, _tool, x, y)) return;
+            Workshop.Store(Profile, _design);
+            Persist();
+            puzzle.Begin(_design, Profile, 0);
+            _audio.Tink(1);
+            CheckDesign();
+        }
+
+        /// <summary>Runs the solver on the design off the main thread and shows what it found.</summary>
+        async void CheckDesign()
+        {
+            if (_designStatus == null) return;
+            int version = ++_checkVersion;
+            var design = _design;
+            _designStatus.text = T("UI_WORKSHOP_CHECKING");
+            var copy = new LevelData { Id = design.Id, Island = design.Island, Width = design.Width, Height = design.Height };
+            copy.Pieces.AddRange(design.Pieces);
+            var (check, par) = await Task.Run(() => Workshop.Check(copy));
+            if (version != _checkVersion || _designStatus == null) return;
+            design.Par = par;
+            _designStatus.text = check == WorkshopCheck.Ok ? _loc.Get("UI_WORKSHOP_OK", ("par", par)) : T($"UI_WORKSHOP_{check.ToString().ToUpperInvariant()}");
+        }
+
+        void PlayDesign()
+        {
+            if (_design == null) return;
+            if (_design.Par < 0)
+            {
+                Toast(T("UI_WORKSHOP_NOT_READY"));
+                return;
+            }
+            var level = new LevelData { Id = _design.Id, Island = 1, Width = _design.Width, Height = _design.Height, Par = _design.Par };
+            level.Pieces.AddRange(_design.Pieces);
+            StartLevel(level);
+        }
+
+        void ConfirmClearDesign(int slot)
+        {
+            var (_, card) = OpenModal();
+            card.Add(Ui.Text(T("UI_WORKSHOP_CLEAR_CONFIRM"), "t-body", "t-center"));
+            var row = Ui.Box("row");
+            row.style.marginTop = 28f;
+            row.style.justifyContent = Justify.Center;
+            row.Add(Ui.Button(T("UI_COMMON_CANCEL"), CloseOverlay));
+            row.Add(Ui.Button(T("UI_WORKSHOP_CLEAR"), () =>
+            {
+                Workshop.Store(Profile, Workshop.Empty(slot));
+                Persist();
+                ShowWorkshop(slot);
+            }, IconKind.Reset, "btn--primary"));
+            card.Add(row);
         }
 
         // ------------------------------------------------------------------------------------------------------
@@ -1088,6 +1228,7 @@ namespace Lumo.UI
 
         string LevelTitle(LevelData level)
         {
+            if (Workshop.TryParseId(level.Id, out int design)) return _loc.Get("UI_WORKSHOP_SLOT", ("number", design));
             if (DailyPuzzle.TryParseId(level.Id, out var day)) return DailyDate(day);
             var number = Progression.TryParseLevelId(level.Id, out int island, out int n)
                 ? _loc.Get("UI_LEVEL_NUMBER", ("island", island), ("number", n))
@@ -1359,7 +1500,17 @@ namespace Lumo.UI
 
             var row = Ui.Box("row");
             row.style.marginTop = 24f;
-            if (session.IsDaily)
+            if (session.IsWorkshop)
+            {
+                row.Add(Ui.Button(T("UI_RESULT_RETRY"), () => StartLevel(level), IconKind.Reset));
+                row.Add(Ui.Button(T("UI_WORKSHOP_BACK"), () =>
+                {
+                    CloseOverlay();
+                    Workshop.TryParseId(level.Id, out int design);
+                    ShowWorkshop(design);
+                }, IconKind.Build, "btn--primary", "btn--big"));
+            }
+            else if (session.IsDaily)
             {
                 // A daily has no next level: back to the map is the main way on.
                 row.Add(Ui.Button(T("UI_RESULT_RETRY"), () => StartLevel(level), IconKind.Reset));
@@ -1591,6 +1742,12 @@ namespace Lumo.UI
                         if (info != null) OnIsland(info);
                     }
                 }
+            }
+
+            if (_view == View.Workshop && pointer != null && pointer.press.wasReleasedThisFrame && _overlay == null && !cameras.Gesturing)
+            {
+                var screen = pointer.position.ReadValue();
+                if (!OverUi(screen) && puzzle.CellAt(screen, out int x, out int y)) EditCell(x, y);
             }
 
             if (_view == View.Shore && pointer != null && pointer.press.wasReleasedThisFrame && _overlay == null)

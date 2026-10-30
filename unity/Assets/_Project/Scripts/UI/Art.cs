@@ -26,6 +26,7 @@ namespace Lumo.UI
         SunSoft,
         Moon,
         Map,
+        Build,
     }
 
     /// <summary>Rounded line icons painted with Painter2D, so the game needs no icon images and they stay sharp at any size.</summary>
@@ -188,6 +189,11 @@ namespace Lumo.UI
                     p.Arc(P(0.66f, 0.38f), s * 0.28f, Deg(225f), Deg(-45f), ArcDirection.CounterClockwise);
                     p.ClosePath();
                     p.Fill();
+                    break;
+                case IconKind.Build:
+                    // A small hammer: the Atölye.
+                    Line(P(0.22f, 0.82f), P(0.58f, 0.46f));
+                    Poly(P(0.44f, 0.3f), P(0.62f, 0.12f), P(0.86f, 0.36f), P(0.68f, 0.54f));
                     break;
                 case IconKind.Map:
                     Line(P(0.12f, 0.24f), P(0.38f, 0.14f), P(0.62f, 0.24f), P(0.88f, 0.14f), P(0.88f, 0.76f),

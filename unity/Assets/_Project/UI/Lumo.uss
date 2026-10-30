@@ -651,6 +651,21 @@
     opacity: 0.55;
 }
 
+/* Atölye: the tool palette along the bottom, like the level's tool cards. */
+.lumo .workshop-tools {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.lumo .workshop-tool {
+    margin: 6px;
+    height: 84px;
+}
+
 .lumo .sticker {
     width: 300px;
     margin: 10px;

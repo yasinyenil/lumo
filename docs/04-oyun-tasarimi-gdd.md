@@ -154,6 +154,14 @@ Tek cihazda 2–4 profil sırayla aynı seviyeyi oynar; en az hamle kazanır. Ta
 ### Seviye Editörü (yayın sonrası)
 Yerel olarak seviye kurma, çözücü "çözülebilir" onayı verince kaydetme. Paylaşım sadece 13+ ve moderasyonlu (bkz. `10-cocuk-guvenligi-gizlilik.md`).
 
+**v2.1 "Atölye" (uygulandı, yalnız yerel):** haritadaki Atölye düğmesi, 6 tasarım yuvası, 7×5 tahta, en fazla 14 parça.
+Araçlar: Lumo, fener, ayna, sabit ayna, dönen ayna, prizma, kaya, sis, sil. Boş hücreye dokunmak seçili parçayı koyar;
+aynı türden parçaya dokunmak onu çevirir (Lumo ve prizma döner, ayna çevrilir, dönen ayna dört görünüm arasında geçer),
+başka araçla dokunmak değiştirir. Her değişiklikten sonra çözücü (ana thread dışında) durumu yazar: eksik parça, fener
+zaten yanıyor, ışık ulaşamıyor ya da "Çözülebilir! En az N hamle". "Dene" tasarımı normal bir seviye gibi oynatır; yıldız
+gösterilir ama kaydedilmez, toz verilmez (`Progression.Preview`). Tasarımlar kayıt dosyasında durur; paylaşım, isim
+yazma, sunucu yok (`Lumo.Core.Workshop`).
+
 ## İlerleme ve kilitler
 - Ada içinde seviyeler doğrusal açılır, ancak takılan oyuncuya **2 seviye atlama hakkı** verilir (adanın son seviyesi atlanamaz; atlanan seviye sonradan çözülürse hak geri gelir).
 - Usta seviyeleri (`AA-M1..M5`) sadece Usta modunda, final (7-15) çözüldükten sonra ve her adada sırayla açılır; atlanamaz.

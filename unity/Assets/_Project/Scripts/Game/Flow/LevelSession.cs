@@ -50,6 +50,9 @@ namespace Lumo.Game.Flow
             if (SparkLit) SparkSeen = true;
         }
 
+        /// <summary>A design from the Atölye: played for fun, nothing recorded.</summary>
+        public bool IsWorkshop => Workshop.TryParseId(Level.Id, out _);
+
         /// <summary>Today's "Günlük Işık" rather than a story or Master level.</summary>
         public bool IsDaily => DailyPuzzle.IsDailyId(Level.Id);
 
@@ -97,7 +100,9 @@ namespace Lumo.Game.Flow
             if (Board.IsSolved)
             {
                 Solved = true;
-                Outcome = IsDaily
+                Outcome = IsWorkshop
+                    ? Progression.Preview(Profile, Level, _moves.Count)
+                    : IsDaily
                     ? DailyProgress.Complete(Profile, Level, _moves, ElapsedMs)
                     : Progression.Complete(Profile, Level, _moves, ElapsedMs, HintsUsed, SparkSeen);
             }
