@@ -155,4 +155,12 @@ Yerel olarak seviye kurma, çözücü "çözülebilir" onayı verince kaydetme. 
 | ACH_FRIEND | Işık Paylaşımı | İlk düelloyu tamamla |
 | ACH_FINALE | Alacakaranlık | Oyunu bitir |
 
+**v2 albümü (`Lumo.Core.Achievements`, 22 çıkartma):** İlk Işık; her adanın feneri (7); Alacakaranlık (final); Kendi
+Yolum (bir adanın 15 bulmacası da ipucusuz, `LevelRecord.NoHint`); Ayna Ustası; 100 ve 300 yıldız; ilk Usta seviyesi ve
+35 Usta seviyesi; ilk Günlük Işık, 7 gün üst üste, 30 Günlük Işık; aynı anda 500 toz; ilk kostüm, dört toz kostümü;
+kıyının 8 yeri dolu; yedi hatıra kıyıda. Her başarım profil durumuna bakan bir koşuldur ve her ilerlemeden sonra
+(seviye, günlük, alışveriş, kıyı) yeniden denetlenir; eski kayıtlar hak ettiklerini kaçırmaz. Düello başarımı (ACH_FRIEND)
+online açılınca eklenir. Haritadaki **Albüm** düğmesi hepsini gösterir: kazanılanlar renkli, diğerleri kilitli ve
+hedefiyle.
+
 Başarımlar isteğe bağlı olarak Game Center / Play Games'e de yansıtılır.
