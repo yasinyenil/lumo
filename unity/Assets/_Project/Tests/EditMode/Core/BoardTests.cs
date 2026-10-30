@@ -6,6 +6,18 @@ namespace Lumo.Core.Tests
     public class BoardTests
     {
         [Test]
+        public void StatesAfterPreviewsWithoutMoving()
+        {
+            var board = new Board(TestLevels.DocExample());
+            var after = board.StatesAfter(Move.Rotate(1));
+
+            Assert.AreEqual(0, after[1], "the mirror would flip");
+            Assert.AreEqual(1, board.GetState(1), "but it has not");
+            Assert.AreEqual(0, board.MoveCount);
+            Assert.IsNull(board.StatesAfter(Move.Rotate(2)), "a wall cannot turn");
+        }
+
+        [Test]
         public void RotateFlipsMirrorAndCountsMove()
         {
             var board = new Board(TestLevels.DocExample());

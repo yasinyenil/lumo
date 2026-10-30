@@ -313,6 +313,35 @@ namespace Lumo.Game.Flow.Tests
         }
 
         [Test]
+        public void HintsGoFurtherWhenAskedAgainAndStartOverAfterAMove()
+        {
+            var p = Progression.NewProfile("p", "n", AgeBand.ThirteenPlus);
+            p.Mode = PlayMode.Adventure;
+            var s = new LevelSession(Doc(), p, 20);
+            s.RequestHint();
+            Assert.AreEqual(1, s.HintTier);
+            s.RequestHint();
+            s.RequestHint();
+            Assert.AreEqual(2, s.HintTier, "Macera stops at the ghost");
+            s.TryMove(Move.Rotate(1));
+            Assert.AreEqual(0, s.HintTier, "the player's own move starts over");
+        }
+
+        [Test]
+        public void HikayePlaysTheStepAtTheThirdTierAndKeepsPlaying()
+        {
+            var p = Progression.NewProfile("p", "n", AgeBand.Under13);
+            p.Mode = PlayMode.Explore;
+            var s = new LevelSession(Doc(), p, 20);
+            for (int i = 0; i < 3; i++) s.RequestHint();
+            Assert.AreEqual(3, s.HintTier);
+            Assert.IsTrue(s.TryMove(Move.Rotate(1), fromHint: true));
+            Assert.AreEqual(3, s.HintTier, "the next hint plays the next step");
+            s.Undo();
+            Assert.AreEqual(0, s.HintTier);
+        }
+
+        [Test]
         public void SolvingRecordsTheResult()
         {
             var p = Progression.NewProfile("p", "n", AgeBand.ThirteenPlus);

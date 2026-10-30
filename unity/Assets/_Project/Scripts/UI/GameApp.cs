@@ -1091,7 +1091,7 @@ namespace Lumo.UI
             dock.Add(tools);
             _screen.Add(dock);
 
-            _hintButton = Ui.Button(T("UI_LEVEL_HINT"), Hint, IconKind.Hint, "btn--tool", "btn--hint", "hint-corner");
+            _hintButton = Ui.Button(T("UI_LEVEL_HINT"), () => Hint(), IconKind.Hint, "btn--tool", "btn--hint", "hint-corner");
             _screen.Add(_hintButton);
 
             if (_tutorial.HasValue) Bubble(_tutorial.Value.start);
@@ -1192,7 +1192,8 @@ namespace Lumo.UI
             }
         }
 
-        async void Hint()
+        /// <param name="automatic">Hikâye's own idle hint: it may show the ghost but never plays a move by itself.</param>
+        async void Hint(bool automatic = false)
         {
             var session = Session;
             if (session == null || session.Solved) return;
@@ -1205,8 +1206,18 @@ namespace Lumo.UI
             if (access == HintAccess.Paid) Persist();
             var move = await session.ComputeHint();
             if (session != Session || !move.HasValue) return;
-            puzzle.HintPiece = move.Value.PieceIndex;
+
+            // Third tier (Hikâye): the step is played for the player, one per tap.
+            if (session.HintTier >= 3 && !automatic)
+            {
+                puzzle.TryMove(move.Value, fromHint: true);
+                Bubble("UI_HINT_STEP");
+                return;
+            }
+            puzzle.ShowHint(move.Value, ghost: session.HintTier >= 2);
             if (move.Value.Kind == MoveKind.Dim) _dimButton?.AddToClassList("btn--primary");
+            if (session.HintTier >= 2 && move.Value.PieceIndex >= 0)
+                Bubble(session.MaxHintTier > 2 ? "UI_HINT_GHOST_MORE" : "UI_HINT_GHOST");
             UpdateHud();
         }
 
@@ -1535,7 +1546,7 @@ namespace Lumo.UI
                 if (Session.AutoHintDue)
                 {
                     Session.AutoHintShown();
-                    Hint();
+                    Hint(automatic: true);
                 }
             }
             UpdateHud();

@@ -108,9 +108,10 @@ namespace Lumo.Game.World
             _pressed = false;
         }
 
-        public bool TryMove(Move move)
+        /// <param name="fromHint">The tier-3 hint plays it for the player (LevelSession.TryMove).</param>
+        public bool TryMove(Move move, bool fromHint = false)
         {
-            if (Session == null || !Session.TryMove(move)) return false;
+            if (Session == null || !Session.TryMove(move, fromHint)) return false;
             if (move.PieceIndex >= 0) Nudge(move.PieceIndex);
             AfterChange();
             Moved?.Invoke(move);
@@ -129,6 +130,14 @@ namespace Lumo.Game.World
             if (Session == null) return;
             Session.Reset();
             AfterChange();
+        }
+
+        /// <summary>Shows a hint: the piece glows, and with <paramref name="ghost"/> its right turn or place appears too.</summary>
+        public void ShowHint(Move move, bool ghost)
+        {
+            if (Session == null) return;
+            HintPiece = move.PieceIndex;
+            if (ghost && move.PieceIndex >= 0) _view?.ShowGhost(move.PieceIndex, Session.Board.StatesAfter(move));
         }
 
         public void Dim()
