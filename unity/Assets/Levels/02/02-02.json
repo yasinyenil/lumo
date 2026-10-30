@@ -5,6 +5,7 @@
   "titleKey": "LVL_02_02_TITLE",
   "size": { "w": 7, "h": 5 },
   "par": 2,
+  "spark": { "x": 0, "y": 1 },
   "mechanics": ["rotor"],
   "pieces": [
     { "type": "source", "x": 1, "y": 4, "dir": "S", "fixed": true },

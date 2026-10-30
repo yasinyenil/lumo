@@ -5,6 +5,7 @@
   "titleKey": "LVL_01_14_TITLE",
   "size": { "w": 8, "h": 6 },
   "par": 5,
+  "spark": { "x": 5, "y": 0 },
   "mechanics": ["mirror", "wall"],
   "pieces": [
     { "type": "source", "x": 4, "y": 5, "dir": "S", "fixed": true },

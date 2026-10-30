@@ -42,6 +42,7 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 - [ ] Sanatçı modelleri ve animasyonlar (Lumo, Sisli, yan karakterler)
 - [x] "Lumo'nun Kıyısı": 1. adanın batısında kumsal, 8 süs yeri; her kurtarılan adadan bir hatıra, 7 süs kristal tozuyla
 - [x] Kostümler: 4 kristal tozu kostümü (Kaptan Şapkası, Çiçek Tacı, Kırmızı Atkı, Kristal Taç), bulmacada, kıyıda ve arayüzde giyilir
+- [x] Opsiyonel kıvılcım görevi: 49 seviyede, araçla yerleştirilir, ilk seferde 5 toz
 - [x] Başarım albümü: 22 çıkartma (hikâye, yıldız, Usta, günlük, koleksiyon), haritada Albüm
 - [ ] Mağaza kostümleri (Korsan … Altın Lumo) için modeller; mağaza açılınca
 - [ ] Ada anıları (mektuplar, çizimler) ve tohum koleksiyonu

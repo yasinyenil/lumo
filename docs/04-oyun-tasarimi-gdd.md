@@ -94,6 +94,14 @@ Hikâye) o adımı oyuncu yerine oynar; sonraki her istek bir sonraki adımı oy
 sıfırlama kademeyi başa döndürür. Macera ve Usta en fazla hayalete kadar gider; Usta'da her istek bir ipucu sayılır (ilk
 ücretsiz, sonra 15 toz). Hikâye'nin kendiliğinden gelen ipucu hiçbir zaman hamle oynamaz, en fazla hayaleti gösterir.
 
+## Kıvılcım (opsiyonel görev)
+Bazı seviyelerde boş bir hücrenin üstünde, ışın yüksekliğinde soluk bir kıvılcım süzülür. Denemenin herhangi bir anında
+ışın o hücreden geçerse kıvılcım parlar (ses + kısa titreşim); seviye çözülünce **toplanmış** sayılır, ilk seferde
+5 kristal tozu verir ve kaydedilir (`LevelRecord.Spark`). Geri alma onu söndürür ama "görüldü" bilgisini silmez. Par,
+yıldız, ipucu ve leaderboard etkilenmez; ışın kuralı değişmediği için sunucu ve sim-parity aynı kalır. Kıvılcım, en kısa
+çözüm oynanırken ışının hiç geçmediği bir hücreye konur: onu bulmak doğrudan yoldan sapmayı denemektir. Başarımlar:
+İlk Kıvılcım, Kıvılcım Avcısı (20).
+
 ## Ekonomi
 | Kaynak | Nasıl kazanılır | Nerede harcanır |
 |---|---|---|

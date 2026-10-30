@@ -273,6 +273,14 @@ dotnet run --project tools/level-gen -- 07-15 --budget=240
 Üretilen dosya elle iyileştirilebilir; doğrulayıcı onu her seviye gibi denetler. Ada 1–5 seviyeleri elle tasarlandı ve
 yatay ekrana `tools/landscape/rotate.py` ile döndürüldü.
 
+## Kıvılcım yerleştirme
+`dotnet run --project tools/level-validator -- --sparks` kıvılcımı olmayan her seviyeye bir tane koymayı dener
+(`LevelCorpus.ChooseSpark`): boş hücre, başlangıçta yanmıyor, en kısa çözümün hiçbir adımında ışın geçmiyor ama en
+fazla 4 hamlede bir ışın oraya ulaşabiliyor (`Solver.SparkReach`); 2 hamle uzaklıktaki hücreler tercih edilir. Basit
+seviyelerde ışının gidebileceği başka yer olmadığından kıvılcım yoktur: ilk çalıştırmada 140 seviyenin 49'una kondu
+(14'ü Usta). Doğrulayıcı kıvılcımı denetler (ızgarada, parçanın üstünde değil, 4 hamlede ulaşılabilir, başta sönük).
+JSON: `"spark": { "x": 3, "y": 2 }`, `par`'ın hemen altında.
+
 ## Günlük bulmaca üretimi
 **v2 (uygulanan):** `DailyPuzzle.Generate(tarih)` geriye doğru kurar: kenardaki kaynaklardan lambalara, her dönüşte bir
 ayna olan ışık yolları çizilir; sonra aynalar bozulur (her biri ¾ olasılıkla ters çevrilir, birkaçı dönen aynaya döner),

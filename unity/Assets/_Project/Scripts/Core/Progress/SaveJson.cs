@@ -86,6 +86,7 @@ namespace Lumo.Core
                         ["skipped"] = r.Skipped,
                         ["threeStarRewarded"] = r.ThreeStarRewarded,
                         ["noHint"] = r.NoHint,
+                        ["spark"] = r.Spark,
                     };
                 }
 
@@ -210,6 +211,7 @@ namespace Lumo.Core
                             Skipped = Bool(r, "skipped", false),
                             ThreeStarRewarded = Bool(r, "threeStarRewarded", false),
                             NoHint = Bool(r, "noHint", false),
+                            Spark = Bool(r, "spark", false),
                         };
                     }
                 }

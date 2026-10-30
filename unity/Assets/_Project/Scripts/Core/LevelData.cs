@@ -36,6 +36,14 @@ namespace Lumo.Core
         public List<LevelHint> Hints { get; set; } = new List<LevelHint>();
         public string StoryTrigger { get; set; }
 
+        /// <summary>
+        /// The optional spark (docs/04 "Kıvılcım"): an empty cell a beam may cross at the moment of solving, for a
+        /// small reward. -1 when the level has none. Placed by tools/level-validator --sparks.
+        /// </summary>
+        public int SparkX { get; set; } = -1;
+        public int SparkY { get; set; } = -1;
+        public bool HasSpark => SparkX >= 0 && SparkY >= 0;
+
         /// <summary>Glass may only be put down on Slot pieces when the level has any.</summary>
         public bool HasSlots
         {

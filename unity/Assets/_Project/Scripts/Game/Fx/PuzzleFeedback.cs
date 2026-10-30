@@ -27,6 +27,7 @@ namespace Lumo.Game.Fx
             puzzle.Undone += OnUndone;
             puzzle.Lit += OnLit;
             puzzle.Celebrated += OnCelebrated;
+            puzzle.SparkLit += OnSparkLit;
             puzzle.Changed += UpdateLayers;
         }
 
@@ -50,6 +51,12 @@ namespace Lumo.Game.Fx
         void OnLit(int piece, LightColor color)
         {
             _audio.Lit(Island, color);
+            Buzz(HapticKind.Lit);
+        }
+
+        void OnSparkLit()
+        {
+            _audio.Star(2);
             Buzz(HapticKind.Lit);
         }
 

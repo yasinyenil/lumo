@@ -51,6 +51,13 @@ namespace Lumo.Core
                 level.Pieces.Add(ParsePiece(p, $"{ctx} piece {i}"));
             }
 
+            if (o.TryGetValue("spark", out var spark) && spark != null)
+            {
+                if (!(spark is Dictionary<string, object> so)) throw new LevelFormatException(ctx + ": spark must be an object");
+                level.SparkX = RequireInt(so, "x", ctx + " spark");
+                level.SparkY = RequireInt(so, "y", ctx + " spark");
+            }
+
             if (o.TryGetValue("hints", out var hints) && hints != null)
             {
                 foreach (var h in AsList(hints, ctx + " hints"))

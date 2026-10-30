@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Lumo.Core
@@ -80,6 +81,17 @@ namespace Lumo.Core
 
         /// <summary>Whether this target is satisfied now (a lamp lit, a gate open, Sisli and shades at peace).</summary>
         public bool IsSatisfied(int index) => _satisfied.Contains(index);
+
+        /// <summary>Whether any beam passes over cell (x, y): the spark check (docs/04 "Kıvılcım").</summary>
+        public bool Crosses(int x, int y)
+        {
+            foreach (var s in Segments)
+            {
+                if (s.StartX == s.EndX && x == s.StartX && y >= Math.Min(s.StartY, s.EndY) && y <= Math.Max(s.StartY, s.EndY)) return true;
+                if (s.StartY == s.EndY && y == s.StartY && x >= Math.Min(s.StartX, s.EndX) && x <= Math.Max(s.StartX, s.EndX)) return true;
+            }
+            return false;
+        }
     }
 
     public static class Mirror

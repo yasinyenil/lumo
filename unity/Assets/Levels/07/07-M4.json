@@ -5,6 +5,7 @@
   "titleKey": "LVL_07_M4_TITLE",
   "size": { "w": 11, "h": 8 },
   "par": 9,
+  "spark": { "x": 6, "y": 0 },
   "mechanics": ["timedLamp", "rotor", "mirror", "ice", "portal", "prism", "wall"],
   "pieces": [
     { "type": "source", "x": 10, "y": 1, "dir": "W", "fixed": true },

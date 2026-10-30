@@ -31,12 +31,24 @@ namespace Lumo.Game.Flow
             Profile = profile;
             Board = new Board(level);
             _autoHintMs = autoHintSeconds * 1000;
+            CheckSpark();
         }
 
         public LevelData Level { get; }
         public ProfileData Profile { get; }
         public Board Board { get; }
         public bool IsMaster => Profile.Mode == PlayMode.Master;
+
+        /// <summary>The beam has crossed the level's spark during this attempt (docs/04 "Kıvılcım").</summary>
+        public bool SparkSeen { get; private set; }
+
+        /// <summary>The spark is lit right now (the 3D spark glows).</summary>
+        public bool SparkLit => Level.HasSpark && Board.Simulate().Crosses(Level.SparkX, Level.SparkY);
+
+        void CheckSpark()
+        {
+            if (SparkLit) SparkSeen = true;
+        }
 
         /// <summary>Today's "Günlük Işık" rather than a story or Master level.</summary>
         public bool IsDaily => DailyPuzzle.IsDailyId(Level.Id);
@@ -78,6 +90,7 @@ namespace Lumo.Game.Flow
         {
             if (Solved || !Board.TryApply(move)) return false;
             _moves.Add(move);
+            CheckSpark();
             int tier = HintTier;
             Active();
             if (fromHint) HintTier = tier;
@@ -86,7 +99,7 @@ namespace Lumo.Game.Flow
                 Solved = true;
                 Outcome = IsDaily
                     ? DailyProgress.Complete(Profile, Level, _moves, ElapsedMs)
-                    : Progression.Complete(Profile, Level, _moves, ElapsedMs, HintsUsed);
+                    : Progression.Complete(Profile, Level, _moves, ElapsedMs, HintsUsed, SparkSeen);
             }
             return true;
         }
