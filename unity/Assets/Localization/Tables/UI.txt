@@ -252,3 +252,8 @@ UI_ACH_SHORE_FULL	Şenlikli Kıyı	Festive Shore
 UI_ACH_SHORE_FULL_DESC	Lumo'nun Kıyısı'ndaki 8 yerin hepsini süsle.	Decorate all 8 spots on Lumo's Shore.
 UI_ACH_KEEPSAKES	Hatıra Koleksiyonu	Keepsake Collection
 UI_ACH_KEEPSAKES_DESC	Yedi adanın hatırasını kıyıya birlikte koy.	Put all seven islands' keepsakes on the shore together.
+UI_RESULT_SPARK	Kıvılcım bulundu!	Spark found!
+UI_ACH_SPARK_FIRST	İlk Kıvılcım	First Spark
+UI_ACH_SPARK_FIRST_DESC	Bir bulmacadaki gizli kıvılcımı ışıkla yak.	Light up a puzzle's hidden spark.
+UI_ACH_SPARKS_20	Kıvılcım Avcısı	Spark Hunter
+UI_ACH_SPARKS_20_DESC	20 kıvılcım topla.	Collect 20 sparks.

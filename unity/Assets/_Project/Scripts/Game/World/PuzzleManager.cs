@@ -72,6 +72,9 @@ namespace Lumo.Game.World
         /// <summary>The solved board's celebration started (just before the result card).</summary>
         public event Action Celebrated;
 
+        /// <summary>The beam reached the level's spark.</summary>
+        public event Action SparkLit;
+
         public bool Active => Session != null;
 
         public void Setup(WorldDirector worldDirector, Camera camera)
@@ -94,6 +97,7 @@ namespace Lumo.Game.World
                 _view = new PuzzleView(world.Kit, transform) { ReducedMotion = _reducedMotion };
                 _view.Lit += (piece, color) => Lit?.Invoke(piece, color);
                 _view.Celebrated += () => Celebrated?.Invoke();
+                _view.SparkLit += () => SparkLit?.Invoke();
             }
             _view.Costume = Wardrobe.Worn(profile);
             var island = world.Island(level.Island);

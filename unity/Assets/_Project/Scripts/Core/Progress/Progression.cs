@@ -16,6 +16,9 @@ namespace Lumo.Core
 
         public int DustEarned { get; internal set; }
 
+        /// <summary>The level's spark was lit during this attempt (the dust only comes the first time).</summary>
+        public bool Spark { get; internal set; }
+
         /// <summary>A leaderboard submission was queued for the SyncQueue.</summary>
         public bool ScoreQueued { get; internal set; }
 
@@ -36,6 +39,9 @@ namespace Lumo.Core
         public const int DustDaily = 20;
         public const int DustWeekly = 50;
         public const int DustHint = 15;
+
+        /// <summary>A level's spark, the first time it is collected (docs/04 "Kıvılcım").</summary>
+        public const int DustSpark = 5;
 
         public const string AchFirstLight = "ACH_FIRST_LIGHT";
         public const string AchMirrorMaster = "ACH_MIRROR_MASTER";
@@ -65,7 +71,9 @@ namespace Lumo.Core
 
         /// <summary>Records a solved level. <paramref name="solution"/> is the move list the player made.</summary>
         /// <param name="hintsUsed">Hints asked for on the way; a solve without any counts towards ACH_NO_HINT.</param>
-        public static LevelOutcome Complete(ProfileData profile, LevelData level, IReadOnlyList<Move> solution, int timeMs, int hintsUsed = 0)
+        /// <param name="sparkSeen">The beam crossed the level's spark at some point of this attempt.</param>
+        public static LevelOutcome Complete(ProfileData profile, LevelData level, IReadOnlyList<Move> solution, int timeMs, int hintsUsed = 0,
+            bool sparkSeen = false)
         {
             if (profile == null) throw new ArgumentNullException(nameof(profile));
             if (level == null) throw new ArgumentNullException(nameof(level));
@@ -82,6 +90,15 @@ namespace Lumo.Core
             record.Solved = true;
             record.Skipped = false;
             if (hintsUsed == 0) record.NoHint = true;
+            if (sparkSeen && level.HasSpark)
+            {
+                outcome.Spark = true;
+                if (!record.Spark)
+                {
+                    record.Spark = true;
+                    outcome.DustEarned += DustSpark;
+                }
+            }
 
             if (profile.Mode != PlayMode.Explore && level.Par >= 0)
             {

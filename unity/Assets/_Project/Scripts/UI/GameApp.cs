@@ -1324,6 +1324,7 @@ namespace Lumo.UI
                 chips.Add(Ui.Chip(IconKind.Check, _loc.Get("UI_RESULT_MOVES", ("moves", session.MoveCount), ("time", session.ElapsedMs / 1000))));
             if (session.IsDaily)
                 chips.Add(Ui.Chip(IconKind.SunBright, _loc.Get("UI_DAILY_STREAK", ("days", DailyProgress.Streak(Profile, DateTime.Today)))));
+            if (outcome.Spark) chips.Add(Ui.Chip(IconKind.SunBright, T("UI_RESULT_SPARK")));
             if (outcome.DustEarned > 0) chips.Add(Ui.Chip(IconKind.Dust, _loc.Get("UI_RESULT_DUST", ("dust", outcome.DustEarned)), Palette.Sky));
             if (session.IsMaster && outcome.NewBest) chips.Add(Ui.Chip(IconKind.Star, T("UI_RESULT_BEST")));
             foreach (var ach in outcome.NewAchievements)

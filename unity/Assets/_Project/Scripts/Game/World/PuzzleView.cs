@@ -29,6 +29,9 @@ namespace Lumo.Game.World
         /// <summary>The last beam of a solved board arrived and the celebration started.</summary>
         public event Action Celebrated;
 
+        /// <summary>The beam just reached the level's spark (docs/04 "Kıvılcım").</summary>
+        public event Action SparkLit;
+
         public bool ReducedMotion { get; set; }
 
         /// <summary>The costume Lumo wears on the board (Wardrobe id); set before Show.</summary>
@@ -45,6 +48,9 @@ namespace Lumo.Game.World
         float _celebrateAt = -1f;
         float _celebrate;
         ParticleSystem _burst;
+        Transform _spark;
+        Material _sparkMat;
+        bool _sparkLit;
 
         sealed class PieceGo
         {
@@ -178,6 +184,20 @@ namespace Lumo.Game.World
             var pieces = board.Level.Pieces;
             for (int i = 0; i < pieces.Count; i++) _pieces.Add(Build(i, pieces[i]));
             _lit = new bool[pieces.Count];
+
+            // The optional spark: a small gem floating at beam height over its cell, pale until light passes it.
+            _sparkLit = false;
+            if (board.Level.HasSpark)
+            {
+                _sparkMat = Own(_kit.glow, new Color(0.75f, 0.72f, 0.6f));
+                _spark = Part(_root, "Spark", M("spark", () =>
+                {
+                    var k = new MeshKit();
+                    k.Blob(Vector3.zero, new Vector3(0.12f, 0.2f, 0.12f), Pal.White);
+                    return k.Build("Spark");
+                }), _sparkMat, LightRaySolver.CellToLocal(board.Width, board.Height, board.Level.SparkX, board.Level.SparkY,
+                    LightRaySolver.BeamHeight)).transform;
+            }
         }
 
         public void Clear()
@@ -198,6 +218,7 @@ namespace Lumo.Game.World
             _celebrateAt = -1f;
             _celebrate = 0f;
             _ghost = null; // destroyed with the board root
+            _spark = null;
             if (_burst != null) _burst.Clear();
         }
 
@@ -512,6 +533,22 @@ namespace Lumo.Game.World
             }
             _arrive = _clock + last;
 
+            if (_spark != null)
+            {
+                bool sparkNow = _board.Level.HasSpark && beam.Crosses(_board.Level.SparkX, _board.Level.SparkY);
+                WorldKit.SetColor(_sparkMat, sparkNow ? new Color(1f, 0.92f, 0.55f) : new Color(0.75f, 0.72f, 0.6f));
+                if (sparkNow && !_sparkLit && !first)
+                {
+                    if (motion)
+                    {
+                        _tweens.Pop(_spark, 0.6f, 0.4f);
+                        Sparkle(_spark.position, new Color(1f, 0.9f, 0.5f), 18);
+                    }
+                    SparkLit?.Invoke();
+                }
+                _sparkLit = sparkNow;
+            }
+
             // Targets that just became satisfied pop and sparkle when their light arrives.
             for (int i = 0; i < pieces.Count && i < _lit.Length; i++)
             {
@@ -595,6 +632,7 @@ namespace Lumo.Game.World
             if (_board == null) return;
             _clock += dt;
             _tweens.Tick(dt);
+            if (_spark != null && !ReducedMotion) _spark.localRotation = Quaternion.Euler(0f, _clock * 90f, 0f);
 
             for (int s = 0; s < _shownCount; s++)
             {

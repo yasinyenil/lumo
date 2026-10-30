@@ -45,6 +45,9 @@ namespace Lumo.Core
 
         /// <summary>Solved at least once without asking for a hint (ACH_NO_HINT).</summary>
         public bool NoHint { get; set; }
+
+        /// <summary>The level's spark has been collected (docs/04 "Kıvılcım").</summary>
+        public bool Spark { get; set; }
     }
 
     /// <summary>One day's "Günlük Işık" result; the key in ProfileData.Dailies is the date ("2026-10-30").</summary>

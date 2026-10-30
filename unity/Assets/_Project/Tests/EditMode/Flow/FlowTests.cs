@@ -313,6 +313,33 @@ namespace Lumo.Game.Flow.Tests
         }
 
         [Test]
+        public void TheSessionNoticesTheSparkAndPassesItOn()
+        {
+            var level = Doc();
+            var start = new Board(level).Simulate();
+            var moved = new Board(level);
+            moved.TryApply(Move.Rotate(1));
+            var lit = moved.Simulate();
+            var cells = Enumerable.Range(0, level.Width * level.Height)
+                .First(c => level.Pieces.All(pc => pc.Y * level.Width + pc.X != c) &&
+                            lit.Crosses(c % level.Width, c / level.Width) && !start.Crosses(c % level.Width, c / level.Width));
+            level.SparkX = cells % level.Width;
+            level.SparkY = cells / level.Width;
+
+            var p = Progression.NewProfile("p", "n", AgeBand.ThirteenPlus);
+            var s = new LevelSession(level, p, 20);
+            Assert.IsFalse(s.SparkSeen);
+            s.TryMove(Move.Rotate(1));
+            Assert.IsTrue(s.SparkSeen && s.SparkLit);
+            s.Undo();
+            Assert.IsTrue(s.SparkSeen, "once seen, it counts even after undo");
+            Assert.IsFalse(s.SparkLit);
+            s.TryMove(Move.Rotate(1));
+            s.TryMove(Move.Rotate(3));
+            Assert.IsTrue(s.Solved && s.Outcome.Spark);
+        }
+
+        [Test]
         public void HintsGoFurtherWhenAskedAgainAndStartOverAfterAMove()
         {
             var p = Progression.NewProfile("p", "n", AgeBand.ThirteenPlus);
