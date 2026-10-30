@@ -623,6 +623,133 @@
     bottom: 34px;
 }
 
+/* Lumo'nun Kıyısı and the wardrobe: pickers in a wide sheet, costume cards with a Lumo preview. */
+.lumo .shore-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 44px;
+}
+
+.lumo .picker {
+    width: 1500px;
+    max-height: 900px;
+}
+
+.lumo .picker-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+.lumo .picker-item {
+    margin: 8px;
+}
+
+.lumo .picker-item--locked {
+    opacity: 0.55;
+}
+
+/* Atölye: the tool palette along the bottom, like the level's tool cards. */
+.lumo .workshop-tools {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.lumo .workshop-tool {
+    margin: 6px;
+    height: 84px;
+}
+
+.lumo .sticker {
+    width: 300px;
+    margin: 10px;
+    padding: 16px;
+    align-items: center;
+    background-color: var(--c-paper-hi);
+    border-width: 3px;
+    border-color: var(--c-edge);
+    border-radius: 28px;
+    opacity: 0.7;
+}
+
+.lumo .sticker--earned {
+    opacity: 1;
+    border-color: var(--c-accent);
+}
+
+.lumo .sticker__badge {
+    width: 96px;
+    height: 96px;
+    border-radius: 48px;
+    margin-bottom: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.lumo .costume {
+    width: 260px;
+    margin: 10px;
+    padding: 14px;
+    align-items: center;
+    background-color: var(--c-paper-hi);
+    border-width: 3px;
+    border-color: var(--c-edge);
+    border-radius: 28px;
+}
+
+.lumo .costume__art {
+    width: 170px;
+    height: 170px;
+}
+
+/* Günlük Işık: the map button bottom left, the card's row of the last seven days. */
+.lumo .map-daily {
+    position: absolute;
+    left: 40px;
+    bottom: 34px;
+}
+
+.lumo .daily-card {
+    min-width: 720px;
+    align-items: center;
+}
+
+.lumo .daily-week {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 22px;
+    margin-bottom: 14px;
+}
+
+.lumo .daily-day {
+    width: 46px;
+    height: 46px;
+    margin-left: 8px;
+    margin-right: 8px;
+    border-radius: 23px;
+    border-width: 3px;
+    border-color: var(--c-edge);
+    background-color: var(--c-paper-hi);
+    align-items: center;
+    justify-content: center;
+}
+
+.lumo .daily-day--done {
+    background-color: var(--c-teal);
+    border-color: var(--c-teal);
+}
+
+.lumo .daily-day--today {
+    border-color: var(--c-accent);
+    border-width: 5px;
+}
+
 .lumo .island-sheet {
     position: absolute;
     top: 150px;
@@ -743,6 +870,10 @@
     align-items: center;
 }
 
+.lumo .players-full {
+    margin-bottom: 36px;
+}
+
 .lumo .player--active {
     border-color: var(--c-accent);
     border-bottom-color: var(--c-accent-dark);
@@ -752,6 +883,17 @@
     width: 220px;
     height: 220px;
     margin-top: -150px;
+}
+
+/* Each earned star lands with a small bump (and a note, docs/09). */
+.lumo .result__stars {
+    transition-property: scale;
+    transition-duration: 0.14s;
+    transition-timing-function: ease-out-back;
+}
+
+.lumo .result__stars--bump {
+    scale: 1.12 1.12;
 }
 
 /* ---------------------------------------------------------------- Settings */

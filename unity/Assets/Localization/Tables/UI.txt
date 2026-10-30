@@ -80,6 +80,10 @@ UI_SETTINGS_OFF	Kapalı	Off
 UI_SETTINGS_AGE	Yaş grubu	Age group
 UI_SETTINGS_MOTION_DESC	Hareket, parlama ve titreşim azalır.	Less motion, flashing and vibration.
 UI_SETTINGS_AGE_DESC	Bir yetişkin değiştirebilir.	A grown-up can change it.
+UI_SETTINGS_SOUND	Ses efektleri	Sound effects
+UI_SETTINGS_MUSIC	Müzik	Music
+UI_SETTINGS_HAPTICS	Titreşim	Vibration
+UI_SETTINGS_HAPTICS_DESC	Efektleri azaltınca da kapanır.	Also off when effects are reduced.
 UI_GATE_TITLE	Büyükler için	For grown-ups
 UI_GATE_QUESTION	{a} kere {b} kaç eder?	What is {a} times {b}?
 UI_GATE_CLEAR	Sil	Clear
@@ -134,3 +138,161 @@ UI_TITLE_PLAY	Oyna	Play
 UI_INTENSITY_BRIGHT	Parlak	Bright
 UI_INTENSITY_SOFT	Yumuşak	Soft
 UI_INTENSITY_DIM	Kısık	Dim
+UI_DAILY_TITLE	Günlük Işık	Daily Light
+UI_DAILY_BUTTON_STREAK	Günlük Işık · {days}. gün	Daily Light · day {days}
+UI_DAILY_DATE	{day} {month}	{month} {day}
+UI_DAILY_SUBTITLE	{date} · {level}	{date} · {level}
+UI_DAILY_LEVEL_0	Hafif	Gentle
+UI_DAILY_LEVEL_1	Orta	Medium
+UI_DAILY_LEVEL_2	Zorlu	Tricky
+UI_DAILY_LEVEL_3	Pazar ustası	Sunday challenge
+UI_DAILY_STREAK	Seri: {days} gün	Streak: {days}
+UI_DAILY_STREAK_NONE	Bugün yeni bir seri başlat!	Start a new streak today!
+UI_DAILY_DONE	Bugünün ışığını yaktın. Yarın yeni bir bulmaca var!	You lit today's light. A new puzzle comes tomorrow!
+UI_DAILY_PLAY	Oyna	Play
+UI_DAILY_REPLAY	Yeniden oyna	Play again
+UI_DAILY_ERROR	Günün bulmacası hazırlanamadı. Biraz sonra tekrar dene.	Today's puzzle could not be made. Try again in a moment.
+UI_ACH_DAILY_7	Haftanın Işığı	Light of the Week
+UI_MONTH_1	Ocak	January
+UI_MONTH_2	Şubat	February
+UI_MONTH_3	Mart	March
+UI_MONTH_4	Nisan	April
+UI_MONTH_5	Mayıs	May
+UI_MONTH_6	Haziran	June
+UI_MONTH_7	Temmuz	July
+UI_MONTH_8	Ağustos	August
+UI_MONTH_9	Eylül	September
+UI_MONTH_10	Ekim	October
+UI_MONTH_11	Kasım	November
+UI_MONTH_12	Aralık	December
+UI_SHORE_TITLE	Lumo'nun Kıyısı	Lumo's Shore
+UI_SHORE_HINT	Bir yere dokun ve oraya bir süs seç.	Tap a spot and choose something for it.
+UI_SHORE_SPOT	{number}. yer	Spot {number}
+UI_SHORE_EMPTY	Boşalt	Clear
+UI_SHORE_KEEPSAKE_HINT	{island} adasının fenerini yakınca gelir.	Comes when {island}'s lighthouse burns again.
+UI_SHOP_PRICE	{name} · {price}	{name} · {price}
+UI_SHOP_CONFIRM	{name} için {price} kristal tozu harcansın mı?	Spend {price} crystal dust on {name}?
+UI_SHOP_BUY	Al	Get it
+UI_WARDROBE_TITLE	Kostümler	Costumes
+UI_WARDROBE_WEAR	Giy	Wear
+UI_WARDROBE_WORN	Giyili	Wearing
+UI_COSTUME_DEFAULT	Sade Lumo	Plain Lumo
+UI_COSTUME_CAPTAIN	Kaptan Şapkası	Captain's Hat
+UI_COSTUME_FLOWERS	Çiçek Tacı	Flower Crown
+UI_COSTUME_SCARF	Kırmızı Atkı	Red Scarf
+UI_COSTUME_CROWN	Kristal Taç	Crystal Crown
+UI_COSTUME_PIRATE	Korsan	Pirate
+UI_COSTUME_ASTRONAUT	Astronot	Astronaut
+UI_COSTUME_CHEF	Aşçı	Chef
+UI_COSTUME_WIZARD	Sihirbaz	Wizard
+UI_COSTUME_DINO	Dinozor	Dinosaur
+UI_COSTUME_BEE	Arı	Bee
+UI_COSTUME_SNOWFLAKE	Kar Tanesi	Snowflake
+UI_COSTUME_KNIGHT	Şövalye	Knight
+UI_COSTUME_GOLD	Altın Lumo	Golden Lumo
+UI_SHORE_ITEM_CORAL	Mercan Dalı	Coral Branch
+UI_SHORE_ITEM_PUMPKIN	Balkabağı	Pumpkin
+UI_SHORE_ITEM_CACTUS	Kaktüs	Cactus
+UI_SHORE_ITEM_PINE	Çam	Pine Tree
+UI_SHORE_ITEM_ICE	Buz Parçası	Ice Chunk
+UI_SHORE_ITEM_CRYSTAL	Mağara Kristali	Cave Crystal
+UI_SHORE_ITEM_CLOCK	Saat Kulesi	Clock Tower
+UI_SHORE_ITEM_FLOWER	Çiçek	Flower
+UI_SHORE_ITEM_SHELL	Deniz Kabuğu	Seashell
+UI_SHORE_ITEM_MAILBOX	Posta Kutusu	Mailbox
+UI_SHORE_ITEM_TREE	Ağaç	Tree
+UI_SHORE_ITEM_PALM	Palmiye	Palm Tree
+UI_SHORE_ITEM_LAMP	Fener Direği	Lamp Post
+UI_SHORE_ITEM_CRAB	Yengeç	Crab
+UI_PROFILE_FULL	Bu cihazda en fazla {max} oyuncu olabilir.	This device can have up to {max} players.
+UI_HINT_GHOST	Soluk parça doğru yönü gösteriyor.	The faint piece shows the right way.
+UI_HINT_GHOST_MORE	Soluk parça doğru yönü gösteriyor. Bir daha dokunursan bu adımı ben yaparım!	The faint piece shows the right way. Tap again and I will do this step!
+UI_HINT_STEP	Bu adımı senin için yaptım. Sıradakini de ister misin?	I did this step for you. Want the next one too?
+UI_ALBUM_TITLE	Albüm	Album
+UI_ALBUM_COUNT	{done} / {total}	{done} / {total}
+UI_ACH_FIRST_LIGHT_DESC	İlk bulmacayı çöz.	Solve the first puzzle.
+UI_ACH_ISLAND_1	Mercan Feneri	Coral Lighthouse
+UI_ACH_ISLAND_1_DESC	Kırmızı Mercan adasının fenerini yak.	Light Red Coral's lighthouse.
+UI_ACH_ISLAND_2	Hasat Feneri	Harvest Lighthouse
+UI_ACH_ISLAND_2_DESC	Turuncu Hasat adasının fenerini yak.	Light Orange Harvest's lighthouse.
+UI_ACH_ISLAND_3	Kum Feneri	Sand Lighthouse
+UI_ACH_ISLAND_3_DESC	Sarı Kum adasının fenerini yak.	Light Yellow Sands' lighthouse.
+UI_ACH_ISLAND_4	Orman Feneri	Forest Lighthouse
+UI_ACH_ISLAND_4_DESC	Yeşil Orman adasının fenerini yak.	Light Green Forest's lighthouse.
+UI_ACH_ISLAND_5	Buzul Feneri	Glacier Lighthouse
+UI_ACH_ISLAND_5_DESC	Mavi Buzul adasının fenerini yak.	Light Blue Glacier's lighthouse.
+UI_ACH_ISLAND_6	Mağara Feneri	Cave Lighthouse
+UI_ACH_ISLAND_6_DESC	Lacivert Mağara adasının fenerini yak.	Light Indigo Cave's lighthouse.
+UI_ACH_ISLAND_7	Saat Feneri	Clock Lighthouse
+UI_ACH_ISLAND_7_DESC	Mor Saat Kulesi adasının fenerini yak.	Light Purple Clock Tower's lighthouse.
+UI_ACH_FINALE_DESC	Yedi adanın dengesini yeniden kur.	Rebuild the seven islands' balance.
+UI_ACH_NO_HINT	Kendi Yolum	My Own Way
+UI_ACH_NO_HINT_DESC	Bir adanın 15 bulmacasını da ipucusuz çöz.	Solve all 15 puzzles of an island without a hint.
+UI_ACH_MIRROR_MASTER_DESC	Kırmızı Mercan adasında 45 yıldız topla.	Collect 45 stars on Red Coral.
+UI_ACH_STARS_100	Yıldız Toplayıcı	Star Collector
+UI_ACH_STARS_100_DESC	Toplam 100 yıldız topla.	Collect 100 stars in all.
+UI_ACH_STARS_300	Gökyüzü Dolu	Sky Full of Stars
+UI_ACH_STARS_300_DESC	Toplam 300 yıldız topla.	Collect 300 stars in all.
+UI_ACH_MASTER_FIRST	Usta Adayı	Master in Training
+UI_ACH_MASTER_FIRST_DESC	Bir Usta seviyesi çöz.	Solve a Master level.
+UI_ACH_MASTER_ALL	Büyük Usta	Grand Master
+UI_ACH_MASTER_ALL_DESC	35 Usta seviyesinin hepsini çöz.	Solve all 35 Master levels.
+UI_ACH_DAILY_1	Günaydın Işık	Good Morning Light
+UI_ACH_DAILY_1_DESC	İlk Günlük Işık bulmacanı çöz.	Solve your first Daily Light.
+UI_ACH_DAILY_7_DESC	7 gün üst üste Günlük Işık çöz.	Solve the Daily Light 7 days in a row.
+UI_ACH_DAILY_30	Işık Takvimi	Light Calendar
+UI_ACH_DAILY_30_DESC	30 Günlük Işık bulmacası çöz.	Solve 30 Daily Light puzzles.
+UI_ACH_DUST_500	Toz Kavanozu	Dust Jar
+UI_ACH_DUST_500_DESC	Aynı anda 500 kristal tozun olsun.	Hold 500 crystal dust at once.
+UI_ACH_COSTUME	Yeni Görünüm	New Look
+UI_ACH_COSTUME_DESC	Lumo'ya bir kostüm al.	Get Lumo a costume.
+UI_ACH_WARDROBE	Dolu Dolap	Full Wardrobe
+UI_ACH_WARDROBE_DESC	Kristal tozuyla alınan dört kostümün hepsini topla.	Collect all four crystal dust costumes.
+UI_ACH_SHORE_FULL	Şenlikli Kıyı	Festive Shore
+UI_ACH_SHORE_FULL_DESC	Lumo'nun Kıyısı'ndaki 8 yerin hepsini süsle.	Decorate all 8 spots on Lumo's Shore.
+UI_ACH_KEEPSAKES	Hatıra Koleksiyonu	Keepsake Collection
+UI_ACH_KEEPSAKES_DESC	Yedi adanın hatırasını kıyıya birlikte koy.	Put all seven islands' keepsakes on the shore together.
+UI_RESULT_SPARK	Kıvılcım bulundu!	Spark found!
+UI_ACH_SPARK_FIRST	İlk Kıvılcım	First Spark
+UI_ACH_SPARK_FIRST_DESC	Bir bulmacadaki gizli kıvılcımı ışıkla yak.	Light up a puzzle's hidden spark.
+UI_ACH_SPARKS_20	Kıvılcım Avcısı	Spark Hunter
+UI_ACH_SPARKS_20_DESC	20 kıvılcım topla.	Collect 20 sparks.
+UI_MAP_NIGHT	Gece Bulmacaları	Night Puzzles
+UI_MAP_NIGHT_OPEN	Gece Bulmacaları açıldı! Sisli seni Lacivert Mağara'da bekliyor.	Night Puzzles are open! Misty is waiting for you in Indigo Cave.
+UI_LEVEL_NIGHT_NUMBER	Gece {number}	Night {number}
+UI_ACH_NIGHT	Gece Bekçisi	Night Keeper
+UI_ACH_NIGHT_DESC	Sekiz Gece Bulmacasının hepsini çöz.	Solve all eight Night Puzzles.
+UI_WORKSHOP_TITLE	Atölye	Workshop
+UI_WORKSHOP_INTRO	Kendi bulmacanı kur! Tasarımların yalnızca bu cihazda kalır.	Build your own puzzles! Your designs stay on this device.
+UI_WORKSHOP_SLOT	Tasarım {number}	Design {number}
+UI_WORKSHOP_EMPTY	Boş	Empty
+UI_WORKSHOP_PIECES	{count} parça	{count} pieces
+UI_WORKSHOP_NEW	Başla	Start
+UI_WORKSHOP_EDIT	Düzenle	Edit
+UI_WORKSHOP_CLEAR	Temizle	Clear
+UI_WORKSHOP_CLEAR_CONFIRM	Bu tasarımdaki bütün parçalar kaldırılsın mı?	Remove every piece from this design?
+UI_WORKSHOP_PLAY	Dene	Try it
+UI_WORKSHOP_BACK	Atölyeye dön	Back to the Workshop
+UI_WORKSHOP_CHECKING	Bakılıyor…	Checking…
+UI_WORKSHOP_OK	Çözülebilir! En az {par} hamle.	Solvable! At least {par} moves.
+UI_WORKSHOP_NOSOURCE	Lumo'yu koy.	Place Lumo.
+UI_WORKSHOP_NOLAMP	Bir fener koy.	Place a lamp.
+UI_WORKSHOP_NOMOVABLE	Dönen bir parça koy (ayna, dönen ayna, prizma).	Add a piece that turns (mirror, turning mirror, prism).
+UI_WORKSHOP_ALREADYSOLVED	Fener şimdiden yanıyor; bir aynayı çevir.	The lamp is already lit; turn a mirror.
+UI_WORKSHOP_UNSOLVABLE	Işık fenere ulaşamıyor.	The light cannot reach the lamp.
+UI_WORKSHOP_NOT_READY	Önce tasarım çözülebilir olmalı.	The design needs to be solvable first.
+UI_TOOL_SOURCE	Lumo	Lumo
+UI_TOOL_LAMP	Fener	Lamp
+UI_TOOL_MIRROR	Ayna	Mirror
+UI_TOOL_FIXEDMIRROR	Sabit ayna	Fixed mirror
+UI_TOOL_ROTOR	Dönen ayna	Turning mirror
+UI_TOOL_PRISM	Prizma	Prism
+UI_TOOL_WALL	Kaya	Rock
+UI_TOOL_FOG	Sis	Fog
+UI_TOOL_ERASE	Sil	Erase
+UI_SETTINGS_COLOR	Renk görüşü	Color vision
+UI_SETTINGS_COLOR_DESC	Işık renklerini ayırt etmeyi kolaylaştırır. Parçaların şekil işaretleri her zaman vardır.	Makes the light colors easier to tell apart. Pieces always keep their shape marks.
+UI_COLOR_NONE	Normal	Normal
+UI_COLOR_PROTAN	Protan	Protan
+UI_COLOR_DEUTAN	Döteran	Deutan
+UI_COLOR_TRITAN	Tritan	Tritan

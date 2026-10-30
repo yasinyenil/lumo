@@ -5,6 +5,7 @@
   "titleKey": "LVL_07_06_TITLE",
   "size": { "w": 9, "h": 6 },
   "par": 7,
+  "spark": { "x": 3, "y": 5 },
   "mechanics": ["gate", "rotor", "mirror"],
   "pieces": [
     { "type": "source", "x": 2, "y": 5, "dir": "S", "fixed": true },

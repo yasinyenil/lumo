@@ -33,7 +33,7 @@
 | Kategori | Adet | Not |
 |---|---|---|
 | Karakter rig'leri | 4 ana + 7 yan | Spine benzeri 2D iskelet, her biri 6–12 animasyon |
-| Lumo kostümleri | 12 (lansman) | Şapka/aksesuar katmanı, rig değişmez |
+| Lumo kostümleri | 12 (lansman) | Şapka/aksesuar katmanı, rig değişmez. v2.1: 4 toz kostümü koddan (`Wearables`, 3D) ve Painter2D'de (`LumoArt`) aynı tasarımla |
 | Ada arka planları | 7 × (sisli + renkli) | 3 katman paralaks |
 | Izgara parçaları | ~14 tip × 7 ada teması | Ortak silüet, ada temalı doku |
 | Harita | 1 uzun dikey sahne | Addressables'ta ada bazlı bölünmüş |
@@ -63,6 +63,21 @@
 
 - Ses seviyesi kısıtları: SFX'ler ani yüksek ses içermez (çocuk kulakları), maksimum −6 dBFS.
 - Ayrı müzik / SFX / ses kaydırıcıları; cihaz sessizdeyken müzik çalmaz.
+
+### Şu anki uygulama (v2.1, yer tutucu ses)
+Besteci dosyaları gelene kadar bütün sesler koddan üretilir (`Lumo.Game.Flow.Synth`); ses dosyası, lisans ya da indirme yoktur. `AudioDirector`'daki klip yuvalarına kayıtlı dosya atanınca o kullanılır.
+- **Nota mantığı** (`Sonify`, testli): her ışık rengi majör pentatonik bir nota (kırmızı do … mor üst do, beyaz en üstte); hangi fenerler yanarsa yansın akor hoş duyulur. Her adanın kendi tonu var (harita Do, Ada 1 Do, Ada 2 Re, Ada 3 Fa…).
+- **Katmanlı tema:** 84 BPM, 8 ölçü, I–vi–IV–V. Katman 1 pad, 2 kalimba arpeji, 3 beş notalı motif. Hedeflerin üçte biri yanınca arpej, üçte ikisinde melodi girer; çözülünce fanfarla tam tema. Harita ve menüler iki katman çalar. Temalar ana thread dışında üretilir (ada başına ~4 MB, en fazla harita + iki ada bellekte).
+- **Efektler:** döndürme/taşıma "tınk" (ada tonunda), geri al daha pes "tınk", hedef yanınca o rengin çan notası (ışın ulaştığı an), çözülünce motif fanfarı, sonuç kartında yıldız başına yükselen nota, UI'da yumuşak "pop", seviyeye girerken rüzgâr.
+- **Sınırlar:** her efekt ≤ −6 dBFS, üç katman birlikte ≤ −6 dBFS (testli). Uygulama arka plana geçince ses durur.
+- Henüz yok: Işın hücre arpeji, Lumo cıvıltıları, Audio Mixer snapshot'ları, ayrı kaydırıcılar (şimdilik Açık/Kapalı).
+
+### Oyun hissi (v2.1)
+- Parçalar yeni konumuna/açısına hafif taşarak oturur (0,22 sn, `TweenSet`, harici SDK yok).
+- Değişen ışın parçaları kaynaktan dışarı doğru sırayla büyür; değişmeyenler yerinde kalır.
+- Hedef yandığında ışık oraya vardığı an parça "pop" yapar ve renginde kıvılcım saçar.
+- Çözülünce bütün hedefler parlar, ışınlar kısa süre kalınlaşır, konfeti atılır ve kamera tahtaya hafifçe yaklaşır.
+- "Efektleri azalt" açıkken bunların hepsi kapanır, her şey anında son hâline geçer; ses kalır.
 
 ## Seslendirme
 Lansmanda yok (lokalizasyon maliyeti, okuma bilmeyen çocuk için ikonlar yeterli). Karakterler "Simlish" tarzı anlamsız ama duygulu kısa seslerle konuşur; bu sesler dilden bağımsızdır.

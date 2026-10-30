@@ -7,7 +7,13 @@
           ├─ [Oyuncular] → profil seç / yeni oyuncu / başka ad
           └─ [Ayarlar] → dil, mod (Hikâye/Macera/Usta), metin boyutu, efektleri azalt, yaş grubu (ebeveyn kapısı)
 ```
-Günlük Bulmaca, Haftalık, Düello ve Mağaza v2'de görünmez (online kapalı, docs/07). Mağaza ve ödeme alanı oyun
+Online Günlük Bulmaca (leaderboard'lu), Haftalık, Düello ve Mağaza v2'de görünmez (online kapalı, docs/07). Offline
+**Günlük Işık** haritanın sol altındadır: 02-05'ten sonra görünür; kartında son 7 gün (çözülenler dolu, bugün halkalı),
+seri ve günün zorluğu yazar.
+Haritanın üst çubuğunda **Kıyı** ve **Kostümler** düğmeleri vardır (kıyıya haritada dokunmak da açar). Kıyıda bir yere
+dokunulur, açılan listeden süs seçilir: sahip olunanlar konur, tozla alınabilenler fiyatıyla, kilitli hatıralar
+"hangi adanın fenerini yakınca gelir" ipucuyla görünür. Kostümler ekranı her kostümü Lumo'nun üzerinde önizler.
+Kristal tozu harcayan her düğme önce onay sorar. Seviye ekranında plakada "Günlük Işık" ve tarih, sonuçta seri çipi ve "Haritaya dön" vardır. Mağaza ve ödeme alanı oyun
 ekranından ayrı tutulur ve ebeveyn kapısının arkasındadır.
 
 ## Görsel dil (v2.1: sıcak kâğıt + düşük poligonlu dünya)
@@ -63,14 +69,15 @@ Sağ üstte **Geç**. Her dokunuş bir satır.
 - Tek dokunuş = döndür. Basılı tut + sürükle = taşı (taşınabilir parçalarda). Kaydır = buz bloğu.
 - Tüm etkileşimler **geri alınabilir**; yanlış dokunuşun cezası yok.
 - Hareketli parçalar hafif nefes alan bir parıltıyla, sabit parçalar mat görünür.
-- Haptik: döndürmede hafif tık, fener yanınca orta titreşim (ayarlardan kapatılabilir).
+- Haptik: döndürmede hafif tık, fener yanınca orta titreşim, çözülünce "başarı" titreşimi. Ayarlar → Titreşim ile kapatılır; "Efektleri azalt" açıkken de kapalıdır. iOS'ta `UIImpactFeedbackGenerator`/`UINotificationFeedbackGenerator` (`Plugins/iOS/LumoHaptics.mm`), Android'de `View.performHapticFeedback` (izin gerekmez, telefonun dokunma titreşimi ayarına uyar). SDK yok.
+- Ayarlar: Ses efektleri, Müzik ve Titreşim için Açık/Kapalı.
 
 ## Erişilebilirlik
 | Özellik | Uygulama |
 |---|---|
-| Renk körlüğü | Her ışık rengi + sembol: Kırmızı ●, Sarı ▲, Mavi ■, Turuncu ◆, Yeşil ✚, Mor ★. Renk camları ve fenerler sembolü taşır. Ayrıca 3 filtre modu (protan/deutan/tritan) |
+| Renk körlüğü | Her ışık rengi + sembol: Kırmızı ●, Sarı ▲, Mavi ■, Turuncu ◆, Yeşil ✚, Mor ★. Renk camları ve fenerler sembolü taşır. Ayrıca Ayarlar → Renk görüşü: Normal / Protan / Döteran / Tritan; seçilen tür için 3D dünyaya "daltonize" kanal karıştırıcı uygulanır (`WorldBuilder.ColorVisionVolumes`, sahne yeniden kurulunca), arayüz şekil ve ikonlarla ayrışır |
 | Okuma | Tüm öğretici adımları animasyonlu el ikonu ile; metin isteğe bağlı |
-| Metin boyutu | 3 kademe (Normal / Büyük / Çok büyük), Dynamic Type ve Android font ölçeğine saygı |
+| Metin boyutu | 3 kademe (Normal / Büyük / Çok büyük). İlk açılışta telefonun yazı boyutuyla başlar (Android `fontScale`, iOS Dynamic Type; ≥1,15 Büyük, ≥1,35 Çok büyük; `TextSize`, `DeviceText`), sonra oyuncunun seçimi geçerlidir |
 | Hareket ve parlama | "Efektleri azalt": UI geçişleri, nabız animasyonları, ekran sarsıntısı, parlak flaşlar ve titreşim kapanır |
 | Renk dışı ipuçları | Kapılar sırasını nokta sayısıyla, uyuyan bitkiler ışın halkasıyla, karanlık köşeler ay işaretiyle gösterir; Sisli parlak ışıkta küçülür |
 | İşitme | Ses gerektiren ipucu yok; tüm ses olaylarının görsel karşılığı var |

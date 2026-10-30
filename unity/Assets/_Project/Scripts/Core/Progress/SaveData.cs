@@ -42,6 +42,23 @@ namespace Lumo.Core
         public bool Skipped { get; set; }
 
         public bool ThreeStarRewarded { get; set; }
+
+        /// <summary>Solved at least once without asking for a hint (ACH_NO_HINT).</summary>
+        public bool NoHint { get; set; }
+
+        /// <summary>The level's spark has been collected (docs/04 "Kıvılcım").</summary>
+        public bool Spark { get; set; }
+    }
+
+    /// <summary>One day's "Günlük Işık" result; the key in ProfileData.Dailies is the date ("2026-10-30").</summary>
+    public sealed class DailyRecord
+    {
+        /// <summary>Fewest moves that day.</summary>
+        public int Moves { get; set; }
+        public int TimeMs { get; set; }
+
+        /// <summary>Stars in Macera and Usta; 0 when solved in Hikâye mode.</summary>
+        public int Stars { get; set; }
     }
 
     /// <summary>A score waiting for the network, sent by the SyncQueue in order.</summary>
@@ -69,10 +86,25 @@ namespace Lumo.Core
         public PlayMode Mode { get; set; }
         public string Costume { get; set; } = "default";
 
+        /// <summary>Costumes bought (Wardrobe); the default one is always owned.</summary>
+        public HashSet<string> Costumes { get; } = new HashSet<string>();
+
+        /// <summary>Shore decorations bought with dust; island keepsakes come from progress (Shore).</summary>
+        public HashSet<string> ShoreItems { get; } = new HashSet<string>();
+
+        /// <summary>What stands in each of the shore's spots, "" where empty (Shore.Slots long once used).</summary>
+        public List<string> ShoreLayout { get; } = new List<string>();
+
+        /// <summary>Atölye designs (Workshop), at most one per slot, ids "W-1".."W-6".</summary>
+        public List<LevelData> Workshop { get; } = new List<LevelData>();
+
         /// <summary>Crystal dust as last known locally. The server ledger is authoritative once online (docs/06).</summary>
         public int Dust { get; set; }
 
         public Dictionary<string, LevelRecord> Levels { get; } = new Dictionary<string, LevelRecord>();
+
+        /// <summary>Daily puzzles solved, by date (DailyPuzzle.Key).</summary>
+        public Dictionary<string, DailyRecord> Dailies { get; } = new Dictionary<string, DailyRecord>();
         public HashSet<string> Achievements { get; } = new HashSet<string>();
 
         /// <summary>Story scenes already shown (by line prefix, e.g. "DLG_02_ROTOR"); each plays once per profile.</summary>
@@ -91,6 +123,10 @@ namespace Lumo.Core
         public bool Sound { get; set; } = true;
         public bool Music { get; set; } = true;
         public bool ReducedMotion { get; set; }
+        public bool Haptics { get; set; } = true;
+
+        /// <summary>Color correction (docs/08): 0 none, 1 protan, 2 deutan, 3 tritan.</summary>
+        public int ColorVision { get; set; }
 
         /// <summary>Text size step: 0 normal, 1 large, 2 extra large (docs/08).</summary>
         public int TextScale { get; set; }

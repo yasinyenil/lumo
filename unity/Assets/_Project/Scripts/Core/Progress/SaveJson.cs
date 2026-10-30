@@ -85,8 +85,24 @@ namespace Lumo.Core
                         ["version"] = (long)r.Version,
                         ["skipped"] = r.Skipped,
                         ["threeStarRewarded"] = r.ThreeStarRewarded,
+                        ["noHint"] = r.NoHint,
+                        ["spark"] = r.Spark,
                     };
                 }
+
+                var dailies = new Dictionary<string, object>();
+                foreach (var kv in p.Dailies)
+                    dailies[kv.Key] = new Dictionary<string, object>
+                    {
+                        ["moves"] = (long)kv.Value.Moves,
+                        ["timeMs"] = (long)kv.Value.TimeMs,
+                        ["stars"] = (long)kv.Value.Stars,
+                    };
+
+                var costumes = new List<string>(p.Costumes);
+                costumes.Sort(string.CompareOrdinal);
+                var shoreItems = new List<string>(p.ShoreItems);
+                shoreItems.Sort(string.CompareOrdinal);
 
                 var achievements = new List<string>(p.Achievements);
                 achievements.Sort(string.CompareOrdinal);
@@ -116,11 +132,16 @@ namespace Lumo.Core
                     ["ageBand"] = p.AgeBand.ToString(),
                     ["mode"] = p.Mode.ToString(),
                     ["costume"] = p.Costume,
+                    ["costumes"] = costumes,
+                    ["shoreItems"] = shoreItems,
+                    ["shoreLayout"] = new List<object>(p.ShoreLayout),
                     ["dust"] = (long)p.Dust,
                     ["levels"] = levels,
+                    ["dailies"] = dailies,
                     ["achievements"] = achievements,
                     ["seenScenes"] = seen,
                     ["pendingScores"] = pending,
+                    ["workshop"] = p.Workshop.ConvertAll(l => (object)Workshop.Encode(l)),
                 });
             }
 
@@ -135,6 +156,8 @@ namespace Lumo.Core
                     ["sound"] = st.Sound,
                     ["music"] = st.Music,
                     ["reducedMotion"] = st.ReducedMotion,
+                    ["haptics"] = st.Haptics,
+                    ["colorVision"] = (long)st.ColorVision,
                     ["textScale"] = (long)st.TextScale,
                     ["language"] = st.Language,
                 },
@@ -156,6 +179,8 @@ namespace Lumo.Core
                     Sound = Bool(s, "sound", true),
                     Music = Bool(s, "music", true),
                     ReducedMotion = Bool(s, "reducedMotion", false),
+                    Haptics = Bool(s, "haptics", true),
+                    ColorVision = (int)Long(s, "colorVision", 0),
                     TextScale = (int)Long(s, "textScale", 0),
                     Language = Str(s, "language", "tr"),
                 };
@@ -188,14 +213,41 @@ namespace Lumo.Core
                             Version = (int)Long(r, "version", 0),
                             Skipped = Bool(r, "skipped", false),
                             ThreeStarRewarded = Bool(r, "threeStarRewarded", false),
+                            NoHint = Bool(r, "noHint", false),
+                            Spark = Bool(r, "spark", false),
                         };
                     }
                 }
+
+                if (p.TryGetValue("dailies", out var dobj) && dobj is Dictionary<string, object> dailies)
+                {
+                    foreach (var kv in dailies)
+                    {
+                        if (!(kv.Value is Dictionary<string, object> d)) throw new SaveFormatException("daily record must be an object");
+                        profile.Dailies[kv.Key] = new DailyRecord
+                        {
+                            Moves = (int)Long(d, "moves", 0),
+                            TimeMs = (int)Long(d, "timeMs", 0),
+                            Stars = (int)Long(d, "stars", 0),
+                        };
+                    }
+                }
+
+                foreach (var c in List(p, "costumes"))
+                    if (c is string costume) profile.Costumes.Add(costume);
+                foreach (var si in List(p, "shoreItems"))
+                    if (si is string item) profile.ShoreItems.Add(item);
+                foreach (var spot in List(p, "shoreLayout"))
+                    profile.ShoreLayout.Add(spot as string ?? "");
 
                 foreach (var a in List(p, "achievements"))
                     if (a is string id) profile.Achievements.Add(id);
                 foreach (var sc in List(p, "seenScenes"))
                     if (sc is string scene) profile.SeenScenes.Add(scene);
+
+                foreach (var wo in List(p, "workshop"))
+                    if (wo is Dictionary<string, object> w && Workshop.Decode(w) is LevelData design)
+                        Workshop.Store(profile, design);
 
                 foreach (var so2 in List(p, "pendingScores"))
                 {

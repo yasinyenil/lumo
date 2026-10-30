@@ -19,9 +19,10 @@ namespace Lumo.Editor
         public static void Apply()
         {
             Directory.CreateDirectory(Folder);
-            var low = Pipeline("Low", renderScale: 0.75f, msaa: 1, hdr: false);
-            var medium = Pipeline("Medium", renderScale: 0.9f, msaa: 2, hdr: true);
-            var high = Pipeline("High", renderScale: 1f, msaa: 4, hdr: true);
+            // Lighthouse lamps are the only additional lights: per vertex on Low, at most two per object on Medium.
+            var low = Pipeline("Low", renderScale: 0.75f, msaa: 1, hdr: false, lightsPerPixel: false, lightsPerObject: 2);
+            var medium = Pipeline("Medium", renderScale: 0.9f, msaa: 2, hdr: true, lightsPerPixel: true, lightsPerObject: 2);
+            var high = Pipeline("High", renderScale: 1f, msaa: 4, hdr: true, lightsPerPixel: true, lightsPerObject: 4);
             GraphicsSettings.defaultRenderPipeline = medium;
             Quality(new[] { ("Low", low, 0), ("Medium", medium, 2), ("High", high, 4) });
             Platforms();
@@ -29,7 +30,7 @@ namespace Lumo.Editor
             Debug.Log("[Lumo] URP (Low/Medium/High), Vulkan/Metal, ASTC, linear color and landscape are set.");
         }
 
-        static UniversalRenderPipelineAsset Pipeline(string name, float renderScale, int msaa, bool hdr)
+        static UniversalRenderPipelineAsset Pipeline(string name, float renderScale, int msaa, bool hdr, bool lightsPerPixel, int lightsPerObject)
         {
             string path = $"{Folder}/Lumo_URP_{name}.asset";
             var asset = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(path);
@@ -49,11 +50,12 @@ namespace Lumo.Editor
             // No shadows on phones (docs/06): the property is read-only, the serialized field is not.
             var so = new SerializedObject(asset);
             var shadows = so.FindProperty("m_MainLightShadowsSupported");
-            if (shadows != null)
-            {
-                shadows.boolValue = false;
-                so.ApplyModifiedPropertiesWithoutUndo();
-            }
+            if (shadows != null) shadows.boolValue = false;
+            var lightsMode = so.FindProperty("m_AdditionalLightsRenderingMode");
+            if (lightsMode != null) lightsMode.intValue = (int)(lightsPerPixel ? LightRenderingMode.PerPixel : LightRenderingMode.PerVertex);
+            var lightsLimit = so.FindProperty("m_AdditionalLightsPerObjectLimit");
+            if (lightsLimit != null) lightsLimit.intValue = lightsPerObject;
+            so.ApplyModifiedPropertiesWithoutUndo();
             asset.supportsCameraDepthTexture = false;
             asset.supportsCameraOpaqueTexture = false;
             EditorUtility.SetDirty(asset);

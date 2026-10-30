@@ -245,6 +245,25 @@ namespace Lumo.Game.Flow.Tests
         }
 
         [Test]
+        public void WithoutAStoreIslandThreeOpensAfterIslandTwo()
+        {
+            var p = Progression.NewProfile("p", "n", AgeBand.ThirteenPlus);
+            for (int n = 1; n <= Progression.LevelsPerIsland; n++)
+            {
+                p.Record(Progression.LevelId(1, n)).Solved = true;
+                p.Record(Progression.LevelId(2, n)).Solved = true;
+            }
+            Assert.IsTrue(MapModel.AllIslandsOpen(purchased: false, storeEnabled: false), "no store: nothing to buy, so open");
+            Assert.IsFalse(MapModel.AllIslandsOpen(purchased: false, storeEnabled: true));
+            Assert.IsTrue(MapModel.AllIslandsOpen(purchased: true, storeEnabled: true));
+
+            var open = MapModel.Build(p, MapModel.AllIslandsOpen(false, false), All);
+            Assert.IsTrue(open[2].Open);
+            var locked = MapModel.Build(p, MapModel.AllIslandsOpen(false, true), All);
+            Assert.AreEqual(IslandLock.Purchase, locked[2].Lock);
+        }
+
+        [Test]
         public void StarGateShowsAsStars()
         {
             var p = Progression.NewProfile("p", "n", AgeBand.ThirteenPlus);
@@ -291,6 +310,62 @@ namespace Lumo.Game.Flow.Tests
             level.Id = "01-03";
             level.Par = 2;
             return level;
+        }
+
+        [Test]
+        public void TheSessionNoticesTheSparkAndPassesItOn()
+        {
+            var level = Doc();
+            var start = new Board(level).Simulate();
+            var moved = new Board(level);
+            moved.TryApply(Move.Rotate(1));
+            var lit = moved.Simulate();
+            var cells = Enumerable.Range(0, level.Width * level.Height)
+                .First(c => level.Pieces.All(pc => pc.Y * level.Width + pc.X != c) &&
+                            lit.Crosses(c % level.Width, c / level.Width) && !start.Crosses(c % level.Width, c / level.Width));
+            level.SparkX = cells % level.Width;
+            level.SparkY = cells / level.Width;
+
+            var p = Progression.NewProfile("p", "n", AgeBand.ThirteenPlus);
+            var s = new LevelSession(level, p, 20);
+            Assert.IsFalse(s.SparkSeen);
+            s.TryMove(Move.Rotate(1));
+            Assert.IsTrue(s.SparkSeen && s.SparkLit);
+            s.Undo();
+            Assert.IsTrue(s.SparkSeen, "once seen, it counts even after undo");
+            Assert.IsFalse(s.SparkLit);
+            s.TryMove(Move.Rotate(1));
+            s.TryMove(Move.Rotate(3));
+            Assert.IsTrue(s.Solved && s.Outcome.Spark);
+        }
+
+        [Test]
+        public void HintsGoFurtherWhenAskedAgainAndStartOverAfterAMove()
+        {
+            var p = Progression.NewProfile("p", "n", AgeBand.ThirteenPlus);
+            p.Mode = PlayMode.Adventure;
+            var s = new LevelSession(Doc(), p, 20);
+            s.RequestHint();
+            Assert.AreEqual(1, s.HintTier);
+            s.RequestHint();
+            s.RequestHint();
+            Assert.AreEqual(2, s.HintTier, "Macera stops at the ghost");
+            s.TryMove(Move.Rotate(1));
+            Assert.AreEqual(0, s.HintTier, "the player's own move starts over");
+        }
+
+        [Test]
+        public void HikayePlaysTheStepAtTheThirdTierAndKeepsPlaying()
+        {
+            var p = Progression.NewProfile("p", "n", AgeBand.Under13);
+            p.Mode = PlayMode.Explore;
+            var s = new LevelSession(Doc(), p, 20);
+            for (int i = 0; i < 3; i++) s.RequestHint();
+            Assert.AreEqual(3, s.HintTier);
+            Assert.IsTrue(s.TryMove(Move.Rotate(1), fromHint: true));
+            Assert.AreEqual(3, s.HintTier, "the next hint plays the next step");
+            s.Undo();
+            Assert.AreEqual(0, s.HintTier);
         }
 
         [Test]
@@ -376,6 +451,30 @@ namespace Lumo.Game.Flow.Tests
 
     public class ProfileFlowTests
     {
+        [TestCase(1f, 0)]
+        [TestCase(1.1f, 0)]
+        [TestCase(1.15f, 1)]
+        [TestCase(1.3f, 1)]
+        [TestCase(1.5f, 2)]
+        [TestCase(2f, 2)]
+        public void ThePhonesTextSizeBecomesATextStep(float scale, int step)
+        {
+            Assert.AreEqual(step, TextSize.StepFor(scale));
+        }
+
+        [Test]
+        public void AtMostFourPlayersOnADevice()
+        {
+            var save = new SaveData();
+            var rng = new Random(3);
+            for (int i = 0; i < Profiles.Max; i++) Assert.IsNotNull(Profiles.Create(save, AgeBand.Under13, rng));
+            Assert.IsFalse(Profiles.CanAdd(save));
+            var active = save.ActiveProfileId;
+            Assert.IsNull(Profiles.Create(save, AgeBand.ThirteenPlus, rng));
+            Assert.AreEqual(Profiles.Max, save.Profiles.Count);
+            Assert.AreEqual(active, save.ActiveProfileId, "a refused profile does not change the active player");
+        }
+
         [Test]
         public void NicknameIsBuiltFromWords()
         {

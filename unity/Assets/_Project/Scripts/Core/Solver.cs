@@ -52,53 +52,73 @@ namespace Lumo.Core
             }
         }
 
-        public static SolveResult Solve(LevelData level, int[] startStates = null, int maxStates = DefaultMaxStates)
+        /// <summary>
+        /// The searchable state of a level: which pieces' states form the key, every move the player could make, and
+        /// the encoding of a state as one number. Shared by Solve and SparkReach.
+        /// </summary>
+        sealed class StateSpace
         {
-            var cells = Board.BuildCellIndex(level);
-            var work = startStates != null ? (int[])startStates.Clone() : Board.InitialStates(level);
+            public readonly LevelData Level;
+            public readonly int[] Cells;
+            public readonly int[] Work;
+            public readonly List<Move> Moves = new List<Move>();
+            readonly List<int> _stateful = new List<int>();
+            readonly long[] _radix;
+            readonly long[] _weight;
 
-            // Pieces whose state is part of the search key (rotors turn even when the player cannot tap them),
-            // and every move the player could make: taps, and carrying each glass to each cell.
-            var stateful = new List<int>();
-            var moves = new List<Move>();
-            if (level.HasClock) moves.Add(Move.Wait());
-            for (int i = 0; i < level.Pieces.Count; i++)
+            public StateSpace(LevelData level, int[] startStates)
             {
-                if (level.StateCountOf(i) > 1) stateful.Add(i);
-                if (level.Pieces[i].CanTouch) moves.Add(Move.Rotate(i));
-                if (level.Pieces[i].CanDim) moves.Add(Move.Dim(i));
-                if (level.Pieces[i].CanCarry)
-                    for (int c = 0; c < cells.Length; c++)
-                        if (Rules.IsLegal(level, cells, BlankStates(level), Move.Place(i, c))) moves.Add(Move.Place(i, c));
-                if (level.Pieces[i].CanSlide)
-                    for (int d = 0; d < 4; d++) moves.Add(Move.Slide(i, (Dir)d));
+                Level = level;
+                Cells = Board.BuildCellIndex(level);
+                Work = startStates != null ? (int[])startStates.Clone() : Board.InitialStates(level);
+
+                // Pieces whose state is part of the search key (rotors turn even when the player cannot tap them),
+                // and every move the player could make: taps, and carrying each glass to each cell.
+                if (level.HasClock) Moves.Add(Move.Wait());
+                for (int i = 0; i < level.Pieces.Count; i++)
+                {
+                    if (level.StateCountOf(i) > 1) _stateful.Add(i);
+                    if (level.Pieces[i].CanTouch) Moves.Add(Move.Rotate(i));
+                    if (level.Pieces[i].CanDim) Moves.Add(Move.Dim(i));
+                    if (level.Pieces[i].CanCarry)
+                        for (int c = 0; c < Cells.Length; c++)
+                            if (Rules.IsLegal(level, Cells, BlankStates(level), Move.Place(i, c))) Moves.Add(Move.Place(i, c));
+                    if (level.Pieces[i].CanSlide)
+                        for (int d = 0; d < 4; d++) Moves.Add(Move.Slide(i, (Dir)d));
+                }
+
+                _radix = new long[_stateful.Count];
+                _weight = new long[_stateful.Count];
+                long w = 1;
+                for (int j = 0; j < _stateful.Count; j++)
+                {
+                    _radix[j] = level.StateCountOf(_stateful[j]);
+                    _weight[j] = w;
+                    if (w > long.MaxValue / _radix[j])
+                        throw new NotSupportedException($"Level {level.Id}: too many movable pieces for the solver");
+                    w *= _radix[j];
+                }
             }
 
-            var radix = new long[stateful.Count];
-            var weight = new long[stateful.Count];
-            long w = 1;
-            for (int j = 0; j < stateful.Count; j++)
-            {
-                radix[j] = level.StateCountOf(stateful[j]);
-                weight[j] = w;
-                if (w > long.MaxValue / radix[j])
-                    throw new NotSupportedException($"Level {level.Id}: too many movable pieces for the solver");
-                w *= radix[j];
-            }
-
-            long Encode()
+            public long Encode()
             {
                 long key = 0;
-                for (int j = 0; j < stateful.Count; j++) key += work[stateful[j]] * weight[j];
+                for (int j = 0; j < _stateful.Count; j++) key += Work[_stateful[j]] * _weight[j];
                 return key;
             }
 
-            void Decode(long key)
+            public void Decode(long key)
             {
-                for (int j = 0; j < stateful.Count; j++) work[stateful[j]] = (int)(key / weight[j] % radix[j]);
+                for (int j = 0; j < _stateful.Count; j++) Work[_stateful[j]] = (int)(key / _weight[j] % _radix[j]);
             }
+        }
 
-            long start = Encode();
+        public static SolveResult Solve(LevelData level, int[] startStates = null, int maxStates = DefaultMaxStates)
+        {
+            var space = new StateSpace(level, startStates);
+            var work = space.Work;
+
+            long start = space.Encode();
             var nodes = new Dictionary<long, Node> { [start] = new Node(-1, default, 0) };
             var queue = new Queue<long>();
             queue.Enqueue(start);
@@ -113,8 +133,8 @@ namespace Lumo.Core
                 var node = nodes[key];
                 if (found >= 0 && node.Depth > foundDepth) break;
 
-                Decode(key);
-                if (BeamTracer.Trace(level, cells, work).IsSolved)
+                space.Decode(key);
+                if (BeamTracer.Trace(level, space.Cells, work).IsSolved)
                 {
                     if (found < 0)
                     {
@@ -127,11 +147,11 @@ namespace Lumo.Core
 
                 if (found >= 0) continue;
 
-                foreach (var move in moves)
+                foreach (var move in space.Moves)
                 {
-                    Decode(key);
-                    if (!Rules.Apply(level, cells, work, move)) continue;
-                    long next = Encode();
+                    space.Decode(key);
+                    if (!Rules.Apply(level, space.Cells, work, move)) continue;
+                    long next = space.Encode();
                     if (nodes.ContainsKey(next)) continue;
                     if (nodes.Count >= maxStates)
                     {
@@ -152,6 +172,44 @@ namespace Lumo.Core
             path.Reverse();
 
             return new SolveResult(true, foundDepth, path, optimal, nodes.Count, hitLimit);
+        }
+
+        /// <summary>
+        /// The optional spark (docs/04 "Kıvılcım"): for every cell, the fewest moves after which some beam crosses it,
+        /// or -1 (0 means lit at the start). A level ends at its first solved state, so solved states are not searched
+        /// past. Searches up to <paramref name="maxDepth"/> moves.
+        /// </summary>
+        public static int[] SparkReach(LevelData level, int maxDepth, int maxStates = DefaultMaxStates)
+        {
+            var space = new StateSpace(level, null);
+            var work = space.Work;
+            var reach = new int[level.Width * level.Height];
+            for (int i = 0; i < reach.Length; i++) reach[i] = -1;
+
+            long start = space.Encode();
+            var depth = new Dictionary<long, int> { [start] = 0 };
+            var queue = new Queue<long>();
+            queue.Enqueue(start);
+            while (queue.Count > 0)
+            {
+                long key = queue.Dequeue();
+                int d = depth[key];
+                space.Decode(key);
+                var beam = BeamTracer.Trace(level, space.Cells, work);
+                for (int c = 0; c < reach.Length; c++)
+                    if (reach[c] < 0 && beam.Crosses(c % level.Width, c / level.Width)) reach[c] = d;
+                if (beam.IsSolved || d >= maxDepth) continue;
+                foreach (var move in space.Moves)
+                {
+                    space.Decode(key);
+                    if (!Rules.Apply(level, space.Cells, work, move)) continue;
+                    long next = space.Encode();
+                    if (depth.ContainsKey(next) || depth.Count >= maxStates) continue;
+                    depth[next] = d + 1;
+                    queue.Enqueue(next);
+                }
+            }
+            return reach;
         }
 
         // Candidate drop cells for glass i, ignoring where the other glasses are (Rules.Apply checks that per state).

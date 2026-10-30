@@ -23,7 +23,10 @@ namespace Lumo.Core
         public const int MaxMovablePieces = 12;
         public const int MinWidth = 7, MinHeight = 5, MaxWidth = 11, MaxHeight = 8;
 
-        static readonly Regex IdPattern = new Regex(@"^(\d{2})-(\d{2}|M\d+)$");
+        static readonly Regex IdPattern = new Regex(@"^(\d{2})-(\d{2}|M\d+|N\d+)$");
+
+        /// <summary>A spark must be lit within this many moves of the start (docs/04 "Kıvılcım").</summary>
+        public const int SparkExtraMoves = 4;
 
         public static LevelReport Validate(LevelData level)
         {
@@ -31,7 +34,7 @@ namespace Lumo.Core
 
             var id = IdPattern.Match(level.Id);
             if (!id.Success)
-                report.Errors.Add($"id '{level.Id}' must look like 01-03 or 03-M2");
+                report.Errors.Add($"id '{level.Id}' must look like 01-03, 03-M2 or 06-N1");
             else if (int.Parse(id.Groups[1].Value) != level.Island)
                 report.Errors.Add($"island {level.Island} does not match id '{level.Id}'");
 
@@ -94,6 +97,20 @@ namespace Lumo.Core
                 report.Warnings.Add($"par is not set; solver found {solve.Par}");
             else if (level.Par != solve.Par)
                 report.Errors.Add($"par is {level.Par} but the solver found {solve.Par}");
+
+            if (level.HasSpark)
+            {
+                if (level.SparkX >= level.Width || level.SparkY >= level.Height)
+                    report.Errors.Add($"spark ({level.SparkX},{level.SparkY}) is outside the grid");
+                else if (Board.BuildCellIndex(level)[level.SparkY * level.Width + level.SparkX] >= 0)
+                    report.Errors.Add($"spark ({level.SparkX},{level.SparkY}) is on a piece");
+                else
+                {
+                    int reach = Solver.SparkReach(level, SparkExtraMoves)[level.SparkY * level.Width + level.SparkX];
+                    if (reach < 0) report.Errors.Add($"no beam reaches the spark within {SparkExtraMoves} moves");
+                    else if (reach == 0) report.Errors.Add("the spark is lit before the first move");
+                }
+            }
 
             return report;
         }

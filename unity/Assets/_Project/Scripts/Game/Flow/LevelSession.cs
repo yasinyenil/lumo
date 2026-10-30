@@ -31,12 +31,30 @@ namespace Lumo.Game.Flow
             Profile = profile;
             Board = new Board(level);
             _autoHintMs = autoHintSeconds * 1000;
+            CheckSpark();
         }
 
         public LevelData Level { get; }
         public ProfileData Profile { get; }
         public Board Board { get; }
         public bool IsMaster => Profile.Mode == PlayMode.Master;
+
+        /// <summary>The beam has crossed the level's spark during this attempt (docs/04 "Kıvılcım").</summary>
+        public bool SparkSeen { get; private set; }
+
+        /// <summary>The spark is lit right now (the 3D spark glows).</summary>
+        public bool SparkLit => Level.HasSpark && Board.Simulate().Crosses(Level.SparkX, Level.SparkY);
+
+        void CheckSpark()
+        {
+            if (SparkLit) SparkSeen = true;
+        }
+
+        /// <summary>A design from the Atölye: played for fun, nothing recorded.</summary>
+        public bool IsWorkshop => Workshop.TryParseId(Level.Id, out _);
+
+        /// <summary>Today's "Günlük Işık" rather than a story or Master level.</summary>
+        public bool IsDaily => DailyPuzzle.IsDailyId(Level.Id);
 
         /// <summary>Macera and Usta count moves and give stars; Hikâye keeps the counter hidden.</summary>
         public bool CountsMoves => Profile.Mode != PlayMode.Explore;
@@ -49,6 +67,16 @@ namespace Lumo.Game.Flow
 
         public int MoveCount => _moves.Count;
         public int HintsUsed { get; private set; }
+
+        /// <summary>
+        /// How far the hints at this position have gone (docs/04 "İpucu sistemi"): 0 none, 1 the next piece glows,
+        /// 2 its ghost shows the right turn or place, 3 (Hikâye only) the step is played for the player. Asking again
+        /// without moving goes one further; the player's own move starts over at 1.
+        /// </summary>
+        public int HintTier { get; private set; }
+
+        /// <summary>The highest tier this mode reaches: playing steps for the player is for Hikâye only.</summary>
+        public int MaxHintTier => Profile.Mode == PlayMode.Explore ? 3 : 2;
         public bool Solved { get; private set; }
         public LevelOutcome Outcome { get; private set; }
 
@@ -60,15 +88,23 @@ namespace Lumo.Game.Flow
         }
 
         /// <summary>Applies a move; on the solving move records the result in the profile.</summary>
-        public bool TryMove(Move move)
+        /// <param name="fromHint">The tier-3 hint played it: the hint tier stays, so the next hint plays the next step.</param>
+        public bool TryMove(Move move, bool fromHint = false)
         {
             if (Solved || !Board.TryApply(move)) return false;
             _moves.Add(move);
+            CheckSpark();
+            int tier = HintTier;
             Active();
+            if (fromHint) HintTier = tier;
             if (Board.IsSolved)
             {
                 Solved = true;
-                Outcome = Progression.Complete(Profile, Level, _moves, ElapsedMs);
+                Outcome = IsWorkshop
+                    ? Progression.Preview(Profile, Level, _moves.Count)
+                    : IsDaily
+                    ? DailyProgress.Complete(Profile, Level, _moves, ElapsedMs)
+                    : Progression.Complete(Profile, Level, _moves, ElapsedMs, HintsUsed, SparkSeen);
             }
             return true;
         }
@@ -94,6 +130,7 @@ namespace Lumo.Game.Flow
         {
             IdleMs = 0;
             _autoHintGiven = false;
+            HintTier = 0;
         }
 
         /// <summary>Hikâye offers a hint by itself after the configured idle time, once per pause.</summary>
@@ -119,6 +156,7 @@ namespace Lumo.Game.Flow
         HintAccess Grant(HintAccess access)
         {
             HintsUsed++;
+            if (HintTier < MaxHintTier) HintTier++;
             _autoHintGiven = false;
             return access;
         }

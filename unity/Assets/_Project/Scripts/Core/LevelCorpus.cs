@@ -49,6 +49,62 @@ namespace Lumo.Core
             return files;
         }
 
+        /// <summary>
+        /// Where a level's spark should go (docs/04 "Kıvılcım"): an empty cell that the beam never crosses while the
+        /// shortest solution is played, but that some other line of moves lights, so collecting it means trying
+        /// something off the straight path. Prefers cells two moves away; null when no cell qualifies. Deterministic.
+        /// </summary>
+        public static (int x, int y)? ChooseSpark(LevelData level)
+        {
+            var solve = Solver.Solve(level);
+            if (!solve.Solvable) return null;
+            var reach = Solver.SparkReach(level, LevelValidation.SparkExtraMoves);
+            var cells = Board.BuildCellIndex(level);
+
+            // Every cell the beam crosses at any step of the shortest solution.
+            var onPath = new bool[reach.Length];
+            var board = new Board(level);
+            void Mark()
+            {
+                var beam = board.Simulate();
+                for (int c = 0; c < onPath.Length; c++)
+                    if (beam.Crosses(c % level.Width, c / level.Width)) onPath[c] = true;
+            }
+            Mark();
+            foreach (var move in solve.Solution)
+            {
+                board.TryApply(move);
+                Mark();
+            }
+
+            int best = -1, bestScore = int.MaxValue;
+            for (int c = 0; c < reach.Length; c++)
+            {
+                if (reach[c] <= 0 || onPath[c] || cells[c] >= 0) continue;
+                int score = Math.Abs(reach[c] - 2);
+                if (score < bestScore)
+                {
+                    bestScore = score;
+                    best = c;
+                }
+            }
+            return best < 0 ? ((int, int)?)null : (best % level.Width, best / level.Width);
+        }
+
+        static readonly Regex SparkField = new Regex("\\s*\"spark\"\\s*:\\s*\\{[^}]*\\},?");
+
+        /// <summary>Writes (or replaces) the "spark" field right after "par", keeping the rest of the file as written.</summary>
+        public static string WithSpark(string json, int x, int y)
+        {
+            json = SparkField.Replace(json, "", 1);
+            var m = ParField.Match(json);
+            if (!m.Success) throw new InvalidOperationException("Level file has no \"par\" field to put the spark after");
+            int end = m.Index + m.Length;
+            if (end < json.Length && json[end] == ',') end++;
+            string nl = json.Contains("\r\n") ? "\r\n" : "\n";
+            return json.Insert(end, $"{nl}  \"spark\": {{ \"x\": {x}, \"y\": {y} }},");
+        }
+
         /// <summary>Replaces the value of the "par" field, keeping the rest of the file as written.</summary>
         public static string WithPar(string json, int par)
         {

@@ -26,6 +26,7 @@ namespace Lumo.UI
         SunSoft,
         Moon,
         Map,
+        Build,
     }
 
     /// <summary>Rounded line icons painted with Painter2D, so the game needs no icon images and they stay sharp at any size.</summary>
@@ -189,6 +190,11 @@ namespace Lumo.UI
                     p.ClosePath();
                     p.Fill();
                     break;
+                case IconKind.Build:
+                    // A small hammer: the Atölye.
+                    Line(P(0.22f, 0.82f), P(0.58f, 0.46f));
+                    Poly(P(0.44f, 0.3f), P(0.62f, 0.12f), P(0.86f, 0.36f), P(0.68f, 0.54f));
+                    break;
                 case IconKind.Map:
                     Line(P(0.12f, 0.24f), P(0.38f, 0.14f), P(0.62f, 0.24f), P(0.88f, 0.14f), P(0.88f, 0.76f),
                         P(0.62f, 0.86f), P(0.38f, 0.76f), P(0.12f, 0.86f), P(0.12f, 0.24f));
@@ -218,6 +224,18 @@ namespace Lumo.UI
     sealed class StarsView : VisualElement
     {
         readonly int _count;
+        int _shown = 3;
+
+        /// <summary>How many of the earned stars are filled yet; the result card raises it one by one.</summary>
+        public int Shown
+        {
+            get => _shown;
+            set
+            {
+                _shown = value;
+                MarkDirtyRepaint();
+            }
+        }
 
         public StarsView(int count, float size)
         {
@@ -233,8 +251,9 @@ namespace Lumo.UI
                 {
                     var c = new Vector2(h * 0.5f + i * h * 1.15f, h * 0.53f);
                     var pts = Icon.StarPoints(c, h * 0.5f, h * 0.23f);
-                    p.fillColor = i < _count ? Palette.Sun : Palette.WithAlpha(Palette.PaperEdge, 0.9f);
-                    p.strokeColor = i < _count ? Palette.Accent : Palette.WithAlpha(Palette.Muted, 0.5f);
+                    bool on = i < _count && i < _shown;
+                    p.fillColor = on ? Palette.Sun : Palette.WithAlpha(Palette.PaperEdge, 0.9f);
+                    p.strokeColor = on ? Palette.Accent : Palette.WithAlpha(Palette.Muted, 0.5f);
                     p.lineWidth = Mathf.Max(1.5f, h * 0.06f);
                     p.lineJoin = LineJoin.Round;
                     p.BeginPath();
@@ -273,6 +292,21 @@ namespace Lumo.UI
     {
         Color _mood = Palette.Sun;
         bool _happy;
+        string _costume;
+
+        /// <summary>The active player's costume (Wardrobe id); every Lumo drawing wears it unless it has its own.</summary>
+        public static string Worn = "default";
+
+        /// <summary>A costume for this drawing only (the wardrobe's previews); null wears <see cref="Worn"/>.</summary>
+        public string Costume
+        {
+            get => _costume;
+            set
+            {
+                _costume = value;
+                MarkDirtyRepaint();
+            }
+        }
 
         public LumoArt()
         {
@@ -381,6 +415,65 @@ namespace Lumo.UI
             p.BeginPath();
             p.Arc(c + new Vector2(0f, rad * 0.16f), rad * (_happy ? 0.2f : 0.13f), Icon.Deg(20f), Icon.Deg(160f));
             p.Stroke();
+
+            DrawCostume(p, c, rad, _costume ?? Worn);
+        }
+
+        static void Polygon(Painter2D p, Color fill, params Vector2[] pts)
+        {
+            p.fillColor = fill;
+            p.BeginPath();
+            p.MoveTo(pts[0]);
+            for (int i = 1; i < pts.Length; i++) p.LineTo(pts[i]);
+            p.ClosePath();
+            p.Fill();
+        }
+
+        static void Dot(Painter2D p, Vector2 at, float r, Color fill)
+        {
+            p.fillColor = fill;
+            p.BeginPath();
+            p.Arc(at, r, Icon.Deg(0f), Icon.Deg(360f));
+            p.Fill();
+        }
+
+        /// <summary>The same accessories as the 3D Lumo (Wearables): captain's hat, flower crown, scarf, crown.</summary>
+        static void DrawCostume(Painter2D p, Vector2 c, float rad, string costume)
+        {
+            Vector2 P(float x, float y) => c + new Vector2(x * rad, y * rad);
+            switch (costume)
+            {
+                case "captain":
+                    Polygon(p, Palette.White, P(-0.5f, -0.96f), P(-0.58f, -1.32f), P(0.58f, -1.32f), P(0.5f, -0.96f));
+                    Polygon(p, Palette.Hex(0x3B4A7A), P(-0.56f, -0.84f), P(-0.56f, -1.0f), P(0.56f, -1.0f), P(0.56f, -0.84f));
+                    p.fillColor = Palette.Hex(0x2E2A3A);
+                    p.BeginPath();
+                    Shapes.Ellipse(p, P(0f, -0.82f), rad * 0.5f, rad * 0.09f);
+                    p.Fill();
+                    Dot(p, P(0f, -1.12f), rad * 0.08f, Palette.Hex(0xF5C04A));
+                    break;
+                case "flowers":
+                    for (int i = 0; i < 7; i++)
+                    {
+                        float a = Mathf.Lerp(200f, 340f, i / 6f) * Mathf.Deg2Rad;
+                        var at = c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * rad * 0.97f;
+                        Dot(p, at, rad * 0.17f, i % 2 == 0 ? Palette.Hex(0xF59ABF) : Palette.Hex(0xFFD45C));
+                        Dot(p, at, rad * 0.06f, i % 2 == 0 ? Palette.Hex(0xFFD45C) : Palette.White);
+                    }
+                    break;
+                case "scarf":
+                    Polygon(p, Palette.Hex(0xF0705F), P(-0.86f, 0.42f), P(0.86f, 0.42f), P(0.8f, 0.66f), P(-0.8f, 0.66f));
+                    Polygon(p, Palette.Hex(0xF0705F), P(0.3f, 0.6f), P(0.56f, 0.6f), P(0.62f, 1.08f), P(0.36f, 1.08f));
+                    Polygon(p, Palette.White, P(0.35f, 1.0f), P(0.62f, 1.0f), P(0.63f, 1.08f), P(0.36f, 1.08f));
+                    break;
+                case "crown":
+                    Polygon(p, Palette.Hex(0xF5C04A), P(-0.5f, -0.86f), P(-0.56f, -1.32f), P(-0.28f, -1.1f), P(0f, -1.4f), P(0.28f, -1.1f),
+                        P(0.56f, -1.32f), P(0.5f, -0.86f));
+                    Dot(p, P(0f, -1.0f), rad * 0.09f, Palette.Hex(0x7FD8F0));
+                    Dot(p, P(-0.3f, -0.97f), rad * 0.06f, Palette.Hex(0xF59ABF));
+                    Dot(p, P(0.3f, -0.97f), rad * 0.06f, Palette.Hex(0xF59ABF));
+                    break;
+            }
         }
     }
 

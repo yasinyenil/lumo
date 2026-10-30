@@ -98,11 +98,18 @@ namespace Lumo.UI
     {
         readonly Clickable _clickable;
 
+        /// <summary>Any tappable element was tapped (the soft UI pop, docs/09).</summary>
+        public static event Action Pressed;
+
         public Tap(Action onClick)
         {
             focusable = true;
             pickingMode = PickingMode.Position;
-            _clickable = new Clickable(() => onClick?.Invoke());
+            _clickable = new Clickable(() =>
+            {
+                Pressed?.Invoke();
+                onClick?.Invoke();
+            });
             this.AddManipulator(_clickable);
         }
 

@@ -273,6 +273,23 @@ dotnet run --project tools/level-gen -- 07-15 --budget=240
 Üretilen dosya elle iyileştirilebilir; doğrulayıcı onu her seviye gibi denetler. Ada 1–5 seviyeleri elle tasarlandı ve
 yatay ekrana `tools/landscape/rotate.py` ile döndürüldü.
 
+## Kıvılcım yerleştirme
+`dotnet run --project tools/level-validator -- --sparks` kıvılcımı olmayan her seviyeye bir tane koymayı dener
+(`LevelCorpus.ChooseSpark`): boş hücre, başlangıçta yanmıyor, en kısa çözümün hiçbir adımında ışın geçmiyor ama en
+fazla 4 hamlede bir ışın oraya ulaşabiliyor (`Solver.SparkReach`); 2 hamle uzaklıktaki hücreler tercih edilir. Basit
+seviyelerde ışının gidebileceği başka yer olmadığından kıvılcım yoktur: ilk çalıştırmada 140 seviyenin 49'una kondu
+(14'ü Usta). Doğrulayıcı kıvılcımı denetler (ızgarada, parçanın üstünde değil, 4 hamlede ulaşılabilir, başta sönük).
+JSON: `"spark": { "x": 3, "y": 2 }`, `par`'ın hemen altında.
+
 ## Günlük bulmaca üretimi
+**v2 (uygulanan):** `DailyPuzzle.Generate(tarih)` geriye doğru kurar: kenardaki kaynaklardan lambalara, her dönüşte bir
+ayna olan ışık yolları çizilir; sonra aynalar bozulur (her biri ¾ olasılıkla ters çevrilir, birkaçı dönen aynaya döner),
+yollardan uzağa yem ayna, duvar ve sis konur. Çözücü süzer: çözülebilir, başta çözülü değil, par günün aralığında, en kısa
+çözümle aynı sonuca giden yapılandırma ≤ 3. Birkaç adaydan par × 10 − gevşeklik × 4 + yayılım puanı en yüksek olan seçilir;
+şanssız bir tohumda aralık gevşetilir, yani her gün bir bulmaca vardır. Bir yıllık test: her gün çözülebilir, günler
+tekrarlanmaz, en yavaş gün masaüstünde < 1 sn (ortalama ~30 ms). Gün/zorluk: Pzt–Sal 7×5 tek yol, Çar–Per 7×5 iki yol,
+Cum–Cmt 8×5 iki yol + dönen ayna, Pazar 9×6 iki uzun yol + dönen ayna.
+
+**Plan (online):**
 - **Faz 3:** 365 adet elle tasarlanmış + doğrulanmış seviye havuzu, Firestore'a rastgele sırayla takvimlenir.
 - **Sonrası:** Prosedürel üretici (rastgele yerleşim → çözücü → par 4–9 aralığı ve "ilginçlik" skoru filtresi), insan onayından sonra havuza eklenir.

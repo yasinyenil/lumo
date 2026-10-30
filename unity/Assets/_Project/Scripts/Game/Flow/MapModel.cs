@@ -50,11 +50,20 @@ namespace Lumo.Game.Flow
         public bool Finished { get; internal set; }
         public List<LevelNode> Levels { get; } = new List<LevelNode>();
         public List<LevelNode> Master { get; } = new List<LevelNode>();
+
+        /// <summary>Gece Bulmacaları, on Sisli's island only; empty elsewhere.</summary>
+        public List<LevelNode> Night { get; } = new List<LevelNode>();
     }
 
     /// <summary>What the map shows, computed from the profile with the same rules Progression enforces.</summary>
     public static class MapModel
     {
+        /// <summary>
+        /// Whether islands 3–7 count as bought: the "Tüm Adalar" purchase, or no store at all yet (store_enabled off,
+        /// v2), since a lock nobody can open would end the game after island 2.
+        /// </summary>
+        public static bool AllIslandsOpen(bool purchased, bool storeEnabled) => purchased || !storeEnabled;
+
         /// <param name="exists">Whether a level file ships with this build (Master levels may not, yet).</param>
         /// <param name="openAll">Developer switch: every island and level open (never in a release build).</param>
         public static List<IslandInfo> Build(ProfileData profile, bool allIslands, Func<string, bool> exists, bool openAll = false)
@@ -82,6 +91,13 @@ namespace Lumo.Game.Flow
                     var id = Progression.MasterLevelId(island, n);
                     if (exists(id)) info.Master.Add(Node(profile, allIslands, id, n, openAll));
                 }
+
+                if (island == Progression.NightIsland)
+                    for (int n = 1; n <= Progression.NightLevels; n++)
+                    {
+                        var id = Progression.NightLevelId(n);
+                        if (exists(id)) info.Night.Add(Node(profile, allIslands, id, n, openAll));
+                    }
 
                 islands.Add(info);
             }

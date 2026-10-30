@@ -1,0 +1,19 @@
+{
+  "id": "06-N5",
+  "version": 1,
+  "island": 6,
+  "titleKey": "LVL_06_N5_TITLE",
+  "size": { "w": 8, "h": 6 },
+  "par": 5,
+  "spark": { "x": 7, "y": 4 },
+  "mechanics": ["intensity", "sisli", "shade", "rotor", "mirror"],
+  "pieces": [
+    { "type": "source", "x": 0, "y": 0, "dir": "E", "fixed": true, "dimmable": true },
+    { "type": "sisli", "x": 0, "y": 2 },
+    { "type": "shade", "x": 2, "y": 4 },
+    { "type": "lamp", "x": 1, "y": 4, "color": "white" },
+    { "type": "mirror", "x": 0, "y": 4, "state": 1, "fixed": false },
+    { "type": "mirror", "x": 6, "y": 0, "state": 1, "fixed": false },
+    { "type": "rotor", "x": 6, "y": 4, "state": 0, "running": true, "fixed": false }
+  ]
+}

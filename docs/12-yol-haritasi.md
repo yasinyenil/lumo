@@ -32,11 +32,23 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 - [x] Tek sahnede yedi ada (Environment/Puzzle/Lighting/Life/Fog), Baked güneş, light probes, occlusion culling
 - [x] `LightRaySolver`, `MirrorController`, `PuzzleManager`, `IslandProgress`, `MobileCameraController`
 - [x] Kâğıt temalı arayüz, Baloo 2, karakter kağıdındaki Lumo
+- [x] Performans temeli: 60 FPS hedefi, uyarlanır kalite (`FrameBudget`), kare başına simülasyon/HUD/materyal işi kaldırıldı
+- [x] Oyun hissi: parça tween'leri, büyüyen ışın, hedef "pop" + kıvılcım, çözülme kutlaması, kamera itişi, yıldızların tek tek düşmesi
+- [x] Ses (yer tutucu, koddan): renk = pentatonik nota, ada başına katmanlı tema, efektler; Ses/Müzik/Titreşim ayarları
+- [x] Haptik (iOS + Android, SDK'sız)
+- [x] Günlük Işık (offline): tarihten üretilen günlük bulmaca, seri, haftalık takvim, günlük kristal tozu, `ACH_DAILY_7`
+- [ ] Besteci müzikleri ve kayıtlı efektler `AudioDirector` yuvalarına; Lumo cıvıltıları; ses kaydırıcıları
 - [ ] Cihazda performans ölçümü (60 FPS, < 40 draw call, < 15k üçgen, < 200 MB)
 - [ ] Sanatçı modelleri ve animasyonlar (Lumo, Sisli, yan karakterler)
-- [ ] Ada anıları (mektuplar, çizimler) ve tohum koleksiyonu; "Lumo'nun kıyısı"
+- [x] "Lumo'nun Kıyısı": 1. adanın batısında kumsal, 8 süs yeri; her kurtarılan adadan bir hatıra, 7 süs kristal tozuyla
+- [x] Kostümler: 4 kristal tozu kostümü (Kaptan Şapkası, Çiçek Tacı, Kırmızı Atkı, Kristal Taç), bulmacada, kıyıda ve arayüzde giyilir
+- [x] Opsiyonel kıvılcım görevi: 49 seviyede, araçla yerleştirilir, ilk seferde 5 toz
+- [x] Atölye: yerel seviye editörü (6 yuva, 7×5, çözücü kontrolü, ödülsüz deneme)
+- [x] Başarım albümü: 22 çıkartma (hikâye, yıldız, Usta, günlük, koleksiyon), haritada Albüm
+- [ ] Mağaza kostümleri (Korsan … Altın Lumo) için modeller; mağaza açılınca
+- [ ] Ada anıları (mektuplar, çizimler) ve tohum koleksiyonu
 - [ ] Ada 5'te "fazla parlak ışık buzu çatlatır" bulmacası (şimdilik yalnızca anlatıda)
-- [ ] Gece Bulmacaları (Sisli rehberliğinde, final sonrası)
+- [x] Gece Bulmacaları (Sisli rehberliğinde, final sonrası): 8 seviye, sahneler, gece görüntüsü
 - [ ] Kırmızı Mercan dikey dilimi (10–15 dk, 3 ana bulmaca, CIN_00 + CIN_01) gerçek sanat ve sesle
 
 ## Faz 0 — Ön üretim (2 hafta)
@@ -74,7 +86,7 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 - [ ] CIN_00 ve CIN_01
 - [x] Yerel kayıt, profiller (Aile Modu: çoklu oyuncu, üretilmiş takma ad), yaş kapısı
 - [x] Keşif / Usta modu, ipucu (sonraki parçayı parlatır; Keşif'te 20 sn sonra kendiliğinden, Usta'da 1 ücretsiz sonra 15 toz), atlama hakkı
-- [ ] İpucunun 2. ve 3. kademesi (hayalet yön, adım adım oynatma)
+- [x] İpucunun 2. ve 3. kademesi (hayalet yön, adım adım oynatma)
 - [x] Localization: TR + EN tablolar (UI 118, Dialogue 154 anahtar; eksik çeviri ve koddaki anahtarlar testle denetlenir); Levels 140 seviye adı
 - [x] Erişilebilirlik temeli: renk sembolleri (ızgarada), metin boyutu (3 kademe), azaltılmış hareket, "seç + hedef hücreye dokun"
 - [ ] iOS build hattı (Xcode, TestFlight dahili test)
@@ -112,7 +124,8 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 - [ ] Arkadaş Düellosu (kod + QR, hazır tepkiler)
 - [ ] Aile Modu
 - [ ] Başarımlar + Game Center / Play Games yansıtma
-- [ ] Ekran okuyucu desteği, renk körü filtreleri
+- [x] Renk körü filtreleri (protan, döteran, tritan), ilk açılışta cihaz yazı boyutu
+- [ ] Ekran okuyucu desteği
 - [ ] Performans: düşük segment cihaz profili, bellek ve açılış süresi
 - [ ] Gizlilik politikası, kullanım şartları, destek sayfası
 **Kabul:** Özellik listesi tamam, kritik/major hata yok.

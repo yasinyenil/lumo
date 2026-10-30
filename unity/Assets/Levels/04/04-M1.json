@@ -5,6 +5,7 @@
   "titleKey": "LVL_04_M1_TITLE",
   "size": { "w": 10, "h": 7 },
   "par": 10,
+  "spark": { "x": 0, "y": 4 },
   "mechanics": ["glass", "mirror", "rotor", "prism", "slot"],
   "pieces": [
     { "type": "source", "x": 2, "y": 6, "dir": "E", "fixed": true },

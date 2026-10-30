@@ -5,6 +5,7 @@
   "titleKey": "LVL_05_M3_TITLE",
   "size": { "w": 10, "h": 7 },
   "par": 10,
+  "spark": { "x": 7, "y": 5 },
   "mechanics": ["ice", "mirror", "prism", "glass", "slot"],
   "pieces": [
     { "type": "source", "x": 7, "y": 1, "dir": "W", "fixed": true },

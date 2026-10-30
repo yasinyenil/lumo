@@ -54,6 +54,21 @@ namespace Lumo.Core
 
         public int[] CopyStates() => (int[])_states.Clone();
 
+        /// <summary>The piece states a move would lead to, without making it (the hint's ghost); null when illegal.</summary>
+        public int[] StatesAfter(Move move)
+        {
+            var after = (int[])_states.Clone();
+            return Rules.Apply(Level, _cellToPiece, after, move) ? after : null;
+        }
+
+        /// <summary>Where a piece would stand in <paramref name="states"/> (StatesAfter); fixed pieces never move.</summary>
+        public (int x, int y) PositionIn(int[] states, int pieceIndex)
+        {
+            var p = Level.Pieces[pieceIndex];
+            if (!p.IsMobile) return (p.X, p.Y);
+            return (states[pieceIndex] % Width, states[pieceIndex] / Width);
+        }
+
         public bool TryApply(Move move)
         {
             var before = (int[])_states.Clone();

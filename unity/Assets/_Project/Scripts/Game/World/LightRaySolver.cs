@@ -50,10 +50,19 @@ namespace Lumo.Game.World
         /// <summary>The beam as world-space segments; a ray that stops or leaves the grid ends at the cell's edge.</summary>
         public static List<WorldRay> Rays(Board board, Transform root)
         {
-            var beam = board.Simulate();
-            var list = new List<WorldRay>(beam.Segments.Count);
-            foreach (var s in beam.Segments)
+            var list = new List<WorldRay>();
+            Rays(board, board.Simulate(), root, list);
+            return list;
+        }
+
+        /// <summary>Same, from a beam already traced, into a list the caller reuses (no allocation once it has grown).</summary>
+        public static void Rays(Board board, BeamResult beam, Transform root, List<WorldRay> list)
+        {
+            list.Clear();
+            var segments = beam.Segments;
+            for (int i = 0; i < segments.Count; i++)
             {
+                var s = segments[i];
                 float ex = s.EndX, ey = s.EndY;
                 if (s.End == BeamEnd.Blocked || s.End == BeamEnd.Exited)
                 {
@@ -64,7 +73,6 @@ namespace Lumo.Game.World
                 var to = root.TransformPoint(CellToLocal(board.Width, board.Height, ex, ey, BeamHeight));
                 list.Add(new WorldRay(from, to, s.Color, s.Intensity));
             }
-            return list;
         }
 
         /// <summary>Yaw (degrees) that turns a model facing -z towards a grid direction.</summary>

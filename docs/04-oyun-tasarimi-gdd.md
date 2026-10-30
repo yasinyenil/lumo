@@ -88,6 +88,20 @@ Mod, ayarlardan her zaman değiştirilebilir. Aynı cihazda birden fazla profil 
 3. Seviye 3 (sadece Keşif): Çözümü adım adım oynatır.
 İpuçları çözücüden (`Lumo.Core.Solver`) mevcut duruma göre canlı hesaplanır.
 
+Kademe, oyuncu hamle yapmadan ipucunu tekrar istedikçe yükselir (`LevelSession.HintTier`): 1. istek parçayı parlatır,
+2. istek parçanın doğru dönüşünü veya yerini pembe, yarı saydam bir "hayalet" olarak gösterir, 3. istek (yalnızca
+Hikâye) o adımı oyuncu yerine oynar; sonraki her istek bir sonraki adımı oynar. Oyuncunun kendi hamlesi, geri alma veya
+sıfırlama kademeyi başa döndürür. Macera ve Usta en fazla hayalete kadar gider; Usta'da her istek bir ipucu sayılır (ilk
+ücretsiz, sonra 15 toz). Hikâye'nin kendiliğinden gelen ipucu hiçbir zaman hamle oynamaz, en fazla hayaleti gösterir.
+
+## Kıvılcım (opsiyonel görev)
+Bazı seviyelerde boş bir hücrenin üstünde, ışın yüksekliğinde soluk bir kıvılcım süzülür. Denemenin herhangi bir anında
+ışın o hücreden geçerse kıvılcım parlar (ses + kısa titreşim); seviye çözülünce **toplanmış** sayılır, ilk seferde
+5 kristal tozu verir ve kaydedilir (`LevelRecord.Spark`). Geri alma onu söndürür ama "görüldü" bilgisini silmez. Par,
+yıldız, ipucu ve leaderboard etkilenmez; ışın kuralı değişmediği için sunucu ve sim-parity aynı kalır. Kıvılcım, en kısa
+çözüm oynanırken ışının hiç geçmediği bir hücreye konur: onu bulmak doğrudan yoldan sapmayı denemektir. Başarımlar:
+İlk Kıvılcım, Kıvılcım Avcısı (20).
+
 ## Ekonomi
 | Kaynak | Nasıl kazanılır | Nerede harcanır |
 |---|---|---|
@@ -106,9 +120,24 @@ Mod, ayarlardan her zaman değiştirilebilir. Aynı cihazda birden fazla profil 
 7 ada × 15 seviye = **105 seviye** + final sonrası 7 × 5 = 35 Usta seviyesi. Tamamen offline.
 
 ### Günlük Bulmaca
+> **v2: "Günlük Işık" (offline).** Bulmaca sunucudan gelmez, cihazda tarihten üretilir (`Lumo.Core.DailyPuzzle`, tohum =
+> takvim günü, SplitMix64): herkes aynı gün aynı bulmacayı alır, internet gerekmez. 02-05 çözülünce (ya da atlanınca) açılır,
+> yalnızca Ada 1–2 mekanikleri (ayna, dönen ayna, sis, duvar) kullanır, böylece ücretsiz adalarla oynanır. Zorluk haftaya
+> yayılır: Pzt–Sal hafif (par ~3), Çar–Per orta (~4–5), Cum–Cmt zorlu (~5–6), Pazar ustası (~7). Günün ilk çözümü
+> 20 kristal tozu; seri (art arda günler) haritada görünür, 7 gün `ACH_DAILY_7` "Haftanın Işığı". Bugün oynanmadıysa seri
+> dünkü sayıda kalır, sabah düşmez. Tarih cihazın yerel takvimidir. Online açılınca aynı üretici leaderboard'a bağlanır
+> (sunucu doğrulaması için TS portu ve sim-parity gerekir).
 - Sunucu her gün 00:00 UTC'de bir seviye yayınlar (önceden tasarlanmış havuzdan veya üretici + çözücü doğrulaması ile).
 - Herkese aynı bulmaca. Sonuç emoji ile paylaşılabilir: `Lumo #142 🔦 7 hamle ⭐⭐⭐`
 - Offline: Son 7 günün bulmacaları önbellektedir, oynanır ama skor ancak bağlantı gelince ve o günün penceresi kapanmadan (UTC+36 saat) gönderilir.
+
+### Gece Bulmacaları (v2.1)
+Final (07-15) çözülünce Lacivert Mağara'nın ada kartında **Gece Bulmacaları** bölümü açılır; harita bunu bir kez
+bildirir. 8 seviye (`06-N1`..`06-N8`), her modda açık, sırayla. Yeni kural yoktur: karanlık köşeler (en fazla kısık),
+Sisli (en fazla yumuşak) ve kısma düğmesi öne çıkar; "ışığını gerektiği kadar yak" fikri. Sisli açılış sahnesiyle
+(DLG_06_NIGHT) karşılar, son bulmacadan sonra kapanış sahnesi (DLG_06_NIGHT_END) gelir. Bulmaca oynanırken sahneye
+"gece" görüntüsü iner (koyu, mavi; yanan fenerler bloom ile daha çok parlar). Gece sonuçları leaderboard'a gitmez;
+yıldızları toplam yıldıza sayılır. Seviyeler `tools/level-gen` ile üretildi; başarım: Gece Bekçisi.
 
 ### Haftalık Meydan Okuma
 Pazartesi açılan 5 seviyelik zor bir set. Toplam skor leaderboard'a gider. Derecelere göre rozet (Altın %1, Gümüş %10, Bronz %30).
@@ -119,16 +148,26 @@ Pazartesi açılan 5 seviyelik zor bir set. Toplam skor leaderboard'a gider. Der
 - 13 yaş altı profillerde düello ebeveyn kapısı arkasındadır.
 
 ### Aile Modu
-Tek cihazda 2–4 profil sırayla aynı seviyeyi oynar; en az hamle kazanır. Tamamen offline.
+Tek cihazda 2–4 profil sırayla aynı seviyeyi oynar; en az hamle kazanır. Tamamen offline. Bir cihazda en fazla
+**4 oyuncu** olabilir (`Profiles.Max`); dördüncüden sonra "Oyuncu ekle" kartı görünmez.
 
 ### Seviye Editörü (yayın sonrası)
 Yerel olarak seviye kurma, çözücü "çözülebilir" onayı verince kaydetme. Paylaşım sadece 13+ ve moderasyonlu (bkz. `10-cocuk-guvenligi-gizlilik.md`).
+
+**v2.1 "Atölye" (uygulandı, yalnız yerel):** haritadaki Atölye düğmesi, 6 tasarım yuvası, 7×5 tahta, en fazla 14 parça.
+Araçlar: Lumo, fener, ayna, sabit ayna, dönen ayna, prizma, kaya, sis, sil. Boş hücreye dokunmak seçili parçayı koyar;
+aynı türden parçaya dokunmak onu çevirir (Lumo ve prizma döner, ayna çevrilir, dönen ayna dört görünüm arasında geçer),
+başka araçla dokunmak değiştirir. Her değişiklikten sonra çözücü (ana thread dışında) durumu yazar: eksik parça, fener
+zaten yanıyor, ışık ulaşamıyor ya da "Çözülebilir! En az N hamle". "Dene" tasarımı normal bir seviye gibi oynatır; yıldız
+gösterilir ama kaydedilmez, toz verilmez (`Progression.Preview`). Tasarımlar kayıt dosyasında durur; paylaşım, isim
+yazma, sunucu yok (`Lumo.Core.Workshop`).
 
 ## İlerleme ve kilitler
 - Ada içinde seviyeler doğrusal açılır, ancak takılan oyuncuya **2 seviye atlama hakkı** verilir (adanın son seviyesi atlanamaz; atlanan seviye sonradan çözülürse hak geri gelir).
 - Usta seviyeleri (`AA-M1..M5`) sadece Usta modunda, final (7-15) çözüldükten sonra ve her adada sırayla açılır; atlanamaz.
 - Hikaye sahneleri seviye eşiğine bağlıdır (bkz. `03-diyalog-senaryosu.md`).
-- İlk 2 ada ücretsiz; Ada 3–7 "Tüm Adalar" satın alımıyla açılır (bkz. `11-monetizasyon.md`). Günlük bulmaca ve düello herkese ücretsizdir.
+- İlk 2 ada ücretsiz; Ada 3–7 "Tüm Adalar" satın alımıyla açılır (bkz. `11-monetizasyon.md`). v2'de mağaza olmadığı
+  için (`store_enabled` kapalı) Ada 3–7 herkese açıktır. Günlük bulmaca ve düello herkese ücretsizdir.
 
 ## Başarımlar (örnek)
 | Kod | Ad | Koşul |
@@ -139,5 +178,13 @@ Yerel olarak seviye kurma, çözücü "çözülebilir" onayı verince kaydetme. 
 | ACH_DAILY_7 | Haftanın Işığı | 7 gün üst üste günlük bulmaca |
 | ACH_FRIEND | Işık Paylaşımı | İlk düelloyu tamamla |
 | ACH_FINALE | Alacakaranlık | Oyunu bitir |
+
+**v2 albümü (`Lumo.Core.Achievements`, 22 çıkartma):** İlk Işık; her adanın feneri (7); Alacakaranlık (final); Kendi
+Yolum (bir adanın 15 bulmacası da ipucusuz, `LevelRecord.NoHint`); Ayna Ustası; 100 ve 300 yıldız; ilk Usta seviyesi ve
+35 Usta seviyesi; ilk Günlük Işık, 7 gün üst üste, 30 Günlük Işık; aynı anda 500 toz; ilk kostüm, dört toz kostümü;
+kıyının 8 yeri dolu; yedi hatıra kıyıda. Her başarım profil durumuna bakan bir koşuldur ve her ilerlemeden sonra
+(seviye, günlük, alışveriş, kıyı) yeniden denetlenir; eski kayıtlar hak ettiklerini kaçırmaz. Düello başarımı (ACH_FRIEND)
+online açılınca eklenir. Haritadaki **Albüm** düğmesi hepsini gösterir: kazanılanlar renkli, diğerleri kilitli ve
+hedefiyle.
 
 Başarımlar isteğe bağlı olarak Game Center / Play Games'e de yansıtılır.

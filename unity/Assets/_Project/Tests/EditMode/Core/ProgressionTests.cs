@@ -309,6 +309,8 @@ namespace Lumo.Core.Tests
         {
             var save = new SaveData { ActiveProfileId = "p1", AllIslands = true };
             save.Settings.ReducedMotion = true;
+            save.Settings.Haptics = false;
+            save.Settings.ColorVision = 2;
             save.Settings.Language = "en";
             var p = Progression.NewProfile("p1", "NICK_07", AgeBand.ThirteenPlus);
             p.Mode = PlayMode.Master;
@@ -342,6 +344,8 @@ namespace Lumo.Core.Tests
             Assert.AreEqual(Move.Slide(3, Dir.W), p.PendingScores[0].Solution[2]);
             Assert.IsTrue(back.AllIslands);
             Assert.IsTrue(back.Settings.ReducedMotion);
+            Assert.IsFalse(back.Settings.Haptics);
+            Assert.AreEqual(2, back.Settings.ColorVision);
             Assert.AreEqual("en", back.Settings.Language);
         }
 
