@@ -88,6 +88,12 @@ Mod, ayarlardan her zaman değiştirilebilir. Aynı cihazda birden fazla profil 
 3. Seviye 3 (sadece Keşif): Çözümü adım adım oynatır.
 İpuçları çözücüden (`Lumo.Core.Solver`) mevcut duruma göre canlı hesaplanır.
 
+Kademe, oyuncu hamle yapmadan ipucunu tekrar istedikçe yükselir (`LevelSession.HintTier`): 1. istek parçayı parlatır,
+2. istek parçanın doğru dönüşünü veya yerini pembe, yarı saydam bir "hayalet" olarak gösterir, 3. istek (yalnızca
+Hikâye) o adımı oyuncu yerine oynar; sonraki her istek bir sonraki adımı oynar. Oyuncunun kendi hamlesi, geri alma veya
+sıfırlama kademeyi başa döndürür. Macera ve Usta en fazla hayalete kadar gider; Usta'da her istek bir ipucu sayılır (ilk
+ücretsiz, sonra 15 toz). Hikâye'nin kendiliğinden gelen ipucu hiçbir zaman hamle oynamaz, en fazla hayaleti gösterir.
+
 ## Ekonomi
 | Kaynak | Nasıl kazanılır | Nerede harcanır |
 |---|---|---|

@@ -205,3 +205,6 @@ UI_SHORE_ITEM_PALM	Palmiye	Palm Tree
 UI_SHORE_ITEM_LAMP	Fener Direği	Lamp Post
 UI_SHORE_ITEM_CRAB	Yengeç	Crab
 UI_PROFILE_FULL	Bu cihazda en fazla {max} oyuncu olabilir.	This device can have up to {max} players.
+UI_HINT_GHOST	Soluk parça doğru yönü gösteriyor.	The faint piece shows the right way.
+UI_HINT_GHOST_MORE	Soluk parça doğru yönü gösteriyor. Bir daha dokunursan bu adımı ben yaparım!	The faint piece shows the right way. Tap again and I will do this step!
+UI_HINT_STEP	Bu adımı senin için yaptım. Sıradakini de ister misin?	I did this step for you. Want the next one too?

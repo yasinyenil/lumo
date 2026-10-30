@@ -52,6 +52,16 @@ namespace Lumo.Game.Flow
 
         public int MoveCount => _moves.Count;
         public int HintsUsed { get; private set; }
+
+        /// <summary>
+        /// How far the hints at this position have gone (docs/04 "İpucu sistemi"): 0 none, 1 the next piece glows,
+        /// 2 its ghost shows the right turn or place, 3 (Hikâye only) the step is played for the player. Asking again
+        /// without moving goes one further; the player's own move starts over at 1.
+        /// </summary>
+        public int HintTier { get; private set; }
+
+        /// <summary>The highest tier this mode reaches: playing steps for the player is for Hikâye only.</summary>
+        public int MaxHintTier => Profile.Mode == PlayMode.Explore ? 3 : 2;
         public bool Solved { get; private set; }
         public LevelOutcome Outcome { get; private set; }
 
@@ -63,11 +73,14 @@ namespace Lumo.Game.Flow
         }
 
         /// <summary>Applies a move; on the solving move records the result in the profile.</summary>
-        public bool TryMove(Move move)
+        /// <param name="fromHint">The tier-3 hint played it: the hint tier stays, so the next hint plays the next step.</param>
+        public bool TryMove(Move move, bool fromHint = false)
         {
             if (Solved || !Board.TryApply(move)) return false;
             _moves.Add(move);
+            int tier = HintTier;
             Active();
+            if (fromHint) HintTier = tier;
             if (Board.IsSolved)
             {
                 Solved = true;
@@ -99,6 +112,7 @@ namespace Lumo.Game.Flow
         {
             IdleMs = 0;
             _autoHintGiven = false;
+            HintTier = 0;
         }
 
         /// <summary>Hikâye offers a hint by itself after the configured idle time, once per pause.</summary>
@@ -124,6 +138,7 @@ namespace Lumo.Game.Flow
         HintAccess Grant(HintAccess access)
         {
             HintsUsed++;
+            if (HintTier < MaxHintTier) HintTier++;
             _autoHintGiven = false;
             return access;
         }

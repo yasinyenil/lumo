@@ -197,6 +197,7 @@ namespace Lumo.Game.World
             _tweens.Clear();
             _celebrateAt = -1f;
             _celebrate = 0f;
+            _ghost = null; // destroyed with the board root
             if (_burst != null) _burst.Clear();
         }
 
@@ -409,6 +410,7 @@ namespace Lumo.Game.World
         public void Refresh(int hintPiece, int selected, float pulse, bool animate = true)
         {
             if (_board == null) return;
+            ClearGhost();
             bool first = !animate;
             bool motion = animate && !ReducedMotion;
             var beam = _board.Simulate();
@@ -423,21 +425,15 @@ namespace Lumo.Game.World
                     Place(go.Root, Cell(mx, my), motion);
                 }
                 int st = _board.GetState(i);
+                var yaw = TurnYaw(p, st);
+                if (yaw.HasValue) Face(go.Turn, yaw.Value, motion);
                 switch (p.Type)
                 {
-                    case PieceType.Mirror:
-                        Face(go.Turn, st == 0 ? -45f : 45f, motion);
-                        break;
                     case PieceType.Rotor:
-                        Face(go.Turn, RotorState.Orientation(st) == 0 ? -45f : 45f, motion);
                         WorldKit.SetColor(go.Own, RotorState.IsRunning(st) ? Pal.Of(Pal.Orange) : Pal.Of(Pal.Wood));
-                        break;
-                    case PieceType.Prism:
-                        Face(go.Turn, LightRaySolver.YawFor((Dir)st), motion);
                         break;
                     case PieceType.Source:
                     {
-                        Face(go.Turn, LightRaySolver.YawFor(SourceState.Facing(st)), motion);
                         float k = Strength(SourceState.Intensity(st));
                         WorldKit.SetColor(go.Own, Color.Lerp(new Color(0.55f, 0.5f, 0.42f), Pal.Of(Pal.LumoYellow), 0.35f + 0.65f * k));
                         break;
@@ -528,6 +524,54 @@ namespace Lumo.Game.World
                 }
                 _lit[i] = now;
             }
+        }
+
+        /// <summary>How a piece's turning part faces in a state, or null for pieces that do not turn.</summary>
+        static float? TurnYaw(PieceData p, int state)
+        {
+            switch (p.Type)
+            {
+                case PieceType.Mirror: return state == 0 ? -45f : 45f;
+                case PieceType.Rotor: return RotorState.Orientation(state) == 0 ? -45f : 45f;
+                case PieceType.Prism: return LightRaySolver.YawFor((Dir)state);
+                case PieceType.Source: return LightRaySolver.YawFor(SourceState.Facing(state));
+                default: return null;
+            }
+        }
+
+        GameObject _ghost;
+
+        /// <summary>
+        /// The second hint tier (docs/04 "İpucu sistemi"): a faint copy of the piece as it should be, turned or moved,
+        /// standing over the real one. It goes away with the next redraw (any move, undo or new hint).
+        /// </summary>
+        /// <param name="states">Board.StatesAfter of the hinted move.</param>
+        public void ShowGhost(int piece, int[] states)
+        {
+            ClearGhost();
+            if (_board == null || states == null || piece < 0 || piece >= _pieces.Count) return;
+            var p = _board.Level.Pieces[piece];
+            var src = _pieces[piece].Root;
+            _ghost = Object.Instantiate(src.gameObject, src.parent);
+            _ghost.name = "Hint Ghost";
+            foreach (var c in _ghost.GetComponentsInChildren<Collider>()) Object.Destroy(c);
+            foreach (var m in _ghost.GetComponentsInChildren<MirrorController>()) Object.Destroy(m);
+            var look = _kit.Colored(_kit.tintTransparent, new Color(1f, 0.62f, 0.95f, 0.5f));
+            foreach (var r in _ghost.GetComponentsInChildren<Renderer>()) r.sharedMaterial = look;
+
+            var (x, y) = _board.PositionIn(states, piece);
+            _ghost.transform.localPosition = Cell(x, y) + Vector3.up * 0.04f;
+            _ghost.transform.localScale = Vector3.one;
+            var turn = _ghost.transform.Find("Turn");
+            var yaw = TurnYaw(p, states[piece]);
+            if (turn != null && yaw.HasValue) turn.localRotation = Quaternion.Euler(0f, yaw.Value, 0f);
+            if (!ReducedMotion) _tweens.Pop(_ghost.transform, 0.15f, 0.3f);
+        }
+
+        void ClearGhost()
+        {
+            if (_ghost != null) Object.Destroy(_ghost);
+            _ghost = null;
         }
 
         LightColor LitColor(BeamResult beam, int piece)
