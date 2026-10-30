@@ -529,6 +529,7 @@ namespace Lumo.UI
             LumoArt.Worn = Wardrobe.Worn(Profile);
             if (world.Shore != null) bar.Add(Ui.Button(T("UI_SHORE_TITLE"), ShowShore, IconKind.Home, "btn--paper"));
             bar.Add(Ui.Button(T("UI_WARDROBE_TITLE"), OpenWardrobe, IconKind.Star, "btn--paper"));
+            bar.Add(Ui.Button(T("UI_ALBUM_TITLE"), OpenAlbum, IconKind.Check, "btn--paper"));
             bar.Add(Ui.Box("grow"));
             bar.Add(Ui.Chip(IconKind.Star, Progression.TotalStars(Profile).ToString()));
             bar.Add(Ui.Chip(IconKind.Dust, Profile.Dust.ToString(), Palette.Sky));
@@ -661,7 +662,64 @@ namespace Lumo.UI
         {
             if (Shore.Place(Profile, slot, id)) Persist();
             ShowShore();
+            Announce(Achievements.Update(Profile));
         }
+
+        /// <summary>Achievements earned outside a level (shop, shore) appear as a toast; the save keeps them.</summary>
+        void Announce(List<string> earned)
+        {
+            if (earned.Count == 0) return;
+            Persist();
+            Toast(_loc.Get("UI_RESULT_ACHIEVEMENT", ("name", T(Achievements.Find(earned[earned.Count - 1]).NameKey))));
+        }
+
+        // ------------------------------------------------------------------------------------------------------
+        // Sticker album (docs/04 "Başarımlar"): every achievement, earned ones in color, the rest with their goal.
+
+        void OpenAlbum()
+        {
+            var (_, card) = OpenModal("sheet");
+            card.AddToClassList("picker");
+            var header = Ui.Box("row");
+            header.Add(Ui.Text(T("UI_ALBUM_TITLE"), "t-title", "t-accent", "grow"));
+            header.Add(Ui.Chip(IconKind.Star, _loc.Get("UI_ALBUM_COUNT", ("done", Achievements.EarnedCount(Profile)), ("total", Achievements.All.Length))));
+            header.Add(Ui.IconButton(IconKind.Close, CloseOverlay, "btn--round"));
+            card.Add(header);
+
+            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            scroll.style.flexShrink = 1f;
+            var grid = Ui.Box("picker-grid");
+            foreach (var a in Achievements.All)
+            {
+                bool earned = Profile.Achievements.Contains(a.Id);
+                var cell = Ui.Box("sticker");
+                if (earned) cell.AddToClassList("sticker--earned");
+                var badge = Ui.Box("sticker__badge");
+                badge.style.backgroundColor = earned ? StickerColor(a.Group) : Palette.WithAlpha(Palette.Muted, 0.35f);
+                badge.Add(new Icon(earned ? StickerIcon(a.Group) : IconKind.Lock, Palette.White));
+                cell.Add(badge);
+                cell.Add(Ui.Text(T(a.NameKey), "t-heading", "t-center"));
+                cell.Add(Ui.Text(T(a.DescriptionKey), "t-small", "t-center"));
+                grid.Add(cell);
+            }
+            scroll.Add(grid);
+            card.Add(scroll);
+        }
+
+        static IconKind StickerIcon(AchievementGroup group) =>
+            group == AchievementGroup.Story ? IconKind.SunBright
+            : group == AchievementGroup.Stars ? IconKind.Star
+            : group == AchievementGroup.Master ? IconKind.Clock
+            : group == AchievementGroup.Daily ? IconKind.SunSoft
+            : IconKind.Dust;
+
+        static Color StickerColor(AchievementGroup group) =>
+            group == AchievementGroup.Story ? Palette.Hex(0xF29C38)
+            : group == AchievementGroup.Stars ? Palette.Hex(0xF5C04A)
+            : group == AchievementGroup.Master ? Palette.Hex(0x9B7FD4)
+            : group == AchievementGroup.Daily ? Palette.Hex(0x3DB39E)
+            : Palette.Hex(0x5FA8E8);
 
         void OpenWardrobe()
         {
@@ -701,6 +759,7 @@ namespace Lumo.UI
             if (_view == View.Shore) ShowShore();
             else ShowMap();
             OpenWardrobe();
+            Announce(Achievements.Update(Profile));
         }
 
         /// <summary>Spending dust always asks first: a child's mis-tap must not empty the jar (docs/10).</summary>

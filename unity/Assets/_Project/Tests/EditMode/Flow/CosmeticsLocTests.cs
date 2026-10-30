@@ -13,5 +13,16 @@ namespace Lumo.Game.Flow.Tests
             foreach (var c in Wardrobe.All) Assert.IsTrue(loc.Has(c.NameKey), c.NameKey);
             foreach (var i in Shore.All) Assert.IsTrue(loc.Has(i.NameKey), i.NameKey);
         }
+
+        [Test]
+        public void EveryAchievementHasANameAndAGoal()
+        {
+            var loc = Repo.Loc();
+            foreach (var a in Achievements.All)
+            {
+                Assert.IsTrue(loc.Has(a.NameKey), a.NameKey);
+                Assert.IsTrue(loc.Has(a.DescriptionKey), a.DescriptionKey);
+            }
+        }
     }
 }

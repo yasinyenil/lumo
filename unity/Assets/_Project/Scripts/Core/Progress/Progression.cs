@@ -64,7 +64,8 @@ namespace Lumo.Core
         }
 
         /// <summary>Records a solved level. <paramref name="solution"/> is the move list the player made.</summary>
-        public static LevelOutcome Complete(ProfileData profile, LevelData level, IReadOnlyList<Move> solution, int timeMs)
+        /// <param name="hintsUsed">Hints asked for on the way; a solve without any counts towards ACH_NO_HINT.</param>
+        public static LevelOutcome Complete(ProfileData profile, LevelData level, IReadOnlyList<Move> solution, int timeMs, int hintsUsed = 0)
         {
             if (profile == null) throw new ArgumentNullException(nameof(profile));
             if (level == null) throw new ArgumentNullException(nameof(level));
@@ -80,6 +81,7 @@ namespace Lumo.Core
             }
             record.Solved = true;
             record.Skipped = false;
+            if (hintsUsed == 0) record.NoHint = true;
 
             if (profile.Mode != PlayMode.Explore && level.Par >= 0)
             {
@@ -121,20 +123,8 @@ namespace Lumo.Core
             }
 
             profile.Dust += outcome.DustEarned;
-            CheckAchievements(profile, level.Id, outcome);
+            outcome.NewAchievements.AddRange(Achievements.Update(profile));
             return outcome;
-        }
-
-        static void CheckAchievements(ProfileData profile, string levelId, LevelOutcome outcome)
-        {
-            void Grant(string id)
-            {
-                if (profile.Achievements.Add(id)) outcome.NewAchievements.Add(id);
-            }
-
-            if (levelId == LevelId(1, 1)) Grant(AchFirstLight);
-            if (levelId == LevelId(IslandCount, LevelsPerIsland)) Grant(AchFinale);
-            if (IslandStars(profile, 1) >= LevelsPerIsland * 3) Grant(AchMirrorMaster);
         }
 
         public static int TotalStars(ProfileData profile)

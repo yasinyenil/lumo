@@ -86,7 +86,7 @@ namespace Lumo.Game.Flow
                 Solved = true;
                 Outcome = IsDaily
                     ? DailyProgress.Complete(Profile, Level, _moves, ElapsedMs)
-                    : Progression.Complete(Profile, Level, _moves, ElapsedMs);
+                    : Progression.Complete(Profile, Level, _moves, ElapsedMs, HintsUsed);
             }
             return true;
         }

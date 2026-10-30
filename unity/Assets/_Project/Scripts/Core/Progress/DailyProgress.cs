@@ -72,8 +72,7 @@ namespace Lumo.Core
             record.Stars = Math.Max(record.Stars, outcome.Stars);
 
             profile.Dust += outcome.DustEarned;
-            if (Streak(profile, day) >= StreakForAchievement && profile.Achievements.Add(AchDaily7))
-                outcome.NewAchievements.Add(AchDaily7);
+            outcome.NewAchievements.AddRange(Achievements.Update(profile));
             return outcome;
         }
     }

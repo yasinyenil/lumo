@@ -208,3 +208,47 @@ UI_PROFILE_FULL	Bu cihazda en fazla {max} oyuncu olabilir.	This device can have 
 UI_HINT_GHOST	Soluk parça doğru yönü gösteriyor.	The faint piece shows the right way.
 UI_HINT_GHOST_MORE	Soluk parça doğru yönü gösteriyor. Bir daha dokunursan bu adımı ben yaparım!	The faint piece shows the right way. Tap again and I will do this step!
 UI_HINT_STEP	Bu adımı senin için yaptım. Sıradakini de ister misin?	I did this step for you. Want the next one too?
+UI_ALBUM_TITLE	Albüm	Album
+UI_ALBUM_COUNT	{done} / {total}	{done} / {total}
+UI_ACH_FIRST_LIGHT_DESC	İlk bulmacayı çöz.	Solve the first puzzle.
+UI_ACH_ISLAND_1	Mercan Feneri	Coral Lighthouse
+UI_ACH_ISLAND_1_DESC	Kırmızı Mercan adasının fenerini yak.	Light Red Coral's lighthouse.
+UI_ACH_ISLAND_2	Hasat Feneri	Harvest Lighthouse
+UI_ACH_ISLAND_2_DESC	Turuncu Hasat adasının fenerini yak.	Light Orange Harvest's lighthouse.
+UI_ACH_ISLAND_3	Kum Feneri	Sand Lighthouse
+UI_ACH_ISLAND_3_DESC	Sarı Kum adasının fenerini yak.	Light Yellow Sands' lighthouse.
+UI_ACH_ISLAND_4	Orman Feneri	Forest Lighthouse
+UI_ACH_ISLAND_4_DESC	Yeşil Orman adasının fenerini yak.	Light Green Forest's lighthouse.
+UI_ACH_ISLAND_5	Buzul Feneri	Glacier Lighthouse
+UI_ACH_ISLAND_5_DESC	Mavi Buzul adasının fenerini yak.	Light Blue Glacier's lighthouse.
+UI_ACH_ISLAND_6	Mağara Feneri	Cave Lighthouse
+UI_ACH_ISLAND_6_DESC	Lacivert Mağara adasının fenerini yak.	Light Indigo Cave's lighthouse.
+UI_ACH_ISLAND_7	Saat Feneri	Clock Lighthouse
+UI_ACH_ISLAND_7_DESC	Mor Saat Kulesi adasının fenerini yak.	Light Purple Clock Tower's lighthouse.
+UI_ACH_FINALE_DESC	Yedi adanın dengesini yeniden kur.	Rebuild the seven islands' balance.
+UI_ACH_NO_HINT	Kendi Yolum	My Own Way
+UI_ACH_NO_HINT_DESC	Bir adanın 15 bulmacasını da ipucusuz çöz.	Solve all 15 puzzles of an island without a hint.
+UI_ACH_MIRROR_MASTER_DESC	Kırmızı Mercan adasında 45 yıldız topla.	Collect 45 stars on Red Coral.
+UI_ACH_STARS_100	Yıldız Toplayıcı	Star Collector
+UI_ACH_STARS_100_DESC	Toplam 100 yıldız topla.	Collect 100 stars in all.
+UI_ACH_STARS_300	Gökyüzü Dolu	Sky Full of Stars
+UI_ACH_STARS_300_DESC	Toplam 300 yıldız topla.	Collect 300 stars in all.
+UI_ACH_MASTER_FIRST	Usta Adayı	Master in Training
+UI_ACH_MASTER_FIRST_DESC	Bir Usta seviyesi çöz.	Solve a Master level.
+UI_ACH_MASTER_ALL	Büyük Usta	Grand Master
+UI_ACH_MASTER_ALL_DESC	35 Usta seviyesinin hepsini çöz.	Solve all 35 Master levels.
+UI_ACH_DAILY_1	Günaydın Işık	Good Morning Light
+UI_ACH_DAILY_1_DESC	İlk Günlük Işık bulmacanı çöz.	Solve your first Daily Light.
+UI_ACH_DAILY_7_DESC	7 gün üst üste Günlük Işık çöz.	Solve the Daily Light 7 days in a row.
+UI_ACH_DAILY_30	Işık Takvimi	Light Calendar
+UI_ACH_DAILY_30_DESC	30 Günlük Işık bulmacası çöz.	Solve 30 Daily Light puzzles.
+UI_ACH_DUST_500	Toz Kavanozu	Dust Jar
+UI_ACH_DUST_500_DESC	Aynı anda 500 kristal tozun olsun.	Hold 500 crystal dust at once.
+UI_ACH_COSTUME	Yeni Görünüm	New Look
+UI_ACH_COSTUME_DESC	Lumo'ya bir kostüm al.	Get Lumo a costume.
+UI_ACH_WARDROBE	Dolu Dolap	Full Wardrobe
+UI_ACH_WARDROBE_DESC	Kristal tozuyla alınan dört kostümün hepsini topla.	Collect all four crystal dust costumes.
+UI_ACH_SHORE_FULL	Şenlikli Kıyı	Festive Shore
+UI_ACH_SHORE_FULL_DESC	Lumo'nun Kıyısı'ndaki 8 yerin hepsini süsle.	Decorate all 8 spots on Lumo's Shore.
+UI_ACH_KEEPSAKES	Hatıra Koleksiyonu	Keepsake Collection
+UI_ACH_KEEPSAKES_DESC	Yedi adanın hatırasını kıyıya birlikte koy.	Put all seven islands' keepsakes on the shore together.

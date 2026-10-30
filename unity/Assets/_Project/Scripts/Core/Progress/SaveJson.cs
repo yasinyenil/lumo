@@ -85,6 +85,7 @@ namespace Lumo.Core
                         ["version"] = (long)r.Version,
                         ["skipped"] = r.Skipped,
                         ["threeStarRewarded"] = r.ThreeStarRewarded,
+                        ["noHint"] = r.NoHint,
                     };
                 }
 
@@ -208,6 +209,7 @@ namespace Lumo.Core
                             Version = (int)Long(r, "version", 0),
                             Skipped = Bool(r, "skipped", false),
                             ThreeStarRewarded = Bool(r, "threeStarRewarded", false),
+                            NoHint = Bool(r, "noHint", false),
                         };
                     }
                 }

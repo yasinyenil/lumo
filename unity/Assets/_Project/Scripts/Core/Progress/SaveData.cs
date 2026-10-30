@@ -42,6 +42,9 @@ namespace Lumo.Core
         public bool Skipped { get; set; }
 
         public bool ThreeStarRewarded { get; set; }
+
+        /// <summary>Solved at least once without asking for a hint (ACH_NO_HINT).</summary>
+        public bool NoHint { get; set; }
     }
 
     /// <summary>One day's "Günlük Işık" result; the key in ProfileData.Dailies is the date ("2026-10-30").</summary>
