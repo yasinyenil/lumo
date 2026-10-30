@@ -262,3 +262,31 @@ UI_MAP_NIGHT_OPEN	Gece Bulmacaları açıldı! Sisli seni Lacivert Mağara'da be
 UI_LEVEL_NIGHT_NUMBER	Gece {number}	Night {number}
 UI_ACH_NIGHT	Gece Bekçisi	Night Keeper
 UI_ACH_NIGHT_DESC	Sekiz Gece Bulmacasının hepsini çöz.	Solve all eight Night Puzzles.
+UI_WORKSHOP_TITLE	Atölye	Workshop
+UI_WORKSHOP_INTRO	Kendi bulmacanı kur! Tasarımların yalnızca bu cihazda kalır.	Build your own puzzles! Your designs stay on this device.
+UI_WORKSHOP_SLOT	Tasarım {number}	Design {number}
+UI_WORKSHOP_EMPTY	Boş	Empty
+UI_WORKSHOP_PIECES	{count} parça	{count} pieces
+UI_WORKSHOP_NEW	Başla	Start
+UI_WORKSHOP_EDIT	Düzenle	Edit
+UI_WORKSHOP_CLEAR	Temizle	Clear
+UI_WORKSHOP_CLEAR_CONFIRM	Bu tasarımdaki bütün parçalar kaldırılsın mı?	Remove every piece from this design?
+UI_WORKSHOP_PLAY	Dene	Try it
+UI_WORKSHOP_BACK	Atölyeye dön	Back to the Workshop
+UI_WORKSHOP_CHECKING	Bakılıyor…	Checking…
+UI_WORKSHOP_OK	Çözülebilir! En az {par} hamle.	Solvable! At least {par} moves.
+UI_WORKSHOP_NOSOURCE	Lumo'yu koy.	Place Lumo.
+UI_WORKSHOP_NOLAMP	Bir fener koy.	Place a lamp.
+UI_WORKSHOP_NOMOVABLE	Dönen bir parça koy (ayna, dönen ayna, prizma).	Add a piece that turns (mirror, turning mirror, prism).
+UI_WORKSHOP_ALREADYSOLVED	Fener şimdiden yanıyor; bir aynayı çevir.	The lamp is already lit; turn a mirror.
+UI_WORKSHOP_UNSOLVABLE	Işık fenere ulaşamıyor.	The light cannot reach the lamp.
+UI_WORKSHOP_NOT_READY	Önce tasarım çözülebilir olmalı.	The design needs to be solvable first.
+UI_TOOL_SOURCE	Lumo	Lumo
+UI_TOOL_LAMP	Fener	Lamp
+UI_TOOL_MIRROR	Ayna	Mirror
+UI_TOOL_FIXEDMIRROR	Sabit ayna	Fixed mirror
+UI_TOOL_ROTOR	Dönen ayna	Turning mirror
+UI_TOOL_PRISM	Prizma	Prism
+UI_TOOL_WALL	Kaya	Rock
+UI_TOOL_FOG	Sis	Fog
+UI_TOOL_ERASE	Sil	Erase

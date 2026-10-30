@@ -141,6 +141,7 @@ namespace Lumo.Core
                     ["achievements"] = achievements,
                     ["seenScenes"] = seen,
                     ["pendingScores"] = pending,
+                    ["workshop"] = p.Workshop.ConvertAll(l => (object)Workshop.Encode(l)),
                 });
             }
 
@@ -241,6 +242,10 @@ namespace Lumo.Core
                     if (a is string id) profile.Achievements.Add(id);
                 foreach (var sc in List(p, "seenScenes"))
                     if (sc is string scene) profile.SeenScenes.Add(scene);
+
+                foreach (var wo in List(p, "workshop"))
+                    if (wo is Dictionary<string, object> w && Workshop.Decode(w) is LevelData design)
+                        Workshop.Store(profile, design);
 
                 foreach (var so2 in List(p, "pendingScores"))
                 {
