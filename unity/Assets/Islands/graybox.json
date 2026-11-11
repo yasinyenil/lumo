@@ -1,0 +1,13 @@
+{
+  "id": "graybox",
+  "zones": [
+    { "id": "kiyi" },
+    { "id": "koy", "opensWith": "gb-c4" }
+  ],
+  "clues": [
+    { "id": "gb-c1", "kind": "track", "zone": "kiyi", "needsLight": true },
+    { "id": "gb-c2", "kind": "track", "zone": "kiyi", "needsLight": true, "after": "gb-c1" },
+    { "id": "gb-c3", "kind": "track", "zone": "kiyi", "needsLight": true, "after": "gb-c2" },
+    { "id": "gb-c4", "kind": "sign", "zone": "kiyi", "needsLight": true, "after": "gb-c3" }
+  ]
+}
