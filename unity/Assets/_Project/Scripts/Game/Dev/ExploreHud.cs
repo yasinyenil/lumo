@@ -32,12 +32,18 @@ namespace Lumo.Game.Dev
 
         void Start()
         {
-            if (director != null) director.Changed += OnChanged;
+            if (director == null) return;
+            director.Changed += OnChanged;
+            director.Asked += OnAsked;
         }
+
+        void OnAsked(QuestData quest) => Toast("\"Bring me: " + string.Join(", ", quest.Needs) + "\"");
 
         void OnDestroy()
         {
-            if (director != null) director.Changed -= OnChanged;
+            if (director == null) return;
+            director.Changed -= OnChanged;
+            director.Asked -= OnAsked;
         }
 
         void OnChanged(WorldChange change)
@@ -47,6 +53,10 @@ namespace Lumo.Game.Dev
                 case WorldChangeKind.ClueFound: Toast("Clue found: " + change.Id); break;
                 case WorldChangeKind.ZoneOpened: Toast("The way to '" + change.Id + "' is open!"); break;
                 case WorldChangeKind.ZoneEntered: Toast("Entered: " + change.Id); break;
+                case WorldChangeKind.ItemGained: Toast("+ " + change.Id); break;
+                case WorldChangeKind.Crafted: Toast("Made: " + change.Id + "!"); break;
+                case WorldChangeKind.OddMix: Toast("Odd Mix! (" + change.Id + ")"); break;
+                case WorldChangeKind.QuestDone: Toast("Quest done: " + change.Id); break;
             }
         }
 
@@ -83,16 +93,19 @@ namespace Lumo.Game.Dev
             if (director != null && director.State != null)
             {
                 string gait = motor == null || motor.Speed < 0.1f ? "standing" : motor.Running ? "running" : "walking";
-                string state = director.State.IsComplete ? "all zones open" : $"clues {director.State.Found.Count}/{director.Island.Clues.Count}";
+                string state = director.State.IsComplete ? "island complete!" : $"clues {director.State.Found.Count}/{director.Island.Clues.Count}";
                 GUI.color = Color.white;
                 GUI.Label(new Rect(30 * u, 24 * u, Screen.width, 40 * u), $"zone: {director.State.Zone}   {state}   {gait}", _label);
+                var bag = director.State.Bag();
+                string carried = bag.Count == 0 ? "empty" : string.Join("  ", bag.ConvertAll(p => p.Key + " x" + p.Value));
+                GUI.Label(new Rect(30 * u, 100 * u, Screen.width, 40 * u), $"bag: {carried}   odd mixes: {director.State.OddMixes.Count}", _label);
                 GUI.Label(new Rect(30 * u, 62 * u, Screen.width, 40 * u), "WASD move (Shift walk) · Space light · IJKL aim · E use · H help", _label);
             }
 
             if (_toast != null && Time.time < _toastUntil)
             {
                 GUI.color = new Color(1f, 0.9f, 0.5f);
-                GUI.Label(new Rect(0, 130 * u, Screen.width, 50 * u), _toast, _center);
+                GUI.Label(new Rect(0, 160 * u, Screen.width, 50 * u), _toast, _center);
             }
             GUI.color = Color.white;
         }

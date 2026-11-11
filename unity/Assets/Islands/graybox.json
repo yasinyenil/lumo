@@ -2,12 +2,24 @@
   "id": "graybox",
   "zones": [
     { "id": "kiyi" },
-    { "id": "koy", "opensWith": "gb-c4" }
+    { "id": "koy", "opensWith": "clue:gb-c4" }
   ],
   "clues": [
     { "id": "gb-c1", "kind": "track", "zone": "kiyi", "needsLight": true },
     { "id": "gb-c2", "kind": "track", "zone": "kiyi", "needsLight": true, "after": "gb-c1" },
     { "id": "gb-c3", "kind": "track", "zone": "kiyi", "needsLight": true, "after": "gb-c2" },
     { "id": "gb-c4", "kind": "sign", "zone": "kiyi", "needsLight": true, "after": "gb-c3" }
+  ],
+  "items": [
+    { "id": "gb-yosun-1", "item": "yosun", "zone": "kiyi" },
+    { "id": "gb-yosun-2", "item": "yosun", "zone": "kiyi" },
+    { "id": "gb-kabuk", "item": "kabuk", "zone": "kiyi" },
+    { "id": "gb-su", "item": "sicak-su", "zone": "koy" }
+  ],
+  "recipes": [
+    { "id": "mercan-cayi", "inputs": ["yosun", "sicak-su"], "steps": ["heat", "pour"], "output": "cay" }
+  ],
+  "quests": [
+    { "id": "QST_GB_01", "zone": "koy", "needs": ["item:cay"] }
   ]
 }

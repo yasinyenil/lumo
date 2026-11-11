@@ -12,7 +12,7 @@ namespace Lumo.Core.Tests
         // Shore → village. Two lit tracks lead to a sign that is read by hand and opens the village.
         const string Json = @"{
             ""id"": ""t"",
-            ""zones"": [ { ""id"": ""shore"" }, { ""id"": ""village"", ""opensWith"": ""c3"" } ],
+            ""zones"": [ { ""id"": ""shore"" }, { ""id"": ""village"", ""opensWith"": ""clue:c3"" } ],
             ""clues"": [
                 { ""id"": ""c1"", ""kind"": ""track"", ""zone"": ""shore"", ""needsLight"": true },
                 { ""id"": ""c2"", ""kind"": ""track"", ""zone"": ""shore"", ""needsLight"": true, ""after"": ""c1"" },
@@ -97,13 +97,15 @@ namespace Lumo.Core.Tests
             foreach (var e in new[] { WorldEvent.Light("c1"), WorldEvent.Light("c2"), WorldEvent.Interact("c3"), WorldEvent.Enter("village") })
                 a.Apply(e);
 
+            var save = a.Save();
+            save.Clues.AddRange(new[] { "gone", "c1" });
             var b = new WorldState(island);
-            b.Restore(a.Found.Concat(new[] { "gone", "c1" }), a.Zone);
+            b.Restore(save);
             CollectionAssert.AreEqual(a.Found, b.Found);
             Assert.AreEqual("village", b.Zone);
 
             var c = new WorldState(island);
-            c.Restore(new[] { "c1" }, "village");
+            c.Restore(new WorldSave { Zone = "village", Clues = { "c1" } });
             Assert.AreEqual("shore", c.Zone, "a closed zone falls back to the start");
         }
 
@@ -127,8 +129,8 @@ namespace Lumo.Core.Tests
             Has(oneKind, "two kinds of clue");
 
             var unknown = Island();
-            unknown.Zone("village").OpensWith = "c9";
-            Has(unknown, "unknown clue c9");
+            unknown.Zone("village").OpensWith = new Ref(RefKind.Clue, "c9");
+            Has(unknown, "unknown clue:c9");
 
             var twice = Island();
             twice.Clues.Add(new ClueData { Id = "c1", Kind = ClueKind.Note, Zone = "shore" });

@@ -109,6 +109,15 @@ namespace Lumo.Editor
             line.enabled = false;
             mirror.AddComponent<WorldMirror>().Setup(line);
 
+            // Ingredients, the workshop table and the islander who wants tea (docs/v3/01 "Atölye").
+            var weed = new Color(0.3f, 0.6f, 0.4f);
+            Box("Seaweed 1", world, new Vector3(-11f, 0.3f, 4f), new Vector3(0.5f, 0.6f, 0.5f), kit, weed, collider: false).AddComponent<ItemView>().Setup("gb-yosun-1");
+            Box("Seaweed 2", world, new Vector3(11f, 0.3f, 6f), new Vector3(0.5f, 0.6f, 0.5f), kit, weed, collider: false).AddComponent<ItemView>().Setup("gb-yosun-2");
+            Box("Shell", world, new Vector3(0f, 0.25f, -8f), new Vector3(0.5f, 0.3f, 0.5f), kit, new Color(0.97f, 0.85f, 0.78f), collider: false).AddComponent<ItemView>().Setup("gb-kabuk");
+            Box("Hot Spring", world, new Vector3(9f, 0.25f, 21f), new Vector3(1.6f, 0.5f, 1.6f), kit, new Color(0.45f, 0.75f, 0.95f)).AddComponent<ItemView>().Setup("gb-su");
+            Box("Workshop Table", world, new Vector3(2f, 0.5f, 17f), new Vector3(2.4f, 1f, 1.2f), kit, new Color(0.66f, 0.45f, 0.3f)).AddComponent<CraftTable>();
+            Box("Nine Tula", world, new Vector3(-3f, 0.9f, 18.5f), new Vector3(0.9f, 1.8f, 0.9f), kit, new Color(0.9f, 0.4f, 0.4f)).AddComponent<QuestGiver>().Setup("QST_GB_01");
+
             // Camera.
             var camGo = Node("Main Camera", null);
             camGo.tag = "MainCamera";

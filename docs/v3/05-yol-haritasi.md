@@ -34,7 +34,9 @@ Durum (dal `feat/v3-prototip`, 2026-11-11):
 - [x] C (ilk dilim): `Lumo.Core.Explore` bölge + iz zinciri + `WorldSolver` (bitirilebilirlik, iki ipucu türü kuralı, sıradaki adım), `ExploreTests`
 - [x] Gri kutu sahne üretici: `Lumo → Graybox → Create Explore Scene (v3)`, kurallar `Assets/Islands/graybox.json`
 - [ ] Unity'de sahne üretilip oynandı (komut satırında lisans yok; editörden menüyle üretilecek)
-- [ ] A: dokun-yürü (NavMesh) · C: görev, envanter, `tools/island-validator` · D · E · F
+- [x] C: malzeme toplama, çanta, görev (`WorldEvent.Pick/Quest`), kayıt (`WorldSave`), `tools/island-validator`
+- [x] D: `Crafting` (tarif tablosu, Tuhaf Karışım), `WorldState.Mix`, Mercan Çayı; gri kutu tezgâh, Nine Tüla, malzemeler
+- [ ] A: dokun-yürü (NavMesh) · D: tezgâhta malzeme seçimi ve adımlar · E · F
 - [ ] Cihazda deneme ve playtest
 
 **Kabul:** 10 dakikalık akış cihazda baştan sona oynanır; `dotnet test` ve ada doğrulayıcı yeşil; 2 çocuk + 2

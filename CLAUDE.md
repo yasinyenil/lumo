@@ -40,6 +40,7 @@ Ayrıntı: [docs/06-teknik-mimari.md](docs/06-teknik-mimari.md).
 dotnet test tools/core-tests                          # Core + seviye korpusu testleri
 dotnet run --project tools/level-validator            # seviye doğrulama
 dotnet run --project tools/level-validator -- --write # çözücünün par'ını dosyalara yaz
+dotnet run --project tools/island-validator           # v3 ada doğrulama (bitirilebilirlik, başvurular); --steps yürüyüşü yazar
 dotnet build tools/core                               # Core, Unity'nin API'siyle (netstandard2.1, C# 9) derleniyor mu
 dotnet build tools/services                           # Services.Abstractions + Offline, aynı kısıtlarla
 dotnet build tools/flow                               # Lumo.Game.Flow (ekran mantığı), aynı kısıtlarla

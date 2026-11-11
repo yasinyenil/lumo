@@ -18,6 +18,8 @@ jobs:
         run: dotnet test tools/core-tests
       - name: Level validator
         run: dotnet run --project tools/level-validator
+      - name: Island validator
+        run: dotnet run --project tools/island-validator
 
   functions:
     name: Functions + Firestore Rules (emulator)

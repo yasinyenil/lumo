@@ -23,6 +23,8 @@ namespace Lumo.Game.Explore
         public WorldState State { get; private set; }
         /// <summary>Raised for every change the rules made, after the scene has shown it.</summary>
         public event Action<WorldChange> Changed;
+        /// <summary>An islander was asked about a quest that cannot be handed in yet: show what it needs.</summary>
+        public event Action<QuestData> Asked;
 
         public void Setup(TextAsset islandJson, ExploreInput exploreInput)
         {
@@ -60,6 +62,29 @@ namespace Lumo.Game.Explore
                 _gates[gate.ZoneId] = gate;
             foreach (var trigger in FindObjectsByType<ZoneTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 trigger.Bind(this);
+
+            var spawns = new HashSet<string>();
+            foreach (var item in FindObjectsByType<ItemView>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (Island.Item(item.SpawnId) == null) Debug.LogError($"[Explore] Scene item '{item.SpawnId}' is not in island {Island.Id}.", item);
+                spawns.Add(item.SpawnId);
+                item.Bind(this);
+            }
+            foreach (var s in Island.Items)
+                if (!spawns.Contains(s.Id)) Debug.LogError($"[Explore] Item spawn {s.Id} has no object in the scene.");
+
+            var givers = new HashSet<string>();
+            foreach (var giver in FindObjectsByType<QuestGiver>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (Island.Quest(giver.QuestId) == null) Debug.LogError($"[Explore] Scene quest '{giver.QuestId}' is not in island {Island.Id}.", giver);
+                givers.Add(giver.QuestId);
+                giver.Bind(this);
+            }
+            foreach (var q in Island.Quests)
+                if (!givers.Contains(q.Id)) Debug.LogError($"[Explore] Quest {q.Id} has no islander in the scene.");
+
+            foreach (var table in FindObjectsByType<CraftTable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                table.Bind(this);
         }
 
         // Not in Awake: gates and clues remember their own starting pose in theirs.
@@ -75,6 +100,39 @@ namespace Lumo.Game.Explore
         {
             _changes.Clear();
             if (!State.Apply(e, _changes)) return;
+            Refresh(instant: false);
+            foreach (var change in _changes) Changed?.Invoke(change);
+        }
+
+        public void Ask(string quest)
+        {
+            var data = Island.Quest(quest);
+            if (data != null) Asked?.Invoke(data);
+        }
+
+        /// <summary>What the gray-box table would put together: a recipe the bag can make, else one of each carried thing no quest is waiting for.</summary>
+        List<string> CarriedMix()
+        {
+            foreach (var r in Island.Recipes)
+                if (State.CanCraft(r.Id)) return r.Inputs;
+            var inputs = new List<string>();
+            foreach (var pair in State.Bag())
+            {
+                bool wanted = false;
+                foreach (var q in Island.Quests)
+                    if (!State.IsDone(q.Id))
+                        foreach (var need in q.Needs) wanted |= need.Kind == RefKind.Item && need.Id == pair.Key;
+                if (!wanted && inputs.Count < Crafting.MaxInputs) inputs.Add(pair.Key);
+            }
+            return inputs;
+        }
+
+        public bool CanMixCarried => CarriedMix().Count >= Crafting.MinInputs;
+
+        public void MixCarried()
+        {
+            _changes.Clear();
+            if (!State.Mix(CarriedMix(), _changes)) return;
             Refresh(instant: false);
             foreach (var change in _changes) Changed?.Invoke(change);
         }

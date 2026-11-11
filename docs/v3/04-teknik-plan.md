@@ -56,6 +56,11 @@ namespace Lumo.Core.Craft
   sahnedeki her anchor'ın JSON'da olduğunu denetler.
 - Seviye JSON'ları (`Assets/Levels`) değişmez; `par` yine `LevelValidator` ile dolar.
 
+**Uygulanan şema (2026-11-11):** `zones[].opensWith`, `quests[].needs` ve `gives` `tür:id` başvurularıdır:
+`clue:` (bulundu), `quest:` (bitti), `craft:` (tarif yapıldı), `item:` (çantada; görevde teslim edilir),
+`recipe:` (tarif kartı). `items[]` toplama noktalarıdır (`id`, `item`, `zone`); malzeme tükenmez, çanta bir
+malzemeden en çok 9 taşır. Tarif 2–4 girdi alır, sıra önemsizdir; eşleşmeyen karışım `odd-0..7` verir.
+
 ## Game katmanı (yeni)
 | Bileşen | İş |
 |---|---|
