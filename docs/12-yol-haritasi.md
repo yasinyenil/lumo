@@ -15,6 +15,12 @@ Toplam süre: **~30 hafta** ön üretimden global yayına (küçük ekip: 1–2 
 
 ---
 
+## v3 — yürüyerek keşif (plan, onay bekliyor)
+Fazlar, paketler ve kabul kriterleri: **[v3/05-yol-haritasi.md](v3/05-yol-haritasi.md)**. Onaylanınca aşağıdaki açık
+v2 maddelerinden yalnız v3'te de geçerli olanlar (ses, cihaz ölçümü, sanatçı modelleri) taşınır.
+- [x] v3 dokümanları (`docs/v3/00`–`05`)
+- [ ] Açık kararların onayı (`v3/00`)
+
 ## v2 geçişi — "Lumo ve Kayıp Alacakaranlık" (dal `feat/v2-alacakaranlik`)
 - [x] Yeni senaryo: kristal = denge sistemi, Sisli'nin sorumluluk alması, Tüla ve Kabuk yayları, sahneler 1.1–7.5, 4 aşamalı final (`02`, `03`, diyalog tablosu TR + EN)
 - [x] `Lumo.Core`: ışık yoğunluğu (parlak/yumuşak/kısık, `Move.Dim`), uyuyan bitki (`needs: bright`), Sisli, karanlık köşe, sıralı kapı (`Rules.Latch`) + EditMode testleri

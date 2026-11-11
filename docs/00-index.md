@@ -4,6 +4,10 @@ Her yaştan oyuncu için, Android + iOS, yatay ekran, düşük poligonlu 3D (URP
 Önceki çalışma adı: *Lumo ve Sönen Fenerler* (v1).
 **Yığın:** Unity 6 LTS (C#) · Firebase · GitHub Actions + GameCI
 
+> **v3 yön değişikliği (plan, onay bekliyor):** oyun, yürüyerek keşfedilen bir ışık macerasına dönüşüyor (yürü, koş,
+> ışıkla iz sür, bulmaca çöz, atölyede birleştir). Plan: **[v3/00-ozet.md](v3/00-ozet.md)**. Aşağıdaki dokümanlar
+> v2'yi anlatır; çelişkide v3 geçerlidir.
+
 ## Dokümanlar
 | # | Doküman | İçerik |
 |---|---|---|
@@ -72,6 +76,11 @@ Her yaştan oyuncu için, Android + iOS, yatay ekran, düşük poligonlu 3D (URP
 | 2026-10-31 | Gece Bulmacaları yeni kural getirmez: Ada 6 mekanikleriyle 8 seviye (`06-N*`), final sonrası her modda, leaderboard'sız | Kural değişikliği sim-parity ve sunucu işi doğururdu; Sisli'nin "gerektiği kadar ışık" teması mevcut mekaniklerle anlatılıyor (`04`) |
 | 2026-10-31 | Atölye yalnız yerel ve ödülsüz: paylaşım yok, isim yazma yok, tasarım oynamak yıldız/toz vermez | Çocuk güvenliği (`10`: serbest içerik ve paylaşım yok) ve ekonomiyi kendi kolay seviyeleriyle şişirmeyi önlemek (`04`) |
 | 2026-10-31 | Renk körlüğü için 3D dünyaya daltonize kanal karıştırıcı; GameApp ekranlara göre partial dosyalara bölündü | Şekil işaretlerine ek olarak ışın renklerinin kendisini ayırt etmek (`08`); 1800 satırlık tek dosya bakımı zorlaştırıyordu (`06`) |
+| 2026-11-11 | v3 (plan): ana oynanış yürüyerek keşif; "Açık dünya yürüyüşü yok" (2026-10-28) kararı geri alındı. Adalar 3–4 bölgeli sınırlı alanlar, tam açık dünya değil | Kullanıcı isteği: yürüme, koşma, ışıkla ipucu takibi, bulmaca ve birleştirme oyunları (`v3/00`, `v3/01`) |
+| 2026-11-11 | v3: ızgara bulmacalar "Fener Odaları" olarak dünyaya yerleşir; ışın kuralları, 140 seviye, TS portu ve sim-parity değişmez | v2 yatırımı korunur; sunucu doğrulaması ve par aynı kalır (`v3/01`, `v3/04`) |
+| 2026-11-11 | v3: kural Core'da (görev, ipucu, tarif, envanter; ayrık olaylar), hareket Game'de (gerçek zamanlı) | Kural 1 korunur: kare hızı ve fizik oyun durumunu etkilemez, içerik `WorldSolver` ile doğrulanır (`v3/04`) |
+| 2026-11-11 | v3: atölye tarifleri (ada başına bir ana tarif), yanlış birleşim hata değil "Tuhaf Karışım" koleksiyonu; düşman, can, süre yok | "Bir araya gelince yeni bir şey olur" teması oynanışta; kaybetmek yok (`v3/01`, `v3/02`) |
+| 2026-11-11 | v3: yeni tasarım sistemi "Alacakaranlık" (belirteçler, UXML + USS bileşenler, galeri sahnesi), sade HUD, Defter | "Gerçekten profesyonel arayüz" isteği; satır içi stil ve ekran başına özel çizim bakımı zorlaştırıyordu (`v3/03`) |
 | 2026-10-29 | TextMeshPro eklenmedi | Arayüz UI Toolkit'te; kendi metin motoru var, TMP gereksiz bir ikinci metin sistemi olurdu (`06`) |
 
 Yeni kararlar bu tabloya eklenir; bir dokümanla çelişen karar alınırsa doküman da aynı PR'da güncellenir.
