@@ -99,15 +99,25 @@ namespace Lumo.Editor
             Box("Stand", mirror.transform, new Vector3(0f, 0.15f, 0f), new Vector3(0.7f, 0.3f, 0.7f), kit, Stone, collider: false);
             Box("Glass", mirror.transform, new Vector3(0f, 0.95f, 0f), new Vector3(1.2f, 1.3f, 0.12f), kit, new Color(0.75f, 0.92f, 1f), collider: false);
             Box("Pointer", mirror.transform, new Vector3(0f, 0.2f, 0.55f), new Vector3(0.18f, 0.12f, 0.6f), kit, new Color(1f, 0.8f, 0.3f), collider: false);
+            // An opaque glowing beam: an additive one washes out over bright sand.
+            var beamGlow = kit.Colored(kit.glow, new Color(1f, 0.86f, 0.4f));
             var line = Node("Beam", mirror.transform).AddComponent<LineRenderer>();
-            line.sharedMaterial = kit.beam;
+            line.sharedMaterial = beamGlow;
             line.positionCount = 2;
             line.useWorldSpace = true;
-            line.startWidth = line.endWidth = 0.28f;
-            line.startColor = line.endColor = new Color(1f, 0.93f, 0.7f, 0.8f);
+            line.startWidth = line.endWidth = 0.22f;
+            line.numCapVertices = 4;
             line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             line.enabled = false;
-            mirror.AddComponent<WorldMirror>().Setup(line);
+            // Where the beam lands: a glowing disc on the ground under its tip.
+            var mark = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            mark.name = "Beam End";
+            Object.DestroyImmediate(mark.GetComponent<Collider>());
+            mark.transform.SetParent(world, false);
+            mark.transform.localScale = new Vector3(1.3f, 0.04f, 1.3f);
+            mark.GetComponent<MeshRenderer>().sharedMaterial = beamGlow;
+            mark.SetActive(false);
+            mirror.AddComponent<WorldMirror>().Setup(line, mark.transform);
 
             // Ingredients, the workshop table and the islander who wants tea (docs/v3/01 "Atölye").
             var weed = new Color(0.3f, 0.6f, 0.4f);
