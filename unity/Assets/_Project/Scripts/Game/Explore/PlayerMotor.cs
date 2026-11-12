@@ -18,7 +18,9 @@ namespace Lumo.Game.Explore
 
         CharacterController _cc;
         float _speed, _fall, _safeTimer;
-        Vector3 _heading = Vector3.forward, _safe;
+        Vector3 _heading = Vector3.forward, _safe, _steer;
+        float _steerPush;
+        int _steerFrame = -10;
 
         public float Speed => _speed;
         public bool Running => _speed > Locomotion.WalkSpeed + 0.2f;
@@ -30,6 +32,17 @@ namespace Lumo.Game.Explore
             input = exploreInput;
             view = cameraView;
             body = visual;
+        }
+
+        /// <summary>
+        /// Walks Lumo this frame without the stick (tap-to-walk): a flat world direction and a push of 0..1.
+        /// Call it every frame of the walk; the stick, when touched, wins.
+        /// </summary>
+        public void Steer(Vector3 direction, float push)
+        {
+            _steer = Flat(direction);
+            _steerPush = Mathf.Clamp01(push);
+            _steerFrame = Time.frameCount;
         }
 
         void Awake()
@@ -51,6 +64,12 @@ namespace Lumo.Game.Explore
                 var right = new Vector3(fwd.z, 0f, -fwd.x);
                 var want = (right * stick.x + fwd * stick.y).normalized;
                 _heading = Vector3.RotateTowards(_heading, want, 12f * dt, 0f);
+            }
+            // This frame or the last: the walker and the motor update in no fixed order.
+            else if (_steerFrame >= Time.frameCount - 1)
+            {
+                push = _steerPush;
+                _heading = Vector3.RotateTowards(_heading, _steer, 12f * dt, 0f);
             }
             _speed = Locomotion.Approach(_speed, Locomotion.TargetSpeed(push), dt);
 

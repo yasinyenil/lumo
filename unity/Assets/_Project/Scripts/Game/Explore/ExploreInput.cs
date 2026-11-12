@@ -6,8 +6,9 @@ namespace Lumo.Game.Explore
 {
     /// <summary>
     /// Two-thumb input for walking (docs/v3/01): a floating stick anywhere on the left half, the Light button bottom
-    /// right (tap = on/off, hold and drag = aim) and the context button above it. Keyboard for the editor: WASD or
-    /// arrows, Space light, E use, H help, IJKL aim. A gamepad works too.
+    /// right (tap = on/off, hold and drag = aim) and the context button above it. A short tap anywhere else is
+    /// tap-to-walk. Keyboard for the editor: WASD or arrows, Space light, E use, H help, IJKL aim; a mouse click is a
+    /// tap, also on the buttons. A gamepad works too.
     /// </summary>
     public sealed class ExploreInput : MonoBehaviour
     {
@@ -18,6 +19,10 @@ namespace Lumo.Game.Explore
         public bool LightPressed { get; private set; }
         public bool UsePressed { get; private set; }
         public bool HelpPressed { get; private set; }
+        /// <summary>A short tap on the world this frame (not on a button, not a drag): walk there.</summary>
+        public bool Tapped { get; private set; }
+        /// <summary>Where <see cref="Tapped"/> was, in pixels from the bottom left.</summary>
+        public Vector2 TapPosition { get; private set; }
 
         /// <summary>Where the stick is drawn while a thumb is down (pixels, origin bottom left).</summary>
         public bool StickActive { get; private set; }
@@ -36,18 +41,23 @@ namespace Lumo.Game.Explore
         /// <summary>A panel is open over the world: no walking, no buttons, until it closes.</summary>
         public bool Blocked { get; set; }
 
-        int _stickTouch = -1, _lightTouch = -1;
-        Vector2 _lightStart;
+        /// <summary>A tap is shorter than this and moves less than <see cref="TapSlop"/>.</summary>
+        const float TapSeconds = 0.3f;
+        static float TapSlop => 30f * Unit;
+
+        int _stickTouch = -1, _lightTouch = -1, _tapTouch = -1;
+        Vector2 _lightStart, _tapStart, _tapLast;
+        float _tapTime;
         bool _lightDragged;
 
         void Update()
         {
-            LightPressed = UsePressed = HelpPressed = false;
+            LightPressed = UsePressed = HelpPressed = Tapped = false;
             if (Blocked)
             {
                 Move = Aim = Vector2.zero;
                 StickActive = false;
-                _stickTouch = _lightTouch = -1;
+                _stickTouch = _lightTouch = _tapTouch = -1;
                 return;
             }
             Vector2 move = Vector2.zero, aim = Vector2.zero;
@@ -76,6 +86,7 @@ namespace Lumo.Game.Explore
             }
 
             Touches(ref move, ref aim);
+            Clicks();
 
             Move = Vector2.ClampMagnitude(move, 1f);
             Aim = aim.sqrMagnitude > 0.01f ? aim.normalized : Vector2.zero;
@@ -87,7 +98,7 @@ namespace Lumo.Game.Explore
             StickActive = false;
             if (screen == null) return;
 
-            bool stickAlive = false, lightAlive = false;
+            bool stickAlive = false, lightAlive = false, tapAlive = false;
             foreach (var t in screen.touches)
             {
                 int id = t.touchId.ReadValue();
@@ -102,13 +113,29 @@ namespace Lumo.Game.Explore
                     }
                     else if (In(pos, UseCenter, UseRadius)) UsePressed = true;
                     else if (In(pos, HelpCenter, HelpRadius)) HelpPressed = true;
-                    else if (pos.x < Screen.width * 0.5f && _stickTouch < 0)
+                    else
                     {
-                        _stickTouch = id;
-                        StickOrigin = pos;
+                        // Any touch on the world may turn out to be a tap, also the one that starts the stick.
+                        if (_tapTouch < 0)
+                        {
+                            _tapTouch = id;
+                            _tapStart = _tapLast = pos;
+                            _tapTime = Time.unscaledTime;
+                        }
+                        if (pos.x < Screen.width * 0.5f && _stickTouch < 0)
+                        {
+                            _stickTouch = id;
+                            StickOrigin = pos;
+                        }
                     }
                 }
                 if (!t.press.isPressed) continue;
+
+                if (id == _tapTouch)
+                {
+                    tapAlive = true;
+                    _tapLast = pos;
+                }
 
                 if (id == _stickTouch)
                 {
@@ -131,11 +158,38 @@ namespace Lumo.Game.Explore
             }
 
             if (!stickAlive) _stickTouch = -1;
+            if (!tapAlive && _tapTouch >= 0)
+            {
+                _tapTouch = -1;
+                if (Time.unscaledTime - _tapTime <= TapSeconds && (_tapLast - _tapStart).magnitude <= TapSlop)
+                {
+                    Tapped = true;
+                    TapPosition = _tapLast;
+                }
+            }
             if (!lightAlive && _lightTouch >= 0)
             {
                 // Lifting without a drag was a tap: toggle. A drag only aimed.
                 if (!_lightDragged) LightPressed = true;
                 _lightTouch = -1;
+            }
+        }
+
+        /// <summary>A mouse, where there is no finger: a click on a button presses it, a click on the world is a tap.</summary>
+        void Clicks()
+        {
+            var mouse = Mouse.current;
+            if (mouse == null || !mouse.leftButton.wasPressedThisFrame) return;
+            var screen = Touchscreen.current;
+            if (screen != null && screen.primaryTouch.press.isPressed) return;
+            var pos = mouse.position.ReadValue();
+            if (In(pos, LightCenter, LightRadius)) LightPressed = true;
+            else if (In(pos, UseCenter, UseRadius)) UsePressed = true;
+            else if (In(pos, HelpCenter, HelpRadius)) HelpPressed = true;
+            else
+            {
+                Tapped = true;
+                TapPosition = pos;
             }
         }
 

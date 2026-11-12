@@ -229,10 +229,15 @@ namespace Lumo.Editor
             var interactor = lumo.AddComponent<PlayerInteractor>();
             interactor.Setup(input);
 
+            // Tap-to-walk: where Lumo is going is marked with a ring on the ground.
+            var goal = Model("Walk Goal", world, Saved("WalkGoal", Props.MarkRing()), kit.Colored(kit.glow, new Color(1f, 0.9f, 0.55f)), Vector3.zero, 0f, 1.4f);
+            lumo.AddComponent<TapWalker>().Setup(input, cam, goal.transform);
+
             vcam.gameObject.AddComponent<FollowCamera>().Setup(vcam, motor);
 
             var director = Node("Director", null).AddComponent<ExploreDirector>();
             director.Setup(island, input);
+            director.gameObject.AddComponent<ExploreNav>().Setup(director);
 
             // The HUD: the game's panel settings and style sheet, every string table.
             var panel = GameSceneBuilder.PanelSettingsAsset();

@@ -43,7 +43,10 @@ Durum (dal `feat/v3-prototip`, 2026-11-11):
 - [x] D: tezgâh paneli (2026-11-12): tarif kartları, 4 yuva, çanta şeridi, adım başına tek büyük düğme (3 dokunuş,
   süre ve başarısızlık yok), sonuç kartı; mantık `CraftSession` (testli), panel açıkken yürüme girişi kapalı.
   Sürükle-bırak ve adıma özel hareketler V3-2'de; Unity'de henüz denenmedi
-- [ ] A: dokun-yürü (NavMesh) · E · F
+- [x] A: dokun-yürü (2026-11-12): yere dokun → Lumo engellerin çevresinden yürür (uzaksa koşar), kullanılabilir bir
+  şeye dokun → yanına gidip kullanır; çubuk her zaman önceliklidir. `PathFollower` (testli), `TapWalker`, `ExploreNav`.
+  Fare tıklaması da dokunuş sayılır. Unity'de henüz denenmedi
+- [ ] E · F
 - [ ] Cihazda deneme ve playtest
 
 **Kabul:** 10 dakikalık akış cihazda baştan sona oynanır; `dotnet test` ve ada doğrulayıcı yeşil; 2 çocuk + 2

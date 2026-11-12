@@ -305,7 +305,7 @@ UI_EXPLORE_USE_TURN	Çevir	Turn
 UI_EXPLORE_USE_READ	Bak	Look
 UI_EXPLORE_TABLE	Atölye tezgâhı	Workshop table
 UI_EXPLORE_MIRROR	Ayna	Mirror
-UI_EXPLORE_KEYS	WASD: yürü · Shift: yavaş · Boşluk: ışık · IJKL: ışığı çevir · E: kullan · H: yardım	WASD: walk · Shift: slow · Space: light · IJKL: aim the light · E: use · H: help
+UI_EXPLORE_KEYS	Tıkla ya da WASD: yürü · Shift: yavaş · Boşluk: ışık · IJKL: ışığı çevir · E: kullan · H: yardım	Click or WASD: walk · Shift: slow · Space: light · IJKL: aim the light · E: use · H: help
 UI_EXPLORE_BAG_EMPTY	Çantan boş	Your bag is empty
 UI_EXPLORE_GOAL_TITLE	Sıradaki iş	Next up
 UI_EXPLORE_GOAL_TRAIL	Işığını yak, izleri takip et	Turn on your light and follow the tracks

@@ -81,7 +81,9 @@ düğmesi olarak gösterir, dokunuşu almaz (`ExploreInput` aynı yerleri dinler
 | `IslandStreamer` | Ada sahnesini additive yükle / boşalt (Addressables) |
 | `FollowCamera` | Cinemachine takip + bölge çerçeveleri |
 
-Dokun-yürü için Unity **AI Navigation** paketi (NavMesh; üçüncü taraf SDK değil, `docs/10` yükü yok).
+Dokun-yürü NavMesh ile çalışır. **Uygulama (2026-11-12):** AI Navigation paketi yerine motorun kendi AI modülü
+kullanılır; `ExploreNav` yürünebilir zemini sahne açılırken collider'lardan üretir (pişirilecek asset yok, bölge
+açılınca yeniden üretir). Yeni paket ya da SDK eklenmedi (`docs/10` yükü yok).
 Giriş Input System; gamepad haritası baştan tanımlanır.
 
 ## Sahne ve performans
