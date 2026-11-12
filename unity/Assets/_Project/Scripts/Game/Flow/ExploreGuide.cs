@@ -2,7 +2,7 @@ using Lumo.Core.Explore;
 
 namespace Lumo.Game.Flow
 {
-    public enum ExploreGoalKind { Trail, Pick, Craft, Give, Done }
+    public enum ExploreGoalKind { Trail, Room, Pick, Craft, Give, Done }
 
     /// <summary>What the goal card of the walking HUD shows now (docs/v3/03 "HUD").</summary>
     public readonly struct ExploreGoal
@@ -42,6 +42,11 @@ namespace Lumo.Game.Flow
 
             switch (step.Value.Kind)
             {
+                case WorldEventKind.Room:
+                    // An optional room is never a task: with only those left, the island is done.
+                    return island.Room(step.Value.Id).Required
+                        ? new ExploreGoal(ExploreGoalKind.Room, quest, null)
+                        : new ExploreGoal(ExploreGoalKind.Done, null, null);
                 case WorldEventKind.Quest:
                     return new ExploreGoal(ExploreGoalKind.Give, step.Value.Id, FirstItem(island.Quest(step.Value.Id)));
                 case WorldEventKind.Craft:

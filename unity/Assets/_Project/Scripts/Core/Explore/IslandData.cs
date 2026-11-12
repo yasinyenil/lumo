@@ -7,7 +7,7 @@ namespace Lumo.Core.Explore
     public enum ClueKind { Track, Sign, Note, Creature }
 
     /// <summary>What a requirement or reward refers to: "clue:id", "quest:id", "craft:recipe", "item:name", "recipe:id".</summary>
-    public enum RefKind { Clue, Quest, Craft, Item, Recipe }
+    public enum RefKind { Clue, Quest, Craft, Item, Recipe, Room }
 
     /// <summary>
     /// A reference in island data, written "kind:id". As a requirement: the clue is found, the quest is done, the
@@ -37,6 +37,7 @@ namespace Lumo.Core.Explore
                 case "craft": kind = RefKind.Craft; break;
                 case "item": kind = RefKind.Item; break;
                 case "recipe": kind = RefKind.Recipe; break;
+                case "room": kind = RefKind.Room; break;
                 default: return false;
             }
             result = new Ref(kind, text.Substring(colon + 1));
@@ -95,6 +96,20 @@ namespace Lumo.Core.Explore
         public string Output;
     }
 
+    /// <summary>
+    /// A Lantern Room (docs/v3/01 "Fener Odası"): a door in the world to one of the grid puzzles in Assets/Levels.
+    /// The puzzle's own rules are untouched; the island only knows whether the room has been solved.
+    /// </summary>
+    public sealed class RoomData
+    {
+        public string Id;
+        /// <summary>The level id, e.g. "01-01".</summary>
+        public string Level;
+        public string Zone;
+        /// <summary>The island is not finished without it. Optional rooms are extra.</summary>
+        public bool Required;
+    }
+
     /// <summary>The rules side of an island (docs/v3/04): zones, clue trails, ingredients, quests and recipes. Positions live in the scene.</summary>
     public sealed class IslandData
     {
@@ -104,6 +119,13 @@ namespace Lumo.Core.Explore
         public readonly List<ItemSpawn> Items = new List<ItemSpawn>();
         public readonly List<QuestData> Quests = new List<QuestData>();
         public readonly List<RecipeData> Recipes = new List<RecipeData>();
+        public readonly List<RoomData> Rooms = new List<RoomData>();
+
+        public RoomData Room(string id)
+        {
+            foreach (var r in Rooms) if (r.Id == id) return r;
+            return null;
+        }
 
         public ZoneData Zone(string id)
         {

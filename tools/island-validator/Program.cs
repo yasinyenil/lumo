@@ -34,6 +34,10 @@ foreach (var path in files)
     }
 
     var problems = WorldSolver.Check(island);
+    string levels = LevelCorpus.FindLevelsRoot(Directory.GetCurrentDirectory());
+    foreach (var room in island.Rooms)
+        if (!string.IsNullOrEmpty(room.Level) && Directory.GetFiles(levels, room.Level + ".json", SearchOption.AllDirectories).Length == 0)
+            problems.Add($"Room {room.Id}: level {room.Level} is not in Assets/Levels");
     var state = new WorldState(island);
     int count = 0;
     var walk = new System.Collections.Generic.List<string>();

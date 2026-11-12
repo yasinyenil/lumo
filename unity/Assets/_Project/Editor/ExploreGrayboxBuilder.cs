@@ -163,6 +163,12 @@ namespace Lumo.Editor
             grannyCollider.center = new Vector3(0f, 0.75f, 0f);
             granny.AddComponent<QuestGiver>().Setup("QST_GB_01");
 
+            // Lantern Rooms (docs/v3/01): a door on the shore and one in the village.
+            var door = Saved("RoomDoor", ExploreProps.RoomDoor());
+            var doorLamp = Saved("RoomDoorLamp", ExploreProps.RoomDoorLamp());
+            Portal(world, kit, "gb-oda-1", door, doorLamp, new Vector3(-9f, 0f, 8f));
+            Portal(world, kit, "gb-oda-2", door, doorLamp, new Vector3(10f, 0f, 13.5f));
+
             // Camera.
             var camGo = Node("Main Camera", null);
             camGo.tag = "MainCamera";
@@ -239,6 +245,35 @@ namespace Lumo.Editor
             director.Setup(island, input);
             director.gameObject.AddComponent<ExploreNav>().Setup(director);
 
+            // Where a Lantern Room is played: a platform out at sea with the game's own puzzle board on it.
+            var stage = Node("Room Stage", null);
+            stage.transform.position = new Vector3(0f, 0f, -90f);
+            var floor = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            floor.name = "Floor";
+            Object.DestroyImmediate(floor.GetComponent<Collider>());
+            floor.transform.SetParent(stage.transform, false);
+            floor.transform.localPosition = new Vector3(0f, -0.2f, 0f);
+            floor.transform.localScale = new Vector3(18f, 0.15f, 18f);
+            floor.GetComponent<MeshRenderer>().sharedMaterial = kit.Colored(kit.tint, Sand);
+            var anchor = Node("Board", stage.transform);
+            var puzzle = stage.AddComponent<PuzzleManager>();
+            puzzle.SetupStage(kit, anchor.transform, cam);
+            var roomCam = Node("Room Camera", stage.transform).AddComponent<CinemachineCamera>();
+            roomCam.Lens = lens;
+            roomCam.Priority = 20;
+            var roomIsland = Lumo.Core.Explore.IslandJson.Parse(island.text);
+            var roomLevels = roomIsland.Rooms
+                .Select(r => AssetDatabase.FindAssets(r.Level, new[] { "Assets/Levels" })
+                    .Select(AssetDatabase.GUIDToAssetPath)
+                    .FirstOrDefault(p => Path.GetFileName(p) == r.Level + ".json"))
+                .Where(p => p != null)
+                .Select(AssetDatabase.LoadAssetAtPath<TextAsset>)
+                .ToArray();
+            if (roomLevels.Length != roomIsland.Rooms.Count)
+                Debug.LogError($"[Explore] {roomIsland.Rooms.Count} rooms but {roomLevels.Length} level files were found.");
+            var rooms = stage.AddComponent<RoomStage>();
+            rooms.Setup(director, input, puzzle, roomCam, roomLevels);
+
             // The HUD: the game's panel settings and style sheet, every string table.
             var panel = GameSceneBuilder.PanelSettingsAsset();
             var tables = AssetDatabase.FindAssets("t:TextAsset", new[] { "Assets/Localization/Tables" })
@@ -252,7 +287,9 @@ namespace Lumo.Editor
                 Debug.LogError($"[Explore] HUD assets are missing (panel {panel != null}, style sheet {sheet != null}, {tables.Length} string tables).");
             var hud = Node("HUD", null);
             hud.AddComponent<UIDocument>().panelSettings = panel;
-            hud.AddComponent<ExploreScreen>().Setup(tables, sheet, input, director, lantern, interactor, cam);
+            var screen = hud.AddComponent<ExploreScreen>();
+            screen.Setup(tables, sheet, input, director, lantern, interactor, cam);
+            screen.SetupRooms(rooms);
 
             AssetDatabase.SaveAssets();
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
@@ -328,6 +365,16 @@ namespace Lumo.Editor
             box.size = size;
             box.isTrigger = true;
             go.AddComponent<ZoneTrigger>().Setup(id);
+        }
+
+        /// <summary>The door of a Lantern Room: an arch with a lamp that lights once the room is solved.</summary>
+        static void Portal(Transform parent, WorldKit kit, string room, Mesh door, Mesh lampMesh, Vector3 pos)
+        {
+            var go = Model("Room " + room, parent, door, kit.atlas, pos);
+            Solid(go, new Vector3(2.6f, 3f, 0.8f));
+            var lamp = Model("Lamp", go.transform, lampMesh, kit.Colored(kit.glow, new Color(1f, 0.85f, 0.4f)), Vector3.zero);
+            lamp.SetActive(false);
+            go.AddComponent<RoomPortal>().Setup(room, lamp);
         }
 
         /// <summary>A clue drawn on the ground in light: hidden until its turn, it shimmers under the lantern (ClueView).</summary>

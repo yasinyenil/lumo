@@ -20,12 +20,17 @@ namespace Lumo.Core.Explore
                 if (state.Status(c.Id) != ClueStatus.Ready) continue;
                 return c.NeedsLight ? WorldEvent.Light(c.Id) : WorldEvent.Interact(c.Id);
             }
+            foreach (var r in island.Rooms)
+                if (r.Required && state.CanEnter(r.Id) && !state.IsSolved(r.Id)) return WorldEvent.Room(r.Id);
             foreach (var q in island.Quests)
                 if (state.CanFinish(q.Id)) return WorldEvent.Quest(q.Id);
             foreach (var r in island.Recipes)
                 if (Wanted(island, state, r) && state.CanCraft(r.Id)) return WorldEvent.Craft(r.Id);
             foreach (var s in island.Items)
                 if (state.CanPick(s.Id) && state.Count(s.Item) < WantedCount(island, state, s.Item)) return WorldEvent.Pick(s.Id);
+            // Optional rooms last: they are extra, never in the way of the story.
+            foreach (var r in island.Rooms)
+                if (state.CanEnter(r.Id) && !state.IsSolved(r.Id)) return WorldEvent.Room(r.Id);
             return null;
         }
 
@@ -68,6 +73,7 @@ namespace Lumo.Core.Explore
             var quests = Ids(island.Quests, q => q.Id, "Quest", problems);
             var recipes = Ids(island.Recipes, r => r.Id, "Recipe", problems);
             Ids(island.Items, s => s.Id, "Item spawn", problems);
+            var rooms = Ids(island.Rooms, r => r.Id, "Room", problems);
 
             bool start = false;
             foreach (var z in island.Zones) start |= z.OpensWith == null;
@@ -86,6 +92,7 @@ namespace Lumo.Core.Explore
                 {
                     case RefKind.Clue: return clues.Contains(r.Id);
                     case RefKind.Quest: return quests.Contains(r.Id);
+                    case RefKind.Room: return rooms.Contains(r.Id);
                     case RefKind.Craft:
                     case RefKind.Recipe: return recipes.Contains(r.Id);
                     default: return items.Contains(r.Id);
@@ -113,6 +120,14 @@ namespace Lumo.Core.Explore
                     if (gift.Kind != RefKind.Item && gift.Kind != RefKind.Recipe) problems.Add($"Quest {q.Id} cannot give {gift}");
                     else if (gift.Kind == RefKind.Recipe && !recipes.Contains(gift.Id)) problems.Add($"Quest {q.Id} gives unknown {gift}");
                 }
+            }
+            var seenLevels = new Dictionary<string, string>();
+            foreach (var r in island.Rooms)
+            {
+                if (r.Zone == null || !zones.Contains(r.Zone)) problems.Add($"Room {r.Id} is in unknown zone {r.Zone}");
+                if (string.IsNullOrEmpty(r.Level)) problems.Add($"Room {r.Id} has no level");
+                else if (seenLevels.TryGetValue(r.Level, out var twin)) problems.Add($"Rooms {twin} and {r.Id} lead to the same level {r.Level}");
+                else seenLevels[r.Level] = r.Id;
             }
             var seenInputs = new Dictionary<string, string>();
             foreach (var r in island.Recipes)
@@ -142,6 +157,8 @@ namespace Lumo.Core.Explore
                 if (!state.HasCrafted(r.Id)) problems.Add($"Recipe {r.Id} can never be made");
             foreach (var z in island.Zones)
                 if (!state.IsOpen(z.Id)) problems.Add($"Zone {z.Id} can never be opened");
+            foreach (var r in island.Rooms)
+                if (!state.IsSolved(r.Id)) problems.Add($"Room {r.Id} can never be entered");
 
             // The way into a zone that a trail opens is marked by at least two kinds of clue (docs/v3/01).
             foreach (var z in island.Zones)

@@ -15,6 +15,9 @@ namespace Lumo.Game.World
     {
         [SerializeField] WorldDirector world;
         [SerializeField] Camera cam;
+        [Tooltip("Without a WorldDirector (a Lantern Room in the walking world): the kit and where the board stands.")]
+        [SerializeField] WorldKit stageKit;
+        [SerializeField] Transform stageAnchor;
 
         PuzzleView _view;
         Vector2 _pressAt;
@@ -83,6 +86,15 @@ namespace Lumo.Game.World
             cam = camera;
         }
 
+        /// <summary>For a board on a stage of its own, outside the archipelago scene (docs/v3/04 "RoomPortal").</summary>
+        public void SetupStage(WorldKit kit, Transform anchor, Camera camera)
+        {
+            world = null;
+            stageKit = kit;
+            stageAnchor = anchor;
+            cam = camera;
+        }
+
         public Bounds BoardBounds => _view?.WorldBounds() ?? new Bounds();
 
         public void Begin(LevelData level, ProfileData profile, int autoHintSeconds)
@@ -94,14 +106,19 @@ namespace Lumo.Game.World
                 if (level.Pieces[i].CanDim) { DimTarget = i; break; }
             if (_view == null)
             {
-                _view = new PuzzleView(world.Kit, transform) { ReducedMotion = _reducedMotion };
+                _view = new PuzzleView(world != null ? world.Kit : stageKit, transform) { ReducedMotion = _reducedMotion };
                 _view.Lit += (piece, color) => Lit?.Invoke(piece, color);
                 _view.Celebrated += () => Celebrated?.Invoke();
                 _view.SparkLit += () => SparkLit?.Invoke();
             }
             _view.Costume = Wardrobe.Worn(profile);
-            var island = world.Island(level.Island);
-            _view.Show(Session.Board, island != null ? island.PuzzleAnchor : world.transform);
+            var anchor = stageAnchor;
+            if (world != null)
+            {
+                var island = world.Island(level.Island);
+                anchor = island != null ? island.PuzzleAnchor : world.transform;
+            }
+            _view.Show(Session.Board, anchor);
             _view.Refresh(-1, -1, 0f, animate: false);
         }
 

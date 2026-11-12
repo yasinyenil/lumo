@@ -43,6 +43,8 @@ namespace Lumo.UI
 
         LocTable _loc;
         VisualElement _root;
+        /// <summary>Everything of the walking HUD that steps aside inside a Lantern Room.</summary>
+        VisualElement _walk;
         VisualElement _marks;
         VisualElement _goal, _goalRow, _bag, _stick, _knob, _light, _use, _help, _notice, _say, _keys;
         Label _goalTitle, _goalText, _useLabel, _noticeText, _sayName, _sayText;
@@ -93,10 +95,12 @@ namespace Lumo.UI
                 director.Asked += OnAsked;
                 director.TableOpened += OpenWorkshop;
             }
+            ListenToRooms();
         }
 
         void OnDestroy()
         {
+            ForgetRooms();
             if (director == null) return;
             director.Changed -= OnChanged;
             director.Asked -= OnAsked;
@@ -107,8 +111,10 @@ namespace Lumo.UI
 
         void Build()
         {
+            _walk = Ui.Box("screen");
+            _root.Add(_walk);
             _marks = Ui.Box("screen");
-            _root.Add(_marks);
+            _walk.Add(_marks);
 
             _goal = Ui.Box("hud-goal");
             _goalTitle = Ui.Text("", "hud-goal__title");
@@ -119,19 +125,19 @@ namespace Lumo.UI
             _goalRow.Add(_goalText);
             _goal.Add(_goalTitle);
             _goal.Add(_goalRow);
-            _root.Add(_goal);
+            _walk.Add(_goal);
 
             _bag = Ui.Box("hud-bag");
-            _root.Add(_bag);
+            _walk.Add(_bag);
 
             _help = Ui.Box("hud-btn", "hud-btn--help");
             _help.Add(new Icon(IconKind.Hint, Palette.Ink));
-            _root.Add(_help);
+            _walk.Add(_help);
 
             _light = Ui.Box("hud-btn", "hud-btn--light");
             _light.Add(new Icon(IconKind.SunBright, Palette.Ink));
             _light.Add(Ui.Text(T("UI_EXPLORE_LIGHT"), "hud-btn__label"));
-            _root.Add(_light);
+            _walk.Add(_light);
 
             _use = Ui.Box("hud-btn", "hud-btn--use", "hud-btn--hidden");
             _useGlyph = new Glyph(null);
@@ -140,16 +146,16 @@ namespace Lumo.UI
             _use.Add(_useGlyph);
             _use.Add(_useIcon);
             _use.Add(_useLabel);
-            _root.Add(_use);
+            _walk.Add(_use);
 
             _stick = Ui.Box("hud-stick");
             _knob = Ui.Box("hud-stick__knob");
             _stick.Add(_knob);
             _stick.style.display = DisplayStyle.None;
-            _root.Add(_stick);
+            _walk.Add(_stick);
 
             _keys = Ui.Text(T("UI_EXPLORE_KEYS"), "hud-keys");
-            _root.Add(_keys);
+            _walk.Add(_keys);
 
             _say = Ui.Box("hud-say", "hud-say--hidden");
             _sayName = Ui.Text("", "dialogue__name");
@@ -171,6 +177,13 @@ namespace Lumo.UI
         void Update()
         {
             if (_root == null) return;
+            if (Time.unscaledTime > _noticeUntil) _notice.AddToClassList("hud-notice--hidden");
+            if (Time.unscaledTime > _sayUntil) _say.AddToClassList("hud-say--hidden");
+            if (InRoom)
+            {
+                UpdateRoom();
+                return;
+            }
             float unit = ExploreInput.Unit;
             float height = Screen.height / unit;
 
@@ -202,9 +215,6 @@ namespace Lumo.UI
                 ShowBag();
             }
             ShowMarks(current);
-
-            if (Time.unscaledTime > _noticeUntil) _notice.AddToClassList("hud-notice--hidden");
-            if (Time.unscaledTime > _sayUntil) _say.AddToClassList("hud-say--hidden");
         }
 
         static void Place(VisualElement e, Vector2 pixelCenter, float pixelRadius, float unit, float panelHeight)
@@ -232,6 +242,7 @@ namespace Lumo.UI
                 case UseKind.Talk: return Glyph.Talk;
                 case UseKind.Give: return Glyph.Give;
                 case UseKind.Mix: return Glyph.Mix;
+                case UseKind.Enter: return Glyph.Room;
                 default: return Glyph.Trail;
             }
         }
@@ -245,6 +256,7 @@ namespace Lumo.UI
                 case UseKind.Give: return "UI_EXPLORE_USE_GIVE";
                 case UseKind.Mix: return "UI_EXPLORE_USE_MIX";
                 case UseKind.Turn: return "UI_EXPLORE_USE_TURN";
+                case UseKind.Enter: return "UI_EXPLORE_USE_ENTER";
                 default: return "UI_EXPLORE_USE_READ";
             }
         }
@@ -261,6 +273,7 @@ namespace Lumo.UI
             switch (goal.Kind)
             {
                 case ExploreGoalKind.Trail: _goalText.text = T("UI_EXPLORE_GOAL_TRAIL"); break;
+                case ExploreGoalKind.Room: _goalText.text = T("UI_EXPLORE_GOAL_ROOM"); break;
                 case ExploreGoalKind.Pick: _goalText.text = _loc.Get("UI_EXPLORE_GOAL_PICK", ("item", item)); break;
                 case ExploreGoalKind.Craft: _goalText.text = _loc.Get("UI_EXPLORE_GOAL_CRAFT", ("item", item)); break;
                 case ExploreGoalKind.Give:
@@ -268,7 +281,8 @@ namespace Lumo.UI
                     break;
                 default: _goalText.text = T("UI_EXPLORE_GOAL_DONE"); break;
             }
-            _goalGlyph.Id = goal.Kind == ExploreGoalKind.Trail ? Glyph.Trail : goal.Kind == ExploreGoalKind.Done ? Glyph.Give : goal.Item;
+            _goalGlyph.Id = goal.Kind == ExploreGoalKind.Trail ? Glyph.Trail : goal.Kind == ExploreGoalKind.Room ? Glyph.Room
+                : goal.Kind == ExploreGoalKind.Done ? Glyph.Give : goal.Item;
         }
 
         void ShowBag()
@@ -375,6 +389,10 @@ namespace Lumo.UI
                 case UseKind.Turn:
                     mark.Name.text = T("UI_EXPLORE_MIRROR");
                     break;
+                case UseKind.Enter:
+                    mark.Glyph.Id = Glyph.Room;
+                    mark.Name.text = T("UI_EXPLORE_ROOM");
+                    break;
                 default:
                     mark.Glyph.Id = Glyph.Trail;
                     mark.Name.text = T(VerbKey(item.Kind));
@@ -402,6 +420,7 @@ namespace Lumo.UI
                     Notice(made, _loc.Get("UI_EXPLORE_NOTE_MADE", ("item", T(ExploreGuide.ItemKey(made)))));
                     break;
                 case WorldChangeKind.OddMix: Notice(change.Id, T("UI_EXPLORE_NOTE_ODD")); break;
+                case WorldChangeKind.RoomSolved: Notice(Glyph.Room, T("UI_EXPLORE_NOTE_ROOM")); break;
                 case WorldChangeKind.QuestDone:
                     Say(T(ExploreGuide.QuestKey(change.Id, "WHO")), T(ExploreGuide.QuestKey(change.Id, "DONE")));
                     break;

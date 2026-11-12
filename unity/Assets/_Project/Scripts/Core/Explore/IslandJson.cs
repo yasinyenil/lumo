@@ -67,11 +67,23 @@ namespace Lumo.Core.Explore
                 recipe.Steps.AddRange(Strings(r, "steps", ctx + " recipe " + recipe.Id));
                 island.Recipes.Add(recipe);
             }
+
+            foreach (var r in Objects(o, "rooms", ctx))
+            {
+                string id = Text(r, "id", ctx + " room", required: true);
+                island.Rooms.Add(new RoomData
+                {
+                    Id = id,
+                    Level = Text(r, "level", ctx + " room " + id, required: true),
+                    Zone = Text(r, "zone", ctx + " room " + id, required: true),
+                    Required = Flag(r, "required", ctx + " room " + id),
+                });
+            }
             return island;
         }
 
         static Ref ParseRef(string text, string ctx)
-            => Ref.TryParse(text, out var r) ? r : throw new IslandFormatException($"{ctx}: '{text}' must look like clue:id, quest:id, craft:id, item:name or recipe:id");
+            => Ref.TryParse(text, out var r) ? r : throw new IslandFormatException($"{ctx}: '{text}' must look like clue:id, quest:id, craft:id, item:name, recipe:id or room:id");
 
         static Ref? OptionalRef(Dictionary<string, object> o, string key, string ctx)
         {

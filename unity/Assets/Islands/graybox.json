@@ -21,5 +21,9 @@
   ],
   "quests": [
     { "id": "QST_GB_01", "zone": "koy", "needs": ["item:cay"] }
+  ],
+  "rooms": [
+    { "id": "gb-oda-1", "level": "01-01", "zone": "kiyi", "required": true },
+    { "id": "gb-oda-2", "level": "01-02", "zone": "koy" }
   ]
 }

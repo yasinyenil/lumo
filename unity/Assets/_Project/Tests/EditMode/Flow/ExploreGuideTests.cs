@@ -62,6 +62,18 @@ namespace Lumo.Game.Flow.Tests
         }
 
         [Test]
+        public void ARequiredRoomIsATaskAndAnOptionalOneIsNot()
+        {
+            var island = IslandJson.Parse(@"{ ""id"": ""t"", ""zones"": [ { ""id"": ""a"" } ], ""rooms"": [
+                { ""id"": ""r1"", ""level"": ""01-01"", ""zone"": ""a"", ""required"": true },
+                { ""id"": ""r2"", ""level"": ""01-02"", ""zone"": ""a"" } ] }");
+            var state = new WorldState(island);
+            Assert.AreEqual(ExploreGoalKind.Room, ExploreGuide.Goal(island, state).Kind);
+            state.Apply(WorldEvent.Room("r1"));
+            Assert.AreEqual(ExploreGoalKind.Done, ExploreGuide.Goal(island, state).Kind, "only an extra room is left");
+        }
+
+        [Test]
         public void IdsBecomeLocKeys()
         {
             Assert.AreEqual("UI_ITEM_SICAK_SU", ExploreGuide.ItemKey("sicak-su"));

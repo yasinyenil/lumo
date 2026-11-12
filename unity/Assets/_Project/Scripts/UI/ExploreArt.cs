@@ -11,7 +11,7 @@ namespace Lumo.UI
     /// </summary>
     sealed class Glyph : VisualElement
     {
-        public const string Pick = "@pick", Talk = "@talk", Give = "@give", Mix = "@mix", Trail = "@trail", Heat = "@heat", Pour = "@pour";
+        public const string Pick = "@pick", Talk = "@talk", Give = "@give", Mix = "@mix", Trail = "@trail", Heat = "@heat", Pour = "@pour", Room = "@room";
 
         /// <summary>The picture of a workshop step; a step with no picture of its own is stirring the pot.</summary>
         public static string Step(string step) => step == "heat" || step == "cook" ? Heat : step == "pour" || step == "squeeze" ? Pour : Mix;
@@ -145,6 +145,13 @@ namespace Lumo.UI
                     Poly(Pot, P(0.1f, 0.2f), P(0.5f, 0.08f), P(0.66f, 0.44f), P(0.26f, 0.56f));
                     Line(Water, P(0.66f, 0.42f), P(0.74f, 0.6f), P(0.74f, 0.9f));
                     Oval(Water, P(0.74f, 0.9f), 0.12f, 0.04f);
+                    break;
+                case Room:
+                    // A lantern: a gold cage with a flame inside.
+                    Poly(Palette.Accent, P(0.36f, 0.14f), P(0.64f, 0.14f), P(0.7f, 0.28f), P(0.3f, 0.28f));
+                    Poly(Palette.Sun, P(0.3f, 0.28f), P(0.7f, 0.28f), P(0.74f, 0.76f), P(0.26f, 0.76f));
+                    Poly(Palette.Accent, P(0.22f, 0.76f), P(0.78f, 0.76f), P(0.72f, 0.9f), P(0.28f, 0.9f));
+                    Poly(Palette.White, P(0.5f, 0.36f), P(0.6f, 0.56f), P(0.5f, 0.7f), P(0.4f, 0.56f));
                     break;
                 case Trail:
                     Oval(Palette.Sky, P(0.34f, 0.66f), 0.13f, 0.17f);

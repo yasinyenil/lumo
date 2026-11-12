@@ -46,7 +46,11 @@ Durum (dal `feat/v3-prototip`, 2026-11-11):
 - [x] A: dokun-yürü (2026-11-12): yere dokun → Lumo engellerin çevresinden yürür (uzaksa koşar), kullanılabilir bir
   şeye dokun → yanına gidip kullanır; çubuk her zaman önceliklidir. `PathFollower` (testli), `TapWalker`, `ExploreNav`.
   Fare tıklaması da dokunuş sayılır. Unity'de henüz denenmedi
-- [ ] E · F
+- [x] E: Fener Odası (2026-11-12): ada JSON'unda `rooms` (`room:` başvurusu, zorunlu / isteğe bağlı), `WorldEvent.Room`,
+  kayıt, doğrulayıcı (seviye dosyası var mı); dünyada `RoomPortal` kapısı, `RoomStage` mevcut `PuzzleManager` ile odayı
+  oynatır (ışın kuralları ve seviyeler değişmedi), oda HUD'ı (geri, geri al, sıfırla, ipucu, sonuç). Gri kutuda
+  01-01 (kıyı, zorunlu) ve 01-02 (köy, isteğe bağlı). Unity'de henüz denenmedi
+- [ ] F
 - [ ] Cihazda deneme ve playtest
 
 **Kabul:** 10 dakikalık akış cihazda baştan sona oynanır; `dotnet test` ve ada doğrulayıcı yeşil; 2 çocuk + 2

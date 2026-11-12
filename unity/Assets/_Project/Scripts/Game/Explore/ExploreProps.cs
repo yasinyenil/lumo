@@ -179,6 +179,31 @@ namespace Lumo.Game.Explore
             return k.Build("VillageGate");
         }
 
+        /// <summary>
+        /// The door of a Lantern Room: a small stone house front with a dark doorway and a lamp bracket above it.
+        /// The lamp itself is <see cref="RoomDoorLamp"/>, a separate piece that glows once the room is solved.
+        /// </summary>
+        public static Mesh RoomDoor()
+        {
+            var k = new MeshKit();
+            k.Box(new Vector3(-0.95f, 1.2f, 0f), new Vector3(0.7f, 2.4f, 0.8f), Pal.Stone, Pal.StoneDark);
+            k.Box(new Vector3(0.95f, 1.2f, 0f), new Vector3(0.7f, 2.4f, 0.8f), Pal.Stone, Pal.StoneDark);
+            k.Box(new Vector3(0f, 2.55f, 0f), new Vector3(2.8f, 0.5f, 0.9f), Pal.Purple, Pal.PurpleLight);
+            k.Box(new Vector3(0f, 1.15f, 0.1f), new Vector3(1.2f, 2.3f, 0.5f), Pal.Navy);
+            k.Prism(new Vector3(0f, 2.8f, 0f), 0.34f, 0.26f, 0.12f, 6, Pal.Gold);
+            k.Box(new Vector3(0f, 0.06f, -0.7f), new Vector3(1.6f, 0.12f, 0.7f), Pal.StoneDark, Pal.Stone);
+            return k.Build("RoomDoor");
+        }
+
+        /// <summary>The lamp over a Lantern Room's door and the light in its doorway.</summary>
+        public static Mesh RoomDoorLamp()
+        {
+            var k = new MeshKit();
+            k.Blob(new Vector3(0f, 3.2f, 0f), Vector3.one * 0.32f, Pal.Gold, null, 0f, 1);
+            k.Box(new Vector3(0f, 1.15f, -0.17f), new Vector3(1.1f, 2.2f, 0.05f), Pal.Gold);
+            return k.Build("RoomDoorLamp");
+        }
+
         /// <summary>The lantern Lumo carries: a small gold cage. The light inside is a separate glowing piece.</summary>
         public static Mesh LanternCage()
         {

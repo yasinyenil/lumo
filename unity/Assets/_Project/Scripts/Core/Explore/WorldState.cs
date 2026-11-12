@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Lumo.Core.Explore
 {
-    public enum WorldEventKind { Enter, Light, Interact, Pick, Quest, Craft }
+    public enum WorldEventKind { Enter, Light, Interact, Pick, Quest, Craft, Room }
 
     /// <summary>Something the player did in the world, reported by the presentation layer as a discrete event.</summary>
     public readonly struct WorldEvent
@@ -27,10 +27,13 @@ namespace Lumo.Core.Explore
         /// <summary>Make a known recipe at the workshop. Free combinations go through <see cref="WorldState.Mix"/>.</summary>
         public static WorldEvent Craft(string recipe) => new WorldEvent(WorldEventKind.Craft, recipe);
 
+        /// <summary>A Lantern Room's puzzle was solved.</summary>
+        public static WorldEvent Room(string room) => new WorldEvent(WorldEventKind.Room, room);
+
         public override string ToString() => Kind + " " + Id;
     }
 
-    public enum WorldChangeKind { ClueFound, ClueReady, ZoneOpened, ZoneEntered, ItemGained, ItemSpent, QuestDone, Crafted, OddMix, RecipeLearned }
+    public enum WorldChangeKind { ClueFound, ClueReady, ZoneOpened, ZoneEntered, ItemGained, ItemSpent, QuestDone, Crafted, OddMix, RecipeLearned, RoomSolved }
 
     /// <summary>What an event changed; the presentation layer shows it (reveal a track, open a gate, a cake appears).</summary>
     public readonly struct WorldChange
@@ -59,6 +62,7 @@ namespace Lumo.Core.Explore
         public List<string> Crafted = new List<string>();
         public List<string> OddMixes = new List<string>();
         public List<string> Recipes = new List<string>();
+        public List<string> Rooms = new List<string>();
         /// <summary>Item names, each repeated as many times as it is carried, sorted.</summary>
         public List<string> Items = new List<string>();
     }
@@ -78,6 +82,7 @@ namespace Lumo.Core.Explore
         readonly List<string> _crafted = new List<string>();
         readonly List<string> _odd = new List<string>();
         readonly List<string> _recipes = new List<string>();
+        readonly List<string> _rooms = new List<string>();
         readonly Dictionary<string, int> _items = new Dictionary<string, int>();
 
         public WorldState(IslandData island)
@@ -100,6 +105,15 @@ namespace Lumo.Core.Explore
         public bool IsFound(string clue) => _found.Contains(clue);
         public bool IsDone(string quest) => _quests.Contains(quest);
         public bool HasCrafted(string recipe) => _crafted.Contains(recipe);
+        /// <summary>Lantern Rooms whose puzzle has been solved, in the order they were.</summary>
+        public IReadOnlyList<string> SolvedRooms => _rooms;
+        public bool IsSolved(string room) => _rooms.Contains(room);
+        /// <summary>The room's door can be used: its zone is open. A solved room can be played again.</summary>
+        public bool CanEnter(string room)
+        {
+            var r = _island.Room(room);
+            return r != null && IsOpen(r.Zone);
+        }
         public int Count(string item) => _items.TryGetValue(item, out int n) ? n : 0;
 
         /// <summary>The bag as (item, count), sorted by name: a dictionary's own order is not to be relied on.</summary>
@@ -120,6 +134,7 @@ namespace Lumo.Core.Explore
                 case RefKind.Craft: return HasCrafted(r.Id);
                 case RefKind.Item: return Count(r.Id) > 0;
                 case RefKind.Recipe: return _recipes.Contains(r.Id);
+                case RefKind.Room: return IsSolved(r.Id);
             }
             return false;
         }
@@ -179,13 +194,14 @@ namespace Lumo.Core.Explore
             return true;
         }
 
-        /// <summary>Every zone is open and every quest is done: this island's story is finished.</summary>
+        /// <summary>Every zone is open, every quest is done and every required room is solved: this island's story is finished.</summary>
         public bool IsComplete
         {
             get
             {
                 foreach (var z in _island.Zones) if (!IsOpen(z.Id)) return false;
                 foreach (var q in _island.Quests) if (!IsDone(q.Id)) return false;
+                foreach (var r in _island.Rooms) if (r.Required && !IsSolved(r.Id)) return false;
                 return true;
             }
         }
@@ -238,6 +254,14 @@ namespace Lumo.Core.Explore
                 case WorldEventKind.Craft:
                     var recipe = _island.Recipe(e.Id);
                     return recipe != null && Mix(recipe.Inputs, changes);
+
+                case WorldEventKind.Room:
+                    if (!CanEnter(e.Id) || IsSolved(e.Id)) return false;
+                    return Change(changes, list =>
+                    {
+                        _rooms.Add(e.Id);
+                        list?.Add(new WorldChange(WorldChangeKind.RoomSolved, e.Id));
+                    });
             }
             return false;
         }
@@ -324,6 +348,7 @@ namespace Lumo.Core.Explore
             save.Crafted.AddRange(_crafted);
             save.OddMixes.AddRange(_odd);
             save.Recipes.AddRange(_recipes);
+            save.Rooms.AddRange(_rooms);
             foreach (var pair in Bag())
                 for (int i = 0; i < pair.Value; i++) save.Items.Add(pair.Key);
             return save;
@@ -340,6 +365,7 @@ namespace Lumo.Core.Explore
             _crafted.Clear();
             _odd.Clear();
             _recipes.Clear();
+            _rooms.Clear();
             _items.Clear();
             Zone = StartZone();
             if (save == null) return;
@@ -349,6 +375,7 @@ namespace Lumo.Core.Explore
             Keep(save.Crafted, _crafted, id => _island.Recipe(id) != null);
             Keep(save.OddMixes, _odd, id => id != null && id.StartsWith("odd-", StringComparison.Ordinal));
             Keep(save.Recipes, _recipes, id => _island.Recipe(id) != null);
+            Keep(save.Rooms, _rooms, id => _island.Room(id) != null);
             if (save.Items != null)
                 foreach (var item in save.Items)
                     if (!string.IsNullOrEmpty(item) && Count(item) < ItemCap) _items[item] = Count(item) + 1;

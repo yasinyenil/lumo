@@ -30,7 +30,7 @@ namespace Lumo.Game.Explore
     }
 
     /// <summary>What the context button would do, so the HUD can show the right icon and word.</summary>
-    public enum UseKind { Turn, Read, Pick, Talk, Give, Mix }
+    public enum UseKind { Turn, Read, Pick, Talk, Give, Mix, Enter }
 
     /// <summary>Something the context button can use: a mirror to turn, a sign to read.</summary>
     public interface IInteractable

@@ -17,6 +17,7 @@ namespace Lumo.Game.Explore
 
         readonly Dictionary<string, ClueView> _clues = new Dictionary<string, ClueView>();
         readonly Dictionary<string, ZoneGate> _gates = new Dictionary<string, ZoneGate>();
+        readonly Dictionary<string, RoomPortal> _portals = new Dictionary<string, RoomPortal>();
         readonly List<WorldChange> _changes = new List<WorldChange>();
 
         public IslandData Island { get; private set; }
@@ -26,6 +27,8 @@ namespace Lumo.Game.Explore
         /// <summary>An islander was asked about a quest that cannot be handed in yet: show what it needs.</summary>
         public event Action<QuestData> Asked;
         public event Action TableOpened;
+        /// <summary>Lumo went through the door of a Lantern Room: the stage takes over (docs/v3/04 "RoomPortal").</summary>
+        public event Action<RoomData> RoomEntered;
 
         public void Setup(TextAsset islandJson, ExploreInput exploreInput)
         {
@@ -84,6 +87,15 @@ namespace Lumo.Game.Explore
             foreach (var q in Island.Quests)
                 if (!givers.Contains(q.Id)) Debug.LogError($"[Explore] Quest {q.Id} has no islander in the scene.");
 
+            foreach (var portal in FindObjectsByType<RoomPortal>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (Island.Room(portal.RoomId) == null) Debug.LogError($"[Explore] Scene room '{portal.RoomId}' is not in island {Island.Id}.", portal);
+                _portals[portal.RoomId] = portal;
+                portal.Bind(this);
+            }
+            foreach (var r in Island.Rooms)
+                if (!_portals.ContainsKey(r.Id)) Debug.LogError($"[Explore] Room {r.Id} has no door in the scene.");
+
             foreach (var table in FindObjectsByType<CraftTable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 table.Bind(this);
         }
@@ -111,6 +123,12 @@ namespace Lumo.Game.Explore
             if (data != null) Asked?.Invoke(data);
         }
 
+        public void EnterRoom(string room)
+        {
+            var data = Island.Room(room);
+            if (data != null && State.CanEnter(room)) RoomEntered?.Invoke(data);
+        }
+
         /// <summary>The workshop table was used: the HUD opens its panel (docs/v3/03 "Atölye").</summary>
         public void OpenTable() => TableOpened?.Invoke();
 
@@ -132,6 +150,7 @@ namespace Lumo.Game.Explore
         {
             foreach (var pair in _clues) pair.Value.SetStatus(State.Status(pair.Key));
             foreach (var pair in _gates) pair.Value.SetOpen(State.IsOpen(pair.Key), instant);
+            foreach (var pair in _portals) pair.Value.SetSolved(State.IsSolved(pair.Key));
         }
     }
 }

@@ -345,3 +345,8 @@ UI_CRAFT_STEP_SQUEEZE	Sık!	Squeeze it!
 UI_CRAFT_STEP_COOK	Işıkla pişir!	Cook it with light!
 UI_CRAFT_ODD_ALBUM	Böylesini kimse görmedi. Albümüne eklendi.	Nobody has seen one like it. It went into your album.
 UI_CRAFT_AGAIN	Bir daha	Again
+UI_EXPLORE_USE_ENTER	Gir	Go in
+UI_EXPLORE_ROOM	Fener Odası	Lantern Room
+UI_EXPLORE_ROOM_BACK	Adaya dön	Back to the island
+UI_EXPLORE_GOAL_ROOM	Fener Odası'na gir, feneri yak	Go into the Lantern Room and light the lamp
+UI_EXPLORE_NOTE_ROOM	Odanın feneri artık yanıyor!	The room's lamp is shining now!

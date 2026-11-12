@@ -59,7 +59,8 @@ namespace Lumo.Core.Craft
 **Uygulanan şema (2026-11-11):** `zones[].opensWith`, `quests[].needs` ve `gives` `tür:id` başvurularıdır:
 `clue:` (bulundu), `quest:` (bitti), `craft:` (tarif yapıldı), `item:` (çantada; görevde teslim edilir),
 `recipe:` (tarif kartı). `items[]` toplama noktalarıdır (`id`, `item`, `zone`); malzeme tükenmez, çanta bir
-malzemeden en çok 9 taşır. Tarif 2–4 girdi alır, sıra önemsizdir; eşleşmeyen karışım `odd-0..7` verir.
+malzemeden en çok 9 taşır. `rooms[]` Fener Odalarıdır (`id`, `level`, `zone`, `required`); `room:` başvurusu oda
+çözülünce karşılanır, ada yalnız zorunlu odalar çözülünce biter, çözülmüş oda yeniden oynanabilir. Tarif 2–4 girdi alır, sıra önemsizdir; eşleşmeyen karışım `odd-0..7` verir.
 
 **HUD ve metin (uygulama, 2026-11-12):** `IInteractable` bağlam eylemini (`UseKind`: çevir, bak, topla, konuş, ver,
 karıştır), konusunu ve işaret noktasını bildirir; `Lumo.UI.ExploreScreen` bunları nesne üstü işaret ve bağlam
