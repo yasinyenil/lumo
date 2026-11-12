@@ -1197,6 +1197,224 @@
     background-color: #FFE9A8;
 }
 
+/* The workshop table (docs/v3/03 "Atölye"): a modal card over the walking HUD. */
+.lumo .craft {
+    width: 1500px;
+    align-items: stretch;
+    padding: 26px 40px 34px 40px;
+}
+
+.lumo .craft__head {
+    margin-bottom: 10px;
+}
+
+.lumo .craft__body {
+    align-items: stretch;
+    min-height: 430px;
+}
+
+.lumo .craft__cards {
+    width: 470px;
+    padding-right: 30px;
+    border-right-width: 3px;
+    border-color: var(--c-edge);
+}
+
+.lumo .craft__recipe {
+    margin-top: 14px;
+    padding: 14px 20px;
+    border-radius: 26px;
+    background-color: var(--c-paper-hi);
+    border-width: 4px;
+    border-bottom-width: 8px;
+    border-color: var(--c-edge);
+    border-bottom-color: var(--c-edge-dark);
+    transition-property: scale, opacity;
+    transition-duration: 0.09s;
+}
+
+.lumo .craft__recipe:active {
+    scale: 0.97 0.97;
+}
+
+.lumo .craft__recipe:disabled {
+    opacity: 0.6;
+}
+
+.lumo .craft__recipe-name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 30px;
+    margin-top: 4px;
+}
+
+.lumo .craft__sign {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 40px;
+    color: var(--c-muted);
+    margin: 0 10px;
+}
+
+.lumo .craft__table {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.lumo .craft__slot {
+    width: 150px;
+    height: 150px;
+    margin: 10px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 75px;
+    border-width: 5px;
+    border-color: var(--c-edge-dark);
+    background-color: rgba(232, 201, 154, 0.35);
+    transition-property: scale;
+    transition-duration: 0.09s;
+}
+
+.lumo .craft__slot--filled {
+    background-color: var(--c-paper-hi);
+    border-color: var(--c-accent);
+    border-bottom-width: 10px;
+    border-bottom-color: var(--c-accent-dark);
+}
+
+.lumo .craft__slot:active {
+    scale: 0.94 0.94;
+}
+
+.lumo .craft__slot .glyph {
+    width: 92px;
+    height: 92px;
+}
+
+.lumo .craft__hint {
+    margin: 10px 0 6px 0;
+}
+
+.lumo .craft__bag {
+    margin-top: 18px;
+    padding-top: 18px;
+    min-height: 190px;
+    justify-content: center;
+    border-top-width: 3px;
+    border-color: var(--c-edge);
+}
+
+.lumo .craft__tile {
+    width: 190px;
+    height: 170px;
+    margin: 0 10px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30px;
+    background-color: var(--c-paper-hi);
+    border-width: 4px;
+    border-bottom-width: 9px;
+    border-color: var(--c-edge);
+    border-bottom-color: var(--c-edge-dark);
+    transition-property: scale, opacity;
+    transition-duration: 0.09s;
+}
+
+.lumo .craft__tile:active {
+    scale: 0.95 0.95;
+}
+
+.lumo .craft__tile:disabled {
+    opacity: 0.4;
+}
+
+.lumo .craft__tile .glyph {
+    width: 80px;
+    height: 80px;
+}
+
+.lumo .craft__tile-name {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 26px;
+}
+
+.lumo .craft__count {
+    position: absolute;
+    right: -10px;
+    top: -12px;
+    min-width: 50px;
+    height: 50px;
+    border-radius: 25px;
+    background-color: var(--c-accent);
+    color: #FFFFFF;
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Fonts/Baloo2-Bold.ttf");
+    font-size: 28px;
+    -unity-text-align: middle-center;
+}
+
+.lumo .craft__step {
+    align-items: center;
+    justify-content: center;
+    min-height: 620px;
+}
+
+.lumo .craft__go {
+    width: 300px;
+    height: 300px;
+    margin: 24px 0 20px 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 150px;
+    background-color: #FFE9A8;
+    border-width: 6px;
+    border-bottom-width: 16px;
+    border-color: #F6C13A;
+    border-bottom-color: #D99A1E;
+    transition-property: scale, translate;
+    transition-duration: 0.08s;
+}
+
+.lumo .craft__go:active {
+    scale: 0.93 0.93;
+    translate: 0 6px;
+}
+
+.lumo .craft__go .glyph {
+    width: 170px;
+    height: 170px;
+}
+
+.lumo .craft__pip {
+    width: 44px;
+    height: 44px;
+    margin: 0 8px 10px 8px;
+    border-radius: 22px;
+    border-width: 4px;
+    border-color: var(--c-edge-dark);
+    background-color: var(--c-paper-hi);
+}
+
+.lumo .craft__pip--on {
+    background-color: var(--c-accent);
+    border-color: var(--c-accent-dark);
+}
+
+.lumo .craft__prize {
+    width: 260px;
+    height: 260px;
+    margin-bottom: 16px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 130px;
+    background-color: #FFE9A8;
+    border-width: 6px;
+    border-color: #F6C13A;
+}
+
+.lumo .craft__prize .glyph {
+    width: 170px;
+    height: 170px;
+}
+
 /* Reduced effects (docs/08): no transitions anywhere. */
 .lumo.reduced-motion * {
     transition-duration: 0s;

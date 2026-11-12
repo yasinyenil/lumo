@@ -79,6 +79,9 @@ namespace Lumo.Game.Flow
             return Ui + "_QUEST_" + Upper(id) + (part == null ? "" : "_" + part);
         }
 
+        /// <summary>What a workshop step asks for: <c>heat</c> → <c>UI_CRAFT_STEP_HEAT</c>.</summary>
+        public static string StepKey(string step) => Ui + "_CRAFT_STEP_" + Upper(step);
+
         // Key prefixes are put together here, so the "every key the code uses exists" test sees only whole keys;
         // ExploreGuideTests checks the built ones against every island.
         const string Ui = "UI";

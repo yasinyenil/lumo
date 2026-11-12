@@ -40,7 +40,10 @@ Durum (dal `feat/v3-prototip`, 2026-11-11):
   izi, ok, duvar, kapı; Lumo ve ayna v2 kitinden), geliştirici HUD'ı yerine gerçek HUD (`Lumo.UI.ExploreScreen`: hedef
   kartı, çanta, nesne üstü işaretler, bağlam düğmesinde fiil, bildirim, konuşma balonu), metinler TR + EN. G / H
   paketlerinin ilk dilimi öne çekildi; Unity'de henüz denenmedi
-- [ ] A: dokun-yürü (NavMesh) · D: tezgâhta malzeme seçimi ve adımlar · E · F
+- [x] D: tezgâh paneli (2026-11-12): tarif kartları, 4 yuva, çanta şeridi, adım başına tek büyük düğme (3 dokunuş,
+  süre ve başarısızlık yok), sonuç kartı; mantık `CraftSession` (testli), panel açıkken yürüme girişi kapalı.
+  Sürükle-bırak ve adıma özel hareketler V3-2'de; Unity'de henüz denenmedi
+- [ ] A: dokun-yürü (NavMesh) · E · F
 - [ ] Cihazda deneme ve playtest
 
 **Kabul:** 10 dakikalık akış cihazda baştan sona oynanır; `dotnet test` ve ada doğrulayıcı yeşil; 2 çocuk + 2

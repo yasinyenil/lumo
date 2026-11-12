@@ -33,6 +33,9 @@ namespace Lumo.Game.Explore
         public static Vector2 HelpCenter => new Vector2(Screen.width - 110f * Unit, Screen.height - 110f * Unit);
         public static float HelpRadius => 70f * Unit;
 
+        /// <summary>A panel is open over the world: no walking, no buttons, until it closes.</summary>
+        public bool Blocked { get; set; }
+
         int _stickTouch = -1, _lightTouch = -1;
         Vector2 _lightStart;
         bool _lightDragged;
@@ -40,6 +43,13 @@ namespace Lumo.Game.Explore
         void Update()
         {
             LightPressed = UsePressed = HelpPressed = false;
+            if (Blocked)
+            {
+                Move = Aim = Vector2.zero;
+                StickActive = false;
+                _stickTouch = _lightTouch = -1;
+                return;
+            }
             Vector2 move = Vector2.zero, aim = Vector2.zero;
 
             var kb = Keyboard.current;

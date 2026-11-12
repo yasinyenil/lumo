@@ -330,3 +330,18 @@ UI_QUEST_GB_01	Nine Tüla'ya Mercan Çayı	Coral Tea for Granny Tüla
 UI_QUEST_GB_01_WHO	Nine Tüla	Granny Tüla
 UI_QUEST_GB_01_ASK	Ocağım söndü yavrum. Bana bir Mercan Çayı yapar mısın? Yosun ve sıcak su ister.	My stove has gone cold, dear. Would you make me a Coral Tea? It takes seaweed and hot water.
 UI_QUEST_GB_01_DONE	Oh, mis gibi! Eline sağlık yavrum.	Oh, how lovely! Thank you, dear.
+UI_CRAFT_TITLE	Atölye	Workshop
+UI_CRAFT_RECIPES	Tarifler	Recipes
+UI_CRAFT_NO_RECIPES	Henüz tarif kartın yok. İstediğini karıştır, bak ne çıkacak!	No recipe cards yet. Mix what you like and see what happens!
+UI_CRAFT_READY	Hazır! Karıştıralım mı?	Ready! Shall we mix?
+UI_CRAFT_BAG_EMPTY	Çantan boş. Adada dolaş, malzeme topla.	Your bag is empty. Walk around and pick things up.
+UI_CRAFT_STEP_OF	Adım {n} / {of}	Step {n} of {of}
+UI_CRAFT_TAP	Düğmeye üç kez dokun	Tap the button three times
+UI_CRAFT_STEP_HEAT	Isıt!	Heat it up!
+UI_CRAFT_STEP_POUR	Dök!	Pour it!
+UI_CRAFT_STEP_STIR	Karıştır!	Stir it!
+UI_CRAFT_STEP_CUT	Kes!	Chop it!
+UI_CRAFT_STEP_SQUEEZE	Sık!	Squeeze it!
+UI_CRAFT_STEP_COOK	Işıkla pişir!	Cook it with light!
+UI_CRAFT_ODD_ALBUM	Böylesini kimse görmedi. Albümüne eklendi.	Nobody has seen one like it. It went into your album.
+UI_CRAFT_AGAIN	Bir daha	Again

@@ -25,8 +25,7 @@ namespace Lumo.Game.Explore
         public event Action<WorldChange> Changed;
         /// <summary>An islander was asked about a quest that cannot be handed in yet: show what it needs.</summary>
         public event Action<QuestData> Asked;
-        /// <summary>The table was used with too little in the bag to mix anything.</summary>
-        public event Action MixRefused;
+        public event Action TableOpened;
 
         public void Setup(TextAsset islandJson, ExploreInput exploreInput)
         {
@@ -112,35 +111,14 @@ namespace Lumo.Game.Explore
             if (data != null) Asked?.Invoke(data);
         }
 
-        /// <summary>What the gray-box table would put together: a recipe the bag can make, else one of each carried thing no quest is waiting for.</summary>
-        List<string> CarriedMix()
-        {
-            foreach (var r in Island.Recipes)
-                if (State.CanCraft(r.Id)) return r.Inputs;
-            var inputs = new List<string>();
-            foreach (var pair in State.Bag())
-            {
-                bool wanted = false;
-                foreach (var q in Island.Quests)
-                    if (!State.IsDone(q.Id))
-                        foreach (var need in q.Needs) wanted |= need.Kind == RefKind.Item && need.Id == pair.Key;
-                if (!wanted && inputs.Count < Crafting.MaxInputs) inputs.Add(pair.Key);
-            }
-            return inputs;
-        }
+        /// <summary>The workshop table was used: the HUD opens its panel (docs/v3/03 "Atölye").</summary>
+        public void OpenTable() => TableOpened?.Invoke();
 
-        public bool CanMixCarried => CarriedMix().Count >= Crafting.MinInputs;
-
-        public void MixCarried()
+        /// <summary>Something outside changed the state through the rules (the workshop panel): show it and tell everyone.</summary>
+        public void Publish(IReadOnlyList<WorldChange> changes)
         {
-            _changes.Clear();
-            if (!CanMixCarried || !State.Mix(CarriedMix(), _changes))
-            {
-                MixRefused?.Invoke();
-                return;
-            }
             Refresh(instant: false);
-            foreach (var change in _changes) Changed?.Invoke(change);
+            foreach (var change in changes) Changed?.Invoke(change);
         }
 
         /// <summary>Help, step 1 (docs/v3/01): the next clue of the trail pulses.</summary>

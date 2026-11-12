@@ -16,7 +16,7 @@ namespace Lumo.UI
     /// Look: UI/Lumo.uss ("Explore HUD"). Every text is a loc key.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class ExploreScreen : MonoBehaviour
+    public sealed partial class ExploreScreen : MonoBehaviour
     {
         [SerializeField] TextAsset[] tables = new TextAsset[0];
         [SerializeField] StyleSheet styleSheet;
@@ -91,7 +91,7 @@ namespace Lumo.UI
             {
                 director.Changed += OnChanged;
                 director.Asked += OnAsked;
-                director.MixRefused += OnMixRefused;
+                director.TableOpened += OpenWorkshop;
             }
         }
 
@@ -100,7 +100,7 @@ namespace Lumo.UI
             if (director == null) return;
             director.Changed -= OnChanged;
             director.Asked -= OnAsked;
-            director.MixRefused -= OnMixRefused;
+            director.TableOpened -= OpenWorkshop;
         }
 
         // ---------------------------------------------------------------------------------------------------- Layout
@@ -192,6 +192,7 @@ namespace Lumo.UI
             _keys.style.display = Keyboard.current != null && Touchscreen.current == null ? DisplayStyle.Flex : DisplayStyle.None;
 
             var current = interactor != null ? interactor.Current : null;
+            if (WorkshopOpen) current = null;
             Ui.SetClass(_use, "hud-btn--hidden", current == null);
             if (current != null) ShowUse(current);
 
@@ -385,6 +386,8 @@ namespace Lumo.UI
 
         void OnChanged(WorldChange change)
         {
+            // The table shows what it made itself.
+            if (WorkshopOpen && (change.Kind == WorldChangeKind.ItemGained || change.Kind == WorldChangeKind.Crafted || change.Kind == WorldChangeKind.OddMix)) return;
             switch (change.Kind)
             {
                 case WorldChangeKind.ClueFound: Notice(Glyph.Trail, T("UI_EXPLORE_NOTE_CLUE")); break;
@@ -406,8 +409,6 @@ namespace Lumo.UI
         }
 
         void OnAsked(QuestData quest) => Say(T(ExploreGuide.QuestKey(quest.Id, "WHO")), T(ExploreGuide.QuestKey(quest.Id, "ASK")));
-
-        void OnMixRefused() => Notice(Glyph.Mix, T("UI_EXPLORE_NOTE_TABLE"));
 
         void Notice(string glyph, string text)
         {
