@@ -29,11 +29,19 @@ namespace Lumo.Game.Explore
         void Lit(LightHit hit);
     }
 
+    /// <summary>What the context button would do, so the HUD can show the right icon and word.</summary>
+    public enum UseKind { Turn, Read, Pick, Talk, Give, Mix }
+
     /// <summary>Something the context button can use: a mirror to turn, a sign to read.</summary>
     public interface IInteractable
     {
         Vector3 Position { get; }
         bool CanUse { get; }
+        UseKind Kind { get; }
+        /// <summary>What it is about, for the HUD: the item picked up or wanted, else null.</summary>
+        string Subject { get; }
+        /// <summary>Where its marker floats: just above it.</summary>
+        Vector3 MarkPoint { get; }
         void Use();
     }
 

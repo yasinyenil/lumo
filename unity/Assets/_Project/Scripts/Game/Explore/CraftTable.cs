@@ -12,7 +12,11 @@ namespace Lumo.Game.Explore
         ExploreDirector _director;
 
         public Vector3 Position => transform.position;
-        public bool CanUse => _director != null && _director.State != null && _director.CanMixCarried;
+        // Always usable: with too little in the bag it says so, instead of being a silent piece of furniture.
+        public bool CanUse => _director != null && _director.State != null;
+        public UseKind Kind => UseKind.Mix;
+        public string Subject => null;
+        public Vector3 MarkPoint => transform.position + Vector3.up * 2f;
 
         public void Bind(ExploreDirector director) => _director = director;
 

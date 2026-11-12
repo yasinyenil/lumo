@@ -7,6 +7,8 @@ namespace Lumo.Game.Explore
     public sealed class ItemView : MonoBehaviour, IInteractable
     {
         [SerializeField] string spawnId;
+        [SerializeField] bool bob = true;
+        [SerializeField] float markHeight = 1.2f;
 
         ExploreDirector _director;
         Vector3 _rest;
@@ -15,7 +17,17 @@ namespace Lumo.Game.Explore
         public Vector3 Position => transform.position;
         public bool CanUse => _director != null && _director.State != null && _director.State.CanPick(spawnId);
 
-        public void Setup(string id) => spawnId = id;
+        public UseKind Kind => UseKind.Pick;
+        public string Subject => _director != null && _director.Island != null ? _director.Island.Item(spawnId)?.Item : null;
+        public Vector3 MarkPoint => transform.parent == null ? _rest + Vector3.up * markHeight : transform.parent.TransformPoint(_rest) + Vector3.up * markHeight;
+
+        /// <summary><paramref name="bobs"/>: small things hover a little so they read as "take me"; a spring does not.</summary>
+        public void Setup(string id, bool bobs = true, float height = 1.2f)
+        {
+            spawnId = id;
+            bob = bobs;
+            markHeight = height;
+        }
         public void Bind(ExploreDirector director) => _director = director;
 
         void Awake() => _rest = transform.localPosition;
@@ -24,6 +36,9 @@ namespace Lumo.Game.Explore
 
         public void Use() => _director.Report(WorldEvent.Pick(spawnId));
 
-        void Update() => transform.localPosition = _rest + Vector3.up * (0.08f * Mathf.Sin(Time.time * 2.5f + _rest.x));
+        void Update()
+        {
+            if (bob) transform.localPosition = _rest + Vector3.up * (0.08f * Mathf.Sin(Time.time * 2.5f + _rest.x));
+        }
     }
 }

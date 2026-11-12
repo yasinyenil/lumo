@@ -1,4 +1,5 @@
 using Lumo.Core.Explore;
+using Lumo.Game.Flow;
 using UnityEngine;
 
 namespace Lumo.Game.Explore
@@ -13,6 +14,10 @@ namespace Lumo.Game.Explore
         public string QuestId => questId;
         public Vector3 Position => transform.position;
         public bool CanUse => _director != null && _director.State != null && !_director.State.IsDone(questId);
+
+        public UseKind Kind => _director != null && _director.State != null && _director.State.CanFinish(questId) ? UseKind.Give : UseKind.Talk;
+        public string Subject => _director != null && _director.Island != null ? ExploreGuide.FirstItem(_director.Island.Quest(questId)) : null;
+        public Vector3 MarkPoint => transform.position + Vector3.up * 2.3f;
 
         public void Setup(string id) => questId = id;
         public void Bind(ExploreDirector director) => _director = director;

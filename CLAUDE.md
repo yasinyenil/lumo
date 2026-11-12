@@ -32,7 +32,7 @@ Ayrıntı: [docs/06-teknik-mimari.md](docs/06-teknik-mimari.md).
 - Servislere `ServiceLocator` üzerinden erişilir; Firebase tipleri `Lumo.Services.Firebase` dışına sızmaz.
 - Async: `Task` + `async/await`; ana thread'e dönüş için `UnitySynchronizationContext`. Çözücü ana thread'de çalışmaz.
 - TypeScript (functions): strict mode, ESLint, her callable için giriş şeması doğrulaması (zod).
-- Loc anahtarları: `DLG_<ada>_<sahne>_<sıra>`, `TUT_<ada>_<sıra>`, `UI_<ekran>_<öğe>`, `LVL_<ada>_<seviye>_TITLE`, `FB_<tür>_<sıra>`.
+- Loc anahtarları: `DLG_<ada>_<sahne>_<sıra>`, `TUT_<ada>_<sıra>`, `UI_<ekran>_<öğe>`, `LVL_<ada>_<seviye>_TITLE`, `FB_<tür>_<sıra>`; v3 ada içeriği: `UI_ITEM_<malzeme>`, `UI_ZONE_<bölge>`, `UI_QUEST_<görev>[_WHO|_ASK|_DONE]`.
 
 ## Komutlar
 ```bash

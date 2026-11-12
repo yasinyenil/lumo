@@ -61,6 +61,13 @@ namespace Lumo.Core.Craft
 `recipe:` (tarif kartı). `items[]` toplama noktalarıdır (`id`, `item`, `zone`); malzeme tükenmez, çanta bir
 malzemeden en çok 9 taşır. Tarif 2–4 girdi alır, sıra önemsizdir; eşleşmeyen karışım `odd-0..7` verir.
 
+**HUD ve metin (uygulama, 2026-11-12):** `IInteractable` bağlam eylemini (`UseKind`: çevir, bak, topla, konuş, ver,
+karıştır), konusunu ve işaret noktasını bildirir; `Lumo.UI.ExploreScreen` bunları nesne üstü işaret ve bağlam
+düğmesi olarak gösterir, dokunuşu almaz (`ExploreInput` aynı yerleri dinler). Hedef kartı `ExploreGuide.Goal`
+(`WorldSolver.NextStep`'ten) ile dolar. Ada id'leri loc anahtarına çevrilir: `UI_ITEM_<MALZEME>`, `UI_ZONE_<BÖLGE>`,
+`UI_QUEST_<GÖREV>` (+ `_WHO`, `_ASK`, `_DONE`); `ExploreGuideTests` her ada JSON'u için TR + EN varlığını denetler.
+Üretilen mesh'ler `World/Explore/` altındadır (`World/Generated` oyun sahnesi kurulurken silinir).
+
 ## Game katmanı (yeni)
 | Bileşen | İş |
 |---|---|

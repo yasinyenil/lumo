@@ -27,6 +27,9 @@ namespace Lumo.Game.Explore
         public Vector3 LightPoint => transform.position;
         public Vector3 Position => transform.position;
         public bool CanUse => _status == ClueStatus.Ready && !_needsLight;
+        public UseKind Kind => UseKind.Read;
+        public string Subject => null;
+        public Vector3 MarkPoint => transform.position + Vector3.up * 0.9f;
 
         public void Setup(string id, Renderer renderer)
         {

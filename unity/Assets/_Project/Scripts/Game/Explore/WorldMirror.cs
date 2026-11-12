@@ -25,6 +25,9 @@ namespace Lumo.Game.Explore
         public Vector3 LightPoint => transform.position;
         public Vector3 Position => transform.position;
         public bool CanUse => true;
+        public UseKind Kind => UseKind.Turn;
+        public string Subject => null;
+        public Vector3 MarkPoint => transform.position + Vector3.up * 2.5f;
 
         public void Setup(LineRenderer line, Transform mark)
         {

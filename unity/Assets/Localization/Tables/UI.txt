@@ -296,3 +296,37 @@ UI_COLOR_NONE	Normal	Normal
 UI_COLOR_PROTAN	Protan	Protan
 UI_COLOR_DEUTAN	Döteran	Deutan
 UI_COLOR_TRITAN	Tritan	Tritan
+UI_EXPLORE_LIGHT	Işık	Light
+UI_EXPLORE_USE_PICK	Topla	Pick up
+UI_EXPLORE_USE_TALK	Konuş	Talk
+UI_EXPLORE_USE_GIVE	Ver	Give
+UI_EXPLORE_USE_MIX	Karıştır	Mix
+UI_EXPLORE_USE_TURN	Çevir	Turn
+UI_EXPLORE_USE_READ	Bak	Look
+UI_EXPLORE_TABLE	Atölye tezgâhı	Workshop table
+UI_EXPLORE_MIRROR	Ayna	Mirror
+UI_EXPLORE_KEYS	WASD: yürü · Shift: yavaş · Boşluk: ışık · IJKL: ışığı çevir · E: kullan · H: yardım	WASD: walk · Shift: slow · Space: light · IJKL: aim the light · E: use · H: help
+UI_EXPLORE_BAG_EMPTY	Çantan boş	Your bag is empty
+UI_EXPLORE_GOAL_TITLE	Sıradaki iş	Next up
+UI_EXPLORE_GOAL_TRAIL	Işığını yak, izleri takip et	Turn on your light and follow the tracks
+UI_EXPLORE_GOAL_PICK	Topla: {item}	Pick up: {item}
+UI_EXPLORE_GOAL_CRAFT	Tezgâhta yap: {item}	Make at the table: {item}
+UI_EXPLORE_GOAL_GIVE	{item} hazır! {who} bekliyor	{item} is ready! {who} is waiting
+UI_EXPLORE_GOAL_DONE	Her şey tamam. Aferin!	All done. Well done!
+UI_EXPLORE_NOTE_CLUE	Bir iz buldun!	You found a track!
+UI_EXPLORE_NOTE_OPEN	Kapı açıldı!	The gate is open!
+UI_EXPLORE_NOTE_ITEM	+1 {item}	+1 {item}
+UI_EXPLORE_NOTE_MADE	{item} hazır!	{item} is ready!
+UI_EXPLORE_NOTE_ODD	Tuhaf Karışım! Bu da ne böyle?	An Odd Mix! What could it be?
+UI_EXPLORE_NOTE_TABLE	Karıştırmak için iki malzeme gerek	You need two things to mix
+UI_ITEM_YOSUN	Yosun	Seaweed
+UI_ITEM_KABUK	Deniz kabuğu	Seashell
+UI_ITEM_SICAK_SU	Sıcak su	Hot water
+UI_ITEM_CAY	Mercan Çayı	Coral Tea
+UI_ITEM_ODD	Tuhaf Karışım	Odd Mix
+UI_ZONE_KIYI	Kıyı	The Shore
+UI_ZONE_KOY	Köy	The Village
+UI_QUEST_GB_01	Nine Tüla'ya Mercan Çayı	Coral Tea for Granny Tüla
+UI_QUEST_GB_01_WHO	Nine Tüla	Granny Tüla
+UI_QUEST_GB_01_ASK	Ocağım söndü yavrum. Bana bir Mercan Çayı yapar mısın? Yosun ve sıcak su ister.	My stove has gone cold, dear. Would you make me a Coral Tea? It takes seaweed and hot water.
+UI_QUEST_GB_01_DONE	Oh, mis gibi! Eline sağlık yavrum.	Oh, how lovely! Thank you, dear.

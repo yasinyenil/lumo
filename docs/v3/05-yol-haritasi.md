@@ -36,6 +36,10 @@ Durum (dal `feat/v3-prototip`, 2026-11-11):
 - [ ] Unity'de sahne üretilip oynandı (komut satırında lisans yok; editörden menüyle üretilecek)
 - [x] C: malzeme toplama, çanta, görev (`WorldEvent.Pick/Quest`), kayıt (`WorldSave`), `tools/island-validator`
 - [x] D: `Crafting` (tarif tablosu, Tuhaf Karışım), `WorldState.Mix`, Mercan Çayı; gri kutu tezgâh, Nine Tüla, malzemeler
+- [x] Okunur gri kutu (2026-11-12): eşyalar tanınır low-poly parça (`ExploreProps`: yosun, kaynak, tezgâh, Nine Tüla, pati
+  izi, ok, duvar, kapı; Lumo ve ayna v2 kitinden), geliştirici HUD'ı yerine gerçek HUD (`Lumo.UI.ExploreScreen`: hedef
+  kartı, çanta, nesne üstü işaretler, bağlam düğmesinde fiil, bildirim, konuşma balonu), metinler TR + EN. G / H
+  paketlerinin ilk dilimi öne çekildi; Unity'de henüz denenmedi
 - [ ] A: dokun-yürü (NavMesh) · D: tezgâhta malzeme seçimi ve adımlar · E · F
 - [ ] Cihazda deneme ve playtest
 

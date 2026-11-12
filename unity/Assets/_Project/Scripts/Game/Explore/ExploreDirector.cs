@@ -25,6 +25,8 @@ namespace Lumo.Game.Explore
         public event Action<WorldChange> Changed;
         /// <summary>An islander was asked about a quest that cannot be handed in yet: show what it needs.</summary>
         public event Action<QuestData> Asked;
+        /// <summary>The table was used with too little in the bag to mix anything.</summary>
+        public event Action MixRefused;
 
         public void Setup(TextAsset islandJson, ExploreInput exploreInput)
         {
@@ -132,7 +134,11 @@ namespace Lumo.Game.Explore
         public void MixCarried()
         {
             _changes.Clear();
-            if (!State.Mix(CarriedMix(), _changes)) return;
+            if (!CanMixCarried || !State.Mix(CarriedMix(), _changes))
+            {
+                MixRefused?.Invoke();
+                return;
+            }
             Refresh(instant: false);
             foreach (var change in _changes) Changed?.Invoke(change);
         }
