@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: LumoColorDeutan
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.VolumeProfile
   components:
-  - {fileID: 8435413597751120089}
---- !u!114 &8435413597751120089
+  - {fileID: 4260897410332776346}
+--- !u!114 &4260897410332776346
 MonoBehaviour:
   m_ObjectHideFlags: 3
   m_CorrespondingSourceObject: {fileID: 0}
