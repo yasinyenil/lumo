@@ -5,6 +5,7 @@ using Lumo.Core.Explore;
 using Lumo.Game.World;
 using Unity.Cinemachine;
 using UnityEngine;
+using PlayMode = Lumo.Core.PlayMode;
 
 namespace Lumo.Game.Explore
 {
