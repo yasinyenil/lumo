@@ -67,7 +67,7 @@ namespace Lumo.Game.Explore
                 to.y = 0f;
                 float dist = to.magnitude;
                 float off = dist < 0.01f ? 0f : Vector3.Angle(dir, to);
-                if (!Locomotion.InCone(dist, off, range, halfAngle) || Blocked(origin, r.LightPoint)) continue;
+                if (!Locomotion.InCone(dist, off, range, halfAngle) || Blocked(origin, r)) continue;
                 r.Lit(hit);
             }
         }
@@ -93,14 +93,16 @@ namespace Lumo.Game.Explore
             return origin + dir * length;
         }
 
-        static bool Blocked(Vector3 from, Vector3 to)
+        static bool Blocked(Vector3 from, ILightReceiver receiver)
         {
             var a = from + Vector3.up * EyeHeight;
-            var b = to + Vector3.up * EyeHeight;
+            var b = receiver.LightPoint + Vector3.up * EyeHeight;
             // Stop a little short: a receiver may sit right on the thing it is painted on.
             var d = b - a;
             float len = d.magnitude - 0.35f;
-            return len > 0f && Physics.Raycast(a, d.normalized, len, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            if (len <= 0f || !Physics.Raycast(a, d.normalized, out var hit, len, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return false;
+            // Its own body is not a wall in front of it: a mirror's collider is wider than that margin.
+            return !(receiver is Component c && hit.collider.transform.IsChildOf(c.transform));
         }
     }
 }
