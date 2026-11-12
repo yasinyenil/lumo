@@ -74,6 +74,23 @@ namespace Lumo.Game.Flow.Tests
         }
 
         [Test]
+        public void AClueAnIslanderWaitsForIsTheirTask()
+        {
+            var island = IslandJson.Parse(@"{ ""id"": ""t"", ""zones"": [ { ""id"": ""a"" } ],
+                ""clues"": [ { ""id"": ""k"", ""kind"": ""creature"", ""zone"": ""a"", ""needsLight"": true } ],
+                ""quests"": [ { ""id"": ""QST_T_01"", ""zone"": ""a"", ""needs"": [""clue:k""] } ] }");
+            var state = new WorldState(island);
+            var goal = ExploreGuide.Goal(island, state);
+            Assert.AreEqual(ExploreGoalKind.Trail, goal.Kind);
+            Assert.AreEqual("QST_T_01", goal.Quest);
+
+            state.Apply(WorldEvent.Light("k"));
+            goal = ExploreGuide.Goal(island, state);
+            Assert.AreEqual(ExploreGoalKind.Give, goal.Kind);
+            Assert.IsNull(goal.Item, "nothing to hand over: only to tell");
+        }
+
+        [Test]
         public void IdsBecomeLocKeys()
         {
             Assert.AreEqual("UI_ITEM_SICAK_SU", ExploreGuide.ItemKey("sicak-su"));

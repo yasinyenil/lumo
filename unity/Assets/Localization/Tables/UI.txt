@@ -324,12 +324,7 @@ UI_ITEM_KABUK	Deniz kabuğu	Seashell
 UI_ITEM_SICAK_SU	Sıcak su	Hot water
 UI_ITEM_CAY	Mercan Çayı	Coral Tea
 UI_ITEM_ODD	Tuhaf Karışım	Odd Mix
-UI_ZONE_KIYI	Kıyı	The Shore
 UI_ZONE_KOY	Köy	The Village
-UI_QUEST_GB_01	Nine Tüla'ya Mercan Çayı	Coral Tea for Granny Tüla
-UI_QUEST_GB_01_WHO	Nine Tüla	Granny Tüla
-UI_QUEST_GB_01_ASK	Ocağım söndü yavrum. Bana bir Mercan Çayı yapar mısın? Yosun ve sıcak su ister.	My stove has gone cold, dear. Would you make me a Coral Tea? It takes seaweed and hot water.
-UI_QUEST_GB_01_DONE	Oh, mis gibi! Eline sağlık yavrum.	Oh, how lovely! Thank you, dear.
 UI_CRAFT_TITLE	Atölye	Workshop
 UI_CRAFT_RECIPES	Tarifler	Recipes
 UI_CRAFT_NO_RECIPES	Henüz tarif kartın yok. İstediğini karıştır, bak ne çıkacak!	No recipe cards yet. Mix what you like and see what happens!
@@ -350,3 +345,15 @@ UI_EXPLORE_ROOM	Fener Odası	Lantern Room
 UI_EXPLORE_ROOM_BACK	Adaya dön	Back to the island
 UI_EXPLORE_GOAL_ROOM	Fener Odası'na gir, feneri yak	Go into the Lantern Room and light the lamp
 UI_EXPLORE_NOTE_ROOM	Odanın feneri artık yanıyor!	The room's lamp is shining now!
+UI_ZONE_ISKELE	İskele	The Pier
+UI_ZONE_KAYALIK	Kayalık	The Rocks
+UI_EXPLORE_GOAL_LIGHT	Işığı karşıya ulaştır. Bir ayna işe yarar!	Get your light across. A mirror will help!
+UI_EXPLORE_GOAL_TALK	{who} seni bekliyor	{who} is waiting for you
+UI_QUEST_01_01	Kıskaç'ı kurtar	Free Pinch
+UI_QUEST_01_01_WHO	Kıskaç	Pinch
+UI_QUEST_01_01_ASK	Kıs kıs! Kıskacım kayaya sıkıştı. Suyun karşısındaki ışık çiçeği uyanırsa kaya açılır. Ama ışığın oraya yetişmez... Şu ayna ne güne duruyor?	Snip snip! My claw is stuck in the rock. If the glow-flower across the water wakes up, the rock will open. But your light cannot reach that far... What is that mirror for, I wonder?
+UI_QUEST_01_01_DONE	Kurtuldum! Kıs kıs! Al, bu kabuk senin olsun.	I am free! Snip snip! Here, this shell is for you.
+UI_QUEST_01_02	Nine Tüla'ya Mercan Çayı	Coral Tea for Granny Tüla
+UI_QUEST_01_02_WHO	Nine Tüla	Granny Tüla
+UI_QUEST_01_02_ASK	Ocağım söndü yavrum. Bana bir Mercan Çayı yapar mısın? Yosun ister, bir de kayalıktaki kaynaktan sıcak su.	My stove has gone cold, dear. Would you make me a Coral Tea? It takes seaweed, and hot water from the spring in the rocks.
+UI_QUEST_01_02_DONE	Oh, mis gibi! Eline sağlık yavrum. Bak, ocak da ısındı.	Oh, how lovely! Thank you, dear. Look, the stove is warm again.

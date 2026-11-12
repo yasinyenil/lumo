@@ -272,17 +272,18 @@ namespace Lumo.UI
             string item = goal.Item != null ? T(ExploreGuide.ItemKey(goal.Item)) : null;
             switch (goal.Kind)
             {
-                case ExploreGoalKind.Trail: _goalText.text = T("UI_EXPLORE_GOAL_TRAIL"); break;
+                case ExploreGoalKind.Trail: _goalText.text = T(goal.Quest != null ? "UI_EXPLORE_GOAL_LIGHT" : "UI_EXPLORE_GOAL_TRAIL"); break;
                 case ExploreGoalKind.Room: _goalText.text = T("UI_EXPLORE_GOAL_ROOM"); break;
                 case ExploreGoalKind.Pick: _goalText.text = _loc.Get("UI_EXPLORE_GOAL_PICK", ("item", item)); break;
                 case ExploreGoalKind.Craft: _goalText.text = _loc.Get("UI_EXPLORE_GOAL_CRAFT", ("item", item)); break;
                 case ExploreGoalKind.Give:
-                    _goalText.text = _loc.Get("UI_EXPLORE_GOAL_GIVE", ("item", item), ("who", T(ExploreGuide.QuestKey(goal.Quest, "WHO"))));
+                    // With nothing to hand over, the islander just has to be told.
+                    _goalText.text = _loc.Get(item != null ? "UI_EXPLORE_GOAL_GIVE" : "UI_EXPLORE_GOAL_TALK", ("item", item), ("who", T(ExploreGuide.QuestKey(goal.Quest, "WHO"))));
                     break;
                 default: _goalText.text = T("UI_EXPLORE_GOAL_DONE"); break;
             }
             _goalGlyph.Id = goal.Kind == ExploreGoalKind.Trail ? Glyph.Trail : goal.Kind == ExploreGoalKind.Room ? Glyph.Room
-                : goal.Kind == ExploreGoalKind.Done ? Glyph.Give : goal.Item;
+                : goal.Kind == ExploreGoalKind.Done ? Glyph.Give : goal.Item ?? Glyph.Talk;
         }
 
         void ShowBag()

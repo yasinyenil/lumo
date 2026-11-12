@@ -14,17 +14,19 @@ using UnityEngine.UIElements;
 namespace Lumo.Editor
 {
     /// <summary>
-    /// Builds the v3 walking prototype scene (docs/v3/05 V3-1): a shore and a village, Lumo with the lantern, a trail
-    /// of three tracks that only show in the light, a mirror that sends light to a sign on an islet out of the
-    /// lantern's reach, the gate the sign opens, things to pick up, the workshop table and Nine Tüla. The layout is
-    /// still a gray box, but everything Lumo uses is a low-poly piece that reads as what it is, and the HUD is the
-    /// real one (Lumo.UI.ExploreScreen). Rules come from Assets/Islands/graybox.json.
+    /// Builds the gray box of island 1, Kırmızı Mercan (docs/v3/05 V3-1 paket F): the pier, the village and the rocks.
+    /// Pier: a trail of three tracks that only show in the light, a mirror that sends light to a sign on an islet out
+    /// of the lantern's reach, and the village gate the sign opens. Village: Nine Tüla, who wants Coral Tea, the
+    /// workshop table, and the Lantern Room whose lamp opens the way to the rocks. Rocks: the hot spring, Pinch stuck
+    /// in a rock (a second mirror wakes the glow-flower that frees him) and an extra Lantern Room. The ground is
+    /// still boxes, but everything Lumo uses is a low-poly piece that reads as what it is, and the HUD is the real
+    /// one (Lumo.UI.ExploreScreen). Rules come from Assets/Islands/01.json.
     /// Batch mode: Unity -batchmode -projectPath unity -executeMethod Lumo.Editor.ExploreGrayboxBuilder.CreateCli -quit
     /// </summary>
     public static class ExploreGrayboxBuilder
     {
         const string ScenePath = "Assets/_Project/Scenes/Explore.unity";
-        const string IslandPath = "Assets/Islands/graybox.json";
+        const string IslandPath = "Assets/Islands/01.json";
         // Its own folder: building the game scene wipes World/Generated.
         const string MeshFolder = "Assets/_Project/World/Explore";
 
@@ -72,6 +74,8 @@ namespace Lumo.Editor
             Box("Threshold", world, new Vector3(0f, -0.52f, 10.5f), new Vector3(28f, 1f, 1.2f), kit, Stone);
             Box("Village", world, new Vector3(0f, -0.5f, 18f), new Vector3(28f, 1f, 14f), kit, Grass);
             Box("Islet", world, new Vector3(22.5f, -0.5f, -4f), new Vector3(4f, 1f, 4f), kit, Sand);
+            Box("Rocks", world, new Vector3(24.25f, -0.5f, 18f), new Vector3(20.5f, 1f, 14f), kit, new Color(0.74f, 0.68f, 0.6f));
+            Box("Ledge", world, new Vector3(44f, -0.5f, 18f), new Vector3(4f, 1f, 4f), kit, new Color(0.74f, 0.68f, 0.6f));
 
             // The wall between shore and village with the gate in its gap.
             Solid(Model("Wall West", world, Saved("WallWest", ExploreProps.Wall(12f, 1)), kit.atlas, new Vector3(-8f, 0f, 10.5f)), new Vector3(12f, 3f, 1f));
@@ -79,6 +83,13 @@ namespace Lumo.Editor
             var gate = Model("Gate", world, Saved("Gate", ExploreProps.GateDoor()), kit.atlas, new Vector3(0f, 0f, 10.5f));
             Solid(gate, new Vector3(4f, 3f, 0.8f));
             gate.AddComponent<ZoneGate>().Setup("koy");
+
+            // The wall between village and rocks, running north-south, with the gate the Lantern Room opens.
+            Solid(Model("Wall Rocks South", world, Saved("WallRocksSouth", ExploreProps.Wall(5f, 3)), kit.atlas, new Vector3(14f, 0f, 13.5f), 90f), new Vector3(5f, 3f, 1f));
+            Solid(Model("Wall Rocks North", world, Saved("WallRocksNorth", ExploreProps.Wall(5f, 4)), kit.atlas, new Vector3(14f, 0f, 22.5f), 90f), new Vector3(5f, 3f, 1f));
+            var rocksGate = Model("Rocks Gate", world, Saved("Gate", ExploreProps.GateDoor()), kit.atlas, new Vector3(14f, 0f, 18f), 90f);
+            Solid(rocksGate, new Vector3(4f, 3f, 0.8f));
+            rocksGate.AddComponent<ZoneGate>().Setup("kayalik");
 
             // Rocks to walk around and to block light; a hut; things that make it a shore.
             Solid(Model("Rock A", world, Saved("RockA", Props.Rock(3, 1.5f, Pal.Rock, Pal.Moss)), kit.atlas, new Vector3(-3f, 0f, 3f)), new Vector3(2.2f, 1.6f, 2f));
@@ -99,60 +110,48 @@ namespace Lumo.Editor
 
             // Invisible rails: there is no falling (docs/v3/01).
             Rail(world, new Vector3(0f, 1.5f, -10.25f), new Vector3(29f, 3f, 0.5f));
-            Rail(world, new Vector3(0f, 1.5f, 25.25f), new Vector3(29f, 3f, 0.5f));
+            Rail(world, new Vector3(10f, 1.5f, 25.25f), new Vector3(49.5f, 3f, 0.5f));
             Rail(world, new Vector3(-14.25f, 1.5f, 7.5f), new Vector3(0.5f, 3f, 36f));
-            Rail(world, new Vector3(14.25f, 1.5f, 7.5f), new Vector3(0.5f, 3f, 36f));
+            Rail(world, new Vector3(14.25f, 1.5f, 0f), new Vector3(0.5f, 3f, 21.5f));
+            Rail(world, new Vector3(24.5f, 1.5f, 10.75f), new Vector3(21f, 3f, 0.5f));
+            Rail(world, new Vector3(34.75f, 1.5f, 18f), new Vector3(0.5f, 3f, 15f));
 
-            Zone(world, "kiyi", new Vector3(0f, 1f, 0f), new Vector3(28f, 2f, 19f));
-            Zone(world, "koy", new Vector3(0f, 1f, 18.5f), new Vector3(28f, 2f, 13f));
+            Zone(world, "iskele", new Vector3(0f, 1f, 0f), new Vector3(28f, 2f, 19f));
+            Zone(world, "koy", new Vector3(0f, 1f, 18.5f), new Vector3(27f, 2f, 13f));
+            Zone(world, "kayalik", new Vector3(24.5f, 1f, 18f), new Vector3(19f, 2f, 13f));
 
             // The trail: three pairs of paw prints towards the mirror, then the sign across the water, whose glowing
             // arrow points back at the gate it opens.
             var prints = Saved("Footprints", ExploreProps.Footprints());
-            Clue(world, kit, "gb-c1", prints, new Vector3(-6f, 0.03f, -4f), 70f, 1.5f);
-            Clue(world, kit, "gb-c2", prints, new Vector3(-1.5f, 0.03f, -2.5f), 75f, 1.5f);
-            Clue(world, kit, "gb-c3", prints, new Vector3(3.5f, 0.03f, -3.5f), 95f, 1.5f);
+            Clue(world, kit, "01-c1", prints, new Vector3(-6f, 0.03f, -4f), 70f, 1.5f);
+            Clue(world, kit, "01-c2", prints, new Vector3(-1.5f, 0.03f, -2.5f), 75f, 1.5f);
+            Clue(world, kit, "01-c3", prints, new Vector3(3.5f, 0.03f, -3.5f), 95f, 1.5f);
             Model("Sign Post", world, Saved("SignPost", ExploreProps.SignPost()), kit.atlas, new Vector3(23.5f, 0f, -3.2f), 15f, 1.3f);
-            Clue(world, kit, "gb-c4", Saved("ArrowMark", ExploreProps.Arrow(Pal.White)), new Vector3(21.8f, 0.03f, -4.2f), -56f, 2.2f);
+            Clue(world, kit, "01-c4", Saved("ArrowMark", ExploreProps.Arrow(Pal.White)), new Vector3(21.8f, 0.03f, -4.2f), -56f, 2.2f);
 
-            var mirror = Node("Mirror", world);
-            mirror.transform.position = new Vector3(9f, 0f, -4f);
-            var mirrorCollider = mirror.AddComponent<CapsuleCollider>();
-            mirrorCollider.radius = 0.4f;
-            mirrorCollider.height = 2.2f;
-            mirrorCollider.center = new Vector3(0f, 1.1f, 0f);
-            Model("Frame", mirror.transform, Saved("MirrorFrame", Props.MirrorFrame(true)), kit.atlas, Vector3.zero, 0f, 2.2f);
-            Model("Glass", mirror.transform, Saved("MirrorGlass", Props.MirrorGlass()), kit.Colored(kit.glow, new Color(0.62f, 0.8f, 0.9f)), Vector3.zero, 0f, 2.2f);
-            // The way it will send light.
-            Model("Pointer", mirror.transform, Saved("ArrowGold", ExploreProps.Arrow(Pal.Gold)), kit.atlas, new Vector3(0f, 0.05f, 1.1f), 0f, 0.9f);
-            // An opaque glowing beam: an additive one washes out over bright sand.
-            var beamGlow = kit.Colored(kit.glow, new Color(1f, 0.86f, 0.4f));
-            var line = Node("Beam", mirror.transform).AddComponent<LineRenderer>();
-            line.sharedMaterial = beamGlow;
-            line.positionCount = 2;
-            line.useWorldSpace = true;
-            line.startWidth = line.endWidth = 0.22f;
-            line.numCapVertices = 4;
-            line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            line.enabled = false;
-            // Where the beam lands: a glowing disc on the ground under its tip.
-            var mark = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            mark.name = "Beam End";
-            Object.DestroyImmediate(mark.GetComponent<Collider>());
-            mark.transform.SetParent(world, false);
-            mark.transform.localScale = new Vector3(1.3f, 0.04f, 1.3f);
-            mark.GetComponent<MeshRenderer>().sharedMaterial = beamGlow;
-            mark.SetActive(false);
-            mirror.AddComponent<WorldMirror>().Setup(line, mark.transform);
+            Mirror(world, kit, "Mirror", new Vector3(9f, 0f, -4f));
+
+            // The rocks: Pinch is stuck; the glow-flower that frees him is across the water, out of the lantern's reach.
+            Mirror(world, kit, "Rocks Mirror", new Vector3(31f, 0f, 18f));
+            Model("Ledge Coral", world, Saved("Coral1", Props.Coral(1, Pal.CoralRed)), kit.atlas, new Vector3(45.2f, 0f, 19f), 0f, 1.8f);
+            Clue(world, kit, "01-k1", Saved("GlowFlower", ExploreProps.GlowFlower()), new Vector3(43.2f, 0.03f, 18f), 0f, 2.2f);
+            var pinch = Model("Pinch", world, Saved("Crab", Props.Crab()), kit.atlas, new Vector3(19f, 0f, 14f), 160f, 1.7f);
+            var pinchCollider = pinch.AddComponent<CapsuleCollider>();
+            pinchCollider.radius = 0.4f;
+            pinchCollider.height = 0.8f;
+            pinchCollider.center = new Vector3(0f, 0.4f, 0f);
+            pinch.AddComponent<QuestGiver>().Setup("QST_01_01");
+            Solid(Model("Pinch Rock", world, Saved("RockB", Props.Rock(8, 1.3f, Pal.Rock, Pal.Moss)), kit.atlas, new Vector3(20.3f, 0f, 14.4f), 40f), new Vector3(1.6f, 1.2f, 1.6f));
+            Solid(Model("Rocks Boulder", world, Saved("RockA", Props.Rock(3, 1.5f, Pal.Rock, Pal.Moss)), kit.atlas, new Vector3(25f, 0f, 22.5f), 70f, 1.2f), new Vector3(2.4f, 1.8f, 2.2f));
 
             // Ingredients, the workshop table and the islander who wants tea (docs/v3/01 "Atölye").
             var weed = Saved("Seaweed", ExploreProps.Seaweed(4));
-            Model("Seaweed 1", world, weed, kit.atlas, new Vector3(-11f, 0f, 4f), 0f, 1.4f).AddComponent<ItemView>().Setup("gb-yosun-1");
-            Model("Seaweed 2", world, weed, kit.atlas, new Vector3(11f, 0f, 6f), 130f, 1.4f).AddComponent<ItemView>().Setup("gb-yosun-2");
-            Model("Shell", world, Saved("Shell", Props.Shell(0)), kit.atlas, new Vector3(0f, 0.05f, -8f), 180f, 2.6f).AddComponent<ItemView>().Setup("gb-kabuk", true, 1f);
-            var spring = Model("Hot Spring", world, Saved("HotSpring", ExploreProps.HotSpring()), kit.atlas, new Vector3(9f, 0f, 21f), 0f, 1.2f);
+            Model("Seaweed 1", world, weed, kit.atlas, new Vector3(-11f, 0f, 4f), 0f, 1.4f).AddComponent<ItemView>().Setup("01-yosun-1");
+            Model("Seaweed 2", world, weed, kit.atlas, new Vector3(11f, 0f, 6f), 130f, 1.4f).AddComponent<ItemView>().Setup("01-yosun-2");
+            Model("Shell", world, Saved("Shell", Props.Shell(0)), kit.atlas, new Vector3(0f, 0.05f, -8f), 180f, 2.6f).AddComponent<ItemView>().Setup("01-kabuk", true, 1f);
+            var spring = Model("Hot Spring", world, Saved("HotSpring", ExploreProps.HotSpring()), kit.atlas, new Vector3(21f, 0f, 22f), 0f, 1.2f);
             Solid(spring, new Vector3(1.7f, 0.4f, 1.7f));
-            spring.AddComponent<ItemView>().Setup("gb-su", false, 2.1f);
+            spring.AddComponent<ItemView>().Setup("01-su", false, 2.1f);
             var table = Model("Workshop Table", world, Saved("WorkTable", ExploreProps.WorkTable()), kit.atlas, new Vector3(2f, 0f, 17f));
             Solid(table, new Vector3(2.3f, 0.95f, 1.1f));
             table.AddComponent<CraftTable>();
@@ -161,13 +160,13 @@ namespace Lumo.Editor
             grannyCollider.radius = 0.45f;
             grannyCollider.height = 1.5f;
             grannyCollider.center = new Vector3(0f, 0.75f, 0f);
-            granny.AddComponent<QuestGiver>().Setup("QST_GB_01");
+            granny.AddComponent<QuestGiver>().Setup("QST_01_02");
 
-            // Lantern Rooms (docs/v3/01): a door on the shore and one in the village.
+            // Lantern Rooms (docs/v3/01): the one in the village opens the way to the rocks; the one there is extra.
             var door = Saved("RoomDoor", ExploreProps.RoomDoor());
             var doorLamp = Saved("RoomDoorLamp", ExploreProps.RoomDoorLamp());
-            Portal(world, kit, "gb-oda-1", door, doorLamp, new Vector3(-9f, 0f, 8f));
-            Portal(world, kit, "gb-oda-2", door, doorLamp, new Vector3(10f, 0f, 13.5f));
+            Portal(world, kit, "01-oda-1", door, doorLamp, new Vector3(10.5f, 0f, 13.5f));
+            Portal(world, kit, "01-oda-2", door, doorLamp, new Vector3(30f, 0f, 23f));
 
             // Camera.
             var camGo = Node("Main Camera", null);
@@ -365,6 +364,41 @@ namespace Lumo.Editor
             box.size = size;
             box.isTrigger = true;
             go.AddComponent<ZoneTrigger>().Setup(id);
+        }
+
+        /// <summary>
+        /// A mirror standing in the world: light on it leaves as a beam the way its arrow points, the context button
+        /// turns it. The beam is an opaque glowing line (an additive one washes out over bright sand) and a glowing
+        /// disc marks where it lands.
+        /// </summary>
+        static void Mirror(Transform world, WorldKit kit, string name, Vector3 pos)
+        {
+            var mirror = Node(name, world);
+            mirror.transform.position = pos;
+            var collider = mirror.AddComponent<CapsuleCollider>();
+            collider.radius = 0.4f;
+            collider.height = 2.2f;
+            collider.center = new Vector3(0f, 1.1f, 0f);
+            Model("Frame", mirror.transform, Saved("MirrorFrame", Props.MirrorFrame(true)), kit.atlas, Vector3.zero, 0f, 2.2f);
+            Model("Glass", mirror.transform, Saved("MirrorGlass", Props.MirrorGlass()), kit.Colored(kit.glow, new Color(0.62f, 0.8f, 0.9f)), Vector3.zero, 0f, 2.2f);
+            Model("Pointer", mirror.transform, Saved("ArrowGold", ExploreProps.Arrow(Pal.Gold)), kit.atlas, new Vector3(0f, 0.05f, 1.1f), 0f, 0.9f);
+            var glow = kit.Colored(kit.glow, new Color(1f, 0.86f, 0.4f));
+            var line = Node("Beam", mirror.transform).AddComponent<LineRenderer>();
+            line.sharedMaterial = glow;
+            line.positionCount = 2;
+            line.useWorldSpace = true;
+            line.startWidth = line.endWidth = 0.22f;
+            line.numCapVertices = 4;
+            line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            line.enabled = false;
+            var mark = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            mark.name = name + " Beam End";
+            Object.DestroyImmediate(mark.GetComponent<Collider>());
+            mark.transform.SetParent(world, false);
+            mark.transform.localScale = new Vector3(1.3f, 0.04f, 1.3f);
+            mark.GetComponent<MeshRenderer>().sharedMaterial = glow;
+            mark.SetActive(false);
+            mirror.AddComponent<WorldMirror>().Setup(line, mark.transform);
         }
 
         /// <summary>The door of a Lantern Room: an arch with a lamp that lights once the room is solved.</summary>

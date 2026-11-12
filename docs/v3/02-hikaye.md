@@ -118,5 +118,6 @@ Hepsi atlanabilir, oyun içi kamerayla oynar, video değildir. Toplam metin: ada
 - Tuhaf Karışım (anlatıcı yok, Lumo'nun tepkisi + başlık): "Zıplayan Jöle!"
 
 ## Loc anahtarları
-v2 düzeni sürer; eklenenler: `QST_<ada>_<sıra>` (görev adı), `RCP_<ada>_<tarif>` (tarif ve tuhaf karışım adı),
-`CLU_<ada>_<sıra>` (iz panosu başlığı), `ITM_<malzeme>`.
+v2 düzeni sürer. **Uygulanan (2026-11-12):** ada id'lerinden türeyen `UI_QUEST_<ada>_<sıra>` (görev adı; `_WHO`,
+`_ASK`, `_DONE` ekleriyle adalı, isteği, teşekkürü), `UI_ITEM_<malzeme>` (malzeme ve yapılan şey), `UI_ZONE_<bölge>`,
+`UI_CRAFT_STEP_<adım>`. İz panosu başlıkları (`CLU_<ada>_<sıra>`) Defter ile gelecek.

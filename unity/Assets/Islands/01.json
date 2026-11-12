@@ -1,0 +1,32 @@
+{
+  "id": "01",
+  "zones": [
+    { "id": "iskele" },
+    { "id": "koy", "opensWith": "clue:01-c4" },
+    { "id": "kayalik", "opensWith": "room:01-oda-1" }
+  ],
+  "clues": [
+    { "id": "01-c1", "kind": "track", "zone": "iskele", "needsLight": true },
+    { "id": "01-c2", "kind": "track", "zone": "iskele", "needsLight": true, "after": "01-c1" },
+    { "id": "01-c3", "kind": "track", "zone": "iskele", "needsLight": true, "after": "01-c2" },
+    { "id": "01-c4", "kind": "sign", "zone": "iskele", "needsLight": true, "after": "01-c3" },
+    { "id": "01-k1", "kind": "creature", "zone": "kayalik", "needsLight": true }
+  ],
+  "items": [
+    { "id": "01-yosun-1", "item": "yosun", "zone": "iskele" },
+    { "id": "01-yosun-2", "item": "yosun", "zone": "iskele" },
+    { "id": "01-kabuk", "item": "kabuk", "zone": "iskele" },
+    { "id": "01-su", "item": "sicak-su", "zone": "kayalik" }
+  ],
+  "recipes": [
+    { "id": "mercan-cayi", "inputs": ["yosun", "sicak-su"], "steps": ["heat", "pour"], "output": "cay" }
+  ],
+  "quests": [
+    { "id": "QST_01_01", "zone": "kayalik", "needs": ["clue:01-k1"], "gives": ["item:kabuk"] },
+    { "id": "QST_01_02", "zone": "koy", "needs": ["item:cay"] }
+  ],
+  "rooms": [
+    { "id": "01-oda-1", "level": "01-01", "zone": "koy", "required": true },
+    { "id": "01-oda-2", "level": "01-02", "zone": "kayalik" }
+  ]
+}

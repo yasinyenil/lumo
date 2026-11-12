@@ -50,7 +50,9 @@ Durum (dal `feat/v3-prototip`, 2026-11-11):
   kayıt, doğrulayıcı (seviye dosyası var mı); dünyada `RoomPortal` kapısı, `RoomStage` mevcut `PuzzleManager` ile odayı
   oynatır (ışın kuralları ve seviyeler değişmedi), oda HUD'ı (geri, geri al, sıfırla, ipucu, sonuç). Gri kutuda
   01-01 (kıyı, zorunlu) ve 01-02 (köy, isteğe bağlı). Unity'de henüz denenmedi
-- [ ] F
+- [x] F: Ada 1 gri kutusu (2026-11-12): `Assets/Islands/01.json` (gri kutu adasının yerini aldı): iskele → köy → kayalık,
+  1 iz zinciri (köy kapısı), 2 oda (01-01 kayalığı açar, 01-02 isteğe bağlı), 2 ayna bulmacası, 1 tarif (Mercan Çayı),
+  2 görev (Kıskaç'ı kurtar, Nine Tüla'ya çay), TR + EN. Sahne aynı menüden üretilir. Unity'de henüz denenmedi
 - [ ] Cihazda deneme ve playtest
 
 **Kabul:** 10 dakikalık akış cihazda baştan sona oynanır; `dotnet test` ve ada doğrulayıcı yeşil; 2 çocuk + 2

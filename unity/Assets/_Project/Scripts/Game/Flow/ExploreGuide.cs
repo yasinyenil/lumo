@@ -54,6 +54,13 @@ namespace Lumo.Game.Flow
                 case WorldEventKind.Pick:
                     return new ExploreGoal(ExploreGoalKind.Pick, quest, island.Item(step.Value.Id).Item);
                 default:
+                    // A clue an islander is waiting for is their task, not a trail to somewhere.
+                    foreach (var q in island.Quests)
+                    {
+                        if (state.IsDone(q.Id) || !state.IsOpen(q.Zone)) continue;
+                        foreach (var need in q.Needs)
+                            if (need.Kind == RefKind.Clue && need.Id == step.Value.Id) return new ExploreGoal(ExploreGoalKind.Trail, q.Id, null);
+                    }
                     return new ExploreGoal(ExploreGoalKind.Trail, null, null);
             }
         }
@@ -75,7 +82,7 @@ namespace Lumo.Game.Flow
         public static string ZoneKey(string zone) => Ui + "_ZONE_" + Upper(zone);
 
         /// <summary>
-        /// Keys of a quest, from its id without the <c>QST_</c> prefix: <c>UI_QUEST_GB_01</c> (title), and with
+        /// Keys of a quest, from its id without the <c>QST_</c> prefix: <c>UI_QUEST_01_02</c> (title), and with
         /// <c>_WHO</c> (the islander), <c>_ASK</c> (what they say while waiting) and <c>_DONE</c> (their thanks).
         /// </summary>
         public static string QuestKey(string quest, string part = null)

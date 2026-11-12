@@ -112,6 +112,23 @@ namespace Lumo.Game.Explore
             return k.Build("Footprints");
         }
 
+        /// <summary>A flat eight-point glow-flower on the ground: something that wakes in the light. One color, like the prints.</summary>
+        public static Mesh GlowFlower()
+        {
+            var k = new MeshKit();
+            const int points = 8;
+            for (int i = 0; i < points; i++)
+            {
+                float a = i * Mathf.PI * 2f / points, half = Mathf.PI / points;
+                var tip = new Vector3(Mathf.Cos(a) * 0.55f, 0f, Mathf.Sin(a) * 0.55f);
+                var left = new Vector3(Mathf.Cos(a + half) * 0.22f, 0f, Mathf.Sin(a + half) * 0.22f);
+                var right = new Vector3(Mathf.Cos(a - half) * 0.22f, 0f, Mathf.Sin(a - half) * 0.22f);
+                k.Tri(Vector3.zero, left, right, Pal.White);
+                k.Tri(left, tip, right, Pal.White);
+            }
+            return k.Build("GlowFlower");
+        }
+
         /// <summary>A flat arrow on the ground pointing to +z.</summary>
         public static Mesh Arrow(int color)
         {
