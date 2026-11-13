@@ -74,6 +74,7 @@ test('request schema', () => {
   };
   assert.equal(SubmitScoreInput.safeParse(ok).success, true);
   assert.equal(SubmitScoreInput.safeParse({ ...ok, levelId: '../../etc' }).success, false);
+  assert.equal(SubmitScoreInput.safeParse({ ...ok, levelId: '06-N1' }).success, false, 'night levels have no leaderboard');
   assert.equal(SubmitScoreInput.safeParse({ ...ok, moves: [{ piece: 1, kind: 9, arg: 0 }] }).success, false);
   assert.equal(SubmitScoreInput.safeParse({ ...ok, timeMs: 1.5 }).success, false);
   assert.equal(SubmitScoreInput.safeParse({ ...ok, extra: 'name' }).success, true, 'unknown keys are dropped by zod');

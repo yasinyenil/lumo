@@ -1,9 +1,9 @@
 ﻿<Solution>
   <Project Path="Lumo.Game.csproj" />
+  <Project Path="Lumo.Core.csproj" />
   <Project Path="Lumo.Services.Offline.csproj" />
   <Project Path="Lumo.Game.Flow.csproj" />
   <Project Path="Lumo.UI.csproj" />
-  <Project Path="Lumo.Core.csproj" />
   <Project Path="Lumo.Editor.csproj" />
   <Project Path="Lumo.Core.Tests.csproj" />
   <Project Path="Lumo.Game.Flow.Tests.csproj" />

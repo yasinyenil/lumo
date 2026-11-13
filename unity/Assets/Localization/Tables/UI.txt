@@ -296,3 +296,64 @@ UI_COLOR_NONE	Normal	Normal
 UI_COLOR_PROTAN	Protan	Protan
 UI_COLOR_DEUTAN	Döteran	Deutan
 UI_COLOR_TRITAN	Tritan	Tritan
+UI_EXPLORE_LIGHT	Işık	Light
+UI_EXPLORE_USE_PICK	Topla	Pick up
+UI_EXPLORE_USE_TALK	Konuş	Talk
+UI_EXPLORE_USE_GIVE	Ver	Give
+UI_EXPLORE_USE_MIX	Karıştır	Mix
+UI_EXPLORE_USE_TURN	Çevir	Turn
+UI_EXPLORE_USE_READ	Bak	Look
+UI_EXPLORE_TABLE	Atölye tezgâhı	Workshop table
+UI_EXPLORE_MIRROR	Ayna	Mirror
+UI_EXPLORE_KEYS	Tıkla ya da WASD: yürü · Shift: yavaş · Boşluk: ışık · IJKL: ışığı çevir · E: kullan · H: yardım	Click or WASD: walk · Shift: slow · Space: light · IJKL: aim the light · E: use · H: help
+UI_EXPLORE_BAG_EMPTY	Çantan boş	Your bag is empty
+UI_EXPLORE_GOAL_TITLE	Sıradaki iş	Next up
+UI_EXPLORE_GOAL_TRAIL	Işığını yak, izleri takip et	Turn on your light and follow the tracks
+UI_EXPLORE_GOAL_PICK	Topla: {item}	Pick up: {item}
+UI_EXPLORE_GOAL_CRAFT	Tezgâhta yap: {item}	Make at the table: {item}
+UI_EXPLORE_GOAL_GIVE	{item} hazır! {who} bekliyor	{item} is ready! {who} is waiting
+UI_EXPLORE_GOAL_DONE	Her şey tamam. Aferin!	All done. Well done!
+UI_EXPLORE_NOTE_CLUE	Bir iz buldun!	You found a track!
+UI_EXPLORE_NOTE_OPEN	Kapı açıldı!	The gate is open!
+UI_EXPLORE_NOTE_ITEM	+1 {item}	+1 {item}
+UI_EXPLORE_NOTE_MADE	{item} hazır!	{item} is ready!
+UI_EXPLORE_NOTE_ODD	Tuhaf Karışım! Bu da ne böyle?	An Odd Mix! What could it be?
+UI_EXPLORE_NOTE_TABLE	Karıştırmak için iki malzeme gerek	You need two things to mix
+UI_ITEM_YOSUN	Yosun	Seaweed
+UI_ITEM_KABUK	Deniz kabuğu	Seashell
+UI_ITEM_SICAK_SU	Sıcak su	Hot water
+UI_ITEM_CAY	Mercan Çayı	Coral Tea
+UI_ITEM_ODD	Tuhaf Karışım	Odd Mix
+UI_ZONE_KOY	Köy	The Village
+UI_CRAFT_TITLE	Atölye	Workshop
+UI_CRAFT_RECIPES	Tarifler	Recipes
+UI_CRAFT_NO_RECIPES	Henüz tarif kartın yok. İstediğini karıştır, bak ne çıkacak!	No recipe cards yet. Mix what you like and see what happens!
+UI_CRAFT_READY	Hazır! Karıştıralım mı?	Ready! Shall we mix?
+UI_CRAFT_BAG_EMPTY	Çantan boş. Adada dolaş, malzeme topla.	Your bag is empty. Walk around and pick things up.
+UI_CRAFT_STEP_OF	Adım {n} / {of}	Step {n} of {of}
+UI_CRAFT_TAP	Düğmeye üç kez dokun	Tap the button three times
+UI_CRAFT_STEP_HEAT	Isıt!	Heat it up!
+UI_CRAFT_STEP_POUR	Dök!	Pour it!
+UI_CRAFT_STEP_STIR	Karıştır!	Stir it!
+UI_CRAFT_STEP_CUT	Kes!	Chop it!
+UI_CRAFT_STEP_SQUEEZE	Sık!	Squeeze it!
+UI_CRAFT_STEP_COOK	Işıkla pişir!	Cook it with light!
+UI_CRAFT_ODD_ALBUM	Böylesini kimse görmedi. Albümüne eklendi.	Nobody has seen one like it. It went into your album.
+UI_CRAFT_AGAIN	Bir daha	Again
+UI_EXPLORE_USE_ENTER	Gir	Go in
+UI_EXPLORE_ROOM	Fener Odası	Lantern Room
+UI_EXPLORE_ROOM_BACK	Adaya dön	Back to the island
+UI_EXPLORE_GOAL_ROOM	Fener Odası'na gir, feneri yak	Go into the Lantern Room and light the lamp
+UI_EXPLORE_NOTE_ROOM	Odanın feneri artık yanıyor!	The room's lamp is shining now!
+UI_ZONE_ISKELE	İskele	The Pier
+UI_ZONE_KAYALIK	Kayalık	The Rocks
+UI_EXPLORE_GOAL_LIGHT	Işığı karşıya ulaştır. Bir ayna işe yarar!	Get your light across. A mirror will help!
+UI_EXPLORE_GOAL_TALK	{who} seni bekliyor	{who} is waiting for you
+UI_QUEST_01_01	Kıskaç'ı kurtar	Free Pinch
+UI_QUEST_01_01_WHO	Kıskaç	Pinch
+UI_QUEST_01_01_ASK	Kıs kıs! Kıskacım kayaya sıkıştı. Suyun karşısındaki ışık çiçeği uyanırsa kaya açılır. Ama ışığın oraya yetişmez... Şu ayna ne güne duruyor?	Snip snip! My claw is stuck in the rock. If the glow-flower across the water wakes up, the rock will open. But your light cannot reach that far... What is that mirror for, I wonder?
+UI_QUEST_01_01_DONE	Kurtuldum! Kıs kıs! Al, bu kabuk senin olsun.	I am free! Snip snip! Here, this shell is for you.
+UI_QUEST_01_02	Nine Tüla'ya Mercan Çayı	Coral Tea for Granny Tüla
+UI_QUEST_01_02_WHO	Nine Tüla	Granny Tüla
+UI_QUEST_01_02_ASK	Ocağım söndü yavrum. Bana bir Mercan Çayı yapar mısın? Yosun ister, bir de kayalıktaki kaynaktan sıcak su.	My stove has gone cold, dear. Would you make me a Coral Tea? It takes seaweed, and hot water from the spring in the rocks.
+UI_QUEST_01_02_DONE	Oh, mis gibi! Eline sağlık yavrum. Bak, ocak da ısındı.	Oh, how lovely! Thank you, dear. Look, the stove is warm again.

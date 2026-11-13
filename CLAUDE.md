@@ -2,6 +2,7 @@
 
 Her yaştan oyuncu (6–99) için Android + iOS, yatay ekran, düşük poligonlu 3D (URP + Cinemachine) ışık yönlendirme bulmacası macerası. Unity 6 (C#) + Firebase. Offline-first: hikayenin tamamı internetsiz oynanır. Online özellikler (günlük bulmaca, leaderboard, düello, bulut kayıt) kodda durur ama v2'de `online_enabled` Remote Config anahtarıyla kapalıdır.
 Tüm tasarım kararları `docs/` altında: **önce [docs/00-index.md](docs/00-index.md) okunur.**
+**v3 planı (onay bekliyor):** yürüyerek keşif, ışıkla iz sürme, atölye. [docs/v3/00-ozet.md](docs/v3/00-ozet.md); çelişkide v3 geçerlidir.
 
 ## Altın kurallar
 1. **`Lumo.Core` saf C#'tır.** `UnityEngine` referansı yok (`noEngineReferences: true`), `float` yok, seed'siz rastgelelik yok. Simülasyon deterministiktir.
@@ -31,7 +32,7 @@ Ayrıntı: [docs/06-teknik-mimari.md](docs/06-teknik-mimari.md).
 - Servislere `ServiceLocator` üzerinden erişilir; Firebase tipleri `Lumo.Services.Firebase` dışına sızmaz.
 - Async: `Task` + `async/await`; ana thread'e dönüş için `UnitySynchronizationContext`. Çözücü ana thread'de çalışmaz.
 - TypeScript (functions): strict mode, ESLint, her callable için giriş şeması doğrulaması (zod).
-- Loc anahtarları: `DLG_<ada>_<sahne>_<sıra>`, `TUT_<ada>_<sıra>`, `UI_<ekran>_<öğe>`, `LVL_<ada>_<seviye>_TITLE`, `FB_<tür>_<sıra>`.
+- Loc anahtarları: `DLG_<ada>_<sahne>_<sıra>`, `TUT_<ada>_<sıra>`, `UI_<ekran>_<öğe>`, `LVL_<ada>_<seviye>_TITLE`, `FB_<tür>_<sıra>`; v3 ada içeriği: `UI_ITEM_<malzeme>`, `UI_ZONE_<bölge>`, `UI_QUEST_<görev>[_WHO|_ASK|_DONE]`.
 
 ## Komutlar
 ```bash
@@ -39,12 +40,15 @@ Ayrıntı: [docs/06-teknik-mimari.md](docs/06-teknik-mimari.md).
 dotnet test tools/core-tests                          # Core + seviye korpusu testleri
 dotnet run --project tools/level-validator            # seviye doğrulama
 dotnet run --project tools/level-validator -- --write # çözücünün par'ını dosyalara yaz
+dotnet run --project tools/island-validator           # v3 ada doğrulama (bitirilebilirlik, başvurular); --steps yürüyüşü yazar
 dotnet build tools/core                               # Core, Unity'nin API'siyle (netstandard2.1, C# 9) derleniyor mu
 dotnet build tools/services                           # Services.Abstractions + Offline, aynı kısıtlarla
 dotnet build tools/flow                               # Lumo.Game.Flow (ekran mantığı), aynı kısıtlarla
 dotnet run --project tools/level-gen -- 06-04          # Ada 6–7 seviyelerini spesifikasyondan üret (çözücüyle süzülür)
 # Oyun sahnesini kur + ışığı pişir (Unity kapalıyken; -noBake ile hızlı)
 "$UNITY" -batchmode -projectPath unity -executeMethod Lumo.Editor.GameSceneBuilder.CreateCli -quit
+# v3 yürüme prototipi sahnesi (gri kutu): Scenes/Explore.unity
+"$UNITY" -batchmode -projectPath unity -executeMethod Lumo.Editor.ExploreGrayboxBuilder.CreateCli -quit
 # Unity EditMode testleri (UNITY yolu ortama göre)
 "$UNITY" -batchmode -nographics -projectPath unity -runTests -testPlatform EditMode -testResults artifacts/editmode.xml
 # Seviye doğrulama

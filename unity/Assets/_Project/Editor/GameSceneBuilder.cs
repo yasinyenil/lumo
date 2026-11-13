@@ -20,7 +20,7 @@ namespace Lumo.Editor
         const string UiFolder = "Assets/_Project/UI";
         const string ThemePath = UiFolder + "/LumoTheme.tss";
         const string PanelPath = UiFolder + "/LumoPanel.asset";
-        const string StylePath = UiFolder + "/Lumo.uss";
+        internal const string StylePath = UiFolder + "/Lumo.uss";
 
         [MenuItem("Lumo/Game/Create Game Scene (build + bake)")]
         public static void Create() => Build(bake: true);
@@ -100,7 +100,7 @@ namespace Lumo.Editor
         }
 
         /// <summary>Panel settings for a landscape phone (1920×1080 reference, scaled by height) with Unity's runtime theme.</summary>
-        static PanelSettings PanelSettingsAsset()
+        internal static PanelSettings PanelSettingsAsset()
         {
             Directory.CreateDirectory(UiFolder);
             var existing = AssetDatabase.FindAssets("t:ThemeStyleSheet")
